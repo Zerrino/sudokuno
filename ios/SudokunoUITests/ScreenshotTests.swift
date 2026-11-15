@@ -92,4 +92,20 @@ final class ScreenshotTests: XCTestCase {
         shot("06-sombre")
         app.terminate()
     }
+
+    /// Capture « Soutenir Sudokuno » exigée par App Store Connect pour l'examen des achats intégrés.
+    /// Les produits ne s'affichent que si StoreKit les fournit (configuration Tips.storekit ou Sandbox).
+    /// En test UI, Tips.storekit n'est pas chargé : sans Sandbox, le test est ignoré
+    /// (capture faite alors depuis Xcode, ⌘R, voir docs/AppStore/iap-review-tips-en.png).
+    func testTipJarScreenshot() throws {
+        let app = launch()
+        let settings = el(app, "gearshape")
+        XCTAssertTrue(settings.waitForExistence(timeout: 10))
+        settings.tap()
+        let tip = el(app, "tip-com.alexafer.sudokuno.tip.small")
+        for _ in 0..<8 where !(tip.exists && tip.isHittable) { app.swipeUp() }
+        guard tip.waitForExistence(timeout: 10) else { throw XCTSkip("Produits StoreKit indisponibles") }
+        shot("07-dons")
+        app.terminate()
+    }
 }

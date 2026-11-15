@@ -37,3 +37,9 @@ Le champ `context` de chaque score contient « aides désactivées » (bit 8) ; 
 Chaque succès demande une image 512×512 (ou 1024×1024) et un texte FR/EN. Les images sont prêtes dans
 `android/docs/achievements/` (même nom que l'identifiant, sans `sudokuno.` : `streak_7.png`, `created_25.png`…),
 générées par `swift android/tools/achievement_icons.swift`.
+
+## Fait par l'API (15 novembre 2026)
+`python3 Tools/Release/gamecenter.py` (idempotent, clé API lue dans `~/.config/asc-mcp/companies.json` via `asc.py`) a créé
+les 10 classements et 21 succès ci-dessus, en anglais et en français, avec les icônes de `android/docs/achievements/`,
+et activé Game Center sur la version 1.0.16. Classement du jour : récurrent `FREQ=DAILY`, 24 h, depuis le 16/11/2026 00:00 UTC.
+Apple limite un succès à 100 points : `sudokuno.streak.365` et `.1000` valent 100 sur iOS (200 sur Play Jeux). Total iOS : 800.

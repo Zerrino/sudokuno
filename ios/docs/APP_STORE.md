@@ -17,10 +17,10 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 
 | Champ | Valeur |
 |---|---|
-| Nom | Sudokuno |
+| Nom App Store | « Sudokuno: Daily Sudoku » (en-US), « Sudokuno : Sudoku du jour » (fr-FR) ; « Sudokuno » seul était déjà pris. Nom sous l'icône : Sudokuno |
+| App Store Connect | app 6834906138, langue principale Anglais (États-Unis) |
 | Identifiant de lot (bundle ID) | `com.alexafer.sudokuno` |
 | SKU | `sudokuno` |
-| Langue principale | Français |
 | Catégorie principale | Jeux › Réflexion (Puzzle) |
 | Catégorie secondaire | Jeux › Jeux de société (Board) |
 | Prix | Gratuit |
@@ -32,7 +32,7 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 
 ### Français
 
-**Sous-titre** (30 car. max) : `Sudoku du jour, sans pub`
+**Sous-titre** (30 car. max) : `Logique pure, sans pub`
 
 **Texte promotionnel** (170 car. max) :
 > Un nouveau Sudoku chaque jour, le même pour tout le monde. Entretiens ta série, défie tes amis par code et crée tes propres grilles. Gratuit, sans pub.
@@ -43,8 +43,11 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > LE SUDOKU DU JOUR
 > Chaque jour, une nouvelle grille, la même pour tous les joueurs. Réussis-la pour entretenir ta série, gagne des gels qui la protègent si tu oublies un jour, et grimpe dans le classement Game Center du jour.
 >
-> 5 NIVEAUX À DÉBLOQUER
-> De Facile à Diabolique, chaque grille est générée dans l'app et classée selon les techniques qu'elle demande : singletons, paires, X-Wing, Swordfish, XY-Wing… Gagne pour débloquer le niveau suivant.
+> 6 NIVEAUX À DÉBLOQUER
+> De Facile à Diabolique, chaque grille est générée dans l'app et classée selon les techniques qu'elle demande : singletons, paires, X-Wing, Swordfish, XY-Wing, chaînes… Gagne pour débloquer le niveau suivant, jusqu'à la Légende : les grilles les plus célèbres et les plus difficiles du monde.
+>
+> UN SCORE QUI RÉCOMPENSE LA LOGIQUE
+> Chaque chiffre rapporte des points selon la technique qu'il demandait et le temps mis à le trouver. Grimpe dans les classements Game Center, revois chaque partie coup par coup avec un replay commenté et une explication pas à pas de la résolution.
 >
 > DES INDICES QUI T'APPRENNENT
 > 3 indices par grille. Au lieu de donner la réponse tout de suite, un indice te montre d'abord la zone et la technique à utiliser, puis la case, et seulement ensuite le chiffre. Tu peux aussi les désactiver.
@@ -52,11 +55,11 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > DÉFIE TES AMIS
 > Chaque grille a un code. Partage-le avec ton temps : tes amis jouent exactement la même grille et tentent de te battre.
 >
-> CRÉE TES GRILLES
-> Compose ta propre grille : Sudokuno vérifie en direct qu'elle a une solution unique, calcule sa difficulté et te donne un code à partager.
+> BAC À SABLE
+> Compose ta propre grille ou colle-en une : Sudokuno vérifie en direct qu'elle a une solution unique, calcule sa difficulté et te donne un code à partager.
 >
 > ET AUSSI
-> • Mode notes, annuler illimité, surlignage des conflits et des chiffres identiques
+> • Mode notes, surlignage des conflits et des chiffres identiques, mode Grand écran
 > • Plusieurs parties en cours à la fois et historique de tes grilles
 > • Mode sombre, iPhone et iPad, clavier physique
 > • Classements et succès Game Center
@@ -66,11 +69,11 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > Sudokuno ne collecte aucune donnée. Les dons facultatifs, dans les réglages, aident à financer son développement et ne débloquent rien.
 
 **Mots-clés** (100 car. max, sans espaces) :
-`sudoku,grille,logique,casse-tête,chiffres,cerveau,défi,quotidien,série,réflexion,puzzle,jeu`
+`grille,logique,casse-tête,chiffres,cerveau,défi,quotidien,série,réflexion,puzzle,jeu,classique` (les mots du nom, comme « sudoku », comptent déjà)
 
 ### English
 
-**Subtitle**: `Daily Sudoku, no ads`
+**Subtitle**: `Logic puzzles, no ads`
 
 **Promotional text**:
 > A new Sudoku every day, the same for everyone. Keep your streak alive, challenge friends with a code and create your own puzzles. Free, no ads.
@@ -81,8 +84,11 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > DAILY SUDOKU
 > A new puzzle every day, the same for every player. Solve it to keep your streak going, earn freezes that protect it if you miss a day, and climb the daily Game Center leaderboard.
 >
-> 5 LEVELS TO UNLOCK
-> From Easy to Diabolical, every puzzle is generated in the app and graded by the techniques it requires: singles, pairs, X-Wing, Swordfish, XY-Wing… Win to unlock the next level.
+> 6 LEVELS TO UNLOCK
+> From Easy to Diabolical, every puzzle is generated in the app and graded by the techniques it requires: singles, pairs, X-Wing, Swordfish, XY-Wing, chains… Win to unlock the next level, all the way to Legend: the most famous and hardest puzzles in the world.
+>
+> A SCORE THAT REWARDS LOGIC
+> Every number earns points based on the technique it required and how fast you found it. Climb the Game Center leaderboards, review every game move by move with a commented replay and a step-by-step explanation of the solve.
 >
 > HINTS THAT TEACH
 > 3 hints per puzzle. Instead of giving the answer away, a hint first shows you the area and the technique to use, then the cell, and only then the number. You can also turn them off.
@@ -90,11 +96,11 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > CHALLENGE YOUR FRIENDS
 > Every puzzle has a code. Share it with your time: your friends play the exact same puzzle and try to beat you.
 >
-> CREATE YOUR OWN PUZZLES
-> Build your own grid: Sudokuno checks live that it has a unique solution, grades its difficulty and gives you a code to share.
+> SANDBOX
+> Build your own grid or paste one in: Sudokuno checks live that it has a unique solution, grades its difficulty and gives you a code to share.
 >
 > AND MORE
-> • Notes mode, unlimited undo, conflict and same-number highlighting
+> • Notes mode, conflict and same-number highlighting, Big screen mode
 > • Several games in progress at once, plus your puzzle history
 > • Dark mode, iPhone and iPad, hardware keyboard
 > • Game Center leaderboards and achievements
@@ -104,7 +110,7 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > Sudokuno collects no data. Optional tips, in Settings, help fund development and unlock nothing.
 
 **Keywords**:
-`sudoku,puzzle,logic,daily,brain,numbers,classic,streak,challenge,offline,free,game`
+`puzzle,logic,brain,numbers,classic,streak,challenge,offline,game,board,grid,math,mind,number place`
 
 > Les autres langues (néerlandais, portugais, chinois) peuvent être ajoutées plus tard dans App Store Connect. Sans fiche dans une langue, l'App Store affiche la fiche anglaise.
 
@@ -158,7 +164,7 @@ python3 Tools/export_screenshots.py /tmp/shots.xcresult docs/AppStore/screenshot
 5. **Game Center** : créer les classements et succès de `docs/GAME_CENTER.md`.
 6. **Dons** : créer les 3 achats intégrés de `docs/IN_APP_PURCHASES.md`.
 7. **Fiche** : renseigner les textes ci-dessus (FR, puis ajouter l'anglais), les URL, les captures, la catégorie, la classification par âge, la confidentialité, le prix (gratuit) et la disponibilité (sans la Chine continentale).
-8. **Envoyer la version** : dans Xcode, choisir la destination *Any iOS Device (arm64)*, puis *Product › Archive*. Dans l'organiseur qui s'ouvre : *Distribute App › App Store Connect › Upload*.
+8. **Envoyer la version** : `Tools/Release/build_ipa.sh` construit l'IPA signée (clé API App Store Connect), puis envoi par le MCP App Store Connect (`build_uploads_upload`) ou Transporter.
 9. **TestFlight** (conseillé) : la version apparaît dans App Store Connect après 10 à 30 minutes de traitement. L'installer sur ton iPhone via TestFlight et faire un vrai tour : grille du jour, Game Center, don en mode test (Sandbox).
 10. **Soumettre** : dans la page de la version 1.0, choisir la version envoyée, cocher les 3 achats intégrés et Game Center, remplir les notes pour l'examen, puis *Ajouter pour vérification* › *Soumettre*. L'examen prend en général 24 à 48 h.
 11. **Publication** : une fois l'app acceptée, elle est publiée automatiquement, ou manuellement si tu as choisi cette option.

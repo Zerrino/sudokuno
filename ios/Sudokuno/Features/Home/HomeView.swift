@@ -79,11 +79,12 @@ struct HomeView: View {
 
 struct StreakCard: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let streak = model.state.streak
         let atRisk = streak.isAtRisk(today: model.today)
-        HStack(spacing: 16) {
+        CardRow(accessibility: typeSize.isAccessibilitySize, spacing: 16) {
             FlameBadge(count: streak.current, dimmed: streak.current == 0 || atRisk)
             VStack(alignment: .leading, spacing: 4) {
                 Text(streak.current == 0 ? L("Lance ta série") : L("%lld jours de série", streak.current))
@@ -136,6 +137,7 @@ struct FlameBadge: View {
 struct DailyCard: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let today = model.today
@@ -144,10 +146,10 @@ struct DailyCard: View {
         let saved = model.savedDaily(today)
 
         VStack(alignment: .leading, spacing: 12) {
-            HStack {
+            CardRow(accessibility: typeSize.isAccessibilitySize) {
                 Label(L("Sudoku du jour"), systemImage: "calendar")
                     .font(.headline)
-                Spacer()
+                Spacer(minLength: 0)
                 LevelPill(level: level)
             }
             Text(today.date.formatted(Date.FormatStyle(date: .complete, time: .omitted, locale: L10n.locale, timeZone: .gmt)).capitalizedFirst)
@@ -164,7 +166,7 @@ struct DailyCard: View {
                 .font(.subheadline.weight(.semibold))
             }
 
-            HStack {
+            CardRow(accessibility: typeSize.isAccessibilitySize) {
                 TimelineView(.periodic(from: .now, by: 30)) { context in
                     let remaining = max(0, Int(today.nextStart.timeIntervalSince(context.date)))
                     Text(L("Prochaine grille dans %1$lld h %2$02lld", remaining / 3600, (remaining % 3600) / 60))
@@ -172,7 +174,7 @@ struct DailyCard: View {
                         .foregroundStyle(Palette.secondaryText)
                         .monospacedDigit()
                 }
-                Spacer()
+                Spacer(minLength: 0)
                 if result?.onTime != true {
                     Button {
                         router.play { await model.dailyGame(for: today) }
@@ -196,12 +198,13 @@ struct ContinueCard: View {
     @Environment(Router.self) private var router
     let saved: SavedGame
     var others = 0
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         Button {
             router.activeGame = model.resume(saved)
         } label: {
-            HStack(spacing: 14) {
+            CardRow(accessibility: typeSize.isAccessibilitySize, spacing: 14) {
                 Image(systemName: "play.fill")
                     .font(.title3)
                     .frame(width: 44, height: 44)
@@ -232,6 +235,7 @@ struct LevelRow: View {
     @Environment(AppModel.self) private var model
     let level: Level
     let action: () -> Void
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let progress = model.state.progress
@@ -239,7 +243,7 @@ struct LevelRow: View {
         let stats = model.state.stats[level]
 
         Button(action: action) {
-            HStack(spacing: 14) {
+            CardRow(accessibility: typeSize.isAccessibilitySize, spacing: 14) {
                 Image(systemName: unlocked ? level.symbol : "lock.fill")
                     .font(.title3)
                     .frame(width: 44, height: 44)
@@ -303,5 +307,21 @@ struct ShortcutButton: View {
             .card()
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// Ligne d'une carte de l'accueil : côte à côte d'habitude, empilée aux très grandes tailles de texte
+/// (sinon le texte n'a plus qu'une colonne étroite, un mot par ligne).
+struct CardRow<Content: View>: View {
+    let accessibility: Bool
+    var spacing: CGFloat = 14
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        let layout = accessibility
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
+            : AnyLayout(HStackLayout(spacing: spacing))
+        layout { content }
+            .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

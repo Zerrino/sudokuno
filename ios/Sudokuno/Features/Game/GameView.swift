@@ -21,6 +21,13 @@ struct GameView: View {
     private var timerRunning: Bool { scenePhase == .active && !session.isOver }
 
     var body: some View {
+        content
+            // Écran de jeu à mise en page fixe : aux tailles d'accessibilité, l'en-tête et les touches débordaient
+            // et la grille rétrécissait. Le réglage « Grand écran » agrandit la grille et les touches.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+    }
+
+    private var content: some View {
         GeometryReader { geo in
             let wide = geo.size.width > geo.size.height && geo.size.width > 700
             ZStack {
