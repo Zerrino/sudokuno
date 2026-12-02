@@ -29,7 +29,8 @@ final class SudokunoUITests: XCTestCase {
     }
 
     private func emptyCells(_ app: XCUIApplication) -> [XCUIElement] {
-        (0..<81).map { element(app, "cell-\($0)") }.filter { $0.label.contains("vide") }
+        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "cell-", "vide"))
+            .allElementsBoundByIndex
     }
 
     /// Utilise un indice complet (3 étapes). Retourne false si le bouton est indisponible.
@@ -112,8 +113,12 @@ final class SudokunoUITests: XCTestCase {
         snap("07 Victoire")
 
         element(app, "completionHome").tap()
-        XCTAssertTrue(app.staticTexts["1/5 victoires en Facile pour débloquer"].waitForExistence(timeout: 5))
         snap("08 Accueil après victoire")
+        app.swipeUp()
+        app.buttons["Statistiques"].tap()
+        let goal = app.staticTexts["Objectif · 1/5 victoires en Facile"]
+        for _ in 0..<4 where !goal.isHittable { app.swipeUp() }
+        XCTAssertTrue(goal.waitForExistence(timeout: 5))
     }
 
     func test2_GrilleDuJourEtSerie() {
@@ -143,7 +148,7 @@ final class SudokunoUITests: XCTestCase {
     func test3_CodeEtModeSombre() {
         let app = launch(dark: true)
         snap("20 Accueil sombre")
-        app.buttons["Entrer un code"].tap()
+        app.buttons["Grille partagée"].tap()
         let field = app.textFields.firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
@@ -197,7 +202,9 @@ final class SudokunoUITests: XCTestCase {
         }
         let en = launch(language: "en")
         XCTAssertTrue(en.staticTexts["Daily Sudoku"].waitForExistence(timeout: 10))
-        XCTAssertTrue(en.staticTexts["0/5 wins in Easy to unlock"].exists)
+        // Tous les niveaux sont ouverts : plus aucun texte « … to unlock » sur l'accueil.
+        XCTAssertTrue(en.staticTexts["Levels"].exists)
+        XCTAssertFalse(en.staticTexts.matching(NSPredicate(format: "label CONTAINS[c] 'unlock'")).firstMatch.exists)
     }
 
     func test6_Createur() {
@@ -265,6 +272,31 @@ final class SudokunoUITests: XCTestCase {
         XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 10), "Reprise depuis l'historique")
     }
 
+    /// Menu « … » d'une partie : il n'ouvre jamais le clavier à l'écran (c'était le cas avec une vue premier répondeur
+    /// pour les flèches, retirée depuis), et ses éléments répondent à chaque fois. Le chrono redessinait tout l'écran
+    /// chaque seconde et un tap sur un élément du menu ouvert se perdait une fois sur deux (voir `GameClock`).
+    func test16_MenuDePartie() {
+        let app = launch()
+        element(app, "dailyPlay").tap()
+        XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 60))
+        element(app, "cell-0").tap()
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertEqual(app.keyboards.count, 0, "Pas de clavier en jouant")
+        let copy = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Copier le code'")).firstMatch
+        for (round, delay) in [0.0, 0.6, 1.3, 2.1].enumerated() {
+            app.buttons["Plus d'options"].tap()
+            XCTAssertTrue(copy.waitForExistence(timeout: 5))
+            Thread.sleep(forTimeInterval: delay)
+            if round == 0 { snap("80 Menu de partie") }
+            XCTAssertEqual(app.keyboards.count, 0, "Le menu ne doit pas ouvrir le clavier")
+            copy.tap()
+            XCTAssertTrue(app.alerts["Code copié"].waitForExistence(timeout: 4), "L'élément du menu doit répondre (essai \(round + 1))")
+            app.alerts["Code copié"].buttons["OK"].tap()
+            Thread.sleep(forTimeInterval: 0.8)
+        }
+        XCTAssertEqual(app.keyboards.count, 0, "Pas de clavier après le menu")
+    }
+
     /// Le fichier StoreKit de test n'est appliqué que par Xcode (⌘R), pas par `xcodebuild test`.
     /// Ici on vérifie la section ; l'achat se teste à la main dans Xcode.
     func test8_Dons() throws {
@@ -284,6 +316,26 @@ final class SudokunoUITests: XCTestCase {
         small.tap()
         XCTAssertTrue(app.alerts["Merci ! 💜"].waitForExistence(timeout: 30))
         snap("72 Merci")
+    }
+
+    /// Tous les niveaux s'ouvrent depuis l'accueil sur une installation neuve.
+    func test8_TousLesNiveauxDesLePremierLancement() {
+        let app = launch()
+        XCTAssertTrue(element(app, "level-F").waitForExistence(timeout: 10))
+        for level in ["F", "M", "D", "E", "X"] {
+            let row = element(app, "level-\(level)")
+            for _ in 0..<4 where !row.isHittable { app.swipeUp() }
+            row.tap()
+            XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 90), "Le niveau \(level) doit ouvrir une grille")
+            element(app, "closeGame").tap()
+        }
+        let legends = element(app, "level-L")
+        for _ in 0..<4 where !legends.isHittable { app.swipeUp() }
+        legends.tap()
+        let escargot = element(app, "legend-escargot")
+        XCTAssertTrue(escargot.waitForExistence(timeout: 10))
+        escargot.tap()
+        XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
     }
 
     func test9_AbandonEtReprise() {
@@ -348,12 +400,25 @@ final class SudokunoUITests: XCTestCase {
         app.typeKey("n", modifierFlags: [])
         app.typeKey("1", modifierFlags: [])
         XCTAssertTrue(element(app, id).label.contains("notes"), "Les raccourcis clavier doivent fonctionner")
+        // H : indice (les trois touches listées dans Réglages › Clavier physique sont 1-9, N et H).
+        app.typeKey("h", modifierFlags: [])
+        XCTAssertTrue(element(app, "hintNext").waitForExistence(timeout: 5), "H doit ouvrir l'indice")
+        // Aucun bouton invisible (taille nulle) dans l'écran de jeu : seuls les boutons visibles ont des raccourcis.
+        let invisible = app.buttons.allElementsBoundByIndex.filter { $0.frame.width < 1 || $0.frame.height < 1 }
+        XCTAssertTrue(invisible.isEmpty, "Boutons invisibles : \(invisible.map(\.debugDescription))")
+        element(app, "closeGame").tap()
+        // Les touches sont listées dans les réglages.
+        app.buttons["Réglages"].firstMatch.tap()
+        let help = app.staticTexts.matching(NSPredicate(format: "label ==[c] 'Clavier physique'")).firstMatch
+        for _ in 0..<8 where !help.exists { app.swipeUp() }
+        XCTAssertTrue(help.waitForExistence(timeout: 5), "La section Clavier physique doit être visible")
+        snap("32 Réglages clavier physique")
         XCUIDevice.shared.orientation = .portrait
     }
 
-    /// Niveau Légende : débloqué, liste des grilles célèbres, une grille jouée jusqu'au bout.
+    /// Niveau Légende : une grille célèbre jouée jusqu'au bout, puis retour au catalogue.
     func test10_Legende() {
-        let app = launch(prefill: 1, extra: ["-debugUnlockAll", "YES"])
+        let app = launch(prefill: 1)
         app.swipeUp()
         let row = element(app, "level-L")
         XCTAssertTrue(row.waitForExistence(timeout: 5))
@@ -377,13 +442,8 @@ final class SudokunoUITests: XCTestCase {
         validate.tap()
         XCTAssertTrue(element(app, "completionTitle").waitForExistence(timeout: 5))
         snap("93 Légende réussie")
-        element(app, "completionHome").tap()
-        // Retour à la liste des Légendes (la navigation y est restée).
-        if !element(app, "legend-escargot").waitForExistence(timeout: 3) {
-            app.swipeUp()
-            XCTAssertTrue(element(app, "level-L").waitForExistence(timeout: 5))
-            element(app, "level-L").tap()
-        }
+        app.buttons["Voir les grilles Légende"].tap()
+        XCTAssertTrue(escargot.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Résolue'")).firstMatch.waitForExistence(timeout: 5))
         snap("94 Légende résolue dans la liste")
     }
@@ -479,7 +539,7 @@ final class SudokunoUITests: XCTestCase {
 
     func test13_LegendeExpliqueeParLAbsurde() {
         // AI Escargot terminée, puis sa résolution expliquée : les coups durs sont des preuves par l'absurde rédigées.
-        let app = launch(prefill: 1, extra: ["-debugUnlockAll", "YES"])
+        let app = launch(prefill: 1)
         app.swipeUp()
         element(app, "level-L").tap()
         element(app, "legend-escargot").tap()
@@ -541,8 +601,12 @@ final class SudokunoUITests: XCTestCase {
         app.buttons["failureReopen"].firstMatch.tap()
         app.buttons["failureHome"].firstMatch.tap()
         // Pas de victoire comptée ; l'historique la montre comme ratée.
-        XCTAssertTrue(app.staticTexts["0/5 victoires en Facile pour débloquer"].waitForExistence(timeout: 5))
         app.swipeUp()
+        app.buttons["Statistiques"].tap()
+        let goal = app.staticTexts["Objectif · 0/5 victoires en Facile"]
+        for _ in 0..<4 where !goal.isHittable { app.swipeUp() }
+        XCTAssertTrue(goal.waitForExistence(timeout: 5))
+        app.navigationBars.buttons.firstMatch.tap()
         app.buttons["Historique"].tap()
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Ratée'")).firstMatch.waitForExistence(timeout: 5))
     }

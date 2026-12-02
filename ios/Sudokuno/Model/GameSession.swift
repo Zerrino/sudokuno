@@ -244,13 +244,6 @@ final class GameSession: Identifiable {
         selected = i
     }
 
-    func moveSelection(dRow: Int, dCol: Int) {
-        let current = selected ?? 40
-        let r = (Sudoku.row(current) + dRow + 9) % 9
-        let c = (Sudoku.col(current) + dCol + 9) % 9
-        selected = r * 9 + c
-    }
-
     func input(_ d: UInt8) {
         guard let i = selected, !isGiven(i), !isOver else { return }
         if notesMode && values[i] == 0 {

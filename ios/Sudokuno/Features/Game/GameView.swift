@@ -7,8 +7,6 @@ struct GameView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Bindable var session: GameSession
 
-    @AppStorage(SettingKey.showTimer) private var showTimer = true
-    @AppStorage(SettingKey.showScore) private var showScore = true
     @AppStorage(SettingKey.showMistakes) private var showMistakes = true
     @AppStorage(SettingKey.hintsEnabled) private var hintsSetting = true
     @AppStorage(SettingKey.bigScreen) private var bigScreen = false
@@ -78,7 +76,9 @@ struct GameView: View {
                 }
             }
         }
-        .background { ArrowKeyShortcuts(session: session) }
+        // Clavier physique : seulement les raccourcis des boutons visibles (chiffres, N, H), listés dans Réglages › Clavier physique.
+        // Ni flèches ni ⌫ : sur iOS, les capter demande une vue premier répondeur, qui fait apparaître le clavier à l'écran
+        // quand un menu s'ouvre (iOS 26). Tout raccourci ajouté doit être vérifié (test4) et listé dans les réglages.
         .task(id: timerRunning) {
             guard timerRunning else { return }
             var ticks = 0
@@ -158,18 +158,7 @@ struct GameView: View {
             Spacer()
             VStack(spacing: 2) {
                 Text(title).font(.headline)
-                HStack(spacing: 10) {
-                    if showTimer {
-                        Text(TimeFormat.clock(session.elapsed))
-                            .font(.subheadline.weight(.medium))
-                            .monospacedDigit()
-                            .foregroundStyle(Palette.secondaryText)
-                            .contentTransition(.numericText())
-                    }
-                    if showScore, !session.strict, let score = session.liveScore {
-                        LiveScoreLabel(score: score, gain: session.lastGain)
-                    }
-                }
+                GameClock(session: session)
             }
             Spacer()
 
@@ -249,9 +238,7 @@ struct GameView: View {
             }
             Spacer()
             if let challenge = session.mode.challenge {
-                Label(L("Battre %1$@ · 💡%2$lld", TimeFormat.clock(challenge.seconds), challenge.hints), systemImage: "flag.checkered")
-                    .foregroundStyle(session.elapsed < challenge.seconds ? Palette.accent : Palette.error)
-                    .monospacedDigit()
+                ChallengeLabel(session: session, challenge: challenge)
             }
         }
         .font(.subheadline.weight(.semibold))
@@ -269,31 +256,6 @@ struct GameView: View {
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
     }
-
-    // MARK: - Clavier physique (iPad)
-}
-
-/// Flèches d'un clavier physique pour déplacer la sélection (boutons invisibles).
-/// Les raccourcis SwiftUI ne prennent pas le focus de saisie : pas de clavier virtuel qui s'ouvre.
-struct ArrowKeyShortcuts: View {
-    let session: GameSession
-
-    var body: some View {
-        ZStack {
-            shortcut(.upArrow) { session.moveSelection(dRow: -1, dCol: 0) }
-            shortcut(.downArrow) { session.moveSelection(dRow: 1, dCol: 0) }
-            shortcut(.leftArrow) { session.moveSelection(dRow: 0, dCol: -1) }
-            shortcut(.rightArrow) { session.moveSelection(dRow: 0, dCol: 1) }
-            shortcut(.deleteForward) { session.erase() }
-        }
-        .frame(width: 0, height: 0)
-        .opacity(0)
-        .accessibilityHidden(true)
-    }
-
-    private func shortcut(_ key: KeyEquivalent, action: @escaping () -> Void) -> some View {
-        Button("", action: action).keyboardShortcut(key, modifiers: [])
-    }
 }
 
 // MARK: - Contrôles
@@ -306,7 +268,6 @@ struct ControlsView: View {
     var body: some View {
         HStack(spacing: 10) {
             control(L("Effacer"), "eraser", id: "eraseButton", enabled: !session.isOver) { session.erase() }
-                .keyboardShortcut(.delete, modifiers: [])
             control(session.notesMode ? L("Notes : oui") : L("Notes"), session.notesMode ? "pencil.circle.fill" : "pencil", id: "notesButton",
                     enabled: !session.isOver, active: session.notesMode) {
                 session.notesMode.toggle()
@@ -508,5 +469,42 @@ private struct LiveScoreLabel: View {
             guard !Task.isCancelled else { return }
             withAnimation(.easeOut) { shown = nil }
         }
+    }
+}
+
+// MARK: - Chrono
+
+/// Chrono et score en direct. Vues à part : le tic de chaque seconde ne redessine qu'elles. Quand il redessinait tout
+/// l'écran de jeu, le menu « … » ouvert était reconstruit chaque seconde et un tap sur l'un de ses éléments pouvait se perdre.
+private struct GameClock: View {
+    let session: GameSession
+    @AppStorage(SettingKey.showTimer) private var showTimer = true
+    @AppStorage(SettingKey.showScore) private var showScore = true
+
+    var body: some View {
+        HStack(spacing: 10) {
+            if showTimer {
+                Text(TimeFormat.clock(session.elapsed))
+                    .font(.subheadline.weight(.medium))
+                    .monospacedDigit()
+                    .foregroundStyle(Palette.secondaryText)
+                    .contentTransition(.numericText())
+            }
+            if showScore, !session.strict, let score = session.liveScore {
+                LiveScoreLabel(score: score, gain: session.lastGain)
+            }
+        }
+    }
+}
+
+/// Défi reçu : le temps à battre, en couleur tant qu'il n'est pas dépassé.
+private struct ChallengeLabel: View {
+    let session: GameSession
+    let challenge: Challenge
+
+    var body: some View {
+        Label(L("Battre %1$@ · 💡%2$lld", TimeFormat.clock(challenge.seconds), challenge.hints), systemImage: "flag.checkered")
+            .foregroundStyle(session.elapsed < challenge.seconds ? Palette.accent : Palette.error)
+            .monospacedDigit()
     }
 }

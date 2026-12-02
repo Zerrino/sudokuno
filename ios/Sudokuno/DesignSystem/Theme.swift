@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 
 extension UIColor {
-    convenience init(hex: UInt32, alpha: CGFloat = 1) {
+    nonisolated convenience init(hex: UInt32, alpha: CGFloat = 1) {
         self.init(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
                   blue: CGFloat(hex & 0xFF) / 255, alpha: alpha)
     }
@@ -11,7 +11,10 @@ extension UIColor {
 extension Color {
     /// Couleur qui s'adapte au mode clair / sombre.
     init(light: UInt32, dark: UInt32) {
-        self.init(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: dark) : UIColor(hex: light) })
+        // SwiftUI peut résoudre la couleur sur son thread de rendu.
+        self.init(uiColor: UIColor { @Sendable traits in
+            UIColor(hex: traits.userInterfaceStyle == .dark ? dark : light)
+        })
     }
 }
 

@@ -24,11 +24,5 @@ final class StoreKitConfigTests: XCTestCase {
         }
         XCTAssertEqual(transaction.productID, ids[0])
         await transaction.finish()
-
-        // Montant libre : 3 petits cafés en un seul achat.
-        let multi = try await products[0].purchase(options: [.quantity(3)])
-        guard case .success(let v2) = multi, case .verified(let t2) = v2 else { return XCTFail("Achat multiple attendu") }
-        XCTAssertEqual(t2.purchasedQuantity, 3)
-        await t2.finish()
     }
 }

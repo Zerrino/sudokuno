@@ -32,6 +32,7 @@ et une note pour Apple, par exemple : « Optional tip, consumable, unlocks no co
 - Le premier achat intégré doit être **soumis avec une version de l'app** (cocher les produits dans la page de la version).
 - Description de l'app : préciser « gratuit, sans publicité ; dons facultatifs ».
 
-## Montant libre
-Le sélecteur « Montant libre » achète le produit `tip.small` en **quantité** (1 à 10, limite de l'App Store pour un consommable),
-donc de 0,99 € à 9,90 €. Aucun produit supplémentaire à créer. Apple n'autorise pas un montant saisi librement.
+## Pas de montant libre (iOS)
+Depuis le build 4 de la 1.0.16, l'app iOS ne propose que les trois dons ci-dessus, un achat à la fois. L'ancien sélecteur
+« Montant libre » (achat de `tip.small` en quantité, 1 à 10) a été retiré : c'était un parcours de paiement absent des notes
+de vérification, refusées trois fois au titre de la règle 5.6. Android le propose encore.

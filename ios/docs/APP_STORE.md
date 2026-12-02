@@ -43,8 +43,8 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > LE SUDOKU DU JOUR
 > Chaque jour, une nouvelle grille, la même pour tous les joueurs. Réussis-la pour entretenir ta série, gagne des gels qui la protègent si tu oublies un jour, et grimpe dans le classement Game Center du jour.
 >
-> 6 NIVEAUX À DÉBLOQUER
-> De Facile à Diabolique, chaque grille est générée dans l'app et classée selon les techniques qu'elle demande : singletons, paires, X-Wing, Swordfish, XY-Wing, chaînes… Gagne pour débloquer le niveau suivant, jusqu'à la Légende : les grilles les plus célèbres et les plus difficiles du monde.
+> 6 NIVEAUX ACCESSIBLES DÈS LE DÉPART
+> Choisis ta difficulté depuis l'accueil. De Facile à Diabolique, les grilles sont générées dans l'app et classées selon les techniques qu'elles demandent. En Légende, joue une sélection de grilles célèbres pour leur difficulté. Suis tes objectifs de progression dans les statistiques.
 >
 > UN SCORE QUI RÉCOMPENSE LA LOGIQUE
 > Chaque chiffre rapporte des points selon la technique qu'il demandait et le temps mis à le trouver. Grimpe dans les classements Game Center, revois chaque partie coup par coup avec un replay commenté et une explication pas à pas de la résolution.
@@ -53,7 +53,7 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > 3 indices par grille. Au lieu de donner la réponse tout de suite, un indice te montre d'abord la zone et la technique à utiliser, puis la case, et seulement ensuite le chiffre. Tu peux aussi les désactiver.
 >
 > DÉFIE TES AMIS
-> Chaque grille a un code. Partage-le avec ton temps : tes amis jouent exactement la même grille et tentent de te battre.
+> Partage le code d'une grille avec ton temps. Tes amis peuvent ouvrir Grille partagée depuis l'accueil pour jouer la même grille et tenter de te battre.
 >
 > BAC À SABLE
 > Compose ta propre grille ou colle-en une : Sudokuno vérifie en direct qu'elle a une solution unique, calcule sa difficulté et te donne un code à partager.
@@ -84,8 +84,8 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > DAILY SUDOKU
 > A new puzzle every day, the same for every player. Solve it to keep your streak going, earn freezes that protect it if you miss a day, and climb the daily Game Center leaderboard.
 >
-> 6 LEVELS TO UNLOCK
-> From Easy to Diabolical, every puzzle is generated in the app and graded by the techniques it requires: singles, pairs, X-Wing, Swordfish, XY-Wing, chains… Win to unlock the next level, all the way to Legend: the most famous and hardest puzzles in the world.
+> 6 LEVELS AVAILABLE FROM THE START
+> Pick your difficulty on the Home screen. From Easy to Diabolical, puzzles are generated in the app and graded by the techniques they require. Legend features a selection of famously difficult puzzles. Track your progression goals in Statistics.
 >
 > A SCORE THAT REWARDS LOGIC
 > Every number earns points based on the technique it required and how fast you found it. Climb the Game Center leaderboards, review every game move by move with a commented replay and a step-by-step explanation of the solve.
@@ -94,7 +94,7 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > 3 hints per puzzle. Instead of giving the answer away, a hint first shows you the area and the technique to use, then the cell, and only then the number. You can also turn them off.
 >
 > CHALLENGE YOUR FRIENDS
-> Every puzzle has a code. Share it with your time: your friends play the exact same puzzle and try to beat you.
+> Send a puzzle code and your time to a friend. They can open Shared puzzle from Home to play the same grid and try to beat your time.
 >
 > SANDBOX
 > Build your own grid or paste one in: Sudokuno checks live that it has a unique solution, grades its difficulty and gives you a code to share.
@@ -141,11 +141,48 @@ python3 Tools/export_screenshots.py /tmp/shots.xcresult docs/AppStore/screenshot
 
 ## Notes pour l'examen (App Review)
 
-À copier dans « Informations pour la vérification de l'app » :
-> Sudokuno requires no account. Game Center is optional (leaderboards and achievements).
-> Optional tips are consumable in-app purchases (Settings › Support Sudokuno) that unlock no content.
-> To try a shared puzzle: Home › Enter a code › `SKN1-D-0000-0000-0000-2J`.
-> Levels unlock after winning puzzles of the previous level; the Daily Sudoku is always available.
+À copier dans « Informations pour la vérification de l'app » (règle 2.3.1(a) : chaque fonction décrite précisément), avec la
+vidéo d'une installation neuve en pièce jointe (`SudokunoUITests/ReviewTourTests`, enregistrée avec `xcrun simctl io … recordVideo`) :
+> Version 1.0.16, build 6. Sudokuno is a free Sudoku game. No account, no backend, no remote configuration, no web view, no analytics, no feature flags. Every feature below is on screen from the first launch, identical on every device, region, language and date. The only network use is Game Center and StoreKit. A demo video of a clean install is attached.
+>
+> Changes since build 3:
+> - Removed the "custom amount" tip selector. Tips are now exactly the three IAPs in this submission, one purchase at a time.
+> - Hardware keyboard: removed the zero-size buttons that held arrow-key shortcuts (the arrow keys never worked). The only shortcuts left are those of the visible buttons, listed in Settings > Hardware keyboard.
+> - Fixed: a tap on an item of the in-game "..." menu could be ignored, because the timer redrew the whole screen every second.
+> - Text no longer mentions unlocked levels. All levels have been open since build 3.
+>
+> Complete feature list (Home screen, top to bottom):
+> 1. Streak card: opens the streak calendar. One freeze is earned every 7 streak days (max 2).
+> 2. Daily Sudoku > Play: one puzzle per day, changing at 00:00 UTC, the same for every player.
+> 3. Levels: Easy, Medium, Hard, Expert and Diabolical each start a newly generated puzzle. Legend opens a list of 8 famous puzzles (e.g. AI Escargot). Mistakes allowed: 5 (Easy), 3 (Medium), 1 (Hard, Expert). Diabolical and Legend, and every level with Settings > Hard mode, show no mistakes until the full grid is checked with "Check my grid".
+> 4. In a game: Erase, Notes, Hint (3 per puzzle: area, then cell, then number). The "..." menu has copy code, share and give up. A finished puzzle shows its score, a share button and a step-by-step explanation.
+> 5. Shared puzzle: paste a received message or type a code, e.g. SKN1-D-0000-0000-0000-2J. SKN1-F/M/D/E/Z codes are generator seeds for a level. SKN1-J-YYYYMMDD is a past or current daily puzzle. SKN1-C codes contain the full grid (Legend or player-made). Shared messages also include sudokuno://p/<code> (the app's only URL scheme), which opens the same puzzle with the sender's time to beat. Nothing is downloaded.
+> 6. Sandbox: enter a grid by hand, or tap Import to read the clipboard (81 digits or a code). It checks for a unique solution, grades the difficulty and gives a code.
+> 7. My puzzles, History (move-by-move replay; replaying a puzzle already played is practice and counts nowhere), and Statistics (per level, with progression goals that match the Game Center milestone achievements).
+> 8. Trophy button: in-app Game Center leaderboards. 10 leaderboards and 21 achievements, all visible before they are earned.
+> 9. Gear button > Settings: theme; app language (Device, English, French, Dutch, Portuguese, Chinese); hints; Hard mode; assists; Big screen; timer; live score; haptics; a local daily reminder (no server); Game Center; Hardware keyboard; Support Sudokuno; About (support, privacy and legal web pages); Reset statistics.
+> 10. Support Sudokuno: three consumable tips (Small coffee, Large coffee, Coffee & croissant). They unlock nothing. The app has no other payment path and no payment links.
+> 11. Hardware keyboard: 1-9 (number pad), N (Notes button), H (Hint button). No other keys.
+>
+> If something specific triggered Guideline 5.6, could you name the screen, the steps and the device? We will change it right away.
+
+### Historique des refus (règle 5.6, « features that appear to have been intentionally hidden »)
+Apple n'a jamais désigné de fonction précise.
+- Build 1 (16/11/2026) : niveaux verrouillés par la progression.
+- Build 2 (23/11/2026) : réglage « Débloquer tous les niveaux » ajouté. Refusé.
+- Build 3 (refusé le 01/12/2026) : six niveaux ouverts dès le départ, notes réécrites. Refusé.
+- Build 4 : retrait du « montant libre » (achat de 1 à 10 dons en une fois, absent des notes), flèches du clavier physique
+  en `UIKeyCommand` au lieu de boutons invisibles de taille nulle, section Réglages › Clavier physique, plus aucun texte sur
+  des niveaux « débloqués », site d'assistance aligné sur l'app, notes exhaustives et vidéo.
+  Envoyé sur App Store Connect le 02/12/2026 mais jamais soumis : la vidéo de vérification a montré que le menu « … »
+  d'une partie faisait apparaître le clavier à l'écran (iOS 26 en affiche un pour le premier répondeur des commandes clavier).
+- Build 5 : build 4 + clavier vide pour `KeyCommandView` (`inputView`). Envoyé mais jamais soumis : remplacé par le
+  build 6, plus simple.
+- Build 6 : plus de flèches ni de ⌫ (aucune vue premier répondeur, aucun bouton invisible) ; seuls 1-9, N et H, raccourcis
+  des boutons visibles, vérifiés par `test4_IPadPaysage` et listés dans Réglages › Clavier physique. Correction : le chrono
+  redessinait tout l'écran de jeu chaque seconde et un tap sur un élément du menu « … » ouvert se perdait une fois sur deux
+  (`GameClock`, test `test16_MenuDePartie`).
+  Réponse à Apple et recours (App Review Board) : brouillons dans `build/review-build-4/` (hors dépôt).
 
 ## Points d'attention avant de publier
 

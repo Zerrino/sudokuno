@@ -27,8 +27,12 @@ struct StatsView: View {
                     LabeledContent(L("Meilleur temps"), value: s.bestSeconds.map(TimeFormat.clock) ?? "–")
                     LabeledContent(L("Temps moyen"), value: s.averageSeconds.map(TimeFormat.clock) ?? "–")
                     LabeledContent(L("Parfaites (0 indice, 0 erreur)"), value: "\(s.perfect)")
+                    if let goal = model.state.progress.unlockProgress(level),
+                       let previous = Level(rawValue: level.rawValue - 1) {
+                        Text(L("Objectif · %1$lld/%2$lld victoires en %3$@", goal.done, goal.needed, previous.name))
+                    }
                 } header: {
-                    Label(level.name, systemImage: model.state.progress.isUnlocked(level) ? level.symbol : "lock.fill")
+                    Label(level.name, systemImage: level.symbol)
                         .foregroundStyle(level.tint)
                 }
             }

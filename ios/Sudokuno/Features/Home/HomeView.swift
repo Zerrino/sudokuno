@@ -57,7 +57,7 @@ struct HomeView: View {
         Grid(horizontalSpacing: 12, verticalSpacing: 12) {
             GridRow {
                 ShortcutButton(title: L("Bac à sable"), symbol: "square.and.pencil") { router.path.append(.creator) }
-                ShortcutButton(title: L("Entrer un code"), symbol: "number") { router.path.append(.enterCode) }
+                ShortcutButton(title: L("Grille partagée"), symbol: "link") { router.path.append(.enterCode) }
             }
             GridRow {
                 ShortcutButton(title: L("Mes grilles"), symbol: "square.grid.3x3.fill") { router.path.append(.myGrids) }
@@ -238,33 +238,23 @@ struct LevelRow: View {
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        let progress = model.state.progress
-        let unlocked = progress.isUnlocked(level)
         let stats = model.state.stats[level]
 
         Button(action: action) {
             CardRow(accessibility: typeSize.isAccessibilitySize, spacing: 14) {
-                Image(systemName: unlocked ? level.symbol : "lock.fill")
+                Image(systemName: level.symbol)
                     .font(.title3)
                     .frame(width: 44, height: 44)
-                    .background((unlocked ? level.tint : .gray).opacity(0.16), in: .rect(cornerRadius: 12))
-                    .foregroundStyle(unlocked ? level.tint : .gray)
+                    .background(level.tint.opacity(0.16), in: .rect(cornerRadius: 12))
+                    .foregroundStyle(level.tint)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(level.name).font(.headline)
-                    if let lock = progress.unlockProgress(level), let previous = Level(rawValue: level.rawValue - 1) {
-                        Text(L("%1$lld/%2$lld victoires en %3$@ pour débloquer", lock.done, lock.needed, previous.name))
-                            .font(.caption)
-                            .foregroundStyle(Palette.secondaryText)
-                        ProgressView(value: Double(lock.done), total: Double(lock.needed))
-                            .tint(previous.tint)
-                    } else {
-                        Text(level.summary)
-                            .font(.caption)
-                            .foregroundStyle(Palette.secondaryText)
-                    }
+                    Text(level.summary)
+                        .font(.caption)
+                        .foregroundStyle(Palette.secondaryText)
                 }
                 Spacer(minLength: 8)
-                if unlocked, let best = stats?.bestSeconds {
+                if let best = stats?.bestSeconds {
                     VStack(alignment: .trailing, spacing: 2) {
                         Text(TimeFormat.clock(best)).font(.subheadline.weight(.semibold)).monospacedDigit()
                         Text(L("record")).font(.caption2).foregroundStyle(Palette.secondaryText)
@@ -274,8 +264,7 @@ struct LevelRow: View {
             .card()
         }
         .buttonStyle(.plain)
-        .allowsHitTesting(unlocked)
-        .accessibilityHint(unlocked ? L("Lance une nouvelle grille") : L("Niveau verrouillé"))
+        .accessibilityHint(level == .legende ? L("Voir les grilles Légende") : L("Lance une nouvelle grille"))
     }
 }
 

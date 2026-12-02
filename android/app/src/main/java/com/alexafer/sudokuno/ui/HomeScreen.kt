@@ -262,7 +262,7 @@ private fun ContinueCard(model: AppModel, router: Router, saved: SavedGame, othe
 private fun LevelRow(model: AppModel, level: Level, onClick: () -> Unit) {
     val p = LocalPalette.current
     val progress = model.state.progress
-    val unlocked = progress.isUnlocked(level)
+    val unlocked = model.isPlayable(level)
     val tint = if (unlocked) level.tint(p.isDark) else Color.Gray
     val stats = model.state.stats[level.ordinal]
     Row(Modifier.fillMaxWidth().card(p).clickable(enabled = unlocked, onClick = onClick).padding(16.dp).testTag("level-${level.servicesLetter}"),
@@ -274,7 +274,7 @@ private fun LevelRow(model: AppModel, level: Level, onClick: () -> Unit) {
             Text(level.displayName, fontWeight = FontWeight.SemiBold)
             val lock = progress.unlockProgress(level)
             val previous = Level.fromOrdinal(level.ordinal - 1)
-            if (lock != null && previous != null) {
+            if (!unlocked && lock != null && previous != null) {
                 Text(L("%1\$lld/%2\$lld victoires en %3\$@ pour débloquer", lock.first, lock.second, previous.displayName),
                     color = p.secondaryText, style = MaterialTheme.typography.labelMedium)
                 LinearProgressIndicator(progress = { lock.first.toFloat() / lock.second }, color = previous.tint(p.isDark),

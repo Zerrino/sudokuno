@@ -129,7 +129,7 @@ struct CompletionSummary: Hashable {
     var previousBest: Int?
     var streak: Int?
     var milestone: Int?
-    var unlocked: Level?
+    var levelMilestone: Level?
     var countsForDaily = false
     /// Entraînement : la partie ne compte pas.
     var practice = false
@@ -160,9 +160,6 @@ final class AppModel {
         #if DEBUG
         if UserDefaults.standard.bool(forKey: "debugReset") { state = PersistedState() }
         if UserDefaults.standard.bool(forKey: "debugDemo") { state = Self.demoState() }
-        if UserDefaults.standard.bool(forKey: "debugUnlockAll") {
-            for level in Level.generated { for _ in 0..<10 { state.progress.recordWin(level) } }
-        }
         #endif
         refreshStreak()
         gameCenter.onAuthenticated = { [weak self] in self?.syncGameCenter() }
@@ -170,7 +167,7 @@ final class AppModel {
     }
 
     #if DEBUG
-    /// État de démonstration pour les captures App Store : 12 jours de série, niveaux débloqués, records.
+    /// État de démonstration pour les captures App Store : 12 jours de série et des records.
     static func demoState() -> PersistedState {
         var s = PersistedState()
         let today = DayStamp.today
@@ -229,10 +226,6 @@ final class AppModel {
             prepared[level] = puzzle
             preparing.remove(level)
         }
-    }
-
-    func prepareUnlockedLevels() {
-        for level in Level.generated where state.progress.isUnlocked(level) { prepare(level) }
     }
 
     /// Une grille créée avec l'éditeur est jouée, partagée ou copiée : elle compte pour les succès « créateur ».
@@ -572,10 +565,11 @@ final class AppModel {
             }
             if ranked { s.bestRankedSeconds = min(session.elapsed, s.bestRankedSeconds ?? .max) }
             state.stats[level] = s
-            if let unlocked = state.progress.recordWin(level) {
-                summary.unlocked = unlocked
-                newAchievements.append(AchievementID.unlocked(unlocked))
-            }
+            let pending = Level.allCases.dropFirst().filter { !state.progress.isUnlocked($0) }
+            state.progress.recordWin(level)
+            let reached = pending.filter { state.progress.isUnlocked($0) }
+            summary.levelMilestone = reached.last
+            newAchievements += reached.map { AchievementID.unlocked($0) }
             // Au score, la Légende a aussi son classement : le score tient compte de la difficulté de chaque chiffre.
             if ranked { boards += [LeaderboardID.level(level), LeaderboardID.best] }
 

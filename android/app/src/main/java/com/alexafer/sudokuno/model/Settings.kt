@@ -33,6 +33,7 @@ class Settings(context: Context) {
     private val _hardMode = bool("hardMode", false)
     private val _bigScreen = bool("bigScreen", false)
     private val _showScore = bool("showScore", true)
+    private val _unlockAll = bool("unlockAll", false)
     var reminderMinutes by mutableStateOf(prefs.getInt("reminderMinutes", 20 * 60)); private set
 
     var hintsEnabled: Boolean get() = _hintsEnabled.value; set(v) = put("hintsEnabled", v) { _hintsEnabled.value = it }
@@ -50,6 +51,8 @@ class Settings(context: Context) {
     var bigScreen: Boolean get() = _bigScreen.value; set(v) = put("bigScreen", v) { _bigScreen.value = it }
     /** Score en direct pendant la partie (jamais en mode validation). */
     var showScore: Boolean get() = _showScore.value; set(v) = put("showScore", v) { _showScore.value = it }
+    /** Tous les niveaux jouables sans attendre le déblocage (la progression continue d'être comptée). */
+    var unlockAll: Boolean get() = _unlockAll.value; set(v) = put("unlockAll", v) { _unlockAll.value = it }
 
     private fun put(key: String, v: Boolean, apply: (Boolean) -> Unit) {
         prefs.edit().putBoolean(key, v).apply()

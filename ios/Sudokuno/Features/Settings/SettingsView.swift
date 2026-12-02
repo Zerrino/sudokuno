@@ -86,6 +86,8 @@ struct SettingsView: View {
                 Text(L("Le score n'apparaît jamais en mode validation : il trahirait les erreurs."))
             }
 
+            keyboardSection
+
             Section {
                 Toggle(L("Rappel de série"), isOn: $reminderEnabled)
                     .onChange(of: reminderEnabled) { _, on in
@@ -132,9 +134,23 @@ struct SettingsView: View {
         .confirmationDialog(L("Tout réinitialiser ?"), isPresented: $confirmReset, titleVisibility: .visible) {
             Button(L("Réinitialiser"), role: .destructive) { model.resetStatistics() }
         } message: {
-            Text(L("Série, statistiques, niveaux débloqués et parties en cours seront effacés."))
+            Text(L("Série, statistiques, objectifs de progression et parties en cours seront effacés."))
         }
         .onChange(of: reminderMinutes) { _, _ in reschedule() }
+    }
+
+    /// Toutes les touches reconnues pendant une partie : raccourcis des boutons visibles de `ControlsView` et `NumberPad`.
+    private var keyboardSection: some View {
+        Section {
+            LabeledContent(L("Poser un chiffre (ou une note en mode notes)"), value: "1 – 9")
+            LabeledContent(L("Activer ou couper le mode notes"), value: "N")
+            LabeledContent(L("Indice (si les indices sont activés)"), value: "H")
+        } header: {
+            Text(L("Clavier physique"))
+        } footer: {
+            Text(L("Pendant une partie, avec un clavier relié à l'iPhone ou à l'iPad."))
+        }
+        .accessibilityIdentifier("keyboardHelp")
     }
 
     private var reminderTime: Binding<Date> {

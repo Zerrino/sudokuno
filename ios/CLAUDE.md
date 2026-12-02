@@ -72,4 +72,16 @@ App iOS/iPadOS de Sudoku (SwiftUI, iOS 26+), gratuite, sans pub ni tracking. Pla
 - Historique : toucher une partie finie ouvre `PlaybackView` sur la grille telle qu'elle a été laissée. Les grilles partagées réussies
   comptent dans les statistiques de leur niveau (pas dans les records ni le déblocage).
 - Bac à sable = l'ancien créateur (`CreatorView`), avec import du presse-papiers (81 chiffres ou code Sudokuno).
+- Les six niveaux sont jouables depuis l'accueil dès le premier lancement. `LevelProgress` alimente les objectifs des statistiques
+  et les succès Game Center. App Review a refusé les builds 1, 2 et 3 de la 1.0.16 au titre de la règle 5.6 (« fonctions cachées »),
+  sans jamais désigner de fonction : historique et notes dans `docs/APP_STORE.md`.
+- Règle 5.6 / 2.3.1 : rien de caché ni d'absent des notes de vérification. Pas de bouton invisible ; le clavier physique se limite
+  aux raccourcis des boutons visibles (1-9, N, H), listés dans Réglages › Clavier physique et vérifiés par `test4_IPadPaysage`.
+  Pas de vue premier répondeur pour capter flèches ou ⌫ : iOS 26 affiche alors le clavier à l'écran quand un menu s'ouvre.
+  Pas de parcours d'achat autre que les trois
+  dons, pas de comportement qui dépend de la région, de la date d'installation ou d'une configuration à distance. Toute nouvelle
+  fonction ou touche doit être visible dans l'app ET décrite dans les notes de `docs/APP_STORE.md`.
 - Réglage « Grand écran » (`SettingKey.bigScreen`) : marges réduites, touches et notes agrandies.
+- Écran de jeu : ce qui change chaque seconde (chrono, temps à battre) vit dans ses propres vues (`GameClock`, `ChallengeLabel`).
+  Lu dans le `body` de `GameView`, il redessinait tout l'écran et un tap sur un élément du menu « … » ouvert se perdait.
+- Avant chaque soumission, regarder image par image la vidéo `ReviewTourTests` : elle a montré des bugs que les tests ne voyaient pas.

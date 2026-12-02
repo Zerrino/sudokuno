@@ -204,18 +204,27 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
 
     suspend fun generate(code: PuzzleCode): Puzzle = withContext(Dispatchers.Default) { PuzzleFactory.make(code) }
 
-    suspend fun prepareUnlockedLevels() {
-        for (level in Level.generated) {
-            if (_state.progress.isUnlocked(level) && prepared[level] == null) {
-                prepared[level] = generate(PuzzleCode.LevelSeed(level, PuzzleFactory.randomSeed()))
-            }
-        }
+    fun prepareUnlockedLevels() {
+        for (level in Level.generated) if (isPlayable(level)) prepare(level)
+    }
+
+    /** Niveau jouable : débloqué par la progression, ou réglage « Débloquer tous les niveaux ». */
+    fun isPlayable(level: Level): Boolean = settings.unlockAll || _state.progress.isUnlocked(level)
+
+    private val preparing = mutableSetOf<Level>()
+
+    /** Génère à l'avance la prochaine grille d'un niveau, pour un lancement instantané (comme `prepare` en Swift). */
+    private fun prepare(level: Level) = scope.launch {
+        if (level == Level.LEGENDE || prepared[level] != null || !preparing.add(level)) return@launch
+        prepared[level] = generate(PuzzleCode.LevelSeed(level, PuzzleFactory.randomSeed()))
+        preparing.remove(level)
     }
 
     // --- Démarrer / reprendre ---
 
     suspend fun newLevelGame(level: Level): GameSession {
         val puzzle = prepared.remove(level) ?: generate(PuzzleCode.LevelSeed(level, PuzzleFactory.randomSeed()))
+        prepare(level)
         val s = _state.stats[level.ordinal] ?: LevelStats()
         _state.stats[level.ordinal] = s.copy(started = s.started + 1)
         val session = makeSession(puzzle, GameMode.LevelGame, null)

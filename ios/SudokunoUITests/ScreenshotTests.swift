@@ -42,13 +42,15 @@ final class ScreenshotTests: XCTestCase {
         return (0..<81).lazy.map { self.el(app, "cell-\($0)") }.first { $0.label.contains(vide) }
     }
 
-    func testAppStoreScreenshots() {
-        // 1. Accueil
-        var app = launch(prefill: 34)
+    func testHomeScreenshot() {
+        let app = launch()
         XCTAssertTrue(el(app, "dailyPlay").waitForExistence(timeout: 10))
         shot("01-accueil")
+    }
 
+    func testAppStoreScreenshots() {
         // 2. Partie avec indice
+        var app = launch(prefill: 34)
         el(app, "level-D").tap()
         XCTAssertTrue(el(app, "cell-0").waitForExistence(timeout: 30))
         firstEmptyCell(app)?.tap()

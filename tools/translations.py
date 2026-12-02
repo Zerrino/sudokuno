@@ -76,6 +76,7 @@ T = {
 "Grille %@ terminée": ("%@ puzzle completed", "%@-puzzel voltooid", "Grelha %@ concluída", "%@谜题已完成"),
 "Grille d'un jour passé réussie": ("Past daily puzzle completed", "Puzzel van een eerdere dag voltooid", "Grelha de um dia anterior concluída", "已完成往日谜题"),
 "Grille partagée terminée": ("Shared puzzle completed", "Gedeelde puzzel voltooid", "Grelha partilhada concluída", "分享的谜题已完成"),
+"Grille partagée": ("Shared puzzle", "Gedeelde puzzel", "Grelha partilhada", "分享的谜题"),
 "Grille partagée · %@": ("Shared puzzle · %@", "Gedeelde puzzel · %@", "Grelha partilhada · %@", "分享的谜题 · %@"),
 "Grille trouvée": ("Puzzle found", "Puzzel gevonden", "Grelha encontrada", "已找到谜题"),
 "Grilles du jour": ("Daily puzzles", "Dagpuzzels", "Grelhas do dia", "每日谜题"),
@@ -101,6 +102,8 @@ T = {
 "Niveau": ("Level", "Niveau", "Nível", "难度"),
 "Niveau %@ débloqué !": ("%@ level unlocked!", "Niveau %@ ontgrendeld!", "Nível %@ desbloqueado!", "已解锁%@难度！"),
 "Niveau verrouillé": ("Level locked", "Niveau vergrendeld", "Nível bloqueado", "难度未解锁"),
+"Objectif · %1$lld/%2$lld victoires en %3$@": ("Goal · %1$lld/%2$lld wins in %3$@", "Doel · %1$lld/%2$lld overwinningen in %3$@", "Objetivo · %1$lld/%2$lld vitórias em %3$@", "目标 · 在%3$@中获胜 %1$lld/%2$lld 次"),
+"Palier %@ atteint !": ("%@ milestone reached!", "Mijlpaal %@ bereikt!", "Marco de %@ atingido!", "已达到%@里程碑！"),
 "Niveaux": ("Levels", "Niveaus", "Níveis", "难度"),
 "Non connecté. Connecte-toi dans Réglages › Game Center pour apparaître dans les classements.": ("Not signed in. Sign in under Settings › Game Center to appear on leaderboards.", "Niet ingelogd. Log in via Instellingen › Game Center om in de ranglijsten te verschijnen.", "Sessão não iniciada. Inicia sessão em Definições › Game Center para aparecer nas classificações.", "未登录。在 设置 › Game Center 中登录即可上榜。"),
 "Note %lld": ("Note %lld", "Notitie %lld", "Nota %lld", "笔记 %lld"),
@@ -161,7 +164,7 @@ T = {
 "Série": ("Streak", "Reeks", "Série", "连胜"),
 "Série actuelle": ("Current streak", "Huidige reeks", "Série atual", "当前连胜"),
 "Série en cours": ("Current streak", "Huidige reeks", "Série atual", "当前连胜"),
-"Série, statistiques, niveaux débloqués et parties en cours seront effacés.": ("Streak, statistics, unlocked levels and games in progress will be erased.", "Reeks, statistieken, ontgrendelde niveaus en lopende partijen worden gewist.", "A série, as estatísticas, os níveis desbloqueados e os jogos em curso serão apagados.", "连胜、统计、已解锁难度和进行中的游戏都将被清除。"),
+"Série, statistiques, objectifs de progression et parties en cours seront effacés.": ("Streak, statistics, progression goals and games in progress will be erased.", "Reeks, statistieken, voortgangsdoelen en lopende partijen worden gewist.", "A série, as estatísticas, os objetivos de progressão e os jogos em curso serão apagados.", "连胜、统计、进度目标和进行中的游戏都将被清除。"),
 "Ta grille en cours sera perdue.": ("Your current puzzle will be lost.", "Je huidige puzzel gaat verloren.", "A tua grelha atual será perdida.", "当前谜题的进度将会丢失。"),
 "Taux de réussite": ("Success rate", "Slagingspercentage", "Taxa de sucesso", "完成率"),
 "Temps": ("Time", "Tijd", "Tempo", "时间"),
@@ -395,6 +398,15 @@ P.update({
     "nl": ("Je hebt %lld keer een fooi gegeven. Bedankt! 💜", "Je hebt %lld keer een fooi gegeven. Bedankt! 💜"),
     "pt-PT": ("Fizeste %lld donativo. Obrigado! 💜", "Fizeste %lld donativos. Obrigado! 💜"),
     "zh-Hans": (None, "你已打赏 %lld 次，谢谢！💜")},
+})
+
+# --- Clavier physique (Réglages) ---
+T.update({
+"Clavier physique": ("Hardware keyboard", "Fysiek toetsenbord", "Teclado físico", "实体键盘"),
+"Poser un chiffre (ou une note en mode notes)": ("Enter a number (or a note in notes mode)", "Een cijfer invullen (of een notitie in notitiemodus)", "Colocar um número (ou uma nota no modo notas)", "填入数字（笔记模式下为笔记）"),
+"Activer ou couper le mode notes": ("Turn notes mode on or off", "Notitiemodus aan- of uitzetten", "Ativar ou desativar o modo notas", "开启或关闭笔记模式"),
+"Indice (si les indices sont activés)": ("Hint (when hints are on)", "Hint (als hints aan staan)", "Dica (se as dicas estiverem ativas)", "提示（开启提示时）"),
+"Pendant une partie, avec un clavier relié à l'iPhone ou à l'iPad.": ("During a game, with a keyboard connected to your iPhone or iPad.", "Tijdens een partij, met een toetsenbord dat met je iPhone of iPad is verbonden.", "Durante um jogo, com um teclado ligado ao iPhone ou ao iPad.", "游戏中，可使用连接到 iPhone 或 iPad 的键盘。"),
 })
 
 # --- Montant libre ---
@@ -669,6 +681,9 @@ T.update({
     "Toegestane fouten voordat een puzzel mislukt: 5 in Makkelijk, 3 in Gemiddeld, 1 in Moeilijk en Expert. In de moeilijke modus, zoals altijd in Duivels en Legende, wordt geen enkele fout gemeld: je controleert je rooster als het vol is, en het is juist of mislukt. Geldt voor nieuwe partijen.",
     "Erros tolerados antes de uma grelha ser falhada: 5 em Fácil, 3 em Médio, 1 em Difícil e Especialista. No modo difícil, como sempre em Diabólico e Lenda, nenhum erro é assinalado: validas a tua grelha quando estiver cheia, e ela está certa ou falhada. Aplica-se aos novos jogos.",
     "判定失败前允许的错误数：简单 5 次，中等 3 次，困难和专家 1 次。在困难模式下（魔鬼和传奇难度始终如此），不会提示任何错误：填满后由你提交检查，结果只有正确或失败。对新对局生效。"),
+"Débloquer tous les niveaux": ("Unlock all levels", "Alle niveaus ontgrendelen", "Desbloquear todos os níveis", "解锁所有难度"),
+"Voir les grilles Légende": ("Browse Legend puzzles", "Bekijk de legendarische puzzels", "Ver grelhas de Lenda", "浏览传奇谜题"),
+"Les niveaux se débloquent en gagnant des grilles du niveau précédent. Active ce réglage pour jouer tout de suite à tous les niveaux, Légende comprise.": ("Levels unlock as you win puzzles of the previous level. Turn this on to play every level right away, Legend included.", "Niveaus worden ontgrendeld door puzzels van het vorige niveau te winnen. Zet dit aan om meteen alle niveaus te spelen, ook Legende.", "Os níveis desbloqueiam-se ao ganhar puzzles do nível anterior. Ativa esta opção para jogar já todos os níveis, incluindo Lenda.", "赢得上一难度的题目即可解锁下一难度。开启此项可立即游玩所有难度，包括传奇。"),
 "Grand écran": ("Big screen", "Groot scherm", "Ecrã grande", "大屏模式"),
 "Bac à sable": ("Sandbox", "Zandbak", "Caixa de areia", "沙盒"),
 "Importer": ("Import", "Importeren", "Importar", "导入"),

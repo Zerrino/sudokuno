@@ -60,8 +60,8 @@ struct CompletionView: View {
                         .padding(14)
                         .background(Palette.flameEnd.opacity(0.14), in: .rect(cornerRadius: 16))
                     }
-                    if let unlocked = summary.unlocked {
-                        banner(L("Niveau %@ débloqué !", unlocked.name), "lock.open.fill", unlocked.tint)
+                    if let level = summary.levelMilestone {
+                        banner(L("Palier %@ atteint !", level.name), "flag.checkered", level.tint)
                     }
 
                     VStack(spacing: 10) {
@@ -76,9 +76,14 @@ struct CompletionView: View {
 
                         if summary.mode == .level {
                             Button {
-                                router.play { await model.newLevelGame(summary.level) }
+                                if summary.level == .legende {
+                                    router.activeGame = nil
+                                    if router.path.last != .legends { router.path.append(.legends) }
+                                } else {
+                                    router.play { await model.newLevelGame(summary.level) }
+                                }
                             } label: {
-                                Text(L("Nouvelle grille %@", summary.level.name))
+                                Text(summary.level == .legende ? L("Voir les grilles Légende") : L("Nouvelle grille %@", summary.level.name))
                                     .font(.headline)
                                     .frame(maxWidth: .infinity, minHeight: 44)
                             }

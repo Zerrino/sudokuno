@@ -7,3 +7,4 @@ xcuserdata/
 .swiftpm/
 Packages/SudokuKit/.build/
 .claude/
+__pycache__/

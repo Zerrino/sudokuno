@@ -181,35 +181,6 @@
         }
       }
     },
-    "%1$lld/%2$lld victoires en %3$@ pour débloquer": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld/%2$lld wins in %3$@ to unlock"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld/%2$lld overwinningen in %3$@ om te ontgrendelen"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$lld/%2$lld vitórias em %3$@ para desbloquear"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在%3$@中获胜 %1$lld/%2$lld 次即可解锁"
-          }
-        }
-      }
-    },
     "%@ chiffres peuvent être retirés sans changer la solution.": {
       "extractionState": "manual",
       "localizations": {
@@ -351,95 +322,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 分"
-          }
-        }
-      }
-    },
-    "%lld cafés": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld coffee"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld coffees"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld café"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld cafés"
-                }
-              }
-            }
-          }
-        },
-        "nl": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld koffie"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld koffies"
-                }
-              }
-            }
-          }
-        },
-        "pt-PT": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld café"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld cafés"
-                }
-              }
-            }
-          }
-        },
-        "zh-Hans": {
-          "variations": {
-            "plural": {
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld 杯咖啡"
-                }
-              }
-            }
           }
         }
       }
@@ -1411,6 +1293,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "主页"
+          }
+        }
+      }
+    },
+    "Activer ou couper le mode notes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn notes mode on or off"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notitiemodus aan- of uitzetten"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ativar ou desativar o modo notas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启或关闭笔记模式"
           }
         }
       }
@@ -2604,35 +2515,6 @@
         }
       }
     },
-    "Choisis combien de cafés offrir, jusqu'à %lld en une fois.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choose how many coffees to give, up to %lld at once."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kies hoeveel koffie je wilt geven, tot %lld in één keer."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escolhe quantos cafés queres oferecer, até %lld de uma vez."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择要请几杯咖啡，一次最多 %lld 杯。"
-          }
-        }
-      }
-    },
     "Choisis une case et compte les chiffres déjà présents dans sa ligne, sa colonne et son bloc. S'il n'en manque qu'un, c'est lui. C'est plus facile dans les zones déjà bien remplies.": {
       "extractionState": "manual",
       "localizations": {
@@ -2832,6 +2714,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Game Center 排行榜"
+          }
+        }
+      }
+    },
+    "Clavier physique": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hardware keyboard"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fysiek toetsenbord"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teclado físico"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实体键盘"
           }
         }
       }
@@ -4663,35 +4574,6 @@
         }
       }
     },
-    "Entrer un code": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Enter a code"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Code invoeren"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Introduzir código"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "输入代码"
-          }
-        }
-      }
-    },
     "Erreur suivante": {
       "extractionState": "manual",
       "localizations": {
@@ -5330,6 +5212,35 @@
         }
       }
     },
+    "Grille partagée": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared puzzle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gedeelde puzzel"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grelha partilhada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享的谜题"
+          }
+        }
+      }
+    },
     "Grille partagée terminée": {
       "extractionState": "manual",
       "localizations": {
@@ -5732,6 +5643,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "提示"
+          }
+        }
+      }
+    },
+    "Indice (si les indices sont activés)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint (when hints are on)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint (als hints aan staan)"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dica (se as dicas estiverem ativas)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示（开启提示时）"
           }
         }
       }
@@ -7159,35 +7099,6 @@
         }
       }
     },
-    "Montant libre": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Custom amount"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eigen bedrag"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Valor livre"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自定义金额"
-          }
-        }
-      }
-    },
     "Montrer la case": {
       "extractionState": "manual",
       "localizations": {
@@ -7329,64 +7240,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "难度"
-          }
-        }
-      }
-    },
-    "Niveau %@ débloqué !": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ level unlocked!"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Niveau %@ ontgrendeld!"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nível %@ desbloqueado!"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已解锁%@难度！"
-          }
-        }
-      }
-    },
-    "Niveau verrouillé": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Level locked"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Niveau vergrendeld"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nível bloqueado"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "难度未解锁"
           }
         }
       }
@@ -7681,31 +7534,31 @@
         }
       }
     },
-    "Offrir": {
+    "Objectif · %1$lld/%2$lld victoires en %3$@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Give"
+            "value": "Goal · %1$lld/%2$lld wins in %3$@"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geven"
+            "value": "Doel · %1$lld/%2$lld overwinningen in %3$@"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oferecer"
+            "value": "Objetivo · %1$lld/%2$lld vitórias em %3$@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "打赏"
+            "value": "目标 · 在%3$@中获胜 %1$lld/%2$lld 次"
           }
         }
       }
@@ -7909,6 +7762,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "数对与宫行列交互"
+          }
+        }
+      }
+    },
+    "Palier %@ atteint !": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ milestone reached!"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mijlpaal %@ bereikt!"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marco de %@ atingido!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已达到%@里程碑！"
           }
         }
       }
@@ -8232,6 +8114,35 @@
         }
       }
     },
+    "Pendant une partie, avec un clavier relié à l'iPhone ou à l'iPad.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "During a game, with a keyboard connected to your iPhone or iPad."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tijdens een partij, met een toetsenbord dat met je iPhone of iPad is verbonden."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durante um jogo, com um teclado ligado ao iPhone ou ao iPad."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏中，可使用连接到 iPhone 或 iPad 的键盘。"
+          }
+        }
+      }
+    },
     "Pense d'abord à éliminer des candidats (%@).": {
       "extractionState": "manual",
       "localizations": {
@@ -8431,6 +8342,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "隐私政策"
+          }
+        }
+      }
+    },
+    "Poser un chiffre (ou une note en mode notes)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter a number (or a note in notes mode)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een cijfer invullen (of een notitie in notitiemodus)"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colocar um número (ou uma nota no modo notas)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "填入数字（笔记模式下为笔记）"
           }
         }
       }
@@ -10233,31 +10173,31 @@
         }
       }
     },
-    "Série, statistiques, niveaux débloqués et parties en cours seront effacés.": {
+    "Série, statistiques, objectifs de progression et parties en cours seront effacés.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Streak, statistics, unlocked levels and games in progress will be erased."
+            "value": "Streak, statistics, progression goals and games in progress will be erased."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reeks, statistieken, ontgrendelde niveaus en lopende partijen worden gewist."
+            "value": "Reeks, statistieken, voortgangsdoelen en lopende partijen worden gewist."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A série, as estatísticas, os níveis desbloqueados e os jogos em curso serão apagados."
+            "value": "A série, as estatísticas, os objetivos de progressão e os jogos em curso serão apagados."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连胜、统计、已解锁难度和进行中的游戏都将被清除。"
+            "value": "连胜、统计、进度目标和进行中的游戏都将被清除。"
           }
         }
       }
@@ -11620,6 +11560,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "查看解题讲解"
+          }
+        }
+      }
+    },
+    "Voir les grilles Légende": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse Legend puzzles"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekijk de legendarische puzzels"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver grelhas de Lenda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浏览传奇谜题"
           }
         }
       }

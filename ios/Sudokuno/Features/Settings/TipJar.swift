@@ -68,16 +68,10 @@ final class TipJar {
         loaded = true
     }
 
-    /// Quantité maximale par achat autorisée par l'App Store pour un consommable.
-    static let maxQuantity = 10
-    static let customID = "custom"
-
-    /// `quantity` > 1 : « montant libre » (plusieurs cafés payés en une fois).
-    func buy(_ product: Product, quantity: Int = 1, statusID: String? = nil) async {
-        status = .purchasing(statusID ?? product.id)
+    func buy(_ product: Product) async {
+        status = .purchasing(product.id)
         do {
-            let options: Set<Product.PurchaseOption> = quantity > 1 ? [.quantity(quantity)] : []
-            switch try await product.purchase(options: options) {
+            switch try await product.purchase() {
             case .success(let verification):
                 if case .verified(let transaction) = verification {
                     await transaction.finish()
@@ -107,7 +101,6 @@ final class TipJar {
 /// Section « Soutenir Sudokuno » des réglages.
 struct TipJarSection: View {
     @Environment(AppModel.self) private var model
-    @State private var quantity = 3
 
     var body: some View {
         let jar = model.tipJar
@@ -140,9 +133,6 @@ struct TipJarSection: View {
                     }
                 }
             }
-            if let coffee = jar.products.first(where: { $0.id == TipJar.Tip.small.rawValue }) {
-                customAmount(jar, coffee)
-            }
             if jar.tipCount > 0 {
                 Label(L("Tu as fait %lld dons. Merci ! 💜", jar.tipCount), systemImage: "heart.fill")
                     .foregroundStyle(Palette.accent)
@@ -161,49 +151,6 @@ struct TipJarSection: View {
         } message: {
             Text(alertMessage(jar.status))
         }
-    }
-
-    /// Montant libre : 1 à 10 petits cafés, payés en un seul achat.
-    private func customAmount(_ jar: TipJar, _ coffee: Product) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(L("Montant libre")).font(.headline)
-            HStack {
-                Text("☕️ × \(quantity)")
-                    .font(.title3.weight(.semibold))
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
-                Spacer()
-                Text((coffee.price * Decimal(quantity)).formatted(coffee.priceFormatStyle))
-                    .font(.title3.weight(.bold))
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
-                    .accessibilityIdentifier("customTotal")
-            }
-            HStack {
-                Stepper(L("%lld cafés", quantity), value: $quantity.animation(.snappy), in: 1...TipJar.maxQuantity)
-                    .labelsHidden()
-                    .accessibilityLabel(L("%lld cafés", quantity))
-                    .accessibilityIdentifier("customStepper")
-                Spacer()
-                Button {
-                    Task { await jar.buy(coffee, quantity: quantity, statusID: TipJar.customID) }
-                } label: {
-                    if jar.status == .purchasing(TipJar.customID) {
-                        ProgressView()
-                    } else {
-                        Text(L("Offrir"))
-                    }
-                }
-                .buttonStyle(.glassProminent)
-                .tint(Palette.accentStrong)
-                .disabled(isBusy(jar))
-                .accessibilityIdentifier("customTip")
-            }
-            Text(L("Choisis combien de cafés offrir, jusqu'à %lld en une fois.", TipJar.maxQuantity))
-                .font(.caption)
-                .foregroundStyle(.secondary)
-        }
-        .padding(.vertical, 4)
     }
 
     private func isBusy(_ jar: TipJar) -> Bool {

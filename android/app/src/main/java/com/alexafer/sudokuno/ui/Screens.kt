@@ -268,6 +268,9 @@ fun SettingsScreen(model: AppModel, router: Router) {
         SectionCard(L("Erreurs"), L("Erreurs tolérées avant qu'une grille soit ratée : 5 en Facile, 3 en Moyen, 1 en Difficile et Expert. En mode difficile, comme toujours en Diabolique et en Légende, aucune erreur n'est signalée : tu valides ta grille une fois remplie, et elle est juste ou ratée. S'applique aux nouvelles parties.")) {
             Box(Modifier.testTag("hardModeToggle")) { ToggleRow(L("Mode difficile"), s.hardMode) { s.hardMode = it } }
         }
+        SectionCard(L("Niveaux"), L("Les niveaux se débloquent en gagnant des grilles du niveau précédent. Active ce réglage pour jouer tout de suite à tous les niveaux, Légende comprise.")) {
+            Box(Modifier.testTag("unlockAllToggle")) { ToggleRow(L("Débloquer tous les niveaux"), s.unlockAll) { s.unlockAll = it; model.prepareUnlockedLevels() } }
+        }
         SectionCard(L("Aides")) {
             ToggleRow(L("Afficher les erreurs"), s.showMistakes) { s.showMistakes = it }
             ToggleRow(L("Surligner les conflits"), s.highlightConflicts) { s.highlightConflicts = it }
@@ -321,7 +324,7 @@ fun SettingsScreen(model: AppModel, router: Router) {
     if (confirmReset) AlertDialog(
         onDismissRequest = { confirmReset = false },
         title = { Text(L("Tout réinitialiser ?")) },
-        text = { Text(L("Série, statistiques, niveaux débloqués et parties en cours seront effacés.")) },
+        text = { Text(L("Série, statistiques, objectifs de progression et parties en cours seront effacés.")) },
         confirmButton = { TextButton(onClick = { confirmReset = false; model.resetStatistics() }) { Text(L("Réinitialiser"), color = p.error) } },
         dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(L("Annuler")) } },
     )

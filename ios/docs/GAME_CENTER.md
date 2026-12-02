@@ -23,16 +23,18 @@ Le champ `context` de chaque score contient « aides désactivées » (bit 8) ; 
 
 | Identifiant | Nom suggéré |
 |---|---|
-| `sudokuno.unlock.M` / `.D` / `.E` / `.X` | Niveau Moyen / Difficile / Expert / Diabolique débloqué |
+| `sudokuno.unlock.M` / `.D` / `.E` / `.X` | Palier Moyen / Difficile / Expert / Diabolique |
 | `sudokuno.streak.7` / `.30` / `.100` / `.365` | Série de 7 / 30 / 100 / 365 jours |
 | `sudokuno.perfect` | Parfait : une grille sans indice ni erreur |
 | `sudokuno.diabolique.first` | Première grille Diabolique |
 | `sudokuno.challenge.won` | Premier défi gagné |
 | `sudokuno.streak.1000` | Série de 1000 jours |
-| `sudokuno.unlock.L` | Légende débloquée |
+| `sudokuno.unlock.L` | Palier Légende |
 | `sudokuno.legend.first` | Légendaire ! Une grille de la Légende résolue |
 | `sudokuno.solved.100` | 100 grilles résolues (progressif : l'app envoie le pourcentage) |
 | `sudokuno.created.1` / `.5` / `.10` / `.25` / `.50` / `.100` | Grilles créées avec l'éditeur (progressif) |
+
+Les succès `sudokuno.unlock.*` récompensent des paliers de victoires. Depuis le build 3, les niveaux sont directement jouables depuis l'accueil. Les titres et descriptions FR et EN à reprendre pour les localisations existantes dans App Store Connect figurent dans `Tools/Release/gamecenter.py`.
 
 Chaque succès demande une image 512×512 (ou 1024×1024) et un texte FR/EN. Les images sont prêtes dans
 `android/docs/achievements/` (même nom que l'identifiant, sans `sudokuno.` : `streak_7.png`, `created_25.png`…),

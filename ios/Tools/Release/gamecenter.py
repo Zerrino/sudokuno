@@ -22,11 +22,11 @@ LEADERBOARDS = [
 
 # (identifiant, nom EN, description EN, nom FR, description FR, points) — 100 points maximum par succès chez Apple.
 ACHIEVEMENTS = [
-    ('unlock.M', 'Medium unlocked', 'Unlock the Medium level.', 'Moyen débloqué', 'Débloque le niveau Moyen.', 10),
-    ('unlock.D', 'Hard unlocked', 'Unlock the Hard level.', 'Difficile débloqué', 'Débloque le niveau Difficile.', 20),
-    ('unlock.E', 'Expert unlocked', 'Unlock the Expert level.', 'Expert débloqué', 'Débloque le niveau Expert.', 30),
-    ('unlock.X', 'Diabolical unlocked', 'Unlock the Diabolical level.', 'Diabolique débloqué', 'Débloque le niveau Diabolique.', 50),
-    ('unlock.L', 'Legend unlocked', 'Unlock the Legend level.', 'Légende débloquée', 'Débloque le niveau Légende.', 30),
+    ('unlock.M', 'Medium milestone', 'Solve 5 Easy puzzles.', 'Palier Moyen', 'Résous 5 grilles Facile.', 10),
+    ('unlock.D', 'Hard milestone', 'Reach the Medium milestone and solve 10 Medium puzzles.', 'Palier Difficile', 'Atteins le palier Moyen et résous 10 grilles Moyen.', 20),
+    ('unlock.E', 'Expert milestone', 'Reach the Hard milestone and solve 10 Hard puzzles.', 'Palier Expert', 'Atteins le palier Difficile et résous 10 grilles Difficile.', 30),
+    ('unlock.X', 'Diabolical milestone', 'Reach the Expert milestone and solve 10 Expert puzzles.', 'Palier Diabolique', 'Atteins le palier Expert et résous 10 grilles Expert.', 50),
+    ('unlock.L', 'Legend milestone', 'Reach the Diabolical milestone and solve 5 Diabolical puzzles.', 'Palier Légende', 'Atteins le palier Diabolique et résous 5 grilles Diabolique.', 30),
     ('streak.7', '7-day streak', 'Solve the Daily Sudoku 7 days in a row.', 'Série de 7 jours', 'Résous le Sudoku du jour 7 jours de suite.', 20),
     ('streak.30', '30-day streak', 'Solve the Daily Sudoku 30 days in a row.', 'Série de 30 jours', 'Résous le Sudoku du jour 30 jours de suite.', 50),
     ('streak.100', '100-day streak', 'Solve the Daily Sudoku 100 days in a row.', 'Série de 100 jours', 'Résous le Sudoku du jour 100 jours de suite.', 100),

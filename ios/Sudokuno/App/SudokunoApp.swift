@@ -102,7 +102,7 @@ struct RootView: View {
         .task {
             model.gameCenter.authenticate()
             model.tipJar.start()
-            model.prepareUnlockedLevels()
+            model.prepare(.facile)
             #if DEBUG
             // Tests manuels : xcrun simctl launch <udid> com.alexafer.sudokuno -debugOpenURL "sudokuno://p/…"
             if let s = UserDefaults.standard.string(forKey: "debugOpenURL"), let url = URL(string: s),

@@ -15,6 +15,7 @@
 		184FCF89B36EEAFFEA9294B5 /* PlaybackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99622C514A661BBA190C4AB9 /* PlaybackView.swift */; };
 		1DD25F124808A27C50B589A9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9FEE9268C44FA8A2EC2AE23C /* Assets.xcassets */; };
 		1E1E9DD6B34476782AFC62B8 /* TipJar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76BAC62F3C7E08AF2F29BB43 /* TipJar.swift */; };
+		2148C1DEDF1548260EDF44CA /* ThemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6DB94CA50E348B3D0D04E9C /* ThemeTests.swift */; };
 		244DBD3EC0C01D54D5F99B98 /* Tips.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 4A4F1C8C08A9B62683E6CA31 /* Tips.storekit */; };
 		2D4D81F4DA482E43FC59B15B /* StoreKitConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA0E754B9A6D4CFBF2579FE5 /* StoreKitConfigTests.swift */; };
 		31A4CF0EA5AE4E13C2FC4081 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C956AD51EFFBDB9DF6C443E /* StatsView.swift */; };
@@ -23,6 +24,7 @@
 		4ECFF4F1E62740E020FC70D2 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6EFB0825D2D33CADDC52C96 /* GameView.swift */; };
 		53EF7D30910990F86DB5E5EE /* CreatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF67953BB387663C0D2A0F05 /* CreatorView.swift */; };
 		545DD547237CC6815ED77A66 /* Settings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32BC915838B676CE6168811D /* Settings.swift */; };
+		5B586964D6E9428421CBF702 /* ReviewTourTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A6CB9C631705E5AFCE89243 /* ReviewTourTests.swift */; };
 		6EC588CC99F6422E48F634E4 /* CompletionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C396EA3D6799E7CFE39A9449 /* CompletionView.swift */; };
 		6F8EFA6255DD7C42998F4689 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66958C16F1C086ACF03BA9E4 /* AppModel.swift */; };
 		738321F2227948CCAD829CAE /* StreakView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EC0763E09DEF5E9143FE4CF /* StreakView.swift */; };
@@ -78,6 +80,7 @@
 		60DA7DA63BD75F41269CB54E /* SudokunoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SudokunoUITests.swift; sourceTree = "<group>"; };
 		618EF07AD96A5F01E541F8BC /* SudokunoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SudokunoApp.swift; sourceTree = "<group>"; };
 		66958C16F1C086ACF03BA9E4 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		6A6CB9C631705E5AFCE89243 /* ReviewTourTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewTourTests.swift; sourceTree = "<group>"; };
 		76BAC62F3C7E08AF2F29BB43 /* TipJar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipJar.swift; sourceTree = "<group>"; };
 		7BF3C96D16889E3E39AF4F47 /* Sudokuno.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Sudokuno.entitlements; sourceTree = "<group>"; };
 		7C586552480A5D45C9A4068C /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -95,6 +98,7 @@
 		C396EA3D6799E7CFE39A9449 /* CompletionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompletionView.swift; sourceTree = "<group>"; };
 		CEF338FA365EBA95E06F8009 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		D241D9D3B1660E7B9FF9BD70 /* MyGridsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyGridsView.swift; sourceTree = "<group>"; };
+		E6DB94CA50E348B3D0D04E9C /* ThemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeTests.swift; sourceTree = "<group>"; };
 		E8B70B2DE3F2B4CFFF9CB0C1 /* BoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BoardView.swift; sourceTree = "<group>"; };
 		ED6600028D2F740AE3CC0019 /* ScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
 		ED73B97657FE075123FB7CF0 /* StepText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepText.swift; sourceTree = "<group>"; };
@@ -310,6 +314,7 @@
 			isa = PBXGroup;
 			children = (
 				BA0E754B9A6D4CFBF2579FE5 /* StoreKitConfigTests.swift */,
+				E6DB94CA50E348B3D0D04E9C /* ThemeTests.swift */,
 			);
 			path = SudokunoTests;
 			sourceTree = "<group>";
@@ -317,6 +322,7 @@
 		C1F274DA41AA6B1CA881A5C7 /* SudokunoUITests */ = {
 			isa = PBXGroup;
 			children = (
+				6A6CB9C631705E5AFCE89243 /* ReviewTourTests.swift */,
 				ED6600028D2F740AE3CC0019 /* ScreenshotTests.swift */,
 				60DA7DA63BD75F41269CB54E /* SudokunoUITests.swift */,
 			);
@@ -516,6 +522,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5B586964D6E9428421CBF702 /* ReviewTourTests.swift in Sources */,
 				BCF610AB918710E0B3A8C140 /* ScreenshotTests.swift in Sources */,
 				05D59FC8258AADEA885F60A3 /* SudokunoUITests.swift in Sources */,
 			);
@@ -526,6 +533,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				2D4D81F4DA482E43FC59B15B /* StoreKitConfigTests.swift in Sources */,
+				2148C1DEDF1548260EDF44CA /* ThemeTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -646,7 +654,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 6;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -762,7 +770,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 6;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;

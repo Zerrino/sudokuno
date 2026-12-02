@@ -56,6 +56,7 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -634,6 +635,10 @@ private fun CompletionOverlay(model: AppModel, router: Router, summary: Completi
                         modifier = Modifier.testTag("completionScore"))
                     Text(ScoreText.breakdown(sc), color = p.secondaryText, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
                 }
+            }
+            if (score == null && summary.entryId != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                CircularProgressIndicator(Modifier.size(18.dp), color = p.accent, strokeWidth = 2.dp)
+                Text(L("Calcul du score…"), color = p.secondaryText, style = MaterialTheme.typography.bodyMedium)
             }
             val prev = summary.previousBest
             if (summary.practice) Banner(L("Entraînement : grille déjà jouée, cette partie ne compte pas."), Icons.Rounded.Replay, p.secondaryText)

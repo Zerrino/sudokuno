@@ -65,7 +65,7 @@ struct EnterCodeView: View {
                 }
             }
         }
-        .navigationTitle(L("Entrer un code"))
+        .navigationTitle(L("Grille partagée"))
         .onAppear { fieldFocused = true }
     }
 

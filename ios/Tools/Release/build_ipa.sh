@@ -30,7 +30,9 @@ xcodebuild -exportArchive -archivePath "$OUT/Sudokuno.xcarchive" -exportPath "$O
 # Contrôles : distribution, Game Center, pas de get-task-allow.
 TMP=$(mktemp -d) && unzip -q "$OUT/export/Sudokuno.ipa" -d "$TMP"
 ENT=$(codesign -d --entitlements :- "$TMP/Payload/Sudokuno.app" 2>/dev/null)
-codesign -dvv "$TMP/Payload/Sudokuno.app" 2>&1 | grep -q "Authority=Apple Distribution" || { echo "Pas signée en distribution"; exit 1; }
-echo "$ENT" | grep -q "com.apple.developer.game-center" || { echo "Entitlement Game Center manquant"; exit 1; }
+# Pas de `| grep -q` : avec pipefail, grep ferme le tube dès qu'il a trouvé et la commande de gauche échoue (SIGPIPE).
+SIG=$(codesign -dvv "$TMP/Payload/Sudokuno.app" 2>&1)
+[[ "$SIG" == *"Authority=Apple Distribution"* ]] || { echo "Pas signée en distribution"; exit 1; }
+[[ "$ENT" == *"com.apple.developer.game-center"* ]] || { echo "Entitlement Game Center manquant"; exit 1; }
 rm -rf "$TMP"
 echo "IPA prête : $OUT/export/Sudokuno.ipa"
