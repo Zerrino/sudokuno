@@ -95,13 +95,25 @@ class GameServices(private val context: Context) {
     /** Configuré dans la console Google Play ? (identifiant de projet renseigné) */
     val isConfigured: Boolean get() = (res("game_services", "project_id") ?: "0") != "0"
 
+    /**
+     * L'Activity à l'écran (référence faible : ce service survit à la rotation, pas elle). Les rappels ci-dessous la
+     * relisent au moment où ils arrivent, sans jamais garder celle du départ.
+     */
+    fun attach(activity: Activity) { this.activity = WeakReference(activity) }
+
+    /** Fin de vie du modèle : plus aucun rappel vers lui. */
+    fun close() {
+        onSignedIn = null
+        activity.clear()
+    }
+
     fun initialize(activity: Activity) {
-        this.activity = WeakReference(activity)
+        attach(activity)
         if (!enabled || !isConfigured) return
         PlayGamesSdk.initialize(context)
         PlayGames.getGamesSignInClient(activity).isAuthenticated.addOnCompleteListener { task ->
             isAuthenticated = task.isSuccessful && task.result.isAuthenticated
-            if (isAuthenticated) { loadPlayer(activity); onSignedIn?.invoke() }
+            if (isAuthenticated) { loadPlayer(); onSignedIn?.invoke() }
         }
     }
 
@@ -112,14 +124,15 @@ class GameServices(private val context: Context) {
         PlayGames.getGamesSignInClient(a).signIn().addOnCompleteListener { task ->
             isAuthenticated = task.isSuccessful && task.result.isAuthenticated
             signInFailed = !isAuthenticated
-            if (isAuthenticated) { loadPlayer(a); onSignedIn?.invoke() }
+            if (isAuthenticated) { loadPlayer(); onSignedIn?.invoke() }
             // Cause la plus fréquente : identifiants OAuth Android (SHA-1) absents de la console Play Jeux,
             // ou compte non ajouté aux testeurs tant que la configuration n'est pas publiée.
             else android.util.Log.w("Sudokuno", "Connexion Play Jeux refusée", task.exception)
         }
     }
 
-    private fun loadPlayer(a: Activity) {
+    private fun loadPlayer() {
+        val a = activity.get() ?: return
         PlayGames.getPlayersClient(a).currentPlayer.addOnSuccessListener {
             playerName = it.displayName
             playerId = it.playerId
@@ -173,14 +186,14 @@ class GameServices(private val context: Context) {
         }
     }
 
-    /** Top 50 d'un classement. Pour le classement du jour, on ne garde que les scores de la grille du jour. */
+    /** Les 25 premiers d'un classement (le maximum accepté par `loadTopScores`). Pour le classement du jour, on ne garde que les scores de la grille du jour. */
     suspend fun loadTop(board: String, today: DayStamp): List<LeaderboardRow> {
         if (demo) return if (board == LeaderboardId.level(Level.EXPERT)) emptyList() else demoRows(board)
         val client = leaderboards() ?: return emptyList()
         val id = res("leaderboard", board) ?: return emptyList()
         val daily = board == LeaderboardId.DAILY
         return suspendCancellableCoroutine { cont ->
-            client.loadTopScores(id, LeaderboardVariant.TIME_SPAN_ALL_TIME, LeaderboardVariant.COLLECTION_PUBLIC, 50, true) // true : pas de cache
+            client.loadTopScores(id, LeaderboardVariant.TIME_SPAN_ALL_TIME, LeaderboardVariant.COLLECTION_PUBLIC, 25, true) // true : pas de cache
                 .addOnSuccessListener { data ->
                     val scores = data.get()?.scores
                     val rows = scores?.filter { !daily || it.rawScore / DAY_FACTOR == today.dayNumber.toLong() }?.map {
@@ -215,12 +228,11 @@ class GameServices(private val context: Context) {
     }
 
     fun showAllLeaderboards() {
-        val a = activity.get() ?: return
-        leaderboards()?.allLeaderboardsIntent?.addOnSuccessListener { a.startActivityForResult(it, 9001) }
+        leaderboards()?.allLeaderboardsIntent?.addOnSuccessListener { activity.get()?.startActivityForResult(it, 9001) }
     }
 
     fun showAchievements() {
         val a = activity.get() ?: return
-        PlayGames.getAchievementsClient(a).achievementsIntent.addOnSuccessListener { a.startActivityForResult(it, 9002) }
+        PlayGames.getAchievementsClient(a).achievementsIntent.addOnSuccessListener { activity.get()?.startActivityForResult(it, 9002) }
     }
 }

@@ -98,6 +98,26 @@ class SudokuKitTest {
         val code = PuzzleCode.LevelSeed(Level.EXPERT, 987_654_321uL)
         assertEquals(code, PuzzleCode.find("Sudokuno\nCode : ${code.string}\nsudokuno://p/${code.string}?t=402&h=1"))
         assertNull(PuzzleCode.find("rien ici"))
+        // Nouveau lien de partage (page web).
+        assertEquals(code, PuzzleCode.find("Sudokuno · Expert\nCode : ${code.string}\nhttps://sudokuno.app/p/?c=${code.string}&t=402&h=1"))
+        assertEquals(code, PuzzleCode.find("https://sudokuno.app/p/?c=${code.string}&t=402&h=1"))
+        // Ancien lien (1.0.16).
+        assertEquals(code, PuzzleCode.find("https://zerrino.github.io/sudokuno/p/?c=${code.string}&t=402&h=1"))
+    }
+
+    /** Un code tapé avec des espaces à la place des tirets se retrouve aussi dans un texte (mêmes cas qu'en Swift). */
+    @Test fun findsCodeTypedWithSpaces() {
+        val typed = "SKN1 D 0000 0003 NQK8 NN"
+        val code = PuzzleCode.parse(typed)!!
+        assertEquals(Level.DIFFICILE, code.level)
+        assertEquals("SKN1-D-0000-0003-NQK8-NN", code.string)
+        assertEquals(code, PuzzleCode.find(typed))
+        assertEquals(code, PuzzleCode.find("skn1 d 0000 0003 nqk8 nn"))
+        assertEquals(code, PuzzleCode.find("Essaie celle-ci : SKN1 D 0000 0003 NQK8 NN merci !"))
+        assertEquals(code, PuzzleCode.find("Code : SKN1 D 0000 0003 NQK8 NN\nsudokuno://p/SKN1-D-0000-0003-NQK8-NN?t=402&h=1"))
+        val custom = PuzzleCode.Custom(Grid.parse(EASY_PUZZLE)!!)
+        assertEquals(custom, PuzzleCode.find("Code : " + custom.string.replace("-", " ") + " bonne chance"))
+        assertNull(PuzzleCode.find("SKN1 D 0000 0003 NQK8"))
     }
 
     @Test fun hintsAreCorrect() {

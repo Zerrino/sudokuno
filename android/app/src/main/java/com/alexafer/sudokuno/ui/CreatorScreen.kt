@@ -57,12 +57,30 @@ import com.alexafer.sudokuno.kit.Grid
 import com.alexafer.sudokuno.kit.PuzzleAnalysis
 import com.alexafer.sudokuno.kit.PuzzleCode
 import com.alexafer.sudokuno.kit.Sudoku
+import com.alexafer.sudokuno.kit.DayStamp
 import com.alexafer.sudokuno.model.AppModel
+import com.alexafer.sudokuno.model.LinkProblem
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
 
 // --- Créateur ---
+
+/** Import du bac à sable : 81 chiffres, ou un code Sudokuno (CreatorView.grid(from:) / code(in:) en Swift). */
+object SandboxImport {
+    /** Grille de 81 caractères (chiffres, `0` ou `.` pour une case vide), espaces ignorés. */
+    fun grid81(text: String): Grid? {
+        val compact = text.filterNot { it.isWhitespace() }
+        return if (compact.length == 81) Grid.parse(compact) else null
+    }
+
+    /** Le code Sudokuno du texte, s'il ne s'agit pas d'une grille de 81 chiffres. */
+    fun code(text: String): PuzzleCode? = if (grid81(text) == null) PuzzleCode.find(text) else null
+
+    /** Un code de grille du jour à venir est refusé (on ne voit pas la grille de demain). */
+    fun problem(text: String, today: DayStamp): LinkProblem? =
+        (code(text) as? PuzzleCode.Daily)?.takeIf { it.day > today }?.let { LinkProblem.FutureDaily(it.day) }
+}
 
 @Composable
 fun CreatorScreen(model: AppModel, router: Router) {
@@ -100,11 +118,13 @@ fun CreatorScreen(model: AppModel, router: Router) {
 
     // Importe la grille copiée dans le presse-papiers : 81 chiffres, ou un code Sudokuno (lien compris).
     var importFailed by remember { mutableStateOf(false) }
+    // Code d'une grille du jour pas encore disponible : refusé, comme dans les liens.
+    var importProblem by remember { mutableStateOf<LinkProblem?>(null) }
     fun importFromClipboard() {
         val text = clipboard.getText()?.text ?: ""
+        SandboxImport.problem(text, model.today)?.let { importProblem = it; return }
         scope.launch {
-            val compact = text.filterNot { it.isWhitespace() }
-            val imported = (if (compact.length == 81) Grid.parse(compact) else null)
+            val imported = SandboxImport.grid81(text)
                 ?: PuzzleCode.find(text)?.let { code -> withContext(Dispatchers.Default) { com.alexafer.sudokuno.kit.PuzzleFactory.make(code).givens } }
             if (imported == null) importFailed = true
             else { for (i in 0 until 81) cells[i] = imported[i]; selected = 0 }
@@ -117,15 +137,14 @@ fun CreatorScreen(model: AppModel, router: Router) {
     }) {
         BoardFrame { i, cell ->
             val sel = selected
-            CellView(cells[i], 0, true, i in conflicts, { pal ->
-                when {
-                    sel == i -> pal.selection
-                    i in conflicts -> pal.errorFill
-                    cells[sel] != 0 && cells[i] == cells[sel] -> pal.sameDigit
-                    Sudoku.row(i) == Sudoku.row(sel) || Sudoku.col(i) == Sudoku.col(sel) || Sudoku.box(i) == Sudoku.box(sel) -> pal.related
-                    else -> Color.Transparent
-                }
-            }, cell, Modifier.alpha(if (showRedundant && i in redundant) 0.35f else 1f).clickable { selected = i }.testTag("create-$i"))
+            // Conflit : fond rouge pâle et cadre rouge gardés, la sélection devient un contour (`CellFill`).
+            val conflict = i in conflicts
+            val fill = CellFill.resolve(isError = conflict, hint = null, isSelected = sel == i,
+                sameDigit = cells[sel] != 0 && cells[i] == cells[sel],
+                related = Sudoku.row(i) == Sudoku.row(sel) || Sudoku.col(i) == Sudoku.col(sel) || Sudoku.box(i) == Sudoku.box(sel))
+            CellView(cells[i], 0, true, conflict, { pal -> fill.color(pal) },
+                cell, Modifier.alpha(if (showRedundant && i in redundant) 0.35f else 1f).clickable { selected = i }.testTag("create-$i"),
+                ring = { pal -> CellFill.ring(conflict, sel == i, pal) })
         }
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             for (d in 1..9) Box(Modifier.weight(1f).height(50.dp).clip(RoundedCornerShape(12.dp)).background(p.card)
@@ -230,6 +249,14 @@ fun CreatorScreen(model: AppModel, router: Router) {
         text = { Text(L("Copie d'abord une grille (81 chiffres, 0 ou un point pour une case vide) ou un code Sudokuno, puis touche Importer.")) },
         confirmButton = { TextButton(onClick = { importFailed = false }) { Text(L("OK")) } },
     )
+    importProblem?.let { problem ->
+        AlertDialog(
+            onDismissRequest = { importProblem = null },
+            title = { Text(L("Rien à importer")) },
+            text = { Text(problem.message, Modifier.testTag("importProblem")) },
+            confirmButton = { TextButton(onClick = { importProblem = null }) { Text(L("OK")) } },
+        )
+    }
     if (savedNotice) AlertDialog(
         onDismissRequest = { savedNotice = false },
         title = { Text(L("Grille enregistrée")) },

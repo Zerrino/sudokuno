@@ -30,13 +30,17 @@ struct PlaybackView: View {
     }
 
     private var current: Move? { index > 0 ? moves[index - 1] : nil }
-    /// Erreurs de la partie (celles comptées en jeu ; en mode validation, les chiffres faux à la fin).
-    private var mistakes: Int { max(entry.mistakes, moves.filter(playback.isMistake).count) }
+    /// Erreurs de la partie (celles comptées en jeu ; en mode validation, les chiffres faux à la fin). Le journal est
+    /// recompté avec la règle de la version 4 du score : une erreur par case tant qu'elle n'a pas reçu son chiffre juste.
+    private var mistakes: Int {
+        max(entry.mistakes, Scoring.countedMistakes(solution: playback.solution, moves: moves.map(\.scored)))
+    }
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
                 board
+                    .cornerDigitForced() // les commentaires parlent en chiffres : symbole toujours avec son chiffre
                 card
                 controls
                 actions
@@ -60,7 +64,7 @@ struct PlaybackView: View {
             while playing && !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(600))
                 guard playing, !Task.isCancelled else { return }
-                if index < moves.count { withAnimation(.snappy) { index += 1 } }
+                if index < moves.count { withAnimation(Motion.animation(.snappy)) { index += 1 } }
                 if index >= moves.count { playing = false }
             }
         }
@@ -109,6 +113,8 @@ struct PlaybackView: View {
                 .font(.headline)
                 .foregroundStyle(current.map(playback.isMistake) == true ? Palette.error : .primary)
                 .fixedSize(horizontal: false, vertical: true)
+                // VoiceOver : « ligne 2, colonne 5 » au lieu de « L2C5 » (le texte affiché ne change pas).
+                .accessibilityLabel(StepText.spoken { current.map(describe) ?? L("Début de la partie") })
                 .accessibilityIdentifier("playbackMove")
             if index > 0, let comment = comment(index - 1) {
                 Text(comment.text)
@@ -141,6 +147,10 @@ struct PlaybackView: View {
                 Slider(value: Binding(get: { Double(index) }, set: { index = Int($0.rounded()); playing = false }),
                        in: 0...Double(moves.count), step: 1)
                     .tint(Palette.accentStrong)
+                    // VoiceOver disait seulement « 43 ».
+                    .accessibilityLabel(L("Coup"))
+                    .accessibilityValue(L("%1$lld sur %2$lld", index, moves.count))
+                    .accessibilityIdentifier("playbackSlider")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -152,7 +162,7 @@ struct PlaybackView: View {
             HStack(spacing: 10) {
                 Button {
                     playing = false
-                    withAnimation(.snappy) { index -= 1 }
+                    withAnimation(Motion.animation(.snappy)) { index -= 1 }
                 } label: {
                     Label(L("Précédent"), systemImage: "chevron.left").labelStyle(.iconOnly).frame(maxWidth: .infinity, minHeight: 44)
                 }
@@ -172,7 +182,7 @@ struct PlaybackView: View {
                 .accessibilityIdentifier("playbackPlay")
                 Button {
                     playing = false
-                    withAnimation(.snappy) { index += 1 }
+                    withAnimation(Motion.animation(.snappy)) { index += 1 }
                 } label: {
                     Label(L("Suivant"), systemImage: "chevron.right").labelStyle(.iconOnly).frame(maxWidth: .infinity, minHeight: 44)
                 }
@@ -185,7 +195,7 @@ struct PlaybackView: View {
                 ?? moves.indices.first(where: { playback.isMistake(moves[$0]) }) {
                 Button {
                     playing = false
-                    withAnimation(.snappy) { index = next + 1 }
+                    withAnimation(Motion.animation(.snappy)) { index = next + 1 }
                 } label: {
                     Label(L("Erreur suivante"), systemImage: "xmark.circle").frame(maxWidth: .infinity, minHeight: 40)
                 }
@@ -198,7 +208,7 @@ struct PlaybackView: View {
     /// Résultat de la partie, puis ce qu'on peut faire de cette grille.
     private var actions: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(summaryLine)
+            summaryLine
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(entry.isFailed ? Palette.error : Palette.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
@@ -225,14 +235,17 @@ struct PlaybackView: View {
         .card()
     }
 
-    private var summaryLine: String {
-        var parts = [GameMode.title(entry.mode, code: entry.code, level: entry.level), "⏱ \(TimeFormat.clock(entry.seconds))",
-                     L("%lld erreurs", mistakes), ShareContent.hintsText(entry.hints, enabled: entry.hintsEnabled)]
-        if entry.isFailed { parts.insert(L("Ratée"), at: 1) }
-        if entry.isPractice { parts.insert(L("Entraînement"), at: 1) }
-        if entry.isAbandoned { parts.insert(L("Abandonnée"), at: 1) }
-        if let score = entry.score { parts.append(L("%@ pts", score.total.formatted(.number.locale(L10n.locale)))) }
-        return parts.joined(separator: " · ")
+    /// Titre, état, temps (symbole SF du chrono à la place de l'émoji ⏱), erreurs, indices et score.
+    private var summaryLine: Text {
+        var head = [GameMode.title(entry.mode, code: entry.code, level: entry.level)]
+        if entry.isAbandoned { head.append(L("Abandonnée")) }
+        if entry.isPractice { head.append(L("Entraînement")) }
+        if entry.isFailed { head.append(L("Ratée")) }
+        var tail = [L("%lld erreurs", mistakes), ShareContent.hintsPlain(entry.hints, enabled: entry.hintsEnabled)]
+        if let score = entry.score { tail.append(L("%@ pts", score.total.formatted(.number.locale(L10n.locale)))) }
+        let start = head.joined(separator: " · ") + " · "
+        let rest = " " + TimeFormat.clock(entry.seconds) + " · " + tail.joined(separator: " · ")
+        return Text("\(Text(verbatim: start))\(Image(systemName: "timer"))\(Text(verbatim: rest))")
     }
 
     /// Le commentaire du coup : la technique qu'il fallait, ou un coup de chance. `nil` tant que l'analyse n'est pas finie.
@@ -242,10 +255,7 @@ struct PlaybackView: View {
         let points = L("%@ pts", "\(v.points)")
         switch v.judgement {
         case .deduced(let needed):
-            let easiest = v.easiest ?? needed
-            if easiest < needed {
-                return (L("Trouvable avec : %1$@. Plus simple ailleurs : %2$@ (+%3$@).", needed.name, easiest.name, points), Palette.accent)
-            }
+            // Score v3 : `MoveVerdict.easiest` vaut toujours la technique du jugement, plus de « plus simple ailleurs ».
             if needed <= .hiddenSingle { return (L("%1$@ (+%2$@).", needed.name, points), Palette.secondaryText) }
             return (L("Bien vu ! Technique : %1$@ (+%2$@).", needed.name, points), Palette.success)
         case .guessed:

@@ -1,10 +1,10 @@
 package com.alexafer.sudokuno.ui
 
 import android.Manifest
-import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -38,6 +38,14 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Error
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Share
+import androidx.compose.material.icons.rounded.BakeryDining
+import androidx.compose.material.icons.rounded.Coffee
+import androidx.compose.material.icons.rounded.Favorite
+import androidx.compose.material.icons.rounded.LocalCafe
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -66,8 +74,14 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import kotlinx.coroutines.launch
 import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import com.alexafer.sudokuno.model.LinkProblem
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -90,6 +104,7 @@ import com.alexafer.sudokuno.model.AppTheme
 import com.alexafer.sudokuno.model.GameMode
 import com.alexafer.sudokuno.model.HistoryEntry
 import com.alexafer.sudokuno.model.LevelStats
+import com.alexafer.sudokuno.model.SavedGame
 import com.alexafer.sudokuno.services.Reminder
 import com.alexafer.sudokuno.services.TipJar
 import java.time.YearMonth
@@ -215,6 +230,11 @@ fun StatsScreen(model: AppModel, router: Router) {
                 LabeledRow(L("Meilleur temps"), s.bestSeconds?.let(::clock) ?: "–")
                 LabeledRow(L("Temps moyen"), s.averageSeconds?.let(::clock) ?: "–")
                 LabeledRow(L("Parfaites (0 indice, 0 erreur)"), "${s.perfect}")
+                val goal = state.progress.unlockProgress(level)
+                val previous = Level.fromOrdinal(level.ordinal - 1)
+                if (goal != null && previous != null) Text(
+                    L("Objectif · %1\$lld/%2\$lld victoires en %3\$@", goal.first, goal.second, previous.displayName),
+                    Modifier.padding(vertical = 6.dp))
             }
         }
     }
@@ -239,7 +259,8 @@ fun SettingsScreen(model: AppModel, router: Router) {
 
     SubScreen(L("Réglages"), router) {
         SectionCard(L("Apparence")) {
-            Text(L("Thème"), Modifier.padding(top = 8.dp))
+            // Un seul sélecteur clair / sombre, avec un titre visible au-dessus (audit 04, C6).
+            Text(L("Mode clair ou sombre"), Modifier.padding(top = 8.dp))
             SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
                 AppTheme.entries.forEachIndexed { i, t ->
                     SegmentedButton(selected = s.theme == t, onClick = { s.updateTheme(t) },
@@ -262,14 +283,12 @@ fun SettingsScreen(model: AppModel, router: Router) {
                 }
             }
         }
-        SectionCard(L("Indices"), L("Le nombre d'indices utilisés apparaît à la fin de la partie et dans les messages partagés. Tu peux changer ce réglage en cours de partie, tant qu'aucun indice n'y a été utilisé.")) {
+        SectionCard(L("Indices"), L("Le nombre d'indices utilisés apparaît à la fin de la partie et dans les messages partagés. Tu peux changer ce réglage en cours de partie, tant qu'aucun indice n'y a été utilisé.")
+            + " " + L("Les indices ne sont pas proposés au niveau Légende.")) {
             ToggleRow(L("Indices (3 par grille)"), s.hintsEnabled) { s.hintsEnabled = it }
         }
         SectionCard(L("Erreurs"), L("Erreurs tolérées avant qu'une grille soit ratée : 5 en Facile, 3 en Moyen, 1 en Difficile et Expert. En mode difficile, comme toujours en Diabolique et en Légende, aucune erreur n'est signalée : tu valides ta grille une fois remplie, et elle est juste ou ratée. S'applique aux nouvelles parties.")) {
             Box(Modifier.testTag("hardModeToggle")) { ToggleRow(L("Mode difficile"), s.hardMode) { s.hardMode = it } }
-        }
-        SectionCard(L("Niveaux"), L("Les niveaux se débloquent en gagnant des grilles du niveau précédent. Active ce réglage pour jouer tout de suite à tous les niveaux, Légende comprise.")) {
-            Box(Modifier.testTag("unlockAllToggle")) { ToggleRow(L("Débloquer tous les niveaux"), s.unlockAll) { s.unlockAll = it; model.prepareUnlockedLevels() } }
         }
         SectionCard(L("Aides")) {
             ToggleRow(L("Afficher les erreurs"), s.showMistakes) { s.showMistakes = it }
@@ -318,14 +337,21 @@ fun SettingsScreen(model: AppModel, router: Router) {
             LinkRow(L("Mentions légales"), "legalLink") { open(LEGAL_URL) }
             Text(L("Sudokuno est gratuit, sans publicité et sans suivi. Les seuls achats sont des dons facultatifs. Tes données restent sur ton appareil."),
                 color = p.secondaryText, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(vertical = 8.dp))
-            Text(L("Réinitialiser les statistiques"), color = p.error, modifier = Modifier.fillMaxWidth().clickable { confirmReset = true }.padding(vertical = 12.dp))
+        }
+        // Section à part, tout en bas : le libellé dit exactement ce qui est effacé (audit 04, I8).
+        SectionCard(footer = L("Efface de cet appareil les statistiques, la série, les objectifs, les scores, l'historique, les parties en cours et Mes grilles. Les réglages et l'apparence sont gardés.")) {
+            TextButton(onClick = { confirmReset = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("eraseAll"),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+                Text(L("Effacer statistiques, série et parties"), color = p.error, modifier = Modifier.fillMaxWidth())
+            }
         }
     }
     if (confirmReset) AlertDialog(
         onDismissRequest = { confirmReset = false },
-        title = { Text(L("Tout réinitialiser ?")) },
-        text = { Text(L("Série, statistiques, objectifs de progression et parties en cours seront effacés.")) },
-        confirmButton = { TextButton(onClick = { confirmReset = false; model.resetStatistics() }) { Text(L("Réinitialiser"), color = p.error) } },
+        title = { Text(L("Effacer statistiques, série et parties ?")) },
+        text = { Text(L("Statistiques, série, objectifs, scores, historique, parties en cours et Mes grilles seront effacés. C'est définitif.")) },
+        confirmButton = { TextButton(onClick = { confirmReset = false; model.resetStatistics() }, modifier = Modifier.testTag("confirmEraseAll")) {
+            Text(L("Tout effacer"), color = p.error) } },
         dismissButton = { TextButton(onClick = { confirmReset = false }) { Text(L("Annuler")) } },
     )
 }
@@ -333,17 +359,26 @@ fun SettingsScreen(model: AppModel, router: Router) {
 @Composable
 private fun TipJarSection(jar: TipJar) {
     val p = LocalPalette.current
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
+    androidx.compose.runtime.LaunchedEffect(Unit) { jar.load() }
     SectionCard(L("Soutenir Sudokuno"), L("Sudokuno est gratuit et sans publicité. Un don facultatif aide à financer son développement, il ne débloque rien. Merci !")) {
-        if (!jar.loaded) {
+        if (jar.waiting) {
             Text("…", Modifier.padding(vertical = 10.dp))
         } else if (jar.products.isEmpty()) {
             Text(L("Dons indisponibles pour le moment."), color = p.secondaryText, modifier = Modifier.padding(vertical = 10.dp).testTag("tipsUnavailable"))
+            TextButton(onClick = { jar.load() }, modifier = Modifier.heightIn(min = 48.dp).testTag("tipsRetry"),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) { Text(L("Réessayer"), color = p.accent) }
         } else {
             for (product in jar.products) {
                 val tip = TipJar.Tip.of(product.productId)
                 Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text(tip?.emoji ?: "💜", fontSize = 22.sp)
+                    // Icônes Material de largeur fixe (les émojis ☕️🥐 décalaient le texte quand il y en avait deux).
+                    Icon(when (tip) {
+                        TipJar.Tip.SMALL -> Icons.Rounded.LocalCafe
+                        TipJar.Tip.MEDIUM -> Icons.Rounded.Coffee
+                        TipJar.Tip.LARGE -> Icons.Rounded.BakeryDining
+                        null -> Icons.Rounded.Favorite
+                    }, null, Modifier.size(26.dp), tint = p.accent)
                     Text(tip?.displayName ?: product.name, Modifier.weight(1f))
                     Button(onClick = { activity?.let { jar.buy(it, product) } }, enabled = jar.status != TipJar.Status.PURCHASING,
                         colors = ButtonDefaults.buttonColors(containerColor = p.accentStrong)) { Text(TipJar.formattedPrice(product)) }
@@ -353,16 +388,20 @@ private fun TipJarSection(jar: TipJar) {
             Text(L("Choisis combien de cafés offrir, jusqu'à %lld en une fois.", 10), color = p.secondaryText, style = MaterialTheme.typography.labelMedium)
             jar.products.firstOrNull { it.productId == TipJar.Tip.SMALL.id }?.let { coffee ->
                 FilledTonalButton(onClick = { activity?.let { jar.buy(it, coffee) } }, modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
-                    Text(L("Offrir") + " ☕️ × …")
+                    Text(L("Offrir") + " "); Icon(Icons.Rounded.LocalCafe, null, Modifier.size(18.dp)); Text(" × …")
                 }
             }
         }
-        if (jar.tipCount > 0) Text(L("Tu as fait %lld dons. Merci ! 💜", jar.tipCount), color = p.accent, modifier = Modifier.padding(vertical = 8.dp))
+        if (jar.tipCount > 0) Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(Icons.Rounded.Favorite, null, Modifier.size(18.dp), tint = p.accent)
+            Text(L("Tu as fait %lld dons. Merci !", jar.tipCount), color = p.accent)
+        }
     }
     val st = jar.status
     if (st == TipJar.Status.THANKED || st == TipJar.Status.PENDING || st == TipJar.Status.FAILED) AlertDialog(
         onDismissRequest = { jar.status = TipJar.Status.IDLE },
-        title = { Text(when (st) { TipJar.Status.THANKED -> L("Merci ! 💜"); TipJar.Status.PENDING -> L("Paiement en attente"); else -> L("Don non effectué") }) },
+        icon = { if (st == TipJar.Status.THANKED) Icon(Icons.Rounded.Favorite, null, tint = p.accent) },
+        title = { Text(when (st) { TipJar.Status.THANKED -> L("Merci !"); TipJar.Status.PENDING -> L("Paiement en attente"); else -> L("Don non effectué") }) },
         text = { Text(when (st) {
             TipJar.Status.THANKED -> L("Ton soutien compte beaucoup pour Sudokuno.")
             TipJar.Status.PENDING -> L("Le paiement doit encore être validé. Merci de ta patience !")
@@ -378,19 +417,37 @@ private fun TipJarSection(jar: TipJar) {
 fun EnterCodeScreen(model: AppModel, router: Router) {
     val p = LocalPalette.current
     val clipboard = LocalClipboardManager.current
+    val focusManager = LocalFocusManager.current
     var text by remember { mutableStateOf("") }
+    // Touche Entrée ou collage : la saisie est finie, un code incomplet peut être signalé (pas pendant la frappe).
+    var submitted by remember { mutableStateOf(false) }
     val link = remember(text) { ShareContent.parse(text) }
+    val playable = remember(link) { link?.let { PuzzleAnalysis.isPlayable(it.code) } ?: false }
+    val future = (link?.code as? PuzzleCode.Daily)?.let { it.day > model.today } ?: false
+    fun play() {
+        submitted = true
+        // Le clavier se ferme dans tous les cas ; la partie ne s'ouvre que si la grille est jouable.
+        focusManager.clearFocus()
+        val l = link ?: return
+        if (playable && !future) router.play { model.sharedGame(l.code, l.challenge) }
+    }
     SubScreen(L("Entrer un code"), router) {
-        OutlinedTextField(value = text, onValueChange = { text = it }, label = { Text(L("Code de la grille")) },
+        // Une seule ligne : la touche Entrée valide (« Jouer » ou « Relever le défi ») au lieu d'ajouter une ligne.
+        OutlinedTextField(value = text, onValueChange = { text = it; submitted = false }, label = { Text(L("Code de la grille")) },
             placeholder = { Text("SKN1-D-XXXX-XXXX-XXXX-XX") }, modifier = Modifier.fillMaxWidth().testTag("codeField"),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Characters, autoCorrectEnabled = false, imeAction = ImeAction.Go),
+            keyboardActions = KeyboardActions(onGo = { play() }),
             textStyle = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace))
-        FilledTonalButton(onClick = { clipboard.getText()?.text?.let { text = it } }) {
+        // Après un collage, le clavier se ferme : il cachait le bouton « Relever le défi ».
+        // Un texte collé est complet : s'il ne contient pas de code valable, on le dit tout de suite.
+        FilledTonalButton(onClick = { clipboard.getText()?.text?.let { text = it; submitted = true }; focusManager.clearFocus() },
+            modifier = Modifier.testTag("pasteCode")) {
             Icon(Icons.Rounded.ContentPaste, null); Spacer(Modifier.width(6.dp)); Text(L("Coller"))
         }
         Text(L("Colle le message reçu ou tape le code. On retrouve exactement la même grille, et le défi s'il y en a un."),
             color = p.secondaryText, style = MaterialTheme.typography.bodySmall)
         if (link != null) {
-            val playable = remember(link) { PuzzleAnalysis.isPlayable(link.code) }
             SectionCard(L("Grille trouvée")) {
                 LabeledRow(L("Code"), link.code.string)
                 when (val c = link.code) {
@@ -406,15 +463,61 @@ fun EnterCodeScreen(model: AppModel, router: Router) {
                     is PuzzleCode.DiaboliqueV1 -> LabeledRow(L("Niveau"), c.level.displayName)
                     is PuzzleCode.Daily -> LabeledRow(L("Sudoku du jour"), c.day.date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(L10n.locale)))
                 }
-                link.challenge?.let { LabeledRow(L("Défi"), "${clock(it.seconds)} · ${ShareContent.hintsText(it.hints, true)}") }
-                val future = (link.code as? PuzzleCode.Daily)?.let { it.day > model.today } ?: false
-                Button(onClick = { router.play { model.sharedGame(link.code, link.challenge) } }, enabled = playable && !future,
+                link.challenge?.let { LabeledRow(L("Défi"), "${clock(it.seconds)} · ${ShareContent.hintsPlain(it.hints, true)}") }
+                // Grille du jour à venir : on dit quand elle sera disponible.
+                (link.code as? PuzzleCode.Daily)?.takeIf { future }?.let { d ->
+                    Text(LinkProblem.FutureDaily(d.day).message, color = p.error, modifier = Modifier.padding(vertical = 10.dp).testTag("futureDaily"))
+                }
+                Button(onClick = { play() }, enabled = playable && !future,
                     colors = ButtonDefaults.buttonColors(containerColor = p.accentStrong), modifier = Modifier.padding(vertical = 8.dp).testTag("playCode")) {
                     Icon(Icons.Rounded.PlayArrow, null); Text(if (link.challenge == null) L("Jouer") else L("Relever le défi"))
                 }
             }
-        } else if (text.isNotBlank()) {
-            Text(L("Code invalide. Vérifie qu'il commence par SKN1."), color = p.error)
+        } else CodeCheck.problem(text, submitted)?.let { problem ->
+            Row(Modifier.fillMaxWidth().card(p).padding(16.dp).semantics(mergeDescendants = true) {}.testTag("codeProblem"),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(Icons.Rounded.Warning, null, tint = p.error)
+                Text(problem.message, color = p.error)
+            }
+        }
+    }
+}
+
+/**
+ * Ce qui ne va pas dans le texte saisi (`EnterCodeView.CodeCheck` en Swift). Pendant la frappe, on ne signale que ce qui
+ * est déjà sûrement faux (début différent de SKN1, type de grille inconnu, code complet mais mal recopié) ; un code
+ * encore incomplet n'est signalé qu'après la touche Entrée ou un collage (`submitted`).
+ */
+enum class CodeCheck {
+    WRONG_START, UNKNOWN_KIND, INCOMPLETE, MISTYPED;
+
+    val message: String
+        get() = when (this) {
+            WRONG_START -> L("Code invalide : un code Sudokuno commence par SKN1.")
+            UNKNOWN_KIND -> L("Code invalide : la lettre après SKN1 ne correspond à aucun type de grille.")
+            INCOMPLETE -> L("Code incomplet : il manque des caractères.")
+            MISTYPED -> L("Code mal recopié : un caractère est faux. Vérifie-le caractère par caractère.")
+        }
+
+    companion object {
+        /** Longueur (sans tirets) d'un code complet par lettre : graine (F, M, D, E, Z, X), jour (J). Les grilles créées (C) n'ont pas de longueur fixe. */
+        private val lengths = mapOf('F' to 19, 'M' to 19, 'D' to 19, 'E' to 19, 'Z' to 19, 'X' to 19, 'J' to 13)
+
+        fun problem(text: String, submitted: Boolean): CodeCheck? {
+            if (text.isBlank() || ShareContent.parse(text) != null) return null
+            val upper = text.uppercase()
+            // Un message collé : le code commence à « SKN1 », où qu'il soit.
+            val start = upper.indexOf("SKN1").coerceAtLeast(0)
+            val cleaned = upper.substring(start).takeWhile { it.isLetterOrDigit() || it == '-' || it == ' ' }.filter { it != '-' && it != ' ' }
+            if (!cleaned.startsWith("SKN1")) {
+                // Début encore compatible (« SK ») : on attend la suite.
+                return if ("SKN1".startsWith(cleaned) && !submitted) null else WRONG_START
+            }
+            val kind = cleaned.getOrNull(4) ?: return if (submitted) INCOMPLETE else null
+            if (kind == 'C') return if (submitted) MISTYPED else null
+            val length = lengths[kind] ?: return UNKNOWN_KIND
+            if (cleaned.length < length) return if (submitted) INCOMPLETE else null
+            return MISTYPED
         }
     }
 }
@@ -427,15 +530,24 @@ fun HistoryScreen(model: AppModel, router: Router) {
     val context = LocalContext.current
     val inProgress = model.inProgress
     val history = model.state.history
-    SubScreen(L("Historique"), router) {
-        SectionCard(L("En cours")) {
+    // Mode « Modifier » : bouton visible pour supprimer une partie en cours (le glissé n'est qu'un raccourci, règle 5.6).
+    var editRequested by remember { mutableStateOf(false) }
+    val editing = editRequested && inProgress.isNotEmpty()
+    var conflict by remember { mutableStateOf<HistoryEntry?>(null) }
+    conflict?.let { ResumeConflictDialog(model, router, it) { conflict = null } }
+    SubScreen(L("Historique"), router, actions = { if (inProgress.isNotEmpty()) EditToggle(editing) { editRequested = !editing } }) {
+        SectionCard(L("En cours"), if (inProgress.isNotEmpty()) L("Touche Modifier pour supprimer une partie en cours (ou glisse-la vers la gauche).") else null) {
             if (inProgress.isEmpty()) Text(L("Aucune partie en cours."), color = p.secondaryText, modifier = Modifier.padding(vertical = 10.dp))
             inProgress.forEachIndexed { k, saved ->
                 if (k > 0) HorizontalDivider()
-                HistoryRow(saved.title, saved.levelValue, L("%lld/81 cases · %@", saved.filledCount, clock(saved.elapsed)),
-                    saved.updatedAt, Icons.Rounded.PlayArrow, null,
-                    onClick = { router.activeGame = model.resume(saved) },
-                    trailing = { IconButton(onClick = { model.deleteSaved(saved) }) { Icon(Icons.Rounded.Delete, L("Supprimer"), tint = p.secondaryText) } })
+                androidx.compose.runtime.key(saved.code) {
+                    SwipeToDelete(enabled = !editing, onDelete = { model.deleteSaved(saved) }) {
+                        HistoryRow(saved.title, saved.levelValue, L("%lld/81 cases · %@", saved.filledCount, clock(saved.elapsed)),
+                            saved.updatedAt, Icons.Rounded.PlayArrow, null, statusLabel = L("En cours"),
+                            onClick = { router.activeGame = model.resume(saved) },
+                            leading = { if (editing) DeleteButton { model.deleteSaved(saved) } })
+                    }
+                }
             }
         }
         SectionCard(L("Terminées"), if (history.any { it.isAbandoned }) L("Touche une partie abandonnée pour la reprendre où tu l'avais laissée.")
@@ -447,27 +559,32 @@ fun HistoryScreen(model: AppModel, router: Router) {
                 val saved = entry.abandoned
                 if (saved != null) {
                     HistoryRow(title, entry.levelValue, L("Abandonnée") + " · " + L("%lld/81 cases · %@", saved.filledCount, clock(saved.elapsed)),
-                        entry.completedAt, Icons.Rounded.Flag, Color.Gray, onClick = { router.activeGame = model.resumeAbandoned(entry) },
+                        entry.completedAt, Icons.Rounded.Flag, Color.Gray, statusLabel = L("Abandonnée"),
+                        onClick = {
+                            // La même grille est déjà en cours : au joueur de choisir, rien n'est écrasé sans son accord.
+                            if (model.gameInProgress(entry) != null) conflict = entry else router.activeGame = model.resumeAbandoned(entry)
+                        },
                         trailing = {
                             if (entry.review != null) IconButton(onClick = { router.review(entry) }, modifier = Modifier.testTag("reviewGame")) {
                                 Icon(Icons.Rounded.PlayArrow, L("Revoir la partie"), tint = p.accent)
                             }
                         })
                 } else {
-                    // Toucher une partie finie montre la grille telle qu'elle a été jouée ; le bouton rejoue la grille.
-                    val parts = arrayListOf("⏱ ${clock(entry.seconds)}", ShareContent.hintsText(entry.hints, entry.hintsEnabled), L("%lld erreurs", entry.mistakes))
+                    // Toucher une partie finie montre la grille telle qu'elle a été jouée ; les boutons visibles à côté
+                    // la rejouent ou la partagent.
+                    val parts = arrayListOf(clock(entry.seconds), ShareContent.hintsPlain(entry.hints, entry.hintsEnabled), L("%lld erreurs", entry.mistakes))
                     if (entry.failed) parts.add(0, L("Ratée"))
                     if (entry.practice) parts.add(0, L("Entraînement"))
                     entry.score?.let { parts.add(L("%@ pts", ScoreText.points(it.total))) }
                     HistoryRow(title, entry.levelValue, parts.joinToString(" · "), entry.completedAt,
                         if (entry.failed) Icons.Rounded.Error else Icons.Rounded.CheckCircle, if (entry.failed) p.error else null,
+                        statusLabel = if (entry.failed) L("Ratée") else L("Réussie"), detailIcon = Icons.Rounded.Timer,
                         onClick = { if (entry.review != null) router.review(entry) else router.play { model.replay(entry) } },
                         trailing = {
                             IconButton(onClick = { router.play { model.replay(entry) } }, modifier = Modifier.testTag("replayGrid")) {
                                 Icon(Icons.Rounded.Refresh, L("Rejouer"), tint = p.accent)
                             }
-                            IconButton(onClick = { ShareContent.share(context, ShareContent.inviteMessage(entry.puzzleCode, entry.levelValue.displayName)) }) {
-                                Icon(Icons.Rounded.Share, L("Partager cette grille"), tint = p.secondaryText) }
+                            ShareGridButton { ShareContent.share(context, ShareContent.inviteMessage(entry.puzzleCode, entry.levelValue.displayName)) }
                         })
                 }
             }
@@ -475,18 +592,62 @@ fun HistoryScreen(model: AppModel, router: Router) {
     }
 }
 
+/** Reprendre une partie abandonnée alors que la même grille est en cours : ouvrir celle-ci, ou la remplacer. */
+@Composable
+private fun ResumeConflictDialog(model: AppModel, router: Router, entry: HistoryEntry, onClose: () -> Unit) {
+    val p = LocalPalette.current
+    val current = model.gameInProgress(entry)
+    val abandoned = entry.abandoned
+    if (current == null || abandoned == null) return
+    fun progress(g: SavedGame) = L("%lld/81 cases · %@", g.filledCount, clock(g.elapsed))
+    AlertDialog(
+        onDismissRequest = onClose,
+        title = { Text(L("Cette grille est déjà en cours")) },
+        text = {
+            Text(L("Partie en cours : %1\$@. Partie abandonnée : %2\$@. Si tu remplaces la partie en cours, elle est perdue.",
+                progress(current), progress(abandoned)), Modifier.testTag("resumeConflict"))
+        },
+        confirmButton = {
+            Column(horizontalAlignment = Alignment.End) {
+                TextButton(onClick = { onClose(); router.activeGame = model.resume(current) }, Modifier.testTag("conflictOpen")) {
+                    Text(L("Ouvrir la partie en cours"))
+                }
+                TextButton(onClick = { onClose(); router.activeGame = model.resumeAbandoned(entry, replacing = true) }, Modifier.testTag("conflictReplace")) {
+                    Text(L("Remplacer par la partie abandonnée"), color = p.error)
+                }
+                TextButton(onClick = onClose, Modifier.testTag("conflictCancel")) { Text(L("Annuler")) }
+            }
+        },
+    )
+}
+
+/**
+ * Ligne d'historique ou de « Mes grilles ». La partie touchable (icône d'état, textes) est un bouton ; les boutons
+ * d'action (`leading`, `trailing`, 48 dp) sont à côté, jamais à l'intérieur (TalkBack les lit séparément).
+ * `statusLabel` : ce que dit l'icône d'état (« Réussie », « Ratée »…) ; `detailIcon` : petite icône devant le détail.
+ */
 @Composable
 internal fun HistoryRow(title: String, level: Level, detail: String, date: Long, icon: androidx.compose.ui.graphics.vector.ImageVector,
-                       tint: Color?, onClick: () -> Unit, trailing: @Composable () -> Unit = {}) {
+                       tint: Color?, onClick: () -> Unit, statusLabel: String? = null,
+                       detailIcon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+                       leading: @Composable () -> Unit = {}, trailing: @Composable () -> Unit = {}) {
     val p = LocalPalette.current
-    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 10.dp).semantics(mergeDescendants = true) {}.testTag("historyRow"),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Icon(icon, null, tint = tint ?: level.tint(p.isDark))
-        Column(Modifier.weight(1f)) {
-            Text(title, fontWeight = FontWeight.SemiBold)
-            Text(detail, color = p.secondaryText, style = MaterialTheme.typography.bodyMedium)
+    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
+        leading()
+        Row(Modifier.weight(1f).clickable(role = Role.Button, onClick = onClick).padding(vertical = 10.dp)
+            .semantics(mergeDescendants = true) {}.testTag("historyRow"),
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Icon(icon, statusLabel, tint = tint ?: level.tint(p.isDark))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(title, fontWeight = FontWeight.SemiBold)
+                Row(verticalAlignment = Alignment.Top) {
+                    detailIcon?.let { Icon(it, null, Modifier.padding(top = 2.dp, end = 4.dp).size(16.dp), tint = p.secondaryText) }
+                    Text(detail, color = p.secondaryText, style = MaterialTheme.typography.bodyMedium)
+                }
+                Text(RelativeDate.text(date), color = p.secondaryText,
+                    style = MaterialTheme.typography.labelSmall)
+            }
         }
-        Text(android.text.format.DateUtils.getRelativeTimeSpanString(date).toString(), color = p.secondaryText, style = MaterialTheme.typography.labelSmall)
         trailing()
     }
 }

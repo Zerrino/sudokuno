@@ -4,7 +4,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Eco
-import androidx.compose.material.icons.rounded.LocalFireDepartment
+import androidx.compose.material.icons.rounded.Contrast
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.TheaterComedy
 import androidx.compose.material.icons.rounded.WorkspacePremium
@@ -31,6 +31,8 @@ data class Palette(
     val sameDigit: Color, val error: Color, val errorFill: Color, val hintRegion: Color, val hintCell: Color,
     val accent: Color, val accentStrong: Color, val secondaryText: Color, val flameStart: Color, val flameEnd: Color,
     val freeze: Color, val success: Color, val isDark: Boolean,
+    /** Pastille « 0 indice restant » : gris assez foncé pour un chiffre blanc (≥ 4,5:1), en clair comme en sombre. */
+    val badgeEmpty: Color = Color(0xFF636366),
 ) {
     val flame: Brush get() = Brush.verticalGradient(listOf(flameEnd, flameStart))
 }
@@ -101,20 +103,33 @@ val Level.displayName: String
         Level.LEGENDE -> L("Légende")
     }
 
+/** Pour qui ne connaît pas les techniques : en mots simples (audit 04, I7). */
 val Level.summary: String
     get() = when (this) {
-        Level.FACILE -> L("Singletons : idéal pour démarrer")
+        Level.FACILE -> L("Pour débuter")
+        Level.MOYEN -> L("Pour prendre de l'assurance")
+        Level.DIFFICILE -> L("Pour joueurs confirmés")
+        Level.EXPERT -> L("Pour joueurs aguerris")
+        Level.DIABOLIQUE -> L("Très difficile : tu valides à la fin")
+        Level.LEGENDE -> L("Les grilles les plus dures du monde")
+    }
+
+/** Techniques demandées, en second et plus petit (`null` pour Légende). */
+val Level.techniques: String?
+    get() = when (this) {
+        Level.FACILE -> L("Singletons")
         Level.MOYEN -> L("Paires et interactions bloc-ligne")
         Level.DIFFICILE -> L("Triplets et X-Wing")
         Level.EXPERT -> "Swordfish, XY-Wing, XYZ-Wing"
         Level.DIABOLIQUE -> L("Chaînes : X-Chain, XY-Chain, AIC")
-        Level.LEGENDE -> L("Les grilles les plus dures du monde")
+        Level.LEGENDE -> null
     }
 
 val Level.icon: ImageVector
     get() = when (this) {
         Level.FACILE -> Icons.Rounded.Eco
-        Level.MOYEN -> Icons.Rounded.LocalFireDepartment
+        // Pas la flamme : c'est le symbole de la série.
+        Level.MOYEN -> Icons.Rounded.Contrast
         Level.DIFFICILE -> Icons.Rounded.Bolt
         Level.EXPERT -> Icons.Rounded.WorkspacePremium
         Level.DIABOLIQUE -> Icons.Rounded.TheaterComedy

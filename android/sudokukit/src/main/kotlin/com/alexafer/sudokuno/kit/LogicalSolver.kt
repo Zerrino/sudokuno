@@ -150,25 +150,6 @@ class LogicalSolver(grid: Grid, val chains: Boolean = true) {
             ?: (if (chains) chain() else null)
     }
 
-    /**
-     * Le prochain coup qui élimine des candidats sans poser de chiffre (mêmes techniques et même ordre que `nextStep`,
-     * singletons exclus, chaînes comprises). Sert à juger si un chiffre était déductible (`Scoring`).
-     */
-    internal fun eliminationStep(): LogicStep? {
-        if (hasContradiction) return null
-        return pointing()
-            ?: boxLineReduction()
-            ?: nakedSubset(2)
-            ?: hiddenSubset(2)
-            ?: nakedSubset(3)
-            ?: hiddenSubset(3)
-            ?: fish(2)
-            ?: xyWing()
-            ?: fish(3)
-            ?: xyzWing()
-            ?: chain()
-    }
-
     // --- Singletons ---
 
     private fun nakedSingle(): LogicStep? {

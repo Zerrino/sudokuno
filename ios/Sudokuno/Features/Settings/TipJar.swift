@@ -11,11 +11,12 @@ final class TipJar {
         case medium = "com.alexafer.sudokuno.tip.medium"
         case large = "com.alexafer.sudokuno.tip.large"
 
-        var emoji: String {
+        /// Symbole SF du don (les émojis ☕️🥐 décalaient le texte quand il y en avait deux).
+        var symbol: String {
             switch self {
-            case .small: "☕️"
-            case .medium: "☕️☕️"
-            case .large: "☕️🥐"
+            case .small: "cup.and.saucer.fill"
+            case .medium: "mug.fill"
+            case .large: "takeoutbag.and.cup.and.straw.fill"
             }
         }
 
@@ -38,11 +39,21 @@ final class TipJar {
     }
 
     private(set) var products: [Product] = []
+    /// Vrai seulement quand l'App Store a répondu.
     private(set) var loaded = false
+    private(set) var loading = false
+    /// Le dernier essai a échoué.
+    private(set) var failed = false
     var status: Status = .idle
     private(set) var tipCount = UserDefaults.standard.integer(forKey: "tipCount")
 
     private var updates: Task<Void, Never>?
+    @ObservationIgnored private let fetch: () async throws -> [Product]
+
+    /// `fetch` : remplacé dans les tests pour simuler une panne réseau.
+    init(fetch: @escaping () async throws -> [Product] = { try await Product.products(for: Tip.allCases.map(\.rawValue)) }) {
+        self.fetch = fetch
+    }
 
     /// À lancer au démarrage : termine les transactions arrivées en dehors de l'app (paiement validé plus tard).
     func start() {
@@ -57,15 +68,18 @@ final class TipJar {
         }
     }
 
+    /// Après un échec (réseau) ou une réponse vide, un nouvel appel réessaie : retour dans les Réglages ou « Réessayer ».
     func load() async {
-        guard !loaded else { return }
+        guard !loading, !loaded || products.isEmpty else { return }
+        loading = true
+        defer { loading = false }
         do {
-            let fetched = try await Product.products(for: Tip.allCases.map(\.rawValue))
-            products = fetched.sorted { $0.price < $1.price }
+            products = try await fetch().sorted { $0.price < $1.price }
+            loaded = true
+            failed = false
         } catch {
-            products = []
+            failed = true
         }
-        loaded = true
     }
 
     func buy(_ product: Product) async {
@@ -105,16 +119,23 @@ struct TipJarSection: View {
     var body: some View {
         let jar = model.tipJar
         Section {
-            if !jar.loaded {
+            if jar.loading || (!jar.loaded && !jar.failed) {
                 HStack { Spacer(); ProgressView(); Spacer() }
             } else if jar.products.isEmpty {
                 Text(L("Dons indisponibles pour le moment."))
                     .foregroundStyle(.secondary)
+                Button(L("Réessayer")) { Task { await jar.load() } }
+                    .accessibilityIdentifier("tipsRetry")
             } else {
                 ForEach(jar.products, id: \.id) { product in
                     let tip = TipJar.Tip(rawValue: product.id)
                     HStack(spacing: 12) {
-                        Text(tip?.emoji ?? "💜").font(.title2)
+                        // Largeur fixe : les noms des trois dons commencent au même endroit.
+                        Image(systemName: tip?.symbol ?? "heart.fill")
+                            .font(.title3)
+                            .foregroundStyle(Palette.accent)
+                            .frame(width: 32)
+                            .accessibilityHidden(true)
                         Text(tip?.name ?? product.displayName)
                         Spacer()
                         Button {
@@ -134,7 +155,7 @@ struct TipJarSection: View {
                 }
             }
             if jar.tipCount > 0 {
-                Label(L("Tu as fait %lld dons. Merci ! 💜", jar.tipCount), systemImage: "heart.fill")
+                Label(L("Tu as fait %lld dons. Merci !", jar.tipCount), systemImage: "heart.fill")
                     .foregroundStyle(Palette.accent)
             }
         } header: {
@@ -160,7 +181,7 @@ struct TipJarSection: View {
 
     private func alertTitle(_ status: TipJar.Status) -> String {
         switch status {
-        case .thanked: L("Merci ! 💜")
+        case .thanked: L("Merci !")
         case .pending: L("Paiement en attente")
         default: L("Don non effectué")
         }

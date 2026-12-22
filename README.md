@@ -11,7 +11,7 @@ Sudoku pour **iPhone, iPad et Android** : gratuit, sans publicité, sans suivi.
 - Game Center / Google Play Jeux, dons facultatifs en achat intégré
 - Français, anglais, néerlandais, portugais, chinois simplifié · mode sombre
 
-Site, confidentialité et mentions légales : https://zerrino.github.io/sudokuno/
+Site, confidentialité et mentions légales : https://sudokuno.app/
 
 ## Organisation
 

@@ -3,6 +3,7 @@ package com.alexafer.sudokuno.model
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.alexafer.sudokuno.kit.DayStamp
 import com.alexafer.sudokuno.kit.DailySchedule
@@ -19,9 +20,12 @@ import com.alexafer.sudokuno.services.LeaderboardId
 import com.alexafer.sudokuno.services.TipJar
 import com.alexafer.sudokuno.kit.Scoring
 import com.alexafer.sudokuno.kit.Technique
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -92,12 +96,22 @@ data class HistoryEntry(
     val score: ScoreRecord? = null,
     /** Classements où envoyer le score dès qu'il est calculé (grille parfaite du premier coup). */
     val boards: List<String>? = null,
+    /**
+     * Victoire dont le score n'est pas encore calculé ni crédité (`AppModel.credit`). Si l'app est fermée avant, c'est
+     * repris au lancement suivant. Faux pour les parties d'avant l'existence du score.
+     */
+    val scorePending: Boolean = false,
     /** Partie d'entraînement (grille déjà jouée, ou ratée puis continuée) : elle ne compte nulle part. */
     val practice: Boolean = false,
 ) {
     val isAbandoned: Boolean get() = abandoned != null
     /** Grille réellement réussie : ni abandonnée, ni ratée. */
     val isWin: Boolean get() = !isAbandoned && !failed && !practice
+    /**
+     * Le score reste à créditer (total, résultat du jour, classements). `boards` sans score : victoire classée de la
+     * 1.0.16 dont le calcul a été coupé. Une partie d'avant le score n'a ni l'un ni l'autre : affichage seulement.
+     */
+    val needsCredit: Boolean get() = isWin && score == null && (scorePending || boards != null)
     /** La partie à revoir : celle d'une grille terminée, ou le début d'une partie abandonnée. */
     val review: Playback? get() = abandoned?.let { s -> s.moves?.let { Playback(s.givens, s.solution, it) } } ?: if (abandoned == null) playback else null
     val puzzleCode: PuzzleCode get() = PuzzleCode.parse(code)!!
@@ -124,6 +138,12 @@ data class PersistedState(
     val bestScores: MutableMap<String, Int> = mutableMapOf(),
     /** Meilleur score de chaque grille réussie : leur somme est le total (`LeaderboardId.TOTAL`). */
     val scoredCodes: MutableMap<String, Int> = mutableMapOf(),
+    /**
+     * Grilles qui ne peuvent plus être classées : déjà entamées avec une erreur ou un indice, abandonnées ou ratées, même
+     * si la partie a ensuite été supprimée. Absent des sauvegardes d'avant la 1.1.0. Jamais montré au joueur : en mode
+     * validation, ce serait lui dire que sa grille supprimée avait un chiffre faux.
+     */
+    val unrankedCodes: MutableSet<String> = mutableSetOf(),
 ) {
     val scoreTotal: Int get() = scoredCodes.values.sum()
 }
@@ -140,8 +160,11 @@ data class CompletionSummary(
     val previousBest: Int? = null,
     val streak: Int? = null,
     val milestone: Int? = null,
-    val unlocked: Level? = null,
+    /** Palier de victoires atteint (statistiques et succès). */
+    val levelMilestone: Level? = null,
     val countsForDaily: Boolean = false,
+    /** Défi reçu (grille partagée, ou lien avec défi vers une autre grille) : comparé au temps à la fin. */
+    val challenge: Challenge? = null,
     /** Entraînement : la partie ne compte pas. */
     val practice: Boolean = false,
     /** Ligne de l'historique de cette partie : son score y est inscrit dès qu'il est calculé. */
@@ -151,8 +174,13 @@ data class CompletionSummary(
 }
 
 /** Cœur de l'app Android, équivalent de AppModel.swift. */
-class AppModel(context: Context, val settings: Settings, val debug: DebugOptions = DebugOptions()) {
-    private val file = File(context.filesDir, "sudokuno-state.json")
+class AppModel(
+    private val context: Context, val settings: Settings, val debug: DebugOptions = DebugOptions(),
+    /** Fil de l'état ; les tests JVM, sans fil principal Android, donnent le leur. */
+    dispatcher: CoroutineDispatcher = Dispatchers.Main,
+) {
+    /** Fichier d'état et sa copie de secours (`StateStore`). */
+    private val store = StateStore(context.filesDir)
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true; allowStructuredMapKeys = true }
 
     /** Incrémenté à chaque modification : Compose relit l'état. */
@@ -160,34 +188,128 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
         private set
     private var _state = PersistedState()
     val state: PersistedState get() { revision; return _state }
+    /** Message à montrer une fois après un chargement difficile du fichier d'état (voir `SudokunoApp`), puis remis à null. */
+    var storageNotice by mutableStateOf<StorageNotice?>(null)
 
     val gameServices = GameServices(context)
         .also { it.onSignedIn = { syncGameServices() } }
-    val tipJar = TipJar(context)
+    /** Créé au premier usage (MainActivity) : les tests JVM n'ont pas de service de facturation. */
+    val tipJar by lazy { tipJarStarted = true; TipJar(context) }
+    private var tipJarStarted = false
 
     private val prepared = mutableMapOf<Level, Puzzle>()
     /** Calculs de score : ils continuent même si l'écran de fin est fermé. */
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
+    private val scope = CoroutineScope(SupervisorJob() + dispatcher)
 
     init {
         load()
         if (debug.reset) _state = PersistedState()
         if (debug.demo) _state = demoState()
-        if (debug.unlockAll) for (level in Level.generated) repeat(10) { _state.progress.recordWin(level) }
         refreshStreak()
         rescoreHistory()
     }
 
     private fun bump() { revision++ }
 
-    private fun load() {
-        runCatching { _state = json.decodeFromString(PersistedState.serializer(), file.readText()) }
+    /** Fin de vie du modèle (Activity terminée pour de bon) : plus aucun calcul ne peut écrire un état périmé. */
+    fun close() {
+        scope.cancel()
+        gameServices.close()
+        if (tipJarStarted) tipJar.close()
     }
 
+    /** Vrai tant que la sauvegarde existe sans pouvoir être lue : `persist` n'écrit alors rien du tout. */
+    var storageBlocked = false
+        private set
+
+    /** Chargement : le fichier principal, sinon la copie de secours. Rien n'est perdu sans prévenir le joueur. */
+    private fun load() {
+        val (loaded, notice) = store.load { json.decodeFromString(PersistedState.serializer(), it) }
+        loaded?.let { _state = it }
+        storageBlocked = notice == StorageNotice.Unavailable
+        storageNotice = notice
+    }
+
+    /** Rien n'est écrit tant qu'une sauvegarde existante n'a pas pu être lue (`storageBlocked`). */
     fun persist() {
-        runCatching { file.writeText(json.encodeToString(PersistedState.serializer(), _state)) }
+        if (!storageBlocked) runCatching { store.write(json.encodeToString(PersistedState.serializer(), _state)) }
         bump()
     }
+
+    /**
+     * Retour au premier plan : nouvel essai si la sauvegarde n'était pas lisible. Ce qui a été joué entre-temps, gardé en
+     * mémoire, rejoint alors la vraie sauvegarde. `open` : la partie à l'écran ; renvoie celle à y montrer ensuite (la
+     * même, ou celle de la sauvegarde si cette grille y était déjà en cours).
+     */
+    fun retryStorage(open: GameSession? = null): GameSession? {
+        if (!storageBlocked) return open
+        open?.let { save(it) }
+        val played = _state
+        val shown = storageNotice
+        load()
+        if (storageBlocked) {
+            storageNotice = shown // déjà dit
+            return open
+        }
+        if (storageNotice == null && _state === played) _state = PersistedState() // fichier disparu entre-temps
+        rescoreHistory()
+        merge(played)
+        refreshStreak()
+        persist()
+        syncGameServices()
+        if (open == null || open.isOver || open.isAbandoned) return open
+        val saved = _state.saved[open.puzzle.code.string] ?: return open
+        // L'ancienne session ne doit plus rien enregistrer : elle écraserait la partie de la sauvegarde.
+        open.isAbandoned = true
+        return resume(saved)
+    }
+
+    /** Ajoute à l'état chargé ce qui a été joué pendant que la sauvegarde était illisible. La sauvegarde a priorité. */
+    private fun merge(played: PersistedState) {
+        _state.unrankedCodes.addAll(played.unrankedCodes)
+        for ((level, s) in played.stats) {
+            val mine = _state.stats[level] ?: LevelStats()
+            _state.stats[level] = mine.copy(started = mine.started + s.started)
+        }
+        for (entry in played.history.reversed()) {
+            val known = _state.history.any { it.code == entry.code }
+            if (entry.isWin) {
+                // Aussi en cours dans la sauvegarde : ce n'était pas un premier essai, et la finir ne comptera pas deux fois.
+                _state.saved[entry.code]?.let {
+                    _state.unrankedCodes.add(entry.code)
+                    _state.saved[entry.code] = it.copy(practice = true)
+                }
+                recordWin(if (known) entry.copy(practice = true, boards = null, scorePending = false) else entry, null)
+            } else {
+                _state.history.add(0, entry)
+            }
+        }
+        for ((code, game) in played.saved) {
+            if (code !in _state.saved) {
+                // Grille déjà jouée d'après la vraie sauvegarde : c'est un entraînement.
+                _state.saved[code] = if (_state.history.any { it.code == code }) game.copy(practice = true) else game
+            } else if (game.values != com.alexafer.sudokuno.kit.Grid.parse(game.givens)?.cells?.toList() || game.mistakes > 0 || game.hintsUsed > 0) {
+                // Déjà en cours dans la sauvegarde : celle-ci reste, l'autre va dans l'historique (reprise possible).
+                _state.unrankedCodes.add(code)
+                _state.history.add(0, HistoryEntry(code = code, mode = game.mode, level = game.level, seconds = game.elapsed,
+                    hints = game.hintsUsed, mistakes = game.mistakes, hintsEnabled = game.hintsEnabled,
+                    completedAt = game.updatedAt, abandoned = game))
+            }
+        }
+        trimHistory()
+        _state.challengesWon += played.challengesWon
+        _state.achievements.addAll(played.achievements)
+        _state.created.addAll(played.created)
+        fun join(new: List<GridRecord>, old: MutableList<GridRecord>) {
+            old.removeAll { o -> new.any { it.code == o.code } }
+            old.addAll(0, new)
+            while (old.size > 200) old.removeAt(old.lastIndex)
+        }
+        join(played.createdGrids, _state.createdGrids)
+        join(played.receivedGrids, _state.receivedGrids)
+    }
+
+    private fun trimHistory() { while (_state.history.size > 300) _state.history.removeAt(_state.history.lastIndex) }
 
     fun resetStatistics() {
         _state = PersistedState()
@@ -204,12 +326,10 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
 
     suspend fun generate(code: PuzzleCode): Puzzle = withContext(Dispatchers.Default) { PuzzleFactory.make(code) }
 
-    fun prepareUnlockedLevels() {
-        for (level in Level.generated) if (isPlayable(level)) prepare(level)
+    /** Une grille d'avance par niveau (tous sont jouables dès le premier lancement), l'une après l'autre pour ménager le processeur. */
+    fun prepareLevels() = scope.launch {
+        for (level in Level.generated) prepare(level).join()
     }
-
-    /** Niveau jouable : débloqué par la progression, ou réglage « Débloquer tous les niveaux ». */
-    fun isPlayable(level: Level): Boolean = settings.unlockAll || _state.progress.isUnlocked(level)
 
     private val preparing = mutableSetOf<Level>()
 
@@ -236,10 +356,12 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
     suspend fun newLegendGame(legend: LegendPuzzle): GameSession {
         val code = PuzzleCode.Custom(legend.givens)
         _state.saved[code.string]?.let { return resume(it) }
-        val puzzle = generate(code)
-        val s = _state.stats[Level.LEGENDE.ordinal] ?: LevelStats()
-        _state.stats[Level.LEGENDE.ordinal] = s.copy(started = s.started + 1)
-        val session = makeSession(puzzle, GameMode.LevelGame, null)
+        val session = makeSession(generate(code), GameMode.LevelGame, null)
+        // Une Légende déjà jouée se rejoue en entraînement : elle ne compte pas comme partie commencée.
+        if (!session.practice) {
+            val s = _state.stats[Level.LEGENDE.ordinal] ?: LevelStats()
+            _state.stats[Level.LEGENDE.ordinal] = s.copy(started = s.started + 1)
+        }
         save(session)
         return session
     }
@@ -319,15 +441,40 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
         saved.mode, saved,
     )
 
-    suspend fun dailyGame(day: DayStamp): GameSession {
+    /**
+     * Reprend une partie en cours telle quelle (cases, temps, erreurs, notes, indices). Un défi reçu remplace celui
+     * de la sauvegarde ; sans défi, on garde l'ancien. Un lien ne recommence jamais une partie (ni n'efface ses erreurs).
+     */
+    private fun resume(saved: SavedGame, challenge: Challenge?): GameSession {
+        if (challenge == null) return resume(saved)
+        val s = if (saved.mode is GameMode.Shared) saved.copy(mode = GameMode.Shared(challenge)) else saved.copy(challenge = challenge)
+        val session = resume(s)
+        save(session)
+        return session
+    }
+
+    /**
+     * Grille du jour. `challenge` : défi reçu par un lien. Il s'affiche et se compare à la fin (et compte comme défi
+     * battu), sans rien changer à la série, aux statistiques ni aux classements du jour.
+     */
+    suspend fun dailyGame(day: DayStamp, challenge: Challenge? = null): GameSession {
         val code = PuzzleCode.Daily(day)
-        _state.saved[code.string]?.let { return resume(it) }
-        return makeSession(generate(code), GameMode.Daily, null)
+        _state.saved[code.string]?.let { return resume(it, challenge) }
+        return makeSession(generate(code), GameMode.Daily, null, challenge = challenge)
     }
 
     /** Un code reçu peut-il être ouvert ? (solution unique, et pas une grille du jour à venir) */
     fun canOpen(code: PuzzleCode): Boolean =
-        !(code is PuzzleCode.Daily && code.day > today) && com.alexafer.sudokuno.kit.PuzzleAnalysis.isPlayable(code)
+        !(code is PuzzleCode.Daily && (code.day > today || code.day.dayNumber < 0)) && com.alexafer.sudokuno.kit.PuzzleAnalysis.isPlayable(code)
+
+    /** Le lien peut-il être ouvert ? Sinon, pourquoi (calcul de solution : hors du fil principal). */
+    fun problem(link: com.alexafer.sudokuno.ui.ShareContent.Link?): LinkProblem? {
+        if (link == null) return LinkProblem.Invalid
+        val code = link.code
+        if (code is PuzzleCode.Daily && code.day > today) return LinkProblem.FutureDaily(code.day)
+        if (code is PuzzleCode.Daily && code.day.dayNumber < 0) return LinkProblem.Invalid
+        return if (canOpen(code)) null else LinkProblem.NotPlayable
+    }
 
     suspend fun sharedGame(code: PuzzleCode, challenge: Challenge?, record: Boolean = true): GameSession {
         // Grille reçue (lien, code) : elle rejoint « Mes grilles », sauf si c'est une de mes créations.
@@ -335,14 +482,26 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
             remember(code, _state.receivedGrids)
             persist()
         }
-        if (code is PuzzleCode.Daily && code.day <= today) return dailyGame(code.day)
-        val saved = _state.saved[code.string]
-        if (saved != null && saved.mode.challenge == challenge) return resume(saved)
+        if (code is PuzzleCode.Daily && code.day <= today) {
+            // Un code du jour partagé ouvre la grille du jour correspondante (qui compte pour la série si c'est
+            // aujourd'hui), avec le défi reçu.
+            return dailyGame(code.day, challenge)
+        }
+        _state.saved[code.string]?.let { return resume(it, challenge) }
         val puzzle = generate(code)
-        // Une grille partagée compte dans les statistiques de son niveau, comme une partie normale.
-        val s = _state.stats[puzzle.level.ordinal] ?: LevelStats()
-        _state.stats[puzzle.level.ordinal] = s.copy(started = s.started + 1)
-        return makeSession(puzzle, GameMode.Shared(challenge), null)
+        // Une grille partagée compte dans les statistiques de son niveau, comme une partie normale, mais seulement
+        // au premier chiffre posé (`countStart`) : ouvrir un lien sans jouer ne compte pas.
+        return makeSession(puzzle, GameMode.Shared(challenge), null, countsStartLater = true)
+    }
+
+    /** Partie ouverte par un lien : elle devient « commencée » dans les statistiques de son niveau au premier chiffre posé. */
+    private fun countStart(session: GameSession) {
+        if (!session.startPending) return
+        if (session.values.toList() == session.puzzle.givens.cells.toList() && session.mistakes == 0) return
+        session.startPending = false
+        val level = session.puzzle.level.ordinal
+        val s = _state.stats[level] ?: LevelStats()
+        _state.stats[level] = s.copy(started = s.started + 1)
     }
 
     /** Recommencer une grille ratée : même grille, nouvelle partie. La grille du jour reste la grille du jour. */
@@ -363,13 +522,15 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
     }
 
     fun fail(session: GameSession) {
+        countStart(session)
         val code = session.puzzle.code.string
         _state.saved.remove(code)
+        _state.unrankedCodes.add(code)
         _state.history.add(0, HistoryEntry(code = code, mode = session.mode, level = session.puzzle.level.ordinal,
             seconds = session.elapsed, hints = session.hintsUsed, mistakes = session.mistakes,
             hintsEnabled = session.hintsEnabled, completedAt = System.currentTimeMillis(), playback = session.playback, failed = true,
             practice = session.practice))
-        while (_state.history.size > 300) _state.history.removeAt(_state.history.lastIndex)
+        trimHistory()
         persist()
     }
 
@@ -383,62 +544,104 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
             hints = session.hintsUsed, mistakes = session.mistakes, hintsEnabled = session.hintsEnabled,
             completedAt = System.currentTimeMillis(), playback = session.playback, practice = true)
         _state.history.add(0, entry)
-        while (_state.history.size > 300) _state.history.removeAt(_state.history.lastIndex)
+        trimHistory()
         scoreWin(entry)
         persist()
         return CompletionSummary(session.elapsed, session.mistakes, session.hintsUsed, session.hintsEnabled, session.puzzle.level, code,
-            session.mode, practice = true, entryId = entry.id)
+            session.mode, challenge = session.challenge, practice = true, entryId = entry.id)
     }
 
     /** Score d'une partie, calculé hors du fil principal (juger chaque coup demande de rejouer sa logique). */
-    private suspend fun computeScore(entry: HistoryEntry): ScoreRecord? {
-        val playback = entry.playback ?: return null
-        return withContext(Dispatchers.Default) {
-            val s = Scoring.score(playback.givensGrid, playback.solutionGrid, entry.levelValue, playback.decoded.map { it.scored }, entry.mistakes)
-            ScoreRecord(s.total, s.deduced, s.guessed, s.hinted, s.timePermille, s.version, s.hardest)
-        }
+    private suspend fun computeScore(entry: HistoryEntry): ScoreRecord? =
+        if (entry.playback == null) null else withContext(Dispatchers.Default) { scoreRecord(entry) }
+
+    /**
+     * Score d'une partie qui vient d'être gagnée. Si l'app est fermée avant la fin du calcul, `rescoreHistory` le reprend
+     * au lancement suivant (`HistoryEntry.needsCredit`).
+     */
+    private fun scoreWin(entry: HistoryEntry) = scope.launch {
+        computeScore(entry)?.let { credit(it, entry) }
     }
 
     /**
-     * Score d'une partie qui vient d'être gagnée : inscrit dans l'historique (l'écran de fin l'affiche dès qu'il arrive),
-     * ajouté au total et envoyé aux classements.
+     * Inscrit le score dans l'historique (l'écran de fin l'affiche dès qu'il arrive), l'ajoute au total et l'envoie aux
+     * classements. Refaire l'opération ne compte rien en double : on garde le meilleur score par grille et par classement.
      */
-    private fun scoreWin(entry: HistoryEntry) = scope.launch {
-        val score = computeScore(entry) ?: return@launch
+    private fun credit(score: ScoreRecord, entry: HistoryEntry) {
         val i = _state.history.indexOfFirst { it.id == entry.id }
-        if (i < 0) return@launch
-        _state.history[i] = _state.history[i].copy(score = score)
-        if (entry.practice) { persist(); return@launch }
+        if (i < 0) return
+        _state.history[i] = _state.history[i].copy(mistakes = entry.mistakes, score = score, scorePending = false)
+        if (entry.practice) { persist(); return }
         if (score.total > (_state.scoredCodes[entry.code] ?: 0)) _state.scoredCodes[entry.code] = score.total
-        val boards = entry.boards.orEmpty()
+        val boards = mutableListOf<String>()
         var day: DayStamp? = null
-        for (board in boards) {
+        for (board in entry.boards.orEmpty()) {
             if (board == LeaderboardId.DAILY) {
-                val code = entry.puzzleCode
-                if (code is PuzzleCode.Daily) {
-                    day = code.day
-                    _state.dailyResults[code.day.dayNumber]?.let { _state.dailyResults[code.day.dayNumber] = it.copy(score = score.total) }
-                }
+                val code = entry.puzzleCode as? PuzzleCode.Daily ?: continue
+                _state.dailyResults[code.day.dayNumber]?.let { _state.dailyResults[code.day.dayNumber] = it.copy(score = score.total) }
+                // Score repris un autre jour : le classement du jour affiché n'est plus celui de cette grille.
+                if (code.day != today) continue
+                day = code.day
             } else {
                 _state.bestScores[board] = maxOf(score.total, _state.bestScores[board] ?: 0)
             }
+            boards.add(board)
         }
         gameServices.submitScore(score.total, entry.hintsEnabled, boards, day)
         gameServices.submitScore(_state.scoreTotal, true, listOf(LeaderboardId.TOTAL), null)
         persist()
     }
 
-    /** Recalcule les scores de l'historique faits avec une ancienne version du calcul (affichage seulement). */
+    /**
+     * Au lancement : crédite les victoires dont le score n'a pas eu le temps d'être calculé (`needsCredit`), et recalcule
+     * les scores faits avec une ancienne version du calcul (affichage seulement), ainsi que le nombre d'erreurs
+     * avec la règle de la version 4 (une erreur par case) quand le journal de coups existe (`rescored`).
+     */
     private fun rescoreHistory() {
-        val stale = _state.history.filter { !it.isAbandoned && !it.failed && it.playback != null && it.score?.isCurrent != true }
+        val stale = _state.history.filter { needsRescore(it) }
         if (stale.isEmpty()) return
-        scope.launch {
+        rescoring = scope.launch {
             for (entry in stale) {
-                val score = computeScore(entry) ?: continue
+                val updated = withContext(Dispatchers.Default) { rescored(entry) }
+                val score = updated.score
+                if (entry.needsCredit && score != null) { credit(score, updated); continue }
                 val i = _state.history.indexOfFirst { it.id == entry.id }
-                if (i >= 0) _state.history[i] = _state.history[i].copy(score = score)
+                if (i >= 0) _state.history[i] = _state.history[i].copy(mistakes = updated.mistakes, score = updated.score)
             }
             persist()
+        }
+    }
+
+    /** Recalcul de l'historique lancé au démarrage (attendu par les tests). */
+    internal var rescoring: Job? = null
+        private set
+
+    companion object {
+        /** Partie à recalculer au lancement : gagnée, avec journal, score absent ou d'une ancienne `Scoring.version`. */
+        fun needsRescore(entry: HistoryEntry): Boolean =
+            !entry.isAbandoned && !entry.failed && entry.playback != null && entry.score?.isCurrent != true
+
+        /** Score d'une partie d'après son journal (null sans journal). Long : hors du fil principal. */
+        fun scoreRecord(entry: HistoryEntry): ScoreRecord? {
+            val playback = entry.playback ?: return null
+            val s = Scoring.score(playback.givensGrid, playback.solutionGrid, entry.levelValue, playback.decoded.map { it.scored }, entry.mistakes)
+            return ScoreRecord(s.total, s.deduced, s.guessed, s.hinted, s.timePermille, s.version, s.hardest)
+        }
+
+        /**
+         * Erreurs d'une partie de l'historique selon la règle de la version 4 (`Scoring.countedMistakes` : une erreur par
+         * case tant qu'elle n'a pas reçu son chiffre juste). Sans journal, la valeur enregistrée est gardée. Jamais plus
+         * que la valeur enregistrée : en mode validation, les chiffres faux corrigés avant `validate()` ne comptaient pas.
+         */
+        fun recountedMistakes(entry: HistoryEntry): Int {
+            val playback = entry.playback ?: return entry.mistakes
+            return minOf(entry.mistakes, Scoring.countedMistakes(playback.solutionGrid, playback.decoded.map { it.scored }))
+        }
+
+        /** Partie de l'historique recalculée après un changement de `Scoring.version` : erreurs, puis score. */
+        fun rescored(entry: HistoryEntry): HistoryEntry {
+            val recounted = entry.copy(mistakes = recountedMistakes(entry))
+            return recounted.copy(score = scoreRecord(recounted) ?: recounted.score)
         }
     }
 
@@ -451,7 +654,14 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
     fun savedDaily(day: DayStamp): SavedGame? = state.saved[PuzzleCode.Daily(day).string]
     fun dailyResult(day: DayStamp): DailyResult? = state.dailyResults[day.dayNumber]
 
+    /**
+     * Supprime une partie en cours. Elle reste classable si elle n'avait ni erreur, ni indice, ni chiffre faux posé (en
+     * mode validation, un chiffre faux n'est pas encore compté : rien n'est dit au joueur).
+     */
     fun deleteSaved(saved: SavedGame) {
+        val solution = com.alexafer.sudokuno.kit.Grid.parse(saved.solution)
+        val wrong = solution != null && saved.values.withIndex().any { (i, v) -> v != 0 && v != solution[i] }
+        if (saved.mistakes > 0 || saved.hintsUsed > 0 || wrong) _state.unrankedCodes.add(saved.code)
         _state.saved.remove(saved.code)
         persist()
     }
@@ -461,26 +671,39 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
         val snapshot = session.snapshot()
         session.isAbandoned = true
         _state.saved.remove(snapshot.code)
+        _state.unrankedCodes.add(snapshot.code)
         _state.history.add(0, HistoryEntry(code = snapshot.code, mode = session.mode, level = session.puzzle.level.ordinal,
             seconds = session.elapsed, hints = session.hintsUsed, mistakes = session.mistakes,
             hintsEnabled = session.hintsEnabled, completedAt = System.currentTimeMillis(), abandoned = snapshot))
         persist()
     }
 
-    fun resumeAbandoned(entry: HistoryEntry): GameSession? {
+    /** La même grille est déjà en cours : reprendre la partie abandonnée la remplacerait, le joueur doit choisir. */
+    fun gameInProgress(blocking: HistoryEntry): SavedGame? = _state.saved[blocking.code]
+
+    /**
+     * Reprendre une partie abandonnée : elle redevient une partie en cours. Si la même grille est déjà en cours, rien ne
+     * change (null) sans l'accord du joueur (`replacing`).
+     */
+    fun resumeAbandoned(entry: HistoryEntry, replacing: Boolean = false): GameSession? {
         val saved = entry.abandoned ?: return null
+        if (!replacing && gameInProgress(entry) != null) return null
         _state.history.removeAll { it.id == entry.id }
+        // Aussi pour les parties abandonnées avant l'existence de `unrankedCodes`.
+        _state.unrankedCodes.add(entry.code)
         val session = resume(saved)
         save(session)
         return session
     }
 
-    private fun makeSession(puzzle: Puzzle, mode: GameMode, saved: SavedGame?): GameSession {
+    private fun makeSession(puzzle: Puzzle, mode: GameMode, saved: SavedGame?, challenge: Challenge? = null,
+                            countsStartLater: Boolean = false): GameSession {
         // Mode validation : toujours à partir de Diabolique, ou partout avec le réglage « Mode difficile ».
         // Une grille déjà jouée (réussie, ratée ou abandonnée) ne compte plus : entraînement.
         val practice = _state.history.any { it.code == puzzle.code.string }
+        // Un entraînement ne compte nulle part, pas même comme partie commencée.
         val session = GameSession(puzzle, mode, settings, strict = puzzle.level.mistakeLimit == null || settings.hardMode, saved = saved,
-            practice = practice)
+            practice = practice, challenge = challenge, startPending = countsStartLater && !practice)
         if (saved == null && debug.prefillAllBut > 0) session.debugPrefill(debug.prefillAllBut)
         if (saved == null && debug.fillWithError) session.debugFillWithError()
         if (saved == null && debug.startElapsed > 0) session.debugSetElapsed(debug.startElapsed)
@@ -491,6 +714,8 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
 
     fun save(session: GameSession) {
         if (session.isOver || session.isAbandoned) return
+        countStart(session)
+        if (session.mistakes > 0 || session.hintsUsed > 0) _state.unrankedCodes.add(session.puzzle.code.string)
         _state.saved[session.puzzle.code.string] = session.snapshot()
         persist()
     }
@@ -498,44 +723,55 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
     // --- Fin de partie ---
 
     fun complete(session: GameSession): CompletionSummary {
-        val code = session.puzzle.code
-        val level = session.puzzle.level
-        _state.saved.remove(code.string)
+        _state.saved.remove(session.puzzle.code.string)
         if (session.practice) return completePractice(session)
-        var summary = CompletionSummary(session.elapsed, session.mistakes, session.hintsUsed, session.hintsEnabled, level, code, session.mode)
+        countStart(session)
+        return recordWin(HistoryEntry(code = session.puzzle.code.string, mode = session.mode, level = session.puzzle.level.ordinal,
+            seconds = session.elapsed, hints = session.hintsUsed, mistakes = session.mistakes, hintsEnabled = session.hintsEnabled,
+            completedAt = System.currentTimeMillis(), playback = session.playback), session.challenge)
+    }
+
+    /** Compte une grille réussie : statistiques, déblocage, série, succès, classements et historique. */
+    private fun recordWin(win: HistoryEntry, challenge: Challenge?): CompletionSummary {
+        val code = win.puzzleCode
+        val level = win.levelValue
+        var summary = CompletionSummary(win.seconds, win.mistakes, win.hints, win.hintsEnabled, level, code, win.mode, challenge = challenge)
         val newAchievements = mutableListOf<String>()
         // Classements : seules les grilles parfaites comptent. Sans indice, sans erreur, et du premier coup
-        // (la grille n'a jamais été terminée ni abandonnée puis recommencée).
+        // (la grille n'a jamais été terminée, ratée ni abandonnée, ni entamée avec une erreur ou un indice puis supprimée).
         // Un temps impossible (grille remplie en quelques secondes) n'est jamais classé.
-        val ranked = summary.isPerfect && _state.history.none { it.code == code.string } && session.elapsed >= level.minimumPlausibleSeconds
+        val ranked = summary.isPerfect && _state.history.none { it.code == code.string } && code.string !in _state.unrankedCodes &&
+            win.seconds >= level.minimumPlausibleSeconds
         /** Classements où ira le score, une fois calculé (`scoreWin`). */
         val boards = mutableListOf<String>()
 
-        when (val mode = session.mode) {
+        when (win.mode) {
             GameMode.LevelGame -> {
                 val s = _state.stats[level.ordinal] ?: LevelStats()
                 val best = s.bestSeconds
-                val isRecord = best == null || session.elapsed < best
+                val isRecord = best == null || win.seconds < best
                 _state.stats[level.ordinal] = s.copy(
-                    won = s.won + 1, totalSeconds = s.totalSeconds + session.elapsed,
+                    won = s.won + 1, totalSeconds = s.totalSeconds + win.seconds,
                     perfect = s.perfect + if (summary.isPerfect) 1 else 0,
-                    bestSeconds = if (isRecord) session.elapsed else best,
-                    bestRankedSeconds = if (ranked) minOf(session.elapsed, s.bestRankedSeconds ?: Int.MAX_VALUE) else s.bestRankedSeconds,
+                    bestSeconds = if (isRecord) win.seconds else best,
+                    bestRankedSeconds = if (ranked) minOf(win.seconds, s.bestRankedSeconds ?: Int.MAX_VALUE) else s.bestRankedSeconds,
                 )
                 summary = summary.copy(previousBest = best, isNewRecord = isRecord && best != null)
-                _state.progress.recordWin(level)?.let {
-                    summary = summary.copy(unlocked = it)
-                    newAchievements.add(AchievementId.unlocked(it))
-                }
+                // Les niveaux sont tous ouverts : une victoire peut atteindre plusieurs paliers d'un coup.
+                val pending = Level.entries.drop(1).filter { !_state.progress.isUnlocked(it) }
+                _state.progress.recordWin(level)
+                val reached = pending.filter { _state.progress.isUnlocked(it) }
+                summary = summary.copy(levelMilestone = reached.lastOrNull())
+                newAchievements += reached.map { AchievementId.unlocked(it) }
                 // Au score, la Légende a aussi son classement : le score tient compte de la difficulté de chaque chiffre.
                 if (ranked) boards += listOf(LeaderboardId.level(level), LeaderboardId.BEST)
             }
             GameMode.Daily -> if (code is PuzzleCode.Daily) {
-                val onTime = code.day == today
+                val onTime = code.day == DayStamp.fromMillis(win.completedAt)
                 // Un résultat classé reste : rejouer la grille du jour ne le remplace pas.
                 val previous = _state.dailyResults[code.day.dayNumber]
                 if (previous == null || (onTime && !previous.ranked)) {
-                    _state.dailyResults[code.day.dayNumber] = DailyResult(session.elapsed, session.hintsUsed, session.mistakes, onTime, ranked && onTime)
+                    _state.dailyResults[code.day.dayNumber] = DailyResult(win.seconds, win.hints, win.mistakes, onTime, ranked && onTime)
                 }
                 if (onTime) {
                     val milestone = _state.streak.recordCompletion(code.day)
@@ -548,23 +784,22 @@ class AppModel(context: Context, val settings: Settings, val debug: DebugOptions
             is GameMode.Shared -> {
                 // Une grille partagée réussie compte dans les statistiques de son niveau (pas dans les records ni le déblocage).
                 val s = _state.stats[level.ordinal] ?: LevelStats()
-                _state.stats[level.ordinal] = s.copy(won = s.won + 1, totalSeconds = s.totalSeconds + session.elapsed,
+                _state.stats[level.ordinal] = s.copy(won = s.won + 1, totalSeconds = s.totalSeconds + win.seconds,
                     perfect = s.perfect + if (summary.isPerfect) 1 else 0)
-                val c = mode.challenge
-                if (c != null && session.elapsed < c.seconds) {
-                    _state.challengesWon++
-                    newAchievements.add(AchievementId.FIRST_CHALLENGE_WON)
-                }
             }
         }
 
-        val entry = HistoryEntry(code = code.string, mode = session.mode, level = level.ordinal, seconds = session.elapsed,
-            hints = session.hintsUsed, mistakes = session.mistakes, hintsEnabled = session.hintsEnabled,
-            completedAt = System.currentTimeMillis(), playback = session.playback, boards = boards.ifEmpty { null })
+        // Défi battu, quelle que soit la grille (partagée, du jour ou de niveau) : comme l'annonce l'écran de fin.
+        if (challenge != null && win.seconds < challenge.seconds) {
+            _state.challengesWon++
+            newAchievements.add(AchievementId.FIRST_CHALLENGE_WON)
+        }
+
+        val entry = win.copy(boards = boards.ifEmpty { null }, score = null, scorePending = true)
         summary = summary.copy(entryId = entry.id)
         _state.history.add(0, entry)
         scoreWin(entry)
-        while (_state.history.size > 300) _state.history.removeAt(_state.history.lastIndex)
+        trimHistory()
 
         if (summary.isPerfect) newAchievements.add(AchievementId.PERFECT)
         if (level == Level.DIABOLIQUE) newAchievements.add(AchievementId.FIRST_DIABOLIQUE)
@@ -605,6 +840,5 @@ data class DebugOptions(
     val startElapsed: Int = 0,
     val noGameServices: Boolean = false,
     val fillNotes: Boolean = false,
-    val unlockAll: Boolean = false,
     val fillWithError: Boolean = false,
 )

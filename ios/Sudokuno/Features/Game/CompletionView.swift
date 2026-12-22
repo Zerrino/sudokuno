@@ -8,6 +8,7 @@ struct CompletionView: View {
     /// Chiffres de départ de la grille, pour en montrer la résolution expliquée.
     let givens: SudokuKit.Grid
     @State private var appeared = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         let streak = model.state.streak.current
@@ -18,7 +19,8 @@ struct CompletionView: View {
                     Image(systemName: summary.isPerfect ? "star.circle.fill" : "checkmark.seal.fill")
                         .font(.system(size: 64))
                         .foregroundStyle(summary.isPerfect ? AnyShapeStyle(Palette.flame) : AnyShapeStyle(Palette.success))
-                        .symbolEffect(.bounce, value: appeared)
+                        .symbolEffect(.bounce, value: reduceMotion ? false : appeared)
+                        .accessibilityHidden(true)
                     Text(summary.isPerfect ? L("Parfait !") : L("Bravo !"))
                         .font(.largeTitle.weight(.heavy))
                         .accessibilityIdentifier("completionTitle")
@@ -38,7 +40,7 @@ struct CompletionView: View {
                     if summary.isNewRecord, let previous = summary.previousBest {
                         banner(L("Nouveau record ! (avant : %@)", TimeFormat.clock(previous)), "trophy.fill", Palette.flameEnd)
                     }
-                    if let challenge = summary.mode.challenge {
+                    if let challenge = summary.challenge {
                         let won = summary.seconds < challenge.seconds
                         let diff = abs(challenge.seconds - summary.seconds)
                         banner(won ? L("Défi réussi : %@ plus rapide !", TimeFormat.clock(diff)) : L("Défi raté de %@. Retente ta chance !", TimeFormat.clock(diff)),
@@ -50,7 +52,8 @@ struct CompletionView: View {
                             VStack(alignment: .leading) {
                                 Text(L("%lld jours de série", s)).font(.headline)
                                 if let m = summary.milestone {
-                                    Text(L("Jalon atteint : %lld jours 🎉", m)).font(.subheadline).foregroundStyle(Palette.secondaryText)
+                                    Label(L("Jalon atteint : %lld jours", m), systemImage: "party.popper.fill")
+                                        .font(.subheadline).foregroundStyle(Palette.secondaryText)
                                 } else {
                                     Text(L("Reviens demain pour la prolonger.")).font(.subheadline).foregroundStyle(Palette.secondaryText)
                                 }
@@ -117,6 +120,8 @@ struct CompletionView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
+        // VoiceOver reste dans la carte de fin (la grille dessous est aussi masquée par `GameView`).
+        .accessibilityAddTraits(.isModal)
         .onAppear { appeared = true }
     }
 
@@ -129,7 +134,7 @@ struct CompletionView: View {
                 Text(score.total.formatted(.number.locale(L10n.locale)))
                     .font(.system(size: 40, weight: .heavy, design: .rounded))
                     .foregroundStyle(Palette.accent)
-                    .contentTransition(.numericText())
+                    .contentTransition(reduceMotion ? .opacity : .numericText())
                     .accessibilityIdentifier("completionScore")
                 Text(ScoreText.breakdown(score))
                     .font(.footnote)
@@ -165,6 +170,10 @@ struct CompletionView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
         .background(Palette.background, in: .rect(cornerRadius: 14))
+        // Une seule lecture « Erreurs, 0 » : l'icône (une croix) se lisait « Fermer ».
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(value == "–" ? L("Désactivés") : value)
     }
 
     private func banner(_ text: String, _ symbol: String, _ color: Color) -> some View {
@@ -212,6 +221,7 @@ struct FailureView: View {
                     Image(systemName: "xmark.octagon.fill")
                         .font(.system(size: 60))
                         .foregroundStyle(Palette.error)
+                        .accessibilityHidden(true)
                     Text(L("Grille ratée"))
                         .font(.largeTitle.weight(.heavy))
                         .accessibilityIdentifier("failureTitle")
@@ -276,10 +286,11 @@ struct FailureView: View {
             }
             .scrollBounceBehavior(.basedOnSize)
         }
+        .accessibilityAddTraits(.isModal)
     }
 
     private var reason: String {
-        if session.strict { return L("Ta grille contenait %@ chiffres faux au moment de la validation.", "\(session.mistakes)") }
+        if session.strict { return L("Ta grille contenait %lld chiffres faux au moment de la validation.", session.mistakes) }
         return L("Trop d'erreurs : %1$@, pour un maximum de %2$@ en %3$@.", "\(session.mistakes)", "\(session.mistakeLimit ?? 0)", session.puzzle.level.name)
     }
 }

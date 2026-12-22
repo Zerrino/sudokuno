@@ -14,8 +14,21 @@ struct SudokunoApp: App {
         if UserDefaults.standard.bool(forKey: "debugReset") {
             UserDefaults.standard.removeObject(forKey: AppLanguage.storageKey)
             UserDefaults.standard.removeObject(forKey: "creatorDraft")
+            // Tests : apparence d'origine à chaque lancement (un test qui change de thème ne déteint pas sur les autres).
+            for key in SettingKey.appearanceKeys {
+                UserDefaults.standard.removeObject(forKey: key)
+            }
+            // … et aucun set personnel.
+            for set in CustomSymbolLibrary.shared.sets { CustomSymbolLibrary.shared.delete(set.id) }
+        }
+        // Tests d'interface : set personnel créé à partir des images d'un dossier (sans le sélecteur système).
+        if let folder = UserDefaults.standard.string(forKey: "debugImportSymbols") {
+            CustomSymbolLibrary.shared.debugImport(from: folder,
+                                                   name: UserDefaults.standard.string(forKey: "debugImportSymbolsName") ?? "Test")
         }
         #endif
+        // Set personnel choisi mais introuvable ou incomplet : retour aux chiffres.
+        CustomSymbolLibrary.shared.validateSelection()
         L10n.applyStored()
         _model = State(initialValue: AppModel())
     }
@@ -29,6 +42,8 @@ struct SudokunoApp: App {
                 .id(language) // reconstruit l'interface dans la nouvelle langue
                 .preferredColorScheme(AppTheme(rawValue: theme)?.colorScheme)
                 .tint(Palette.accent)
+                // Thème de couleurs et grille (Réglages › Apparence) : s'appliquent tout de suite, sans reconstruire.
+                .appearanceEnvironment()
         }
     }
 }
@@ -47,6 +62,8 @@ final class Router {
     var path: [Route] = []
     var activeGame: GameSession?
     var loadingMessage: String?
+    /// Lien reçu qui ne peut pas être ouvert : message montré au joueur (au lieu de rester muet).
+    var linkProblem: LinkProblem?
 
     func play(_ message: String? = nil, _ make: @escaping () async -> GameSession) {
         guard loadingMessage == nil else { return }
@@ -56,6 +73,42 @@ final class Router {
             loadingMessage = nil
             activeGame = session
         }
+    }
+}
+
+/// Pourquoi un lien reçu ne s'ouvre pas.
+enum LinkProblem: Identifiable, Equatable {
+    /// Pas de code lisible (lien coupé, somme de contrôle fausse…).
+    case invalid
+    /// Grille du jour pas encore disponible.
+    case futureDaily(DayStamp)
+    /// Grille créée sans solution unique.
+    case notPlayable
+
+    var id: String { message }
+
+    var message: String {
+        switch self {
+        case .invalid:
+            L("Ce lien ne contient pas de code de grille valide. Il a peut-être été coupé : colle le message entier dans Accueil › Grille partagée.")
+        case .futureDaily(let day):
+            L("Cette grille du jour n'est pas encore disponible. Reviens le %@.",
+              day.date.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: L10n.locale, timeZone: .gmt)))
+        case .notPlayable:
+            L("Cette grille n'a pas de solution unique.")
+        }
+    }
+}
+
+extension AppModel {
+    /// Le lien peut-il être ouvert ? Sinon, pourquoi.
+    func problem(opening link: ShareContent.Link?) -> LinkProblem? {
+        guard let link else { return .invalid }
+        if case .daily(let day) = link.code {
+            if day > today { return .futureDaily(day) }
+            if day.dayNumber < 0 { return .invalid }
+        }
+        return canOpen(link.code) ? nil : .notPlayable
     }
 }
 
@@ -88,36 +141,92 @@ struct RootView: View {
             GameView(session: session)
                 .environment(model)
                 .environment(router)
+                .appearanceEnvironment()
+                .alert(L("Lien impossible à ouvrir"), isPresented: linkAlert(inGame: true)) {
+                    Button(L("OK"), role: .cancel) {}
+                } message: {
+                    Text(router.linkProblem?.message ?? "")
+                }
+        }
+        .alert(L("Lien impossible à ouvrir"), isPresented: linkAlert(inGame: false)) {
+            Button(L("OK"), role: .cancel) {}
+        } message: {
+            Text(router.linkProblem?.message ?? "")
+        }
+        .alert(storageTitle, isPresented: storageAlert) {
+            Button(L("OK"), role: .cancel) {}
+        } message: {
+            Text(storageMessage)
         }
         .overlay {
             if let message = router.loadingMessage {
                 LoadingOverlay(message: message)
             }
         }
-        .onOpenURL { url in
-            guard let link = ShareContent.parse(url: url), model.canOpen(link.code) else { return }
-            router.activeGame = nil
-            router.play { await model.sharedGame(code: link.code, challenge: link.challenge) }
-        }
+        .onOpenURL { open($0) }
         .task {
             model.gameCenter.authenticate()
             model.tipJar.start()
             model.prepare(.facile)
             #if DEBUG
             // Tests manuels : xcrun simctl launch <udid> com.alexafer.sudokuno -debugOpenURL "sudokuno://p/…"
-            if let s = UserDefaults.standard.string(forKey: "debugOpenURL"), let url = URL(string: s),
-               let link = ShareContent.parse(url: url), model.canOpen(link.code) {
-                router.play { await model.sharedGame(code: link.code, challenge: link.challenge) }
-            }
+            if let s = UserDefaults.standard.string(forKey: "debugOpenURL"), let url = URL(string: s) { open(url) }
             #endif
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { model.refreshStreak() }
+            if phase == .active {
+                // Sauvegarde illisible au lancement : nouvel essai (la partie ouverte peut être remplacée par la vraie).
+                if model.storageBlocked { router.activeGame = model.retryStorage(open: router.activeGame) }
+                model.refreshStreak()
+            }
             if phase == .background {
                 if let game = router.activeGame { model.save(game) }
+                // Sauvegarde pas encore lue : la série affichée n'est pas la vraie, on garde les rappels prévus.
+                guard !model.storageBlocked else { return }
                 ReminderScheduler.reschedule(streak: model.state.streak.current,
                                              doneToday: model.state.streak.isCompleted(model.today))
             }
+        }
+    }
+}
+
+extension RootView {
+    /// Ouvre un lien reçu ; s'il ne peut pas l'être, le dit (la partie en cours reste ouverte).
+    func open(_ url: URL) {
+        let link = ShareContent.parse(url: url)
+        if let problem = model.problem(opening: link) {
+            router.linkProblem = problem
+            return
+        }
+        guard let link else { return }
+        router.activeGame = nil
+        router.play { await model.sharedGame(code: link.code, challenge: link.challenge) }
+    }
+
+    /// Une seule alerte à la fois : sur la partie si elle est ouverte, sinon sur l'accueil.
+    func linkAlert(inGame: Bool) -> Binding<Bool> {
+        Binding(get: { router.linkProblem != nil && (router.activeGame != nil) == inGame },
+                set: { if !$0 { router.linkProblem = nil } })
+    }
+
+    var storageAlert: Binding<Bool> {
+        Binding(get: { model.storageNotice != nil && router.activeGame == nil && router.linkProblem == nil },
+                set: { if !$0 { model.storageNotice = nil } })
+    }
+
+    var storageTitle: String {
+        model.storageNotice == .restoredFromBackup ? L("Sauvegarde restaurée") : L("Sauvegarde illisible")
+    }
+
+    var storageMessage: String {
+        switch model.storageNotice {
+        case .restoredFromBackup:
+            L("Le fichier de sauvegarde n'a pas pu être lu : Sudokuno a repris sa copie de secours. Les toutes dernières actions avant la fermeture peuvent manquer.")
+        case .unreadable(let name):
+            L("Le fichier de sauvegarde n'a pas pu être lu et aucune copie de secours n'était lisible : Sudokuno repart de zéro. L'ancien fichier n'a pas été effacé, il est gardé sur l'appareil sous le nom %@.", name)
+        case .unavailable:
+            L("Ta sauvegarde existe, mais elle ne peut pas être lue pour l'instant. Elle n'est pas effacée et rien n'est enregistré en attendant. Sudokuno réessaiera quand tu reviendras dans l'app ; si tu la fermes avant, ce que tu joues maintenant sera perdu.")
+        case nil: ""
         }
     }
 }

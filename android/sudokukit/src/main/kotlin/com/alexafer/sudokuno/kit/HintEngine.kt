@@ -10,18 +10,34 @@ data class Hint(
     val region: List<Int>,
     val focus: List<Int>,
 ) {
-    enum class Kind { MISTAKE, PLACEMENT, REVELATION }
+    /**
+     * `MISTAKE` : chiffre faux posé. `NOTE_MISTAKE` : notes d'une case vide sans le bon chiffre (`digit` = le chiffre
+     * de la solution, à ajouter aux notes). `PLACEMENT` : coup logique. `REVELATION` : case révélée.
+     */
+    enum class Kind { MISTAKE, NOTE_MISTAKE, PLACEMENT, REVELATION }
 }
 
 object HintEngine {
     /** Indice calculé sur l'état ACTUEL de la grille du joueur (sans ses notes). */
-    fun hint(values: IntArray, solution: Grid): Hint? {
+    fun hint(values: IntArray, solution: Grid): Hint? = hint(values, IntArray(81), solution)
+
+    /**
+     * Indice calculé sur l'état ACTUEL de la grille du joueur et de ses notes (`notes[i]` = masque `Sudoku.bit(d)` des
+     * chiffres notés dans la case i). Priorité : chiffre faux, puis note fausse (première case vide, dans l'ordre 0…80,
+     * dont les notes ne sont pas vides et n'ont pas le chiffre de la solution), puis placement, puis révélation.
+     */
+    fun hint(values: IntArray, notes: IntArray, solution: Grid): Hint? {
         val wrong = (0 until 81).firstOrNull { values[it] != 0 && values[it] != solution[it] }
         if (wrong != null) {
             return Hint(Hint.Kind.MISTAKE, wrong, solution[wrong], null, null,
                 Sudoku.units[18 + Sudoku.box(wrong)].toList(), listOf(wrong))
         }
         if (values.none { it == 0 }) return null
+        val noted = (0 until 81).firstOrNull { values[it] == 0 && notes[it] != 0 && notes[it] and Sudoku.bit(solution[it]) == 0 }
+        if (noted != null) {
+            return Hint(Hint.Kind.NOTE_MISTAKE, noted, solution[noted], null, null,
+                Sudoku.units[18 + Sudoku.box(noted)].toList(), listOf(noted))
+        }
 
         val solver = LogicalSolver(Grid(values))
         var supporting: Technique? = null

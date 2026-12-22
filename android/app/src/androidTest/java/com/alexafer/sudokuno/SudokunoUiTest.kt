@@ -16,6 +16,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
@@ -36,9 +37,9 @@ class SudokunoUiTest {
 
     @After fun tearDown() { scenario?.close() }
 
-    private fun launch(prefill: Int = 0, language: String? = "fr", theme: String = "light", extra: Intent.() -> Unit = {}) {
+    private fun launch(prefill: Int = 0, language: String? = "fr", theme: String = "light", reset: Boolean = true, extra: Intent.() -> Unit = {}) {
         val intent = Intent(ctx, MainActivity::class.java).apply {
-            putExtra("debugReset", true)
+            if (reset) putExtra("debugReset", true)
             putExtra("debugNoGameServices", true)
             putExtra("theme", theme)
             language?.let { putExtra("appLanguage", it) }
@@ -118,6 +119,8 @@ class SudokunoUiTest {
             rule.onNodeWithTag("notesButton").performClick()
             (1..9).map { "key-$it" }.take(3).forEach { rule.onNodeWithTag(it).performClick() }
             snap("04-notes")
+            // Notes retirées : posées au hasard, elles peuvent être fausses et demander un 4e indice (il n'y en a que 3).
+            (1..9).map { "key-$it" }.take(3).forEach { rule.onNodeWithTag(it).performClick() }
             rule.onNodeWithTag("notesButton").performClick()
         }
         // Indices jusqu'à la fin
@@ -130,7 +133,8 @@ class SudokunoUiTest {
         rule.waitTag("completionTitle", 10_000)
         snap("05-victoire")
         rule.onNodeWithTag("completionHome").performClick()
-        rule.waitText("1/5 victoires en Facile pour débloquer")
+        rule.waitTag("level-L")
+        assertTrue("aucun niveau verrouillé", rule.onAllNodes(hasText("débloquer", substring = true)).fetchSemanticsNodes().isEmpty())
     }
 
     @Test fun t2_grilleDuJourEtSerie() {
@@ -271,7 +275,9 @@ class SudokunoUiTest {
     @Test fun t7_langues() {
         launch(language = "en")
         rule.waitText("Daily Sudoku")
-        rule.waitText("0/5 wins in Easy to unlock")
+        rule.waitTag("level-L")
+        assertTrue("no locked level", rule.onAllNodes(hasText("unlock", substring = true)).fetchSemanticsNodes().isEmpty())
+        for (letter in listOf("F", "M", "D", "E", "X", "L")) rule.onNodeWithTag("level-$letter").performScrollTo().assertIsEnabled()
         snap("19-english")
         scenario?.close()
         launch(language = "zh-Hans")
@@ -294,9 +300,9 @@ class SudokunoUiTest {
         snap("22-reglages")
     }
 
-    /** Niveau Légende : débloqué, liste des grilles célèbres, une grille jouée jusqu'au bout. */
+    /** Niveau Légende : ouvert dès le premier lancement, liste des grilles célèbres, une grille jouée jusqu'au bout. */
     @Test fun t8_legende() {
-        launch(prefill = 1) { putExtra("debugUnlockAll", true) }
+        launch(prefill = 1)
         rule.waitTag("level-L")
         snap("90-accueil-legende")
         tap("level-L")
@@ -309,7 +315,13 @@ class SudokunoUiTest {
         snap("92-partie-escargot")
         // Légende : mode validation. Rien n'est signalé, et la grille pleine ne se termine pas toute seule.
         rule.onNodeWithTag("strictMode", useUnmergedTree = true).assertExists()
-        useHint()
+        // Légende : ni bouton ni compteur d'indices.
+        assertTrue(rule.onAllNodesWithTag("hintButton").fetchSemanticsNodes().isEmpty())
+        rule.onNode(hasText("Sans aide", substring = true), useUnmergedTree = true).assertExists()
+        // Une seule case vide : le seul chiffre encore disponible sur le pavé est le bon.
+        rule.onNodeWithTag(emptyCells().first()).performClick()
+        (1..9).first { !rule.onNodeWithTag("key-$it").fetchSemanticsNode().config.contains(SemanticsProperties.Disabled) }
+            .let { rule.onNodeWithTag("key-$it").performClick() }
         rule.waitTag("validateButton", 10_000)
         assert(rule.onAllNodesWithTag("completionTitle", useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
         rule.onNodeWithTag("validateButton").performClick()
@@ -443,21 +455,25 @@ class SudokunoUiTest {
     }
 
     @Test fun t12_limiteDErreursEtGrilleRatee() {
-        // Facile : 5 erreurs tolérées, la sixième rate la grille.
-        launch(prefill = 3)
+        // Facile : 5 erreurs tolérées, la sixième rate la grille. Depuis Scoring v4, une case ne compte qu'une erreur tant
+        // qu'elle n'a pas reçu son chiffre juste : il faut donc des chiffres faux dans six cases différentes.
+        launch(prefill = 14)
         rule.waitTag("level-F")
         tap("level-F")
         rule.waitTag("cell-0")
-        rule.onNodeWithTag(emptyCells().first()).performClick()
-        var guard = 0
-        // Dans une même case, au plus un chiffre est juste : tous les autres sont des erreurs.
-        while (rule.onAllNodesWithTag("failureTitle", useUnmergedTree = true).fetchSemanticsNodes().isEmpty() && guard++ < 4) {
+        fun failed() = rule.onAllNodesWithTag("failureTitle", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        for (cell in emptyCells()) {
+            if (failed()) break
+            rule.onNodeWithTag(cell).performClick()
             for (d in 1..9) {
-                if (rule.onAllNodesWithTag("failureTitle", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()) break
+                if (failed()) break
                 val key = rule.onNodeWithTag("key-$d")
                 if (key.fetchSemanticsNode().config.contains(SemanticsProperties.Disabled)) continue
+                val before = description("mistakes")
                 key.performClick()
                 rule.waitForIdle()
+                // Une erreur de plus, ou le bon chiffre posé : on passe à la case suivante.
+                if (failed() || description("mistakes") != before || !description(cell).contains("vide")) break
             }
         }
         rule.waitTag("failureTitle", 5_000)
@@ -472,7 +488,10 @@ class SudokunoUiTest {
         tap("failureHome")
         rule.waitTag("level-F")
         // Pas de victoire comptée ; l'historique la montre comme ratée.
-        rule.waitText("0/5 victoires en Facile")
+        tap("shortcut-Statistiques")
+        rule.waitText("Objectif · 0/5 victoires en Facile")
+        rule.onNodeWithTag("back").performClick()
+        rule.waitTag("level-F")
         tap("shortcut-Historique")
         rule.waitText("Ratée")
     }
@@ -488,7 +507,8 @@ class SudokunoUiTest {
         assert(rule.onAllNodesWithTag("failureTitle", useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
         rule.onNodeWithTag("validateButton").performClick()
         rule.waitTag("failureTitle", 5_000)
-        rule.waitText("1 chiffres faux")
+        // Singulier (traductions régénérées par tools/translations.py).
+        rule.waitText("contenait 1 chiffre faux")
         snap("99f-validation-ratee")
         tap("failureHome")
         scenario?.close()
@@ -532,5 +552,279 @@ class SudokunoUiTest {
         rule.waitTag("validPuzzle", 10_000)
         rule.waitText("38 chiffres")
         snap("99i-bac-a-sable-import")
+    }
+
+    private fun setClipboard(text: String) = InstrumentationRegistry.getInstrumentation().runOnMainSync {
+        val cm = ctx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+        cm.setPrimaryClip(android.content.ClipData.newPlainText("sudoku", text))
+    }
+
+    private val tomorrow get() = com.alexafer.sudokuno.kit.PuzzleCode.Daily(DayStamp.today().adding(1)).string
+
+    /** Lien coupé, grille du jour à venir : un message traduit, jamais le silence. */
+    @Test fun t15_lienInvalide() {
+        launch { putExtra("debugOpenURL", "sudokuno://p/SKN1-D-0000-0003-NQK8-?t=402&h=1") }
+        rule.waitTag("linkProblem", 30_000)
+        rule.waitText("Il a peut-être été coupé")
+        snap("99j-lien-coupe")
+        rule.onNodeWithTag("linkProblemOk").performClick()
+        rule.waitTag("level-F")
+        scenario?.close()
+
+        launch { putExtra("debugOpenURL", "sudokuno://p/$tomorrow") }
+        rule.waitTag("linkProblem", 30_000)
+        rule.waitText("pas encore disponible")
+        snap("99k-lien-jour-a-venir")
+    }
+
+    /** Lien https du site avec défi (ordre h puis t) ; lien du jour avec défi : le défi est affiché. */
+    @Test fun t16_lienHttpsEtDefiDuJour() {
+        launch { putExtra("debugOpenURL", "https://sudokuno.app/p/?h=1&c=SKN1-M-0000-0003-NQK8-NE&t=300") }
+        rule.waitTag("challengeLabel", 30_000)
+        rule.waitText("Battre 5:00")
+
+        // Lien reçu pendant une partie (vrai intent VIEW, livré à l'activité ouverte par onNewIntent).
+        val today = com.alexafer.sudokuno.kit.PuzzleCode.Daily(DayStamp.today()).string
+        ctx.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("sudokuno://p/$today?t=402&h=1"))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        rule.waitText("Du jour", 30_000)
+        rule.waitTag("challengeLabel", 30_000)
+        rule.waitText("Battre 6:42")
+        snap("99l-defi-du-jour")
+    }
+
+    /** Lien vers une grille en cours avec un autre défi : la partie est reprise telle quelle, le défi remplacé. */
+    @Test fun t17_lienRepriseSansRemiseAZero() {
+        val url = "sudokuno://p/SKN1-M-0000-0003-NQK8-NE"
+        launch(prefill = 20) { putExtra("debugOpenURL", "$url?t=300&h=0") }
+        rule.waitTag("challengeLabel", 30_000)
+        rule.onNodeWithTag(emptyCells().first()).performClick()
+        rule.onNodeWithTag("key-1").performClick()
+        rule.waitForIdle()
+        val before = (0 until 81).map { description("cell-$it") }
+        val mistakes = description("mistakes")
+        rule.onNodeWithTag("closeGame").performClick()
+        scenario?.close()
+
+        launch(reset = false) { putExtra("debugOpenURL", "$url?t=999&h=3") }
+        rule.waitText("Battre 16:39", 30_000)
+        assertEquals("cases et erreurs gardées", before, (0 until 81).map { description("cell-$it") })
+        assertEquals(mistakes, description("mistakes"))
+        snap("99m-lien-reprise")
+    }
+
+    /** Grille partagée : après Coller, le clavier se ferme et le bouton reste touchable ; Entrée valide. */
+    @Test fun t18_grillePartageeCollerEtEntree() {
+        setClipboard("À toi de battre mon temps ! Code : SKN1-D-0000-0003-NQK8-NN\nhttps://sudokuno.app/p/?c=SKN1-D-0000-0003-NQK8-NN&t=402&h=1")
+        launch()
+        rule.waitTag("level-F")
+        tap("shortcut-Entrer un code")
+        rule.waitTag("codeField")
+        rule.onNodeWithTag("codeField").performClick()
+        rule.onNodeWithTag("pasteCode").performClick()
+        rule.waitText("Relever le défi")
+        rule.waitForIdle()
+        assertTrue("le champ n'a plus le focus (clavier fermé)",
+            rule.onNodeWithTag("codeField").fetchSemanticsNode().config.getOrNull(SemanticsProperties.Focused) != true)
+        snap("99n-grille-partagee-collee")
+        rule.onNodeWithTag("playCode").performClick()
+        rule.waitText("Battre 6:42", 30_000)
+        rule.onNodeWithTag("closeGame").performClick()
+        scenario?.close()
+
+        launch()
+        rule.waitTag("level-F")
+        tap("shortcut-Entrer un code")
+        rule.waitTag("codeField")
+        rule.onNodeWithTag("codeField").performTextInput("SKN1-D-0000-0003-NQK8-NN")
+        rule.onNodeWithTag("codeField").performImeAction()
+        rule.waitTag("cell-0", 30_000)
+    }
+
+    /** Légende : les Réglages et la liste des Légendes disent qu'il n'y a pas d'indice. */
+    @Test fun t19_legendeSansIndiceDansLesTextes() {
+        launch()
+        rule.waitTag("level-L")
+        rule.onNodeWithTag("settingsButton").performClick()
+        rule.onNode(hasText("Les indices ne sont pas proposés au niveau Légende.", substring = true)).performScrollTo().assertExists()
+        rule.onNodeWithTag("back").performClick()
+        rule.waitTag("level-L")
+        tap("level-L")
+        rule.waitTag("legendsIntro")
+        rule.waitText("Les indices ne sont pas proposés au niveau Légende.")
+    }
+
+    /** Indice « note fausse » : trois étapes, puis le bon chiffre rejoint les notes de la case. */
+    @Test fun t20_indiceNoteFausse() {
+        launch { putExtra("debugOpenURL", "sudokuno://p/SKN1-M-0000-0000-00C1-SS") }
+        rule.waitTag("cell-15", 30_000)
+        rule.onNodeWithTag("notesButton").performClick()
+        rule.onNodeWithTag("cell-15").performClick()
+        for (d in listOf(1, 5, 7)) rule.onNodeWithTag("key-$d").performClick()
+        rule.onNodeWithTag("notesButton").performClick()
+        rule.onNodeWithTag("hintButton").performClick()
+        rule.waitTag("hintTitle", 5_000)
+        rule.waitText("Une de tes notes est fausse")
+        snap("99o-indice-note-fausse")
+        rule.onNodeWithTag("hintNext").performClick()
+        rule.waitText("Corriger la note")
+        rule.onNodeWithTag("hintNext").performClick()
+        rule.waitUntil(5_000) { description("cell-15").contains("notes 1 2 5 7") }
+    }
+
+    /** Bac à sable : un code de grille du jour à venir est refusé. */
+    @Test fun t21_bacASableRefuseLeJourAVenir() {
+        setClipboard(tomorrow)
+        launch()
+        rule.waitTag("level-F")
+        tap("shortcut-Bac à sable")
+        rule.waitTag("sandboxImport")
+        rule.onNodeWithTag("sandboxImport").performClick()
+        rule.waitTag("importProblem", 5_000)
+        rule.waitText("pas encore disponible")
+    }
+
+    /** Fichier d'état tronqué à 300 octets : gardé sous un autre nom, le joueur est prévenu. */
+    @Test fun t22_sauvegardeIllisible() {
+        val files = ctx.filesDir
+        File(files, "sudokuno-state.backup.json").delete()
+        File(files, "sudokuno-state.json").writeText("{\"streak\":{\"current\":12," + "x".repeat(275))
+        launch(reset = false)
+        rule.waitTag("storageNotice", 30_000)
+        rule.waitText("sudokuno-state.damaged-")
+        snap("99p-sauvegarde-illisible")
+        rule.onNodeWithTag("storageNoticeOk").performClick()
+        assertTrue(files.list()!!.any { it.startsWith("sudokuno-state.damaged-") })
+    }
+
+    // --- Relecture de la 1.1.0
+
+    private val sharedUrl = "https://sudokuno.app/p/?c=SKN1-M-0000-0003-NQK8-NE"
+    private fun shell(command: String) =
+        androidx.test.uiautomator.UiDevice.getInstance(InstrumentationRegistry.getInstrumentation()).executeShellCommand(command)
+    private fun gone(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isEmpty()
+
+    /** Activity recréée (rotation) : la partie et l'écran restent, et le lien déjà ouvert n'est pas rejoué. */
+    @Test fun t23_rotation() {
+        launch { putExtra("debugOpenURL", sharedUrl) }
+        rule.waitTag("cell-0", 30_000)
+        val cell = emptyCells().first()
+        rule.onNodeWithTag(cell).performClick()
+        rule.onNodeWithTag("notesButton").performClick()
+        rule.onNodeWithTag("key-4").performClick()
+        rule.waitForIdle()
+        val noted = description(cell)
+        scenario!!.recreate()
+        rule.waitTag("cell-0", 10_000)
+        assertEquals("partie gardée", noted, description(cell))
+
+        rule.onNodeWithTag("closeGame").performClick()
+        rule.waitTag("shortcut-Historique")
+        tap("shortcut-Historique")
+        rule.waitTag("historyRow")
+        scenario!!.recreate()
+        rule.waitTag("historyRow", 10_000)
+        Thread.sleep(2_000)
+        assertTrue("lien rejoué", gone("cell-0"))
+    }
+
+    /** Téléphone : l'écran reste en portrait même si l'appareil est couché. */
+    @Test fun t27_telephoneEnPortrait() {
+        val device = androidx.test.uiautomator.UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+        launch { putExtra("debugOpenURL", sharedUrl) }
+        rule.waitTag("cell-0", 30_000)
+        org.junit.Assume.assumeTrue(ctx.resources.configuration.smallestScreenWidthDp < 600)
+        try {
+            device.setOrientationLeft()
+            Thread.sleep(2_000)
+            rule.waitTag("cell-0", 10_000)
+            scenario!!.onActivity {
+                assertEquals(android.content.res.Configuration.ORIENTATION_PORTRAIT, it.resources.configuration.orientation)
+            }
+            snap("99z-telephone-couche")
+        } finally {
+            device.setOrientationNatural()
+            device.unfreezeRotation()
+        }
+    }
+
+    /** L'alerte « lien impossible » ne revient pas à la rotation. */
+    @Test fun t24_alerteDeLienPasRejouee() {
+        launch { putExtra("debugOpenURL", "https://sudokuno.app/p/?c=NIMPORTE") }
+        rule.waitTag("linkProblemOk", 30_000)
+        rule.onNodeWithTag("linkProblemOk").performClick()
+        rule.waitUntil(5_000) { gone("linkProblem") }
+        scenario!!.recreate()
+        rule.waitTag("level-F", 10_000)
+        Thread.sleep(2_000)
+        assertTrue("alerte rejouée", gone("linkProblem"))
+    }
+
+    /** Reprendre une partie abandonnée alors que la même grille est en cours : le joueur choisit. */
+    @Test fun t25_conflitDeReprise() {
+        launch { putExtra("debugOpenURL", sharedUrl) }
+        rule.waitTag("cell-0", 30_000)
+        val cell = emptyCells().first()
+        fun note(key: Int) {
+            rule.onNodeWithTag(cell).performClick()
+            rule.onNodeWithTag("notesButton").performClick()
+            rule.onNodeWithTag("key-$key").performClick()
+            rule.waitForIdle()
+        }
+        note(4)
+        val abandoned = description(cell)
+        rule.onNodeWithTag("gameMenu").performClick()
+        rule.waitTag("abandonItem", 5_000)
+        rule.onNodeWithTag("abandonItem").performClick()
+        rule.waitTag("confirmAbandon", 5_000)
+        rule.onNodeWithTag("confirmAbandon").performClick()
+        rule.waitTag("level-F")
+
+        scenario!!.onActivity { it.startActivity(Intent(it, MainActivity::class.java).setAction(Intent.ACTION_VIEW)
+            .setData(android.net.Uri.parse(sharedUrl)).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)) }
+        rule.waitTag("cell-0", 30_000)
+        note(7)
+        val current = description(cell)
+        rule.onNodeWithTag("closeGame").performClick()
+        rule.waitTag("shortcut-Historique")
+        tap("shortcut-Historique")
+        rule.waitText("Abandonnée")
+        rule.waitText("maintenant") // date dans la langue de l'app, pas celle du téléphone
+        rule.onAllNodesWithTag("historyRow")[1].performScrollTo().performClick()
+        rule.waitTag("resumeConflict", 5_000)
+        snap("99q-conflit-de-reprise")
+        rule.onNodeWithTag("conflictOpen").performClick()
+        rule.waitTag("cell-0", 10_000)
+        assertEquals("partie en cours ouverte", current, description(cell))
+        rule.onNodeWithTag("closeGame").performClick()
+        rule.waitTag("historyRow")
+        rule.onAllNodesWithTag("historyRow")[1].performScrollTo().performClick()
+        rule.waitTag("conflictReplace", 5_000)
+        rule.onNodeWithTag("conflictReplace").performClick()
+        rule.waitTag("cell-0", 10_000)
+        assertEquals("partie abandonnée reprise", abandoned, description(cell))
+    }
+
+    /** Petit écran : le bandeau d'indice ne recouvre pas la grille, dont les cases gardent au moins 22 dp. */
+    @Test fun t26_bandeauSousLaGrilleSurPetitEcran() {
+        try {
+            shell("wm size 720x1280"); shell("wm density 320")
+            launch { putExtra("debugOpenURL", sharedUrl) }
+            rule.waitTag("cell-80", 30_000)
+            rule.onNodeWithTag("hintButton").performClick()
+            repeat(2) {
+                rule.waitTag("hintTitle", 5_000)
+                rule.waitForIdle()
+                val first = rule.onNodeWithTag("cell-0").fetchSemanticsNode().boundsInRoot
+                val last = rule.onNodeWithTag("cell-80").fetchSemanticsNode().boundsInRoot
+                val title = rule.onNodeWithTag("hintTitle", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+                assertTrue("bandeau à ${title.top}, grille jusqu'à ${last.bottom}", title.top >= last.bottom)
+                assertTrue("case de ${first.width} px", first.width >= 21.5f * 2)
+                assertEquals("cases carrées", first.width, first.height, 1.5f)
+                if (it == 0) rule.onNodeWithTag("hintNext").performClick()
+            }
+        } finally {
+            shell("wm size reset"); shell("wm density reset")
+        }
     }
 }

@@ -4,7 +4,39 @@ import SudokuKit
 /// Même logique et mêmes textes que `StepText.kt` côté Android.
 enum StepText {
     /// « L3C7 » : ligne 3, colonne 7 (notation habituelle des solveurs).
-    static func cell(_ i: Int) -> String { L("L%1$@C%2$@", "\(Sudoku.row(i) + 1)", "\(Sudoku.col(i) + 1)") }
+    static func cell(_ i: Int) -> String {
+        if speaking { return L("ligne %1$@, colonne %2$@", "\(Sudoku.row(i) + 1)", "\(Sudoku.col(i) + 1)") }
+        return L("L%1$@C%2$@", "\(Sudoku.row(i) + 1)", "\(Sudoku.col(i) + 1)")
+    }
+
+    // MARK: - VoiceOver (iOS seulement, le texte affiché ne change pas)
+
+    /// Vrai pendant `spoken { … }` : les cases et les blocs sont rédigés en clair pour VoiceOver.
+    private(set) static var speaking = false
+
+    /// Le même texte, mais « ligne 2, colonne 5 » au lieu de « L2C5 » et « le bloc en haut à gauche » au lieu de
+    /// « le bloc 1 » : à passer à `.accessibilityLabel`. L'écran garde la notation courte.
+    static func spoken<T>(_ make: () -> T) -> T {
+        let was = speaking
+        speaking = true
+        defer { speaking = was }
+        return make()
+    }
+
+    /// Bloc `b` (0-8) nommé par sa place dans la grille.
+    static func boxName(_ b: Int) -> String {
+        switch b {
+        case 0: L("le bloc en haut à gauche")
+        case 1: L("le bloc en haut au milieu")
+        case 2: L("le bloc en haut à droite")
+        case 3: L("le bloc au milieu à gauche")
+        case 4: L("le bloc du centre")
+        case 5: L("le bloc au milieu à droite")
+        case 6: L("le bloc en bas à gauche")
+        case 7: L("le bloc en bas au milieu")
+        default: L("le bloc en bas à droite")
+        }
+    }
 
     static func cells(_ list: [Int]) -> String { list.map(cell).joined(separator: ", ") }
 
@@ -15,7 +47,7 @@ enum StepText {
         switch Sudoku.unitName(u) {
         case .row(let r): L("la ligne %@", "\(r + 1)")
         case .column(let c): L("la colonne %@", "\(c + 1)")
-        case .box(let b): L("le bloc %@", "\(b + 1)")
+        case .box(let b): speaking ? boxName(b) : L("le bloc %@", "\(b + 1)")
         }
     }
 
@@ -48,7 +80,12 @@ enum StepText {
         let d = step.digits.first.map { "\($0)" } ?? ""
         switch step.technique {
         case .nakedSingle:
-            return L("La case %1$@ n'a plus qu'un candidat : le %2$@. Tous les autres chiffres sont déjà dans sa ligne, sa colonne ou son bloc.", cell(step.focus[0]), d)
+            // « Tous les autres chiffres sont déjà dans sa ligne… » n'est vrai que si les chiffres posés suffisent ;
+            // sinon, des candidats ont été retirés par les étapes précédentes.
+            if onlyPlacedDigitsExclude(s, cell: step.focus[0]) {
+                return L("La case %1$@ n'a plus qu'un candidat : le %2$@. Tous les autres chiffres sont déjà dans sa ligne, sa colonne ou son bloc.", cell(step.focus[0]), d)
+            }
+            return L("La case %1$@ n'a plus qu'un candidat : le %2$@. Les autres chiffres sont soit déjà dans sa ligne, sa colonne ou son bloc, soit éliminés de cette case par les étapes précédentes.", cell(step.focus[0]), d)
         case .hiddenSingle:
             return L("Dans %1$@, le %2$@ ne peut aller qu'en %3$@ : il est exclu de toutes les autres cases.", unit(step.unit ?? 0), d, cell(step.focus[0]))
         case .pointing, .boxLineReduction:
@@ -58,8 +95,13 @@ enum StepText {
         case .hiddenPair, .hiddenTriple:
             return L("Dans %1$@, les chiffres %2$@ ne peuvent aller que dans les cases %3$@. Ces cases leur sont réservées : on y retire tous les autres candidats.", unit(step.unit ?? 0), digits(step.digits), cells(step.focus))
         case .xWing, .swordfish:
+            // Le chiffre n'occupe que certains croisements (2 sur 4, 3 sur 9) : on dit ce qui est sûr, colonne par colonne.
             let n = step.units.count / 2
-            return L("Dans %2$@, le %1$@ n'a de place que dans %3$@. Il occupera forcément ces croisements : on le retire de toutes les autres cases dans %3$@.", d, units(Array(step.units.prefix(n))), units(Array(step.units.suffix(n))))
+            let base = units(Array(step.units.prefix(n))), cover = units(Array(step.units.suffix(n)))
+            if (step.units.first ?? 0) < 9 {
+                return L("Dans %2$@, le %1$@ n'a de place que dans %3$@. Chacune de ces lignes aura son %1$@ dans l'une de ces colonnes, jamais deux dans la même : ces colonnes reçoivent donc leur %1$@ dans ces lignes-là. On le retire de toutes les autres cases dans %3$@.", d, base, cover)
+            }
+            return L("Dans %2$@, le %1$@ n'a de place que dans %3$@. Chacune de ces colonnes aura son %1$@ dans l'une de ces lignes, jamais deux dans la même : ces lignes reçoivent donc leur %1$@ dans ces colonnes-là. On le retire de toutes les autres cases dans %3$@.", d, base, cover)
         case .xyWing:
             return L("Le pivot %1$@ n'a que deux candidats. Quel que soit le bon, l'une des deux ailes (%2$@) prendra le %3$@. Une case qui voit les deux ailes ne peut donc pas contenir le %3$@.", cell(step.focus[0]), cells(Array(step.focus.dropFirst())), d)
         case .xyzWing:
@@ -75,6 +117,13 @@ enum StepText {
         case .turbotFish, .xChain, .xyChain, .aic:
             return L("Suis la chaîne : %@. Le signe = est un lien fort (si l'un est faux, l'autre est vrai) ; le signe – est un lien faible (si l'un est vrai, l'autre est faux). Si le premier maillon est faux, le dernier est vrai : l'un des deux bouts est donc forcément vrai, et tout candidat incompatible avec les deux est retiré.", chain(step.chain))
         }
+    }
+
+    /// Vrai si les chiffres déjà posés dans la ligne, la colonne et le bloc de la case ne lui laissent qu'un candidat.
+    static func onlyPlacedDigitsExclude(_ s: ExplainedStep, cell i: Int) -> Bool {
+        var seen: UInt16 = 0
+        for p in Sudoku.peers[i] where s.values[p] != 0 { seen |= Sudoku.bit(s.values[p]) }
+        return (Sudoku.allDigits & ~seen).nonzeroBitCount == 1
     }
 
     /// Une ligne d'une preuve par l'absurde ; `indent` > 0 pour une supposition imbriquée.
@@ -144,8 +193,10 @@ enum StepText {
             L("Raisonne par chiffre plutôt que par case : dans une unité, cherche deux chiffres (ou trois) qui n'ont que les mêmes cases possibles. Ces cases cachent souvent d'autres candidats, qu'on peut alors effacer.")
         case .xWing, .swordfish:
             L("Ne regarde qu'un seul chiffre à la fois. Cherche des lignes où il n'a que deux places (ou trois), et vérifie si ces places tombent dans les mêmes colonnes. Pense aussi à inverser lignes et colonnes.")
-        case .xyWing, .xyzWing:
+        case .xyWing:
             L("Repère les cases à deux candidats. Prends-en une comme pivot et cherche deux cases qu'elle voit, chacune partageant un chiffre différent avec elle et ayant le même autre chiffre.")
+        case .xyzWing:
+            L("Repère une case à trois candidats : ce sera le pivot. Cherche deux cases à deux candidats qu'elle voit, formées de ses chiffres : elles ont un chiffre en commun, et leur autre chiffre diffère. Seule une case qui voit le pivot et les deux ailes perd ce chiffre commun.")
         case .turbotFish, .xChain, .xyChain, .aic:
             L("Pars d'un « soit l'un, soit l'autre » : un chiffre qui n'a que deux places dans une unité, ou une case à deux candidats. Suis ces liens de proche en proche, en alternant. Quand les deux bouts visent un même candidat, il tombe.")
         case .skLoop:

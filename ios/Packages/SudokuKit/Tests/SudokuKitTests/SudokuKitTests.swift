@@ -198,6 +198,28 @@ struct CodeTests {
         let msg = "Sudokuno · Expert 🔥3\n⏱ 6:42 · 💡 1 indice\nCode : \(code.string)\nsudokuno://p/\(code.string)?t=402&h=1"
         #expect(PuzzleCode.find(in: msg) == code)
         #expect(PuzzleCode.find(in: "rien ici") == nil)
+        // Nouveau lien de partage (page web).
+        let web = "Sudokuno · Expert\nCode : \(code.string)\nhttps://sudokuno.app/p/?c=\(code.string)&t=402&h=1"
+        #expect(PuzzleCode.find(in: web) == code)
+        #expect(PuzzleCode.find(in: "https://sudokuno.app/p/?c=\(code.string)&t=402&h=1") == code)
+        // Ancien lien (1.0.16 et avant).
+        #expect(PuzzleCode.find(in: "https://zerrino.github.io/sudokuno/p/?c=\(code.string)&t=402&h=1") == code)
+    }
+
+    /// Un code tapé avec des espaces à la place des tirets se retrouve aussi dans un texte.
+    @Test func findsCodeTypedWithSpaces() throws {
+        let typed = "SKN1 D 0000 0003 NQK8 NN"
+        let code = try #require(PuzzleCode(string: typed))
+        #expect(code.level == .difficile && code.string == "SKN1-D-0000-0003-NQK8-NN")
+        #expect(PuzzleCode.find(in: typed) == code)
+        #expect(PuzzleCode.find(in: "skn1 d 0000 0003 nqk8 nn") == code)
+        #expect(PuzzleCode.find(in: "Essaie celle-ci : SKN1 D 0000 0003 NQK8 NN merci !") == code)
+        #expect(PuzzleCode.find(in: "Code : SKN1 D 0000 0003 NQK8 NN\nsudokuno://p/SKN1-D-0000-0003-NQK8-NN?t=402&h=1") == code)
+        // Grille créée, groupes séparés par des espaces.
+        let custom = PuzzleCode.custom(try #require(Grid(string: easyPuzzle)))
+        #expect(PuzzleCode.find(in: "Code : " + custom.string.replacingOccurrences(of: "-", with: " ") + " bonne chance") == custom)
+        // Un code incomplet n'est pas lu.
+        #expect(PuzzleCode.find(in: "SKN1 D 0000 0003 NQK8") == nil)
     }
 
     /// Tests de référence : si l'un d'eux casse, le générateur v1 a changé et les codes partagés
@@ -721,14 +743,20 @@ struct ScoringTests {
         // Instantané : chaque chiffre vaut 1,5 fois les points de sa technique ; la grille demande au moins une technique de son niveau.
         #expect(s.timePermille == 1500)
         #expect(s.hardestTechnique.map { $0.level >= level } == true)
-        // Remplir la grille dans l'ordre des cases, sans réfléchir : des coups de chance, bien moins de points.
+        // Remplir la grille dans l'ordre des cases : chaque chiffre juste reste déductible (en passant de tête par d'autres
+        // cases), chaque goulot est payé une fois : mêmes points de technique que dans l'ordre logique (score v3).
         let blind = (0..<81).filter { grid[$0] == 0 }.map { ScoredMove(cell: $0, digit: solution[$0], hint: false) }
         let lucky = Scoring.score(givens: grid, solution: solution, level: level, moves: blind, mistakes: 0)
-        #expect(lucky.deduced + lucky.guessed == empty)
-        if level > .facile { #expect(lucky.guessed > 0 && lucky.total < s.total) }
-        // Une erreur retire 25 points.
-        let oneMistake = Scoring.score(givens: grid, solution: solution, level: level, moves: moves, mistakes: 1)
-        #expect(oneMistake.total == s.total - Scoring.mistakePenalty)
+        #expect(lucky.deduced == empty && lucky.guessed == 0)
+        #expect(lucky.total == s.total)
+        // Une erreur retire 25 points (score v4 : seulement si le journal contient ce chiffre faux).
+        let firstCell = moves[0].cell
+        let withMistake = [ScoredMove(cell: firstCell, digit: solution[firstCell] % 9 + 1, hint: false)] + moves
+        let oneMistake = Scoring.score(givens: grid, solution: solution, level: level, moves: withMistake, mistakes: 1)
+        let noMistake = Scoring.score(givens: grid, solution: solution, level: level, moves: withMistake, mistakes: 0)
+        #expect(oneMistake.total == noMistake.total - Scoring.mistakePenalty)
+        // Une erreur annoncée sans chiffre faux dans le journal ne retire rien.
+        #expect(Scoring.score(givens: grid, solution: solution, level: level, moves: moves, mistakes: 1).total == s.total)
         print("SCORE", level, try Self.signature(puzzle, level))
     }
 
@@ -779,5 +807,125 @@ struct LegendScoringTests {
         print("LEGEND", legend.name, s.total, s.deduced, s.guessed, s.hardestTechnique.map { "\($0)" } ?? "-", elapsed)
         #expect(s.guessed == 0 && s.deduced == 81 - grid.clueCount)
         #expect(s.hardestTechnique.map { $0 >= .forcingChain || $0 == .skLoop || $0 == .groupedChain } == true)
+    }
+}
+
+/// Le score ne dépend pas de l'ordre dans lequel le joueur écrit des chiffres qu'il pouvait connaître (audit I1, I2).
+@Suite("Score et ordre d'écriture")
+struct ScoreOrderTests {
+    /// Cases dans l'ordre de l'explication pas à pas.
+    static func explanationOrder(_ p: Puzzle) throws -> [Int] {
+        try #require(Explainer.explain(p.givens, solution: p.solution)).steps.flatMap(\.placements).map(\.cell)
+    }
+
+    static func moves(_ p: Puzzle, _ order: [Int], every: Int) -> [ScoredMove] {
+        order.enumerated().map { ScoredMove(cell: $0.element, digit: p.solution[$0.element], hint: false, time: ($0.offset + 1) * every) }
+    }
+
+    /// Points de technique, sans le facteur vitesse : tous les coups instantanés valent 1,5 fois leurs points.
+    static func techniquePoints(_ p: Puzzle, _ order: [Int]) -> Int {
+        Scoring.score(givens: p.givens, solution: p.solution, level: p.level, moves: moves(p, order, every: 0), mistakes: 0).total * 2 / 3
+    }
+
+    /// Audit I1 : L2C7 = 1 posé juste avant L6C7 = 6 (un singleton) n'est pas un coup de chance.
+    @Test func deducibleDigitIsNeverLuck() throws {
+        let p = PuzzleFactory.make(try #require(PuzzleCode(string: "SKN1-F-45WX-96S6-4ETZ-37")))
+        var order = try Self.explanationOrder(p)
+        #expect(order[20] == 5 * 9 + 6 && order[21] == 1 * 9 + 6) // coups 21 (L6C7) et 22 (L2C7)
+        order.swapAt(20, 21)
+        let verdicts = Scoring.analyze(givens: p.givens, solution: p.solution, level: p.level, moves: Self.moves(p, order, every: 12))
+        #expect(verdicts.allSatisfy { if case .deduced = $0.judgement { true } else { false } })
+        #expect(verdicts[20].judgement == .deduced(.hiddenSingle) || verdicts[20].judgement == .deduced(.nakedSingle))
+        #expect(verdicts[20].points > Scoring.guessPoints)
+    }
+
+    /// Audit I2 : écrire L6C3 (chaîne AIC) avant L6C6 ne fait plus perdre le goulot AIC.
+    @Test func hardDigitWrittenEarlyKeepsItsPoints() throws {
+        let p = PuzzleFactory.make(try #require(PuzzleCode(string: "SKN1-Z-660S-V1JH-RKGT-TF")))
+        let order = try Self.explanationOrder(p)
+        #expect(order[21] == 5 * 9 + 5 && order[22] == 5 * 9 + 2) // coups 22 (L6C6) et 23 (L6C3)
+        var swapped = order
+        swapped.swapAt(21, 22)
+        #expect(Self.techniquePoints(p, swapped) == Self.techniquePoints(p, order))
+        func total(_ o: [Int]) -> Int {
+            Scoring.score(givens: p.givens, solution: p.solution, level: p.level, moves: Self.moves(p, o, every: 12), mistakes: 0).total
+        }
+        #expect(total(order) == 1183) // inchangé dans l'ordre logique
+        #expect(total(swapped) == total(order))
+        let v = Scoring.analyze(givens: p.givens, solution: p.solution, level: p.level, moves: Self.moves(p, swapped, every: 12))
+        #expect(v[21].judgement == .deduced(.aic) && v[21].easiest == .aic)
+    }
+
+    /// Un chiffre que la logique du moteur ne permet pas d'atteindre reste un coup de chance (Légende jouée hors
+    /// Légende, comme les anciens codes X les plus durs).
+    @Test func unreachableDigitIsStillLuck() throws {
+        let grid = try #require(Legends.find(id: "escargot")).givens
+        let solution = try #require(Solver.solutions(grid, limit: 2)?.first)
+        var stuck = LogicalSolver(grid)
+        stuck.solve()
+        let cell = try #require((0..<81).first { stuck.values[$0] == 0 })
+        let v = Scoring.analyze(givens: grid, solution: solution, level: .diabolique,
+                                moves: [ScoredMove(cell: cell, digit: solution[cell], hint: false, time: 10)])
+        #expect(v[0].judgement == .guessed && v[0].points == Scoring.guessPoints)
+    }
+
+    /// Valeurs de référence pour `CrossPlatformTest.scoreOrderMatchesSwift` (Android) : les deux reproductions de l'audit,
+    /// ordre logique puis coups inversés, un chiffre toutes les 12 s.
+    static func reproSignature(_ code: String, swap: Int) throws -> String {
+        let p = PuzzleFactory.make(try #require(PuzzleCode(string: code)))
+        let order = try explanationOrder(p)
+        var swapped = order
+        swapped.swapAt(swap, swap + 1)
+        var parts: [Int] = []
+        for o in [order, swapped] {
+            let ms = moves(p, o, every: 12)
+            let v = Scoring.analyze(givens: p.givens, solution: p.solution, level: p.level, moves: ms)
+            let s = Scoring.score(givens: p.givens, solution: p.solution, level: p.level, moves: ms, mistakes: 0)
+            parts += [s.total, s.deduced, s.guessed, s.hardest ?? -1, s.timePermille, v[swap].points, v[swap + 1].points]
+        }
+        return parts.map(String.init).joined(separator: "|")
+    }
+
+    @Test func reproductionsMatchReference() throws {
+        let i1 = try Self.reproSignature("SKN1-F-45WX-96S6-4ETZ-37", swap: 20)
+        let i2 = try Self.reproSignature("SKN1-Z-660S-V1JH-RKGT-TF", swap: 21)
+        print("REPRO I1", i1)
+        print("REPRO I2", i2)
+        #expect(i1 == "473|43|0|0|1100|11|11|473|43|0|0|1100|11|11")
+        #expect(i2 == "1183|55|0|15|1115|11|286|1183|55|0|15|1115|286|11")
+    }
+
+    /// Propriété anti-triche : aucun ordre d'écriture (voisins inversés, au hasard, cases dures d'abord) ne rapporte
+    /// plus de points de technique que l'ordre de l'explication.
+    @Test(arguments: [Level.facile, .moyen, .difficile, .expert, .diabolique])
+    func noOrderPaysMoreThanTheLogicalOrder(_ level: Level) throws {
+        var rng = SeededRandom(seed: 77 + UInt64(level.rawValue))
+        for seed: UInt64 in [11, 12, 13] {
+            let p = PuzzleFactory.make(.level(level, seed: seed))
+            let logical = try Self.explanationOrder(p)
+            let reference = Self.techniquePoints(p, logical)
+            var swapped = logical
+            for i in 0..<(swapped.count - 1) where rng.next(below: 100) < 30 { swapped.swapAt(i, i + 1) }
+            var shuffled = logical
+            for i in stride(from: shuffled.count - 1, to: 0, by: -1) { shuffled.swapAt(i, rng.next(below: i + 1)) }
+            // Cases dures d'abord : la technique que chaque case demandait dans l'ordre logique, de la plus dure à la plus simple.
+            let verdicts = Scoring.analyze(givens: p.givens, solution: p.solution, level: p.level, moves: Self.moves(p, logical, every: 0))
+            let hardFirst = zip(logical, verdicts).sorted { a, b in
+                (a.1.easiest?.rawValue ?? 0, -a.0) > (b.1.easiest?.rawValue ?? 0, -b.0)
+            }.map(\.0)
+            for order in [swapped, shuffled, hardFirst] {
+                #expect(Self.techniquePoints(p, order) <= reference, "\(p.code.string)")
+            }
+            #expect(Self.techniquePoints(p, swapped) == reference, "\(p.code.string)")
+            #expect(Self.techniquePoints(p, hardFirst) == reference, "\(p.code.string)")
+        }
+    }
+}
+
+/// Pas de grille du jour avant 1970 (le numéro de jour, négatif, ne peut pas servir de graine).
+struct DailyCodeBoundsTests {
+    @Test func codesBefore1970AreRefused() {
+        for s in ["SKN1-J-19600101", "SKN1-J-19691231", "SKN1-J-00010101"] { #expect(PuzzleCode(string: s) == nil, "\(s)") }
+        for s in ["SKN1-J-19700101", "SKN1-J-20261201"] { #expect(PuzzleCode(string: s)?.string == s) }
     }
 }

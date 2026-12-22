@@ -126,7 +126,9 @@ public enum PuzzleCode: Hashable, Codable, Sendable {
             let digits = String(rest)
             guard digits.count == 8, digits.allSatisfy(\.isNumber),
                   let y = Int(digits.prefix(4)), let m = Int(digits.dropFirst(4).prefix(2)), let d = Int(digits.suffix(2)),
-                  let day = DayStamp(year: y, month: m, day: d)
+                  let day = DayStamp(year: y, month: m, day: d),
+                  // Pas de grille du jour avant 1970 : la graine est calculée sur un numéro de jour positif.
+                  day.dayNumber >= 0
             else { return nil }
             self = .daily(day)
             return
@@ -220,13 +222,25 @@ public enum PuzzleCode: Hashable, Codable, Sendable {
         return sum % 31
     }
 
-    /// Cherche un code dans un texte libre (message partagé collé par l'utilisateur).
+    /// Séparateurs tolérés entre les groupes d'un code tapé à la main, en plus du tiret (jamais un retour à la ligne).
+    static let spaces: Set<Character> = [" ", "\t", "\u{00A0}", "\u{202F}"]
+
+    /// Cherche un code dans un texte libre (message partagé collé par l'utilisateur, code tapé avec des espaces).
+    /// D'abord le code écrit d'un seul tenant (lettres, chiffres, tirets) ; sinon, s'il a été tapé avec des espaces,
+    /// le plus long morceau de la même ligne qui se lit comme un code, coupé entre deux groupes.
     public static func find(in text: String) -> PuzzleCode? {
         let upper = text.uppercased()
         var search = upper.startIndex
         while let r = upper.range(of: prefix, range: search..<upper.endIndex) {
             let tail = upper[r.lowerBound...].prefix { $0.isLetter || $0.isNumber || $0 == "-" }
             if let code = PuzzleCode(string: String(tail)) { return code }
+            let line = upper[r.lowerBound...].prefix(160).prefix { $0.isLetter || $0.isNumber || $0 == "-" || spaces.contains($0) }
+            let groups = line.split(whereSeparator: { spaces.contains($0) })
+            if groups.count > 1 {
+                for n in stride(from: groups.count, to: 1, by: -1) {
+                    if let code = PuzzleCode(string: groups[0..<n].joined()) { return code }
+                }
+            }
             search = r.upperBound
         }
         return nil

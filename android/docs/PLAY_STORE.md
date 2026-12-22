@@ -46,12 +46,30 @@ Le nom de package est fixé au premier envoi : `com.alexafer.sudokuno`.
 - **Image de présentation 1024 × 500** : `docs/PlayStore/feature-graphic-fr.png` / `-en.png`
 - **Captures de téléphone** (2 à 8, format ≤ 2:1) : `docs/PlayStore/screenshots/fr/` et `en/`
 - **Catégorie** : Jeux › Réflexion. **Tags** : Sudoku, Logique, Casse-tête.
-- **Coordonnées** : site https://zerrino.github.io/sudokuno/ ; une adresse e-mail est **obligatoire** (elle est publique).
+- **Coordonnées** : site https://sudokuno.app/ ; une adresse e-mail est **obligatoire** (elle est publique).
+
+### Notes de version 1.1.0 (500 car. max par langue)
+
+**fr-FR**
+> • Apparence : six thèmes, trois styles de grille, trois polices, une couleur par chiffre
+> • Joue avec des formes, des animaux, des fruits ou tes propres images
+> • Les six niveaux sont ouverts dès le départ
+> • Partage par lien web qui s'ouvre dans Sudokuno
+> • Une case ne compte qu'une erreur ; un indice sur une erreur déjà en rouge est gratuit
+> • Score revu, appliqué à tes parties terminées
+
+**en-US**
+> • Appearance: six themes, three grid styles, three fonts, a colour for each number
+> • Play with shapes, animals, fruit or your own images
+> • All six levels are open from the start
+> • Share puzzles with a web link that opens in Sudokuno
+> • A cell counts as one mistake only; a hint on a mistake already in red is free
+> • Revised score, also applied to your finished games
 
 ## 6. Contenu de l'application (questionnaires obligatoires)
 | Rubrique | Réponse |
 |---|---|
-| Règles de confidentialité | https://zerrino.github.io/sudokuno/privacy.html |
+| Règles de confidentialité | https://sudokuno.app/privacy.html |
 | Publicités | **Non**, l'app ne contient pas de publicités |
 | Accès à l'application | Toutes les fonctionnalités sont accessibles sans identifiants |
 | Classification du contenu (IARC) | Jeu de réflexion, aucun contenu sensible → PEGI 3 / Tout public |

@@ -15,8 +15,8 @@ android {
         applicationId = "com.alexafer.sudokuno"
         minSdk = 26
         targetSdk = 36
-        versionCode = 17
-        versionName = "1.0.16"
+        versionCode = 18
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -52,6 +52,16 @@ android {
         compose = true
         buildConfig = true
     }
+
+    // Tests JVM (src/test) : liens, sauvegarde, parties. Les classes Android y sont des bouchons qui renvoient
+    // des valeurs par défaut (le contexte de test ne fournit que le dossier et les préférences).
+    testOptions {
+        unitTests.isReturnDefaultValues = true
+        unitTests.all {
+            // Traductions lues par les tests : i18n.json de l'app, ou un autre fichier (-Pi18nJson=…).
+            it.systemProperty("i18nJson", (project.findProperty("i18nJson") ?: file("src/main/assets/i18n.json").path).toString())
+        }
+    }
 }
 
 kotlin {
@@ -74,6 +84,8 @@ dependencies {
     implementation(libs.play.games.v2)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
+
+    testImplementation(libs.junit)
 
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.compose.ui.test.junit4)

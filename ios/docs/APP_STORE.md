@@ -6,10 +6,10 @@ Tout ce qu'il faut pour soumettre l'app : textes de la fiche (FR et EN), capture
 
 | Champ App Store Connect | Valeur |
 |---|---|
-| URL d'assistance (obligatoire) | https://zerrino.github.io/sudokuno/ |
-| URL de la politique de confidentialité (obligatoire) | https://zerrino.github.io/sudokuno/privacy.html |
-| URL marketing (facultatif) | https://zerrino.github.io/sudokuno/ |
-| Mentions légales (dans l'app, Réglages › À propos) | https://zerrino.github.io/sudokuno/legal.html |
+| URL d'assistance (obligatoire) | https://sudokuno.app/ |
+| URL de la politique de confidentialité (obligatoire) | https://sudokuno.app/privacy.html |
+| URL marketing (facultatif) | https://sudokuno.app/ |
+| Mentions légales (dans l'app, Réglages › À propos) | https://sudokuno.app/legal.html |
 
 Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions (`.github/workflows/pages.yml`).
 
@@ -50,13 +50,16 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > Chaque chiffre rapporte des points selon la technique qu'il demandait et le temps mis à le trouver. Grimpe dans les classements Game Center, revois chaque partie coup par coup avec un replay commenté et une explication pas à pas de la résolution.
 >
 > DES INDICES QUI T'APPRENNENT
-> 3 indices par grille. Au lieu de donner la réponse tout de suite, un indice te montre d'abord la zone et la technique à utiliser, puis la case, et seulement ensuite le chiffre. Tu peux aussi les désactiver.
+> 3 indices par grille, sauf en Légende. Au lieu de donner la réponse tout de suite, un indice te montre d'abord la zone et la technique à utiliser, puis la case, et seulement ensuite le chiffre. Tu peux aussi les désactiver.
 >
 > DÉFIE TES AMIS
-> Partage le code d'une grille avec ton temps. Tes amis peuvent ouvrir Grille partagée depuis l'accueil pour jouer la même grille et tenter de te battre.
+> Partage une grille avec ton temps. Tes amis touchent le lien, ou collent le message dans Grille partagée, pour jouer la même grille et tenter de te battre.
 >
 > BAC À SABLE
 > Compose ta propre grille ou colle-en une : Sudokuno vérifie en direct qu'elle a une solution unique, calcule sa difficulté et te donne un code à partager.
+>
+> À TON GOÛT
+> Six thèmes de couleurs, trois styles de grille, trois polices et une couleur par chiffre si tu veux. Remplace les chiffres par des formes, des fruits, des animaux, des chats ou tes propres images, qui restent sur ton appareil. Tout est gratuit.
 >
 > ET AUSSI
 > • Mode notes, surlignage des conflits et des chiffres identiques, mode Grand écran
@@ -91,13 +94,16 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 > Every number earns points based on the technique it required and how fast you found it. Climb the Game Center leaderboards, review every game move by move with a commented replay and a step-by-step explanation of the solve.
 >
 > HINTS THAT TEACH
-> 3 hints per puzzle. Instead of giving the answer away, a hint first shows you the area and the technique to use, then the cell, and only then the number. You can also turn them off.
+> 3 hints per puzzle, except in Legend. Instead of giving the answer away, a hint first shows you the area and the technique to use, then the cell, and only then the number. You can also turn them off.
 >
 > CHALLENGE YOUR FRIENDS
-> Send a puzzle code and your time to a friend. They can open Shared puzzle from Home to play the same grid and try to beat your time.
+> Send a puzzle and your time to a friend. They tap the link, or paste the message in Shared puzzle, to play the same grid and try to beat your time.
 >
 > SANDBOX
 > Build your own grid or paste one in: Sudokuno checks live that it has a unique solution, grades its difficulty and gives you a code to share.
+>
+> MAKE IT YOURS
+> Six colour themes, three grid styles, three fonts and, if you like, a colour for each number. Replace the numbers with shapes, fruit, animals, cats or your own images, which stay on your device. Everything is free.
 >
 > AND MORE
 > • Notes mode, conflict and same-number highlighting, Big screen mode
@@ -113,6 +119,48 @@ Le site est publié automatiquement depuis le dossier `site/` par GitHub Actions
 `puzzle,logic,brain,numbers,classic,streak,challenge,offline,game,board,grid,math,mind,number place`
 
 > Les autres langues (néerlandais, portugais, chinois) peuvent être ajoutées plus tard dans App Store Connect. Sans fiche dans une langue, l'App Store affiche la fiche anglaise.
+
+### Nouveautés de la version 1.1.0 (« What's New », 4000 car. max)
+
+**fr-FR** :
+> À TON GOÛT
+> • Nouvel écran Apparence : six thèmes de couleurs, trois styles de grille et trois polices de chiffres
+> • Joue avec des formes, des fruits, des animaux ou des chats à la place des chiffres, ou avec tes propres images (photos, PNG, JPEG, HEIC ou SVG). Elles restent sur ton appareil
+> • Donne une couleur à chaque chiffre, avec une palette pensée pour le daltonisme
+>
+> PARTAGE
+> • Les grilles partagées passent par un lien web qui s'ouvre dans Sudokuno
+> • Boutons de partage et Modifier dans Mes grilles et l'Historique
+>
+> JEU
+> • Les indices savent repérer une note fausse
+> • Un indice qui montre seulement une erreur déjà en rouge n'est plus décompté
+> • Une case compte pour une seule erreur tant que le bon chiffre n'y est pas
+> • Calcul du score revu, appliqué aussi à tes parties terminées
+>
+> ET AUSSI
+> • Accueil sur deux colonnes sur iPad
+> • Explications plus claires et meilleure prise en charge de VoiceOver
+
+**en-US** :
+> MAKE IT YOURS
+> • New Appearance screen: six colour themes, three grid styles and three number fonts
+> • Play with shapes, fruit, animals or cats instead of numbers, or with your own images (photos, PNG, JPEG, HEIC or SVG). They stay on your device
+> • Give each number its own colour, including a palette designed for colour blindness
+>
+> SHARING
+> • Shared puzzles now use a web link that opens in Sudokuno
+> • Share and Edit buttons in My puzzles and History
+>
+> GAMEPLAY
+> • Hints can spot a wrong note
+> • A hint that only points to a mistake already shown in red no longer uses up a hint
+> • A cell counts as one mistake until you enter the right number
+> • Revised score calculation, also applied to your finished games
+>
+> AND ALSO
+> • Two-column Home screen on iPad
+> • Clearer explanations and better VoiceOver support
 
 ## Captures d'écran
 
@@ -141,30 +189,57 @@ python3 Tools/export_screenshots.py /tmp/shots.xcresult docs/AppStore/screenshot
 
 ## Notes pour l'examen (App Review)
 
-À copier dans « Informations pour la vérification de l'app » (règle 2.3.1(a) : chaque fonction décrite précisément), avec la
-vidéo d'une installation neuve en pièce jointe (`SudokunoUITests/ReviewTourTests`, enregistrée avec `xcrun simctl io … recordVideo`) :
-> Version 1.0.16, build 6. Sudokuno is a free Sudoku game. No account, no backend, no remote configuration, no web view, no analytics, no feature flags. Every feature below is on screen from the first launch, identical on every device, region, language and date. The only network use is Game Center and StoreKit. A demo video of a clean install is attached.
+À copier dans « Informations pour la vérification de l'app » (règle 2.3.1(a) : chaque fonction décrite précisément),
+4000 caractères au maximum. Libellés relevés dans le code et `Localizable.xcstrings` le 21/12/2026.
+
+À confirmer à l'archivage, avant de copier :
+- remplacer `[BUILD]` par le numéro du build envoyé (`project.yml` : `MARKETING_VERSION` 1.1.0, `CURRENT_PROJECT_VERSION` 1) ;
+- relire les notes contre l'app archivée si une fonction, un libellé ou un geste a changé depuis cette date ;
+- la vidéo jointe à la 1.0.16 ne montre pas la 1.1.0. Si une vidéo est jointe, la réenregistrer sur une installation neuve
+  (`SudokunoUITests/ReviewTourTests`, `xcrun simctl io … recordVideo`) et ajouter « A demo video is attached. » aux notes.
+
+> Version 1.1.0, build [BUILD]. Free Sudoku game. No account, backend, remote configuration, analytics or ads. Every feature below is available from first launch; none depends on region, install date or a server setting.
 >
-> Changes since build 3:
-> - Removed the "custom amount" tip selector. Tips are now exactly the three IAPs in this submission, one purchase at a time.
-> - Hardware keyboard: removed the zero-size buttons that held arrow-key shortcuts (the arrow keys never worked). The only shortcuts left are those of the visible buttons, listed in Settings > Hardware keyboard.
-> - Fixed: a tap on an item of the in-game "..." menu could be ignored, because the timer redrew the whole screen every second.
-> - Text no longer mentions unlocked levels. All levels have been open since build 3.
+> NEW SINCE 1.0.16
+> - Settings > Appearance > "Colours, grid and symbols", incl. My symbols
+> - Shared messages use https://sudokuno.app/p/?c=<code> links
+> - Visible share and Edit buttons in My puzzles and History
+> - Hints also detect a wrong note; a hint on a mistake already shown in red does not use up a hint
+> - A cell counts one mistake until its right number is entered
+> - Score calculation revised; finished games are rescored on device
+> - Two-column Home on iPad; Licences screen
+> - "Reset statistics" is now "Erase statistics, streak and games"
 >
-> Complete feature list (Home screen, top to bottom):
-> 1. Streak card: opens the streak calendar. One freeze is earned every 7 streak days (max 2).
-> 2. Daily Sudoku > Play: one puzzle per day, changing at 00:00 UTC, the same for every player.
-> 3. Levels: Easy, Medium, Hard, Expert and Diabolical each start a newly generated puzzle. Legend opens a list of 8 famous puzzles (e.g. AI Escargot). Mistakes allowed: 5 (Easy), 3 (Medium), 1 (Hard, Expert). Diabolical and Legend, and every level with Settings > Hard mode, show no mistakes until the full grid is checked with "Check my grid".
-> 4. In a game: Erase, Notes, Hint (3 per puzzle: area, then cell, then number). The "..." menu has copy code, share and give up. A finished puzzle shows its score, a share button and a step-by-step explanation.
-> 5. Shared puzzle: paste a received message or type a code, e.g. SKN1-D-0000-0000-0000-2J. SKN1-F/M/D/E/Z codes are generator seeds for a level. SKN1-J-YYYYMMDD is a past or current daily puzzle. SKN1-C codes contain the full grid (Legend or player-made). Shared messages also include sudokuno://p/<code> (the app's only URL scheme), which opens the same puzzle with the sender's time to beat. Nothing is downloaded.
-> 6. Sandbox: enter a grid by hand, or tap Import to read the clipboard (81 digits or a code). It checks for a unique solution, grades the difficulty and gives a code.
-> 7. My puzzles, History (move-by-move replay; replaying a puzzle already played is practice and counts nowhere), and Statistics (per level, with progression goals that match the Game Center milestone achievements).
-> 8. Trophy button: in-app Game Center leaderboards. 10 leaderboards and 21 achievements, all visible before they are earned.
-> 9. Gear button > Settings: theme; app language (Device, English, French, Dutch, Portuguese, Chinese); hints; Hard mode; assists; Big screen; timer; live score; haptics; a local daily reminder (no server); Game Center; Hardware keyboard; Support Sudokuno; About (support, privacy and legal web pages); Reset statistics.
-> 10. Support Sudokuno: three consumable tips (Small coffee, Large coffee, Coffee & croissant). They unlock nothing. The app has no other payment path and no payment links.
-> 11. Hardware keyboard: 1-9 (number pad), N (Notes button), H (Hint button). No other keys.
+> HOME
+> 1. Streak card: calendar; tap a past day to replay its puzzle. One freeze per 7 streak days (max 2).
+> 2. Daily Sudoku: same puzzle for all, changes at 00:00 UTC.
+> 3. Levels: Easy, Medium, Hard, Expert, Diabolical start a new puzzle; Legend lists 8 famous ones. Mistakes allowed: 5/3/1/1 (Easy to Expert). Diabolical, Legend and Hard mode flag no mistake until "Check my grid" on a full grid.
+> 4. Sandbox: enter a grid or tap the system Paste button (81 digits or a code). Checks for a unique solution, grades, can suggest or complete numbers; share, copy, play.
+> 5. Shared puzzle: paste a message or type a code, e.g. SKN1-D-0000-0000-0000-2J. Web links (Universal Links) and sudokuno://p/<code> open the same puzzle, with the sender's time to beat if included. Puzzles are rebuilt on device from the code.
+> 6. My puzzles: Created / Received. Tap to play; share button; Edit to delete.
+> 7. History: games in progress (tap to resume, Edit to delete) and completed. Buttons: Replay (or Review if given up), share. Tap a finished game for "Review the game": move-by-move replay, "Compare with the real notes", "Next mistake", "Open in the sandbox". Tap a given-up game to resume it. Puzzles already played are practice and do not count.
+> 8. Statistics per level, with goals.
+> 9. Trophy: 10 Game Center leaderboards; 21 achievements.
+> In lists, swipe left and long press repeat actions available by tap. Pull down refreshes a leaderboard. iPad supports several windows.
 >
-> If something specific triggered Guideline 5.6, could you name the screen, the steps and the device? We will change it right away.
+> IN A GAME
+> Erase, Notes, Hint (3 per puzzle, none in Legend: area, cell, number). "..." menu: copy code, Share this puzzle, Give up this game. At the end: score, Share my time, "See the explained solution". After a failed puzzle: "Continue without counting", "Try this puzzle again", "Show my mistakes".
+>
+> SETTINGS (gear)
+> - Light or dark mode
+> - Colours, grid and symbols: 6 colour themes, 3 grid styles, 3 number fonts, symbols instead of numbers (Shapes, Fruit, Animals, Cats, My symbols), Small number in the corner, Notes as symbols, Number colours (3 palettes or custom). All free, display only.
+> - My symbols: up to 10 sets of 9 images from the system photo picker or Files (PNG, JPEG, HEIC, SVG), then Crop (slider and arrows, or pinch and drag). Images stay on the device, are never sent, and are erased with "Delete this set".
+> - Language (Device language, English, French, Dutch, Portuguese, Chinese), Hints, Hard mode, Assists, Big screen, timer, live score, Haptics, Streak reminder (local notification), Game Center
+> - Hardware keyboard, in a game: 1-9 (top row), N (Notes), H (Hint)
+> - Support Sudokuno: 3 consumable tips (Small coffee, Large coffee, Coffee & croissant). They unlock nothing. No other purchase.
+> - About: Help & contact, Privacy policy, Legal notice, Licences
+> - Erase statistics, streak and games
+>
+> WEB VIEW
+> One local WKWebView, used only to draw an SVG the player imports. It sits behind the app's screen, is never visible, and is removed after drawing. JavaScript is off; http, https, file, ftp, ws and blob requests are blocked. SVGs with scripts or external links are refused.
+>
+> NETWORK
+> Game Center and StoreKit. About and Licences links open in the browser. iOS checks sudokuno.app for Universal Links.
 
 ### Historique des refus (règle 5.6, « features that appear to have been intentionally hidden »)
 Apple n'a jamais désigné de fonction précise.
@@ -181,8 +256,10 @@ Apple n'a jamais désigné de fonction précise.
 - Build 6 : plus de flèches ni de ⌫ (aucune vue premier répondeur, aucun bouton invisible) ; seuls 1-9, N et H, raccourcis
   des boutons visibles, vérifiés par `test4_IPadPaysage` et listés dans Réglages › Clavier physique. Correction : le chrono
   redessinait tout l'écran de jeu chaque seconde et un tap sur un élément du menu « … » ouvert se perdait une fois sur deux
-  (`GameClock`, test `test16_MenuDePartie`).
+  (`GameClock`, test `test16_MenuDePartie`). Soumis le 02/12/2026 avec la vidéo en pièce jointe, publication manuelle,
+  et une réponse à l'équipe de vérification demandant de nommer l'écran en cause. Recours (App Review Board) gardé en réserve.
   Réponse à Apple et recours (App Review Board) : brouillons dans `build/review-build-4/` (hors dépôt).
+- Version 1.0.16 (build 6) : acceptée, en vente depuis le 18/12/2026.
 
 ## Points d'attention avant de publier
 

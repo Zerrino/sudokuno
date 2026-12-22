@@ -18,7 +18,7 @@ T = {
 "Afficher le chrono": ("Show timer", "Timer tonen", "Mostrar cronómetro", "显示计时器"),
 "Afficher les erreurs": ("Show mistakes", "Fouten tonen", "Mostrar erros", "显示错误"),
 "Aides": ("Assists", "Hulpmiddelen", "Ajudas", "辅助"),
-"Annuler": ("Undo", "Ongedaan", "Anular", "撤销"),
+"Annuler": ("Cancel", "Annuleren", "Cancelar", "取消"),
 "Apparence": ("Appearance", "Weergave", "Aparência", "外观"),
 "Au-delà des techniques classiques": ("Beyond classic techniques", "Voorbij de klassieke technieken", "Além das técnicas clássicas", "超越经典技巧"),
 "Aucun score pour l'instant. Sois le premier !": ("No scores yet. Be the first!", "Nog geen scores. Wees de eerste!", "Ainda sem pontuações. Sê o primeiro!", "暂无成绩，快来争第一！"),
@@ -62,6 +62,95 @@ T = {
 "Défis gagnés": ("Challenges won", "Gewonnen uitdagingen", "Desafios ganhos", "赢得的挑战"),
 "Effacer": ("Erase", "Wissen", "Apagar", "擦除"),
 "Effacer l'erreur": ("Erase the mistake", "Fout wissen", "Apagar o erro", "擦除错误"),
+# --- 1.1.0 : indice « note fausse » ---
+"Une de tes notes est fausse": ("One of your notes is wrong", "Een van je notities klopt niet", "Uma das tuas notas está errada", "你的一个笔记有误"),
+"Dans ce bloc, une case a perdu le bon chiffre de ses notes.": ("In this box, a cell has lost the right number from its notes.", "In dit blok mist een vakje het juiste cijfer in zijn notities.", "Neste bloco, uma casa perdeu o número certo das suas notas.", "这个宫里，有一格的笔记中缺少了正确的数字。"),
+"Le bon chiffre manque dans les notes de cette case.": ("The right number is missing from this cell's notes.", "Het juiste cijfer ontbreekt in de notities van dit vakje.", "Falta o número certo nas notas desta casa.", "这一格的笔记中缺少正确的数字。"),
+"Corriger la note": ("Fix the note", "Notitie verbeteren", "Corrigir a nota", "修正笔记"),
+# --- 1.1.0 : notes en symboles, couleurs des chiffres, sets personnels ---
+"Notes en symboles": ("Notes as symbols", "Notities als symbolen", "Notas em símbolos", "笔记用符号"),
+"Remplace les chiffres 1 à 9 dans les cases et sur le pavé. Les indices et les explications parlent toujours en chiffres, et VoiceOver lit toujours le chiffre.": ("Replaces the numbers 1 to 9 in the cells and on the keypad. Hints and explanations always talk in numbers, and VoiceOver always reads the number.", "Vervangt de cijfers 1 tot 9 in de vakjes en op het toetsenblok. Hints en uitleg spreken altijd in cijfers, en VoiceOver leest altijd het cijfer voor.", "Substitui os números 1 a 9 nas casas e no teclado. As dicas e as explicações falam sempre em números, e o VoiceOver lê sempre o número.", "在格子和键盘上替代数字 1 到 9。提示和讲解始终使用数字，VoiceOver 也始终朗读数字。"),
+"Le petit chiffre aide à suivre les explications et à distinguer les symboles sans les couleurs.": ("The small number helps you follow explanations and tell symbols apart without colours.", "Het kleine cijfer helpt om de uitleg te volgen en symbolen zonder kleur te onderscheiden.", "O número pequeno ajuda a seguir as explicações e a distinguir os símbolos sem as cores.", "小数字有助于理解讲解，并在不依赖颜色的情况下区分符号。"),
+"Notes en symboles : chaque note est un mini-symbole, à la place de son chiffre dans la case. Activé d'office pour les formes et tes propres symboles ; les dessins détaillés (fruits, animaux, chats) restent en chiffres, plus lisibles en tout petit, mais tu peux changer ce réglage pour chaque jeu.": ("Notes as symbols: each note is a mini symbol, in its number's place in the cell. On by default for shapes and your own symbols; detailed drawings (fruit, animals, cats) stay as numbers, easier to read when tiny, but you can change this for each set.", "Notities als symbolen: elke notitie is een mini-symbool, op de plek van zijn cijfer in het vakje. Standaard aan voor vormen en je eigen symbolen; gedetailleerde tekeningen (fruit, dieren, katten) blijven cijfers, die klein beter leesbaar zijn, maar je kunt dit per set wijzigen.", "Notas em símbolos: cada nota é um mini-símbolo, no lugar do seu número na casa. Ativado por omissão para as formas e os teus próprios símbolos; os desenhos detalhados (frutas, animais, gatos) ficam em números, mais legíveis em ponto pequeno, mas podes mudar isto para cada conjunto.", "笔记用符号：每个笔记显示为一个迷你符号，位于格子中该数字的位置。形状和你自己的符号默认开启；细节较多的图案（水果、动物、猫）默认仍用数字，缩小后更易辨认，但你可以为每套符号单独更改。"),
+"Couleurs des chiffres": ("Number colours", "Kleuren van de cijfers", "Cores dos números", "数字颜色"),
+"Désactivé": ("Off", "Uit", "Desativado", "关闭"),
+"Une couleur pour chaque chiffre, dans la grille, sur le pavé et dans les notes.": ("A colour for each number, in the grid, on the keypad and in notes.", "Een kleur voor elk cijfer, in het rooster, op het toetsenblok en in de notities.", "Uma cor para cada número, na grelha, no teclado e nas notas.", "为每个数字设置颜色，用于盘面、键盘和笔记。"),
+"Une couleur par chiffre": ("One colour per number", "Eén kleur per cijfer", "Uma cor por número", "每个数字一种颜色"),
+"Dans la grille, un chiffre donné est plus gras et un chiffre saisi porte un point. Les dessins en couleurs (fruits, animaux, chats, tes images) ne sont pas teintés : leur petit chiffre et leurs notes en chiffres prennent la couleur. Une erreur reste rouge.": ("In the grid, a given number is bolder and an entered number has a dot. Colour drawings (fruit, animals, cats, your images) are not tinted: their small number and their number notes take the colour. A mistake stays red.", "In het rooster is een gegeven cijfer vetter en heeft een ingevuld cijfer een stip. Gekleurde tekeningen (fruit, dieren, katten, je eigen afbeeldingen) worden niet ingekleurd: hun kleine cijfer en hun notities in cijfers krijgen de kleur. Een fout blijft rood.", "Na grelha, um número dado fica mais carregado e um número introduzido tem um ponto. Os desenhos a cores (frutas, animais, gatos, as tuas imagens) não são tingidos: o número pequeno e as notas em números ficam com a cor. Um erro continua vermelho.", "在盘面中，题目数字更粗，填入的数字带一个圆点。彩色图案（水果、动物、猫、你的图片）不会被着色：它们的小数字和数字笔记会使用该颜色。错误仍显示为红色。"),
+"Palettes prêtes": ("Ready-made palettes", "Kant-en-klare paletten", "Paletas prontas", "预设配色"),
+"Arc-en-ciel": ("Rainbow", "Regenboog", "Arco-íris", "彩虹"),
+"Daltonisme (Okabe-Ito)": ("Colour blindness (Okabe-Ito)", "Kleurenblindheid (Okabe-Ito)", "Daltonismo (Okabe-Ito)", "色盲友好（Okabe-Ito）"),
+"Pierres précieuses": ("Gemstones", "Edelstenen", "Pedras preciosas", "宝石"),
+"Les trois palettes restent lisibles sur toutes les grilles, en clair comme en sombre. « Daltonisme » reprend les teintes d'Okabe et Ito, choisies pour rester distinctes avec les formes de daltonisme les plus courantes.": ("All three palettes stay readable on every grid, light or dark. “Colour blindness” uses the Okabe and Ito hues, chosen to stay distinct with the most common forms of colour blindness.", "De drie paletten blijven leesbaar op elk rooster, licht of donker. „Kleurenblindheid” gebruikt de tinten van Okabe en Ito, gekozen om te onderscheiden te blijven bij de meest voorkomende vormen van kleurenblindheid.", "As três paletas mantêm-se legíveis em todas as grelhas, em claro ou em escuro. «Daltonismo» usa as tonalidades de Okabe e Ito, escolhidas para continuarem distintas nas formas de daltonismo mais comuns.", "三种配色在所有盘面上都清晰可读，浅色深色皆可。“色盲友好”采用 Okabe 和 Ito 的色调，在最常见的色盲类型下也能区分。"),
+"Un avertissement apparaît quand une couleur est peu lisible sur le fond de la grille du thème %@ (contraste inférieur à 3:1), en clair ou en sombre. Il ne bloque rien.": ("A warning appears when a colour is hard to read on the grid background of the %@ theme (contrast below 3:1), light or dark. It doesn't block anything.", "Er verschijnt een waarschuwing als een kleur slecht leesbaar is op de achtergrond van het rooster in het thema %@ (contrast lager dan 3:1), licht of donker. Het blokkeert niets.", "Aparece um aviso quando uma cor é pouco legível no fundo da grelha do tema %@ (contraste inferior a 3:1), em claro ou em escuro. Não bloqueia nada.", "当某个颜色在“%@”主题的盘面背景上不易辨认时（对比度低于 3:1，浅色或深色），会显示提醒。不会阻止使用。"),
+"Chiffre %lld": ("Number %lld", "Cijfer %lld", "Número %lld", "数字 %lld"),
+"Peu lisible %1$@ (contraste %2$@:1)": ("Hard to read %1$@ (contrast %2$@:1)", "Slecht leesbaar %1$@ (contrast %2$@:1)", "Pouco legível %1$@ (contraste %2$@:1)", "%1$@不易辨认（对比度 %2$@:1）"),
+"en clair": ("in light mode", "in licht", "em claro", "浅色模式下"),
+"en sombre": ("in dark mode", "in donker", "em escuro", "深色模式下"),
+"en clair et en sombre": ("in light and dark mode", "in licht en donker", "em claro e em escuro", "浅色和深色模式下"),
+"Mes symboles": ("My symbols", "Mijn symbolen", "Os meus símbolos", "我的符号"),
+"Mes symboles %lld": ("My symbols %lld", "Mijn symbolen %lld", "Os meus símbolos %lld", "我的符号 %lld"),
+"Complet": ("Complete", "Volledig", "Completo", "已完整"),
+"Nouveau jeu de symboles": ("New symbol set", "Nieuwe symboolset", "Novo conjunto de símbolos", "新建符号集"),
+"Nom": ("Name", "Naam", "Nome", "名称"),
+"Créer": ("Create", "Maken", "Criar", "创建"),
+"Import impossible": ("Import failed", "Importeren mislukt", "Importação impossível", "无法导入"),
+"Choisis une image pour chacun des chiffres 1 à 9, depuis tes photos ou depuis Fichiers (PNG, JPEG, HEIC ou SVG). Les images sont réduites et gardées sur cet appareil seulement : elles ne sont jamais envoyées, et une grille partagée n'emporte que son code, jamais tes images. 10 jeux au plus.": ("Choose an image for each of the numbers 1 to 9, from your photos or from Files (PNG, JPEG, HEIC or SVG). Images are reduced and kept on this device only: they are never sent, and a shared grid only carries its code, never your images. Up to 10 sets.", "Kies een afbeelding voor elk van de cijfers 1 tot 9, uit je foto's of uit Bestanden (PNG, JPEG, HEIC of SVG). Afbeeldingen worden verkleind en alleen op dit apparaat bewaard: ze worden nooit verstuurd, en een gedeeld rooster bevat alleen zijn code, nooit je afbeeldingen. Maximaal 10 sets.", "Escolhe uma imagem para cada um dos números 1 a 9, nas tuas fotos ou em Ficheiros (PNG, JPEG, HEIC ou SVG). As imagens são reduzidas e guardadas só neste dispositivo: nunca são enviadas, e uma grelha partilhada leva só o seu código, nunca as tuas imagens. 10 conjuntos no máximo.", "为数字 1 到 9 各选择一张图片，可来自照片或“文件”（PNG、JPEG、HEIC 或 SVG）。图片会被缩小，并只保存在本设备上：绝不会被发送，分享盘面时只包含代码，不含你的图片。最多 10 套。"),
+"Chiffre %lld : choisir une image": ("Number %lld: choose an image", "Cijfer %lld: kies een afbeelding", "Número %lld: escolher uma imagem", "数字 %lld：选择图片"),
+"Chiffre %lld : remplacer l'image": ("Number %lld: replace the image", "Cijfer %lld: vervang de afbeelding", "Número %lld: substituir a imagem", "数字 %lld：替换图片"),
+"Le jeu est complet : choisis-le dans Apparence › Symboles.": ("The set is complete: choose it in Appearance › Symbols.", "De set is volledig: kies hem in Weergave › Symbolen.", "O conjunto está completo: escolhe-o em Aparência › Símbolos.", "这套符号已完整：可在“外观 › 符号”中选用。"),
+"Supprimer ce jeu": ("Delete this set", "Deze set verwijderen", "Apagar este conjunto", "删除这套符号"),
+"Image du chiffre %lld": ("Image for number %lld", "Afbeelding voor cijfer %lld", "Imagem do número %lld", "数字 %lld 的图片"),
+"Photothèque": ("Photo library", "Fotobibliotheek", "Fototeca", "照片图库"),
+"Fichiers": ("Files", "Bestanden", "Ficheiros", "文件"),
+"Supprimer ce jeu de symboles ?": ("Delete this symbol set?", "Deze symboolset verwijderen?", "Apagar este conjunto de símbolos?", "删除这套符号？"),
+"Ses images seront effacées de cet appareil.": ("Its images will be erased from this device.", "De afbeeldingen worden van dit apparaat gewist.", "As suas imagens serão apagadas deste dispositivo.", "其图片将从本设备删除。"),
+"Image à recadrer": ("Image to crop", "Bij te snijden afbeelding", "Imagem a recortar", "待裁剪的图片"),
+"Zoom": ("Zoom", "Zoom", "Zoom", "缩放"),
+"Déplace et zoome pour cadrer le carré.": ("Move and zoom to frame the square.", "Verschuif en zoom om het vierkant te kaderen.", "Move e amplia para enquadrar o quadrado.", "移动并缩放以框选正方形。"),
+"Recadrer": ("Crop", "Bijsnijden", "Recortar", "裁剪"),
+"Ce fichier est trop lourd (30 Mo au plus, 512 Ko pour un SVG).": ("This file is too large (30 MB at most, 512 KB for an SVG).", "Dit bestand is te groot (maximaal 30 MB, 512 kB voor een SVG).", "Este ficheiro é demasiado grande (30 MB no máximo, 512 KB para um SVG).", "文件过大（最大 30 MB，SVG 最大 512 KB）。"),
+"Cette image est trop grande (16 000 pixels de côté au plus).": ("This image is too big (16,000 pixels per side at most).", "Deze afbeelding is te groot (maximaal 16.000 pixels per zijde).", "Esta imagem é demasiado grande (16 000 píxeis de lado no máximo).", "图片尺寸过大（每边最多 16000 像素）。"),
+"Ce fichier n'est pas une image lisible (PNG, JPEG, HEIC ou SVG).": ("This file isn't a readable image (PNG, JPEG, HEIC or SVG).", "Dit bestand is geen leesbare afbeelding (PNG, JPEG, HEIC of SVG).", "Este ficheiro não é uma imagem legível (PNG, JPEG, HEIC ou SVG).", "此文件不是可读取的图片（PNG、JPEG、HEIC 或 SVG）。"),
+"Ce SVG contient des scripts ou des liens vers d'autres fichiers : il n'est pas accepté.": ("This SVG contains scripts or links to other files: it isn't accepted.", "Deze SVG bevat scripts of verwijzingen naar andere bestanden: hij wordt niet geaccepteerd.", "Este SVG contém scripts ou ligações para outros ficheiros: não é aceite.", "此 SVG 含有脚本或指向其他文件的链接，无法接受。"),
+"Ce SVG n'a pas pu être dessiné.": ("This SVG couldn't be drawn.", "Deze SVG kon niet worden getekend.", "Não foi possível desenhar este SVG.", "无法绘制此 SVG。"),
+"Tu as déjà 10 jeux personnels : supprimes-en un pour en créer un autre.": ("You already have 10 personal sets: delete one to create another.", "Je hebt al 10 eigen sets: verwijder er een om een nieuwe te maken.", "Já tens 10 conjuntos pessoais: apaga um para criar outro.", "你已有 10 套自定义符号：删除一套后才能新建。"),
+# --- 1.1.0 : Réglages › Apparence ---
+"Couleurs, grille et symboles": ("Colours, grid and symbols", "Kleuren, rooster en symbolen", "Cores, grelha e símbolos", "颜色、盘面和符号"),
+"Six thèmes de couleurs, trois styles de grille, trois polices, une couleur par chiffre et des symboles (formes, fruits, animaux, chats ou tes propres images) à la place des chiffres. Tout est gratuit.": ("Six colour themes, three grid styles, three fonts, a colour per number and symbols (shapes, fruit, animals, cats or your own images) instead of numbers. Everything is free.", "Zes kleurthema's, drie roosterstijlen, drie lettertypen, een kleur per cijfer en symbolen (vormen, fruit, dieren, katten of je eigen afbeeldingen) in plaats van cijfers. Alles is gratis.", "Seis temas de cores, três estilos de grelha, três tipos de letra, uma cor por número e símbolos (formas, frutas, animais, gatos ou as tuas próprias imagens) em vez de números. Tudo é gratuito.", "六种颜色主题、三种盘面样式、三种字体、每个数字的颜色，以及可替代数字的符号（形状、水果、动物、猫或你自己的图片）。全部免费。"),
+"Aperçu": ("Preview", "Voorbeeld", "Pré-visualização", "预览"),
+"Aperçu de la grille": ("Grid preview", "Voorbeeld van het rooster", "Pré-visualização da grelha", "盘面预览"),
+"L'aperçu montre un chiffre donné, des chiffres saisis, la case sélectionnée, une case de notes et une erreur.": ("The preview shows a given number, entered numbers, the selected cell, a cell with notes and a mistake.", "Het voorbeeld toont een gegeven cijfer, ingevulde cijfers, het geselecteerde vakje, een vakje met notities en een fout.", "A pré-visualização mostra um número dado, números introduzidos, a casa selecionada, uma casa com notas e um erro.", "预览显示了题目数字、填入的数字、选中的格子、带笔记的格子和一个错误。"),
+"Couleurs": ("Colours", "Kleuren", "Cores", "颜色"),
+"Mode": ("Mode", "Modus", "Modo", "模式"),
+"Chaque thème existe en clair et en sombre. Les couleurs des erreurs, des indices, de la série et des niveaux restent les mêmes.": ("Every theme comes in light and dark. The colours of mistakes, hints, the streak and the levels stay the same.", "Elk thema bestaat in licht en donker. De kleuren van fouten, hints, de reeks en de niveaus blijven gelijk.", "Cada tema existe em claro e em escuro. As cores dos erros, das dicas, da série e dos níveis mantêm-se.", "每个主题都有浅色和深色两种。错误、提示、连胜和难度的颜色保持不变。"),
+"Indigo": ("Indigo", "Indigo", "Índigo", "靛蓝"),
+"Océan": ("Ocean", "Oceaan", "Oceano", "海洋"),
+"Forêt": ("Forest", "Bos", "Floresta", "森林"),
+"Sable": ("Sand", "Zand", "Areia", "沙"),
+"Rose": ("Rose", "Roze", "Rosa", "玫瑰"),
+"Graphite": ("Graphite", "Grafiet", "Grafite", "石墨"),
+"Grille": ("Grid", "Rooster", "Grelha", "盘面"),
+"Style de grille": ("Grid style", "Roosterstijl", "Estilo da grelha", "盘面样式"),
+"Classique": ("Classic", "Klassiek", "Clássico", "经典"),
+"Contrasté": ("High contrast", "Contrastrijk", "Contrastado", "高对比"),
+"Doux": ("Soft", "Zacht", "Suave", "柔和"),
+"Police des chiffres": ("Number font", "Lettertype van de cijfers", "Tipo de letra dos números", "数字字体"),
+"Arrondie": ("Rounded", "Afgerond", "Arredondada", "圆体"),
+"Sérif": ("Serif", "Schreef", "Serifada", "衬线"),
+"Monospace": ("Monospace", "Monospace", "Monoespaçada", "等宽"),
+"Classique : le style d'origine. Contrasté : traits plus marqués. Doux : coins arrondis. Le style s'applique à toutes les grilles : jeu, bac à sable, explication et replay.": ("Classic: the original style. High contrast: bolder lines. Soft: rounded corners. The style applies to every grid: game, sandbox, explanation and replay.", "Klassiek: de oorspronkelijke stijl. Contrastrijk: duidelijkere lijnen. Zacht: afgeronde hoeken. De stijl geldt voor alle roosters: spel, zandbak, uitleg en herhaling.", "Clássico: o estilo original. Contrastado: linhas mais marcadas. Suave: cantos arredondados. O estilo aplica-se a todas as grelhas: jogo, caixa de areia, explicação e repetição.", "经典：原始样式。高对比：线条更粗。柔和：圆角。样式适用于所有盘面：游戏、沙盒、讲解和回放。"),
+"Symboles": ("Symbols", "Symbolen", "Símbolos", "符号"),
+"Chiffres": ("Numbers", "Cijfers", "Números", "数字"),
+"Formes": ("Shapes", "Vormen", "Formas", "形状"),
+"Fruits": ("Fruit", "Fruit", "Frutas", "水果"),
+"Animaux": ("Animals", "Dieren", "Animais", "动物"),
+"Chats": ("Cats", "Katten", "Gatos", "猫"),
+"Petit chiffre dans le coin": ("Small number in the corner", "Klein cijfer in de hoek", "Número pequeno no canto", "角落小数字"),
+"Ces réglages ne changent que l'affichage : les codes de grille, les scores, les classements et les messages partagés restent les mêmes. Tout est gratuit.": ("These settings only change the display: grid codes, scores, leaderboards and shared messages stay the same. Everything is free.", "Deze instellingen veranderen alleen de weergave: roostercodes, scores, ranglijsten en gedeelde berichten blijven gelijk. Alles is gratis.", "Estas definições só mudam a apresentação: os códigos das grelhas, as pontuações, as classificações e as mensagens partilhadas mantêm-se. Tudo é gratuito.", "这些设置只改变显示：盘面代码、分数、排行榜和分享的消息都不变。全部免费。"),
+"Licences": ("Licences", "Licenties", "Licenças", "许可"),
+"Images": ("Images", "Afbeeldingen", "Imagens", "图片"),
+"Les jeux de symboles « Fruits » et « Animaux » utilisent des images Fluent Emoji de Microsoft (style Flat), sous licence MIT. Les formes et les chats ont été dessinés pour Sudokuno.": ("The “Fruit” and “Animals” symbol sets use Microsoft Fluent Emoji images (Flat style), under the MIT licence. The shapes and the cats were drawn for Sudokuno.", "De symboolsets „Fruit” en „Dieren” gebruiken afbeeldingen van Microsoft Fluent Emoji (Flat-stijl), onder de MIT-licentie. De vormen en de katten zijn voor Sudokuno getekend.", "Os conjuntos de símbolos «Frutas» e «Animais» usam imagens Fluent Emoji da Microsoft (estilo Flat), sob licença MIT. As formas e os gatos foram desenhados para o Sudokuno.", "“水果”和“动物”符号集使用了 Microsoft 的 Fluent Emoji 图片（Flat 风格），采用 MIT 许可。形状和猫是为 Sudokuno 绘制的。"),
 "Effacer les notes automatiquement": ("Auto-remove notes", "Notities automatisch wissen", "Apagar notas automaticamente", "自动清除笔记"),
 "Entrer un code": ("Enter a code", "Code invoeren", "Introduzir código", "输入代码"),
 "Erreurs": ("Mistakes", "Fouten", "Erros", "错误"),
@@ -266,6 +355,18 @@ T = {
 
 # Pluriels : clé -> {langue: (un, autre)}. Le français (source) est inclus pour « 1 jour » / « 2 jours ».
 P = {
+"Il manque %lld images": {
+    "fr": ("Il manque %lld image", "Il manque %lld images"),
+    "en": ("%lld image missing", "%lld images missing"),
+    "nl": ("Nog %lld afbeelding nodig", "Nog %lld afbeeldingen nodig"),
+    "pt-PT": ("Falta %lld imagem", "Faltam %lld imagens"),
+    "zh-Hans": (None, "还缺 %lld 张图片")},
+"Il manque %lld images : le jeu pourra être choisi quand les 9 chiffres auront la leur.": {
+    "fr": ("Il manque %lld image : le jeu pourra être choisi quand les 9 chiffres auront la leur.", "Il manque %lld images : le jeu pourra être choisi quand les 9 chiffres auront la leur."),
+    "en": ("%lld image missing: the set can be chosen once all 9 numbers have one.", "%lld images missing: the set can be chosen once all 9 numbers have one."),
+    "nl": ("Nog %lld afbeelding nodig: de set kan gekozen worden zodra alle 9 cijfers er een hebben.", "Nog %lld afbeeldingen nodig: de set kan gekozen worden zodra alle 9 cijfers er een hebben."),
+    "pt-PT": ("Falta %lld imagem: o conjunto poderá ser escolhido quando os 9 números tiverem a sua.", "Faltam %lld imagens: o conjunto poderá ser escolhido quando os 9 números tiverem a sua."),
+    "zh-Hans": (None, "还缺 %lld 张图片：9 个数字都有图片后才能选用这套符号。")},
 "%lld jours de série": {
     "fr": ("%lld jour de série", "%lld jours de série"),
     "en": ("%lld day streak", "%lld day streak"),
@@ -314,11 +415,6 @@ P = {
     "nl": ("💡 %lld hint", "💡 %lld hints"),
     "pt-PT": ("💡 %lld dica", "💡 %lld dicas"),
     "zh-Hans": (None, "💡 %lld 次提示")},
-"Tu gagnes un gel tous les %1$lld jours de série (%2$lld au maximum). Un gel protège ta série si tu oublies un jour.": {
-    "en": (None, "You earn a freeze every %1$lld days of streak (%2$lld max). A freeze protects your streak if you miss a day."),
-    "nl": (None, "Je verdient een bevriezing per %1$lld dagen reeks (maximaal %2$lld). Een bevriezing beschermt je reeks als je een dag mist."),
-    "pt-PT": (None, "Ganhas um congelamento a cada %1$lld dias de série (%2$lld no máximo). Um congelamento protege a tua série se falhares um dia."),
-    "zh-Hans": (None, "每连胜 %1$lld 天可获得一次冻结（最多 %2$lld 次）。忘记一天时，冻结可以保护你的连胜。")},
 }
 
 # Phrases dont la forme française source est maladroite au singulier : on fournit une valeur française explicite.
@@ -384,7 +480,6 @@ T.update({
 "Café et croissant": ("Coffee & croissant", "Koffie met croissant", "Café e croissant", "咖啡加可颂"),
 "Dons indisponibles pour le moment.": ("Tips unavailable right now.", "Fooien zijn momenteel niet beschikbaar.", "Donativos indisponíveis de momento.", "打赏暂时不可用。"),
 "Sudokuno est gratuit et sans publicité. Un don facultatif aide à financer son développement, il ne débloque rien. Merci !": ("Sudokuno is free and ad-free. An optional tip helps fund its development and doesn't unlock anything. Thank you!", "Sudokuno is gratis en zonder advertenties. Een vrijwillige fooi helpt de ontwikkeling te financieren en ontgrendelt niets. Bedankt!", "O Sudokuno é gratuito e sem publicidade. Um donativo opcional ajuda a financiar o desenvolvimento e não desbloqueia nada. Obrigado!", "Sudokuno 免费且无广告。自愿打赏用于支持开发，不会解锁任何内容。谢谢！"),
-"Merci ! 💜": ("Thank you! 💜", "Bedankt! 💜", "Obrigado! 💜", "谢谢！💜"),
 "Paiement en attente": ("Payment pending", "Betaling in behandeling", "Pagamento pendente", "付款待处理"),
 "Don non effectué": ("Tip not completed", "Fooi niet voltooid", "Donativo não concluído", "打赏未完成"),
 "Ton soutien compte beaucoup pour Sudokuno.": ("Your support means a lot to Sudokuno.", "Je steun betekent veel voor Sudokuno.", "O teu apoio significa muito para o Sudokuno.", "你的支持对 Sudokuno 意义重大。"),
@@ -405,7 +500,6 @@ T.update({
 "Clavier physique": ("Hardware keyboard", "Fysiek toetsenbord", "Teclado físico", "实体键盘"),
 "Poser un chiffre (ou une note en mode notes)": ("Enter a number (or a note in notes mode)", "Een cijfer invullen (of een notitie in notitiemodus)", "Colocar um número (ou uma nota no modo notas)", "填入数字（笔记模式下为笔记）"),
 "Activer ou couper le mode notes": ("Turn notes mode on or off", "Notitiemodus aan- of uitzetten", "Ativar ou desativar o modo notas", "开启或关闭笔记模式"),
-"Indice (si les indices sont activés)": ("Hint (when hints are on)", "Hint (als hints aan staan)", "Dica (se as dicas estiverem ativas)", "提示（开启提示时）"),
 "Pendant une partie, avec un clavier relié à l'iPhone ou à l'iPad.": ("During a game, with a keyboard connected to your iPhone or iPad.", "Tijdens een partij, met een toetsenbord dat met je iPhone of iPad is verbonden.", "Durante um jogo, com um teclado ligado ao iPhone ou ao iPad.", "游戏中，可使用连接到 iPhone 或 iPad 的键盘。"),
 })
 
@@ -490,11 +584,6 @@ T.update({
     "In %1$@ kunnen de cijfers %2$@ alleen in de vakjes %3$@. Die vakjes zijn voor hen gereserveerd: verwijder daar alle andere kandidaten.",
     "Em %1$@, os números %2$@ só podem ir nas casas %3$@. Essas casas estão-lhes reservadas: retiram-se delas todos os outros candidatos.",
     "在%1$@中，数字 %2$@ 只能填在格子 %3$@。这些格子归它们所有：删除其中所有其他候选数。"),
-"Dans %2$@, le %1$@ n'a de place que dans %3$@. Il occupera forcément ces croisements : on le retire de toutes les autres cases dans %3$@.": (
-    "In %2$@, %1$@ only fits in %3$@. It must take those crossings: remove it from every other cell in %3$@.",
-    "In %2$@ past de %1$@ alleen in %3$@. Hij komt zeker op die kruispunten: verwijder hem uit alle andere vakjes in %3$@.",
-    "Em %2$@, o %1$@ só tem lugar em %3$@. Ocupará forçosamente esses cruzamentos: retira-se de todas as outras casas em %3$@.",
-    "在%2$@中，%1$@ 只能落在%3$@。它必定占据这些交叉点：把它从%3$@的其他格子中删除。"),
 "Le pivot %1$@ n'a que deux candidats. Quel que soit le bon, l'une des deux ailes (%2$@) prendra le %3$@. Une case qui voit les deux ailes ne peut donc pas contenir le %3$@.": (
     "The pivot %1$@ has only two candidates. Whichever is right, one of the two wings (%2$@) will be %3$@. So a cell that sees both wings cannot hold %3$@.",
     "De spil %1$@ heeft maar twee kandidaten. Welke ook klopt, een van de twee vleugels (%2$@) wordt de %3$@. Een vakje dat beide vleugels ziet, kan dus geen %3$@ bevatten.",
@@ -641,7 +730,6 @@ T.update({
 "Afficher le score en jouant": ("Show score while playing", "Score tonen tijdens het spelen", "Mostrar pontuação durante o jogo", "游戏中显示得分"),
 "Le score n'apparaît jamais en mode validation : il trahirait les erreurs.": ("The score never shows in check-at-the-end mode: it would give your mistakes away.", "De score verschijnt nooit in de controlemodus: hij zou je fouten verraden.", "A pontuação nunca aparece no modo de validação: denunciaria os erros.", "在最后检查模式中从不显示得分：否则会暴露错误。"),
 "+%@ (chance)": ("+%@ (luck)", "+%@ (geluk)", "+%@ (sorte)", "+%@（运气）"),
-"Trouvable avec : %1$@. Plus simple ailleurs : %2$@ (+%3$@).": ("Findable with: %1$@. Easier elsewhere: %2$@ (+%3$@).", "Te vinden met: %1$@. Elders eenvoudiger: %2$@ (+%3$@).", "Encontrável com: %1$@. Mais simples noutro sítio: %2$@ (+%3$@).", "可用此技巧找到：%1$@。别处有更简单的：%2$@（+%3$@）。"),
 "%1$@ (+%2$@).": ("%1$@ (+%2$@).", "%1$@ (+%2$@).", "%1$@ (+%2$@).", "%1$@（+%2$@）。"),
 "Bien vu ! Technique : %1$@ (+%2$@).": ("Well spotted! Technique: %1$@ (+%2$@).", "Goed gezien! Techniek: %1$@ (+%2$@).", "Bem visto! Técnica: %1$@ (+%2$@).", "眼光不错！技巧：%1$@（+%2$@）。"),
 "Coup de chance : rien ne permettait encore de connaître ce chiffre (+%@).": ("Lucky guess: nothing yet allowed you to know this number (+%@).", "Gokje: nog niets maakte dit cijfer zeker (+%@).", "Palpite de sorte: nada permitia ainda saber este número (+%@).", "碰运气：此时还没有任何依据能确定这个数字（+%@）。"),
@@ -694,6 +782,201 @@ T.update({
     "Copia primeiro uma grelha (81 algarismos, 0 ou um ponto para uma casa vazia) ou um código Sudokuno, e depois toca em Importar.",
     "请先复制一道题（81 个数字，空格用 0 或点表示）或一个 Sudokuno 代码，然后轻点“导入”。"),
 "Motif symétrique, comme les grilles des créateurs.": ("Symmetric pattern, like hand-crafted puzzles.", "Symmetrisch patroon, zoals bij ontworpen puzzels.", "Padrão simétrico, como nas grelhas de autor.", "对称图案，就像出题人设计的题目。"),
+})
+
+# --- Liens https, lien invalide, sauvegarde de secours, indices en mode validation, coach (audit 12/2026) ---
+T.update({
+"La case %1$@ n'a plus qu'un candidat : le %2$@. Les autres chiffres sont soit déjà dans sa ligne, sa colonne ou son bloc, soit éliminés de cette case par les étapes précédentes.": (
+    "Cell %1$@ has only one candidate left: %2$@. Every other number is either already in its row, column or box, or was eliminated from this cell by earlier steps.",
+    "Vakje %1$@ heeft nog maar één kandidaat: de %2$@. Elk ander cijfer staat al in zijn rij, kolom of blok, of is in eerdere stappen uit dit vakje weggestreept.",
+    "A casa %1$@ só tem um candidato: o %2$@. Os outros números ou já estão na sua linha, coluna ou bloco, ou foram eliminados desta casa nos passos anteriores.",
+    "格子 %1$@ 只剩一个候选数：%2$@。其他数字要么已出现在它所在的行、列或宫中，要么已在前面的步骤中从这个格子里删除。"),
+"Dans %2$@, le %1$@ n'a de place que dans %3$@. Chacune de ces lignes aura son %1$@ dans l'une de ces colonnes, jamais deux dans la même : ces colonnes reçoivent donc leur %1$@ dans ces lignes-là. On le retire de toutes les autres cases dans %3$@.": (
+    "In %2$@, %1$@ only fits in %3$@. Each of these rows will have its %1$@ in one of these columns, never two in the same one: so these columns get their %1$@ from these rows. Remove it from every other cell in %3$@.",
+    "In %2$@ past de %1$@ alleen in %3$@. Elk van deze rijen krijgt zijn %1$@ in een van deze kolommen, nooit twee in dezelfde: deze kolommen krijgen hun %1$@ dus in deze rijen. Verwijder hem uit alle andere vakjes in %3$@.",
+    "Em %2$@, o %1$@ só tem lugar em %3$@. Cada uma destas linhas terá o seu %1$@ numa destas colunas, nunca dois na mesma: estas colunas recebem portanto o seu %1$@ nestas linhas. Retira-se de todas as outras casas em %3$@.",
+    "在%2$@中，%1$@ 只能落在%3$@。这几行各自的 %1$@ 都会落在这几列中的某一列，且不会有两个落在同一列：因此这几列的 %1$@ 都来自这几行。把它从%3$@的其他格子中删除。"),
+"Dans %2$@, le %1$@ n'a de place que dans %3$@. Chacune de ces colonnes aura son %1$@ dans l'une de ces lignes, jamais deux dans la même : ces lignes reçoivent donc leur %1$@ dans ces colonnes-là. On le retire de toutes les autres cases dans %3$@.": (
+    "In %2$@, %1$@ only fits in %3$@. Each of these columns will have its %1$@ in one of these rows, never two in the same one: so these rows get their %1$@ from these columns. Remove it from every other cell in %3$@.",
+    "In %2$@ past de %1$@ alleen in %3$@. Elk van deze kolommen krijgt zijn %1$@ in een van deze rijen, nooit twee in dezelfde: deze rijen krijgen hun %1$@ dus in deze kolommen. Verwijder hem uit alle andere vakjes in %3$@.",
+    "Em %2$@, o %1$@ só tem lugar em %3$@. Cada uma destas colunas terá o seu %1$@ numa destas linhas, nunca dois na mesma: estas linhas recebem portanto o seu %1$@ nestas colunas. Retira-se de todas as outras casas em %3$@.",
+    "在%2$@中，%1$@ 只能落在%3$@。这几列各自的 %1$@ 都会落在这几行中的某一行，且不会有两个落在同一行：因此这几行的 %1$@ 都来自这几列。把它从%3$@的其他格子中删除。"),
+"Repère une case à trois candidats : ce sera le pivot. Cherche deux cases à deux candidats qu'elle voit, formées de ses chiffres : elles ont un chiffre en commun, et leur autre chiffre diffère. Seule une case qui voit le pivot et les deux ailes perd ce chiffre commun.": (
+    "Spot a cell with three candidates: it will be the pivot. Look for two cells with two candidates that it sees, made of its numbers: they share one number, and their other number differs. Only a cell that sees the pivot and both wings loses that shared number.",
+    "Zoek een vakje met drie kandidaten: dat wordt de spil. Zoek twee vakjes met twee kandidaten die het ziet en die uit zijn cijfers bestaan: ze hebben één cijfer gemeen en hun andere cijfer verschilt. Alleen een vakje dat de spil en beide vleugels ziet, verliest dat gemeenschappelijke cijfer.",
+    "Identifica uma casa com três candidatos: será o pivô. Procura duas casas com dois candidatos que ela vê, formadas pelos seus números: têm um número em comum, e o outro número é diferente. Só uma casa que vê o pivô e as duas asas perde esse número comum.",
+    "找一个有三个候选数的格子作为枢纽。再找它能看到的两个双候选数格子，其候选数都取自枢纽：它们有一个共同的数字，另一个数字各不相同。只有同时看到枢纽和两个翼格的格子，才能删去这个共同数字。"),
+"Lien impossible à ouvrir": ("Can't open this link", "Deze link kan niet worden geopend", "Não é possível abrir esta ligação", "无法打开此链接"),
+"Ce lien ne contient pas de code de grille valide. Il a peut-être été coupé : colle le message entier dans Accueil › Grille partagée.": (
+    "This link doesn't contain a valid puzzle code. It may have been cut off: paste the whole message in Home › Shared puzzle.",
+    "Deze link bevat geen geldige puzzelcode. Misschien is hij afgebroken: plak het hele bericht in Start › Gedeelde puzzel.",
+    "Esta ligação não contém um código de grelha válido. Talvez tenha sido cortada: cola a mensagem inteira em Início › Grelha partilhada.",
+    "此链接不含有效的谜题代码，可能被截断了：请把完整消息粘贴到 主页 › 分享的谜题。"),
+"Cette grille du jour n'est pas encore disponible. Reviens le %@.": (
+    "This daily puzzle isn't available yet. Come back on %@.",
+    "Deze puzzel van de dag is nog niet beschikbaar. Kom terug op %@.",
+    "Esta grelha do dia ainda não está disponível. Volta a %@.",
+    "这道每日谜题尚未开放，请于 %@ 再来。"),
+"Sauvegarde restaurée": ("Saved data restored", "Opgeslagen gegevens hersteld", "Dados guardados restaurados", "已恢复存档"),
+"Sauvegarde illisible": ("Saved data unreadable", "Opgeslagen gegevens onleesbaar", "Dados guardados ilegíveis", "存档无法读取"),
+"Le fichier de sauvegarde n'a pas pu être lu : Sudokuno a repris sa copie de secours. Les toutes dernières actions avant la fermeture peuvent manquer.": (
+    "The save file couldn't be read: Sudokuno restored its backup copy. Your very last actions before the app closed may be missing.",
+    "Het opslagbestand kon niet worden gelezen: Sudokuno heeft de reservekopie teruggezet. Je allerlaatste acties voor het sluiten kunnen ontbreken.",
+    "Não foi possível ler o ficheiro de dados: o Sudokuno recuperou a cópia de segurança. As últimas ações antes do fecho podem faltar.",
+    "无法读取存档文件：Sudokuno 已恢复备份副本。关闭前的最后几步操作可能会丢失。"),
+"Le fichier de sauvegarde n'a pas pu être lu et aucune copie de secours n'était lisible : Sudokuno repart de zéro. L'ancien fichier n'a pas été effacé, il est gardé sur l'appareil sous le nom %@.": (
+    "The save file couldn't be read and no readable backup was found: Sudokuno is starting from scratch. The old file hasn't been deleted; it is kept on the device as %@.",
+    "Het opslagbestand kon niet worden gelezen en er was geen leesbare reservekopie: Sudokuno begint opnieuw. Het oude bestand is niet gewist; het blijft op het apparaat bewaard als %@.",
+    "Não foi possível ler o ficheiro de dados e nenhuma cópia de segurança era legível: o Sudokuno recomeça do zero. O ficheiro antigo não foi apagado; fica guardado no dispositivo com o nome %@.",
+    "无法读取存档文件，也没有可读的备份：Sudokuno 将从头开始。旧文件没有被删除，已以 %@ 为名保存在设备上。"),
+"Les indices ne sont pas proposés au niveau Légende.": ("Hints aren't offered at the Legend level.", "Op het niveau Legende zijn er geen hints.", "As dicas não estão disponíveis no nível Lenda.", "传奇难度不提供提示。"),
+"Indice (si les indices sont activés, sauf en Légende)": ("Hint (when hints are on, except in Legend)", "Hint (als hints aan staan, behalve bij Legende)", "Dica (se as dicas estiverem ativas, exceto em Lenda)", "提示（开启提示时；传奇难度除外）"),
+"Copie d'abord une grille (81 chiffres, 0 ou un point pour une case vide) ou un code Sudokuno, puis touche Coller.": (
+    "First copy a puzzle (81 digits, 0 or a dot for an empty cell) or a Sudokuno code, then tap Paste.",
+    "Kopieer eerst een puzzel (81 cijfers, 0 of een punt voor een leeg vakje) of een Sudokuno-code en tik dan op Plakken.",
+    "Copia primeiro uma grelha (81 algarismos, 0 ou um ponto para uma casa vazia) ou um código Sudokuno, e depois toca em Colar.",
+    "请先复制一道题（81 个数字，空格用 0 或点表示）或一个 Sudokuno 代码，然后轻点“粘贴”。"),
+})
+P.update({
+"Ta grille contenait %lld chiffres faux au moment de la validation.": {
+    "fr": ("Ta grille contenait %lld chiffre faux au moment de la validation.", "Ta grille contenait %lld chiffres faux au moment de la validation."),
+    "en": ("Your grid had %lld wrong number when you checked it.", "Your grid had %lld wrong numbers when you checked it."),
+    "nl": ("Je rooster bevatte %lld fout cijfer toen je het controleerde.", "Je rooster bevatte %lld foute cijfers toen je het controleerde."),
+    "pt-PT": ("A tua grelha tinha %lld número errado no momento da validação.", "A tua grelha tinha %lld números errados no momento da validação."),
+    "zh-Hans": (None, "提交检查时，你的盘面有 %lld 个错误数字。")},
+})
+
+# --- Audit 04 (interface) : boutons visibles, accessibilité, textes plus clairs ---
+T.update({
+# Historique, Mes grilles : boutons visibles (règle 5.6)
+"Modifier": ("Edit", "Wijzigen", "Editar", "编辑"),
+"Réussie": ("Solved", "Opgelost", "Resolvida", "已完成"),
+"Touche Modifier pour supprimer une partie en cours (ou glisse-la vers la gauche).": (
+    "Tap Edit to delete a game in progress (or swipe it left).",
+    "Tik op Wijzigen om een lopende partij te verwijderen (of veeg hem naar links).",
+    "Toca em Editar para apagar um jogo em curso (ou desliza-o para a esquerda).",
+    "轻点“编辑”可删除进行中的游戏（或向左滑动）。"),
+"Touche une grille pour la jouer, ou le bouton de partage pour l'envoyer. Touche Modifier pour en retirer une de la liste (ou glisse-la vers la gauche).": (
+    "Tap a puzzle to play it, or the share button to send it. Tap Edit to remove one from the list (or swipe it left).",
+    "Tik op een puzzel om hem te spelen, of op de deelknop om hem te versturen. Tik op Wijzigen om er een uit de lijst te halen (of veeg hem naar links).",
+    "Toca num puzzle para o jogar, ou no botão de partilha para o enviar. Toca em Editar para retirar um da lista (ou desliza-o para a esquerda).",
+    "轻点数独即可开始，轻点分享按钮可发送。轻点“编辑”可将其从列表中移除（或向左滑动）。"),
+"Aucune grille créée. Crée la tienne avec le bac à sable !": (
+    "No puzzles created yet. Make your own in the Sandbox!",
+    "Nog geen puzzels gemaakt. Maak je eigen puzzel in de Zandbak!",
+    "Ainda não criaste puzzles. Cria o teu na Caixa de areia!",
+    "还没有创建数独。用沙盒创建你自己的吧！"),
+# Niveaux : mots simples d'abord, techniques ensuite
+"Pour débuter": ("For beginners", "Voor beginners", "Para começar", "适合入门"),
+"Pour prendre de l'assurance": ("To build confidence", "Om zelfvertrouwen op te bouwen", "Para ganhar confiança", "提升信心"),
+"Pour joueurs confirmés": ("For experienced players", "Voor ervaren spelers", "Para jogadores experientes", "适合有经验的玩家"),
+"Pour joueurs aguerris": ("For seasoned players", "Voor doorgewinterde spelers", "Para jogadores veteranos", "适合老练的玩家"),
+"Très difficile : tu valides à la fin": ("Very hard: you check your grid at the end", "Zeer moeilijk: je controleert je rooster aan het einde", "Muito difícil: validas a grelha no fim", "非常难：最后才检查盘面"),
+"Singletons": ("Singles", "Singles", "Únicos", "唯一数"),
+# Indices et temps sans émoji dans l'app
+"sans aide": ("no assists", "zonder hulp", "sem ajuda", "无辅助"),
+"sans indice": ("no hints", "zonder hints", "sem dicas", "无提示"),
+"Battre %@": ("Beat %@", "Versla %@", "Bater %@", "超越 %@"),
+"Désactivés": ("Off", "Uit", "Desativadas", "已关闭"),
+# Réglages
+"Mode clair ou sombre": ("Light or dark mode", "Lichte of donkere modus", "Modo claro ou escuro", "浅色或深色模式"),
+"Chaque thème existe en clair et en sombre : le mode se choisit sur l'écran Réglages. Les couleurs des erreurs, des indices, de la série et des niveaux restent les mêmes.": (
+    "Every theme comes in light and dark: choose the mode on the Settings screen. The colours of mistakes, hints, the streak and the levels stay the same.",
+    "Elk thema bestaat in licht en donker: kies de modus op het scherm Instellingen. De kleuren van fouten, hints, de reeks en de niveaus blijven hetzelfde.",
+    "Cada tema existe em claro e em escuro: o modo escolhe-se no ecrã Definições. As cores dos erros, das dicas, da série e dos níveis mantêm-se.",
+    "每个主题都有浅色和深色两种：在“设置”页面选择模式。错误、提示、连胜和难度的颜色保持不变。"),
+"Effacer statistiques, série et parties": ("Erase statistics, streak and games", "Statistieken, reeks en partijen wissen", "Apagar estatísticas, série e jogos", "清除统计、连胜和游戏"),
+"Effacer statistiques, série et parties ?": ("Erase statistics, streak and games?", "Statistieken, reeks en partijen wissen?", "Apagar estatísticas, série e jogos?", "清除统计、连胜和游戏？"),
+"Efface de cet appareil les statistiques, la série, les objectifs, les scores, l'historique, les parties en cours et Mes grilles. Les réglages et l'apparence sont gardés.": (
+    "Erases statistics, streak, goals, scores, history, games in progress and My puzzles from this device. Settings and appearance are kept.",
+    "Wist statistieken, reeks, doelen, scores, geschiedenis, lopende partijen en Mijn puzzels van dit apparaat. Instellingen en weergave blijven bewaard.",
+    "Apaga deste dispositivo as estatísticas, a série, os objetivos, as pontuações, o histórico, os jogos em curso e Os meus puzzles. As definições e a aparência são mantidas.",
+    "从此设备清除统计、连胜、目标、分数、历史、进行中的游戏和“我的数独”。设置和外观会保留。"),
+"Statistiques, série, objectifs, scores, historique, parties en cours et Mes grilles seront effacés. C'est définitif.": (
+    "Statistics, streak, goals, scores, history, games in progress and My puzzles will be erased. This can't be undone.",
+    "Statistieken, reeks, doelen, scores, geschiedenis, lopende partijen en Mijn puzzels worden gewist. Dit kan niet ongedaan worden gemaakt.",
+    "As estatísticas, a série, os objetivos, as pontuações, o histórico, os jogos em curso e Os meus puzzles serão apagados. É definitivo.",
+    "统计、连胜、目标、分数、历史、进行中的游戏和“我的数独”都将被清除，且无法恢复。"),
+# Grille partagée : erreurs de saisie
+"Code invalide : un code Sudokuno commence par SKN1.": ("Invalid code: a Sudokuno code starts with SKN1.", "Ongeldige code: een Sudokuno-code begint met SKN1.", "Código inválido: um código Sudokuno começa por SKN1.", "代码无效：Sudokuno 代码以 SKN1 开头。"),
+"Code invalide : la lettre après SKN1 ne correspond à aucun type de grille.": ("Invalid code: the letter after SKN1 doesn't match any puzzle type.", "Ongeldige code: de letter na SKN1 hoort bij geen enkel puzzeltype.", "Código inválido: a letra depois de SKN1 não corresponde a nenhum tipo de grelha.", "代码无效：SKN1 后面的字母不对应任何题目类型。"),
+"Code incomplet : il manque des caractères.": ("Incomplete code: some characters are missing.", "Onvolledige code: er ontbreken tekens.", "Código incompleto: faltam caracteres.", "代码不完整：缺少字符。"),
+"Code mal recopié : un caractère est faux. Vérifie-le caractère par caractère.": ("Code copied wrongly: one character is wrong. Check it character by character.", "Code verkeerd overgenomen: een teken klopt niet. Controleer hem teken voor teken.", "Código mal copiado: um carácter está errado. Verifica-o carácter a carácter.", "代码抄写有误：有一个字符不对。请逐个字符检查。"),
+# Replay, explication
+"Coup": ("Move", "Zet", "Jogada", "步"),
+"%1$lld sur %2$lld": ("%1$lld of %2$lld", "%1$lld van %2$lld", "%1$lld de %2$lld", "第 %1$lld 步，共 %2$lld 步"),
+"Coup précédent de l'hypothèse": ("Previous step of the assumption", "Vorige stap van de aanname", "Passo anterior da hipótese", "假设的上一步"),
+"Coup suivant de l'hypothèse": ("Next step of the assumption", "Volgende stap van de aanname", "Passo seguinte da hipótese", "假设的下一步"),
+"Montre la grille à ce moment de l'hypothèse": ("Shows the grid at this point of the assumption", "Toont het rooster op dit punt van de aanname", "Mostra a grelha neste ponto da hipótese", "显示假设进行到此处时的盘面"),
+# VoiceOver : cases et blocs en clair (l'écran garde L2C5 et « bloc 1 »)
+"ligne %1$@, colonne %2$@": ("row %1$@, column %2$@", "rij %1$@, kolom %2$@", "linha %1$@, coluna %2$@", "第 %1$@ 行第 %2$@ 列"),
+"le bloc en haut à gauche": ("the top-left box", "het blok linksboven", "o bloco em cima à esquerda", "左上宫"),
+"le bloc en haut au milieu": ("the top-middle box", "het blok middenboven", "o bloco em cima ao meio", "上中宫"),
+"le bloc en haut à droite": ("the top-right box", "het blok rechtsboven", "o bloco em cima à direita", "右上宫"),
+"le bloc au milieu à gauche": ("the middle-left box", "het blok middenlinks", "o bloco ao meio à esquerda", "中左宫"),
+"le bloc du centre": ("the centre box", "het middelste blok", "o bloco do centro", "中宫"),
+"le bloc au milieu à droite": ("the middle-right box", "het blok middenrechts", "o bloco ao meio à direita", "中右宫"),
+"le bloc en bas à gauche": ("the bottom-left box", "het blok linksonder", "o bloco em baixo à esquerda", "左下宫"),
+"le bloc en bas au milieu": ("the bottom-middle box", "het blok middenonder", "o bloco em baixo ao meio", "下中宫"),
+"le bloc en bas à droite": ("the bottom-right box", "het blok rechtsonder", "o bloco em baixo à direita", "右下宫"),
+# Partie
+"Erreurs : %1$lld sur %2$lld": ("Mistakes: %1$lld of %2$lld", "Fouten: %1$lld van %2$lld", "Erros: %1$lld de %2$lld", "错误：%1$lld/%2$lld"),
+# Mes symboles › Recadrer : déplacer sans glisser
+"Centrer": ("Center", "Centreren", "Centrar", "居中"),
+"Déplacer l'image vers la gauche": ("Move the image left", "Afbeelding naar links verplaatsen", "Mover a imagem para a esquerda", "向左移动图片"),
+"Déplacer l'image vers la droite": ("Move the image right", "Afbeelding naar rechts verplaatsen", "Mover a imagem para a direita", "向右移动图片"),
+"Déplacer l'image vers le haut": ("Move the image up", "Afbeelding omhoog verplaatsen", "Mover a imagem para cima", "向上移动图片"),
+"Déplacer l'image vers le bas": ("Move the image down", "Afbeelding omlaag verplaatsen", "Mover a imagem para baixo", "向下移动图片"),
+"Zoome avec le curseur, déplace l'image avec les flèches (ou fais-la glisser), puis touche OK.": (
+    "Zoom with the slider, move the image with the arrows (or drag it), then tap OK.",
+    "Zoom met de schuifregelaar, verplaats de afbeelding met de pijlen (of sleep hem) en tik dan op OK.",
+    "Amplia com o cursor, move a imagem com as setas (ou arrasta-a) e depois toca em OK.",
+    "用滑块缩放，用箭头移动图片（或拖动），然后轻点“好”。"),
+})
+P.update({
+"%lld indices": {
+    "fr": ("%lld indice", "%lld indices"),
+    "en": ("%lld hint", "%lld hints"),
+    "nl": ("%lld hint", "%lld hints"),
+    "pt-PT": ("%lld dica", "%lld dicas"),
+    "zh-Hans": (None, "%lld 次提示")},
+"Jalon atteint : %lld jours": {
+    "fr": ("Jalon atteint : %lld jour", "Jalon atteint : %lld jours"),
+    "en": ("Milestone reached: %lld day", "Milestone reached: %lld days"),
+    "nl": ("Mijlpaal bereikt: %lld dag", "Mijlpaal bereikt: %lld dagen"),
+    "pt-PT": ("Marco alcançado: %lld dia", "Marco alcançado: %lld dias"),
+    "zh-Hans": (None, "达成里程碑：%lld 天")},
+"Tu as fait %lld dons. Merci !": {
+    "fr": ("Tu as fait %lld don. Merci !", "Tu as fait %lld dons. Merci !"),
+    "en": ("You've tipped %lld time. Thank you!", "You've tipped %lld times. Thank you!"),
+    "nl": ("Je hebt %lld keer een fooi gegeven. Bedankt!", "Je hebt %lld keer een fooi gegeven. Bedankt!"),
+    "pt-PT": ("Fizeste %lld donativo. Obrigado!", "Fizeste %lld donativos. Obrigado!"),
+    "zh-Hans": (None, "你已打赏 %lld 次，谢谢！")},
+})
+
+# --- Relecture de la 1.1.0 : sauvegarde illisible, partie déjà en cours, dons, gel de série ---
+T.update({
+# Deux nombres : pas de règle de pluriel (les valeurs, 7 et 2, sont fixes et Xcode ne saurait pas lequel accorder).
+"Tu gagnes un gel tous les %1$lld jours de série (%2$lld au maximum). Un gel protège ta série si tu oublies un jour.": (
+    "You earn a freeze every %1$lld days of streak (%2$lld max). A freeze protects your streak if you miss a day.",
+    "Je verdient een bevriezing per %1$lld dagen reeks (maximaal %2$lld). Een bevriezing beschermt je reeks als je een dag mist.",
+    "Ganhas um congelamento a cada %1$lld dias de série (%2$lld no máximo). Um congelamento protege a tua série se falhares um dia.",
+    "每连胜 %1$lld 天可获得一次冻结（最多 %2$lld 次）。忘记一天时，冻结可以保护你的连胜。"),
+"Merci !": ("Thank you!", "Bedankt!", "Obrigado!", "谢谢！"),
+"Réessayer": ("Try again", "Opnieuw proberen", "Tentar novamente", "重试"),
+"Cette grille est déjà en cours": ("This puzzle is already in progress", "Deze puzzel is al bezig", "Esta grelha já está em curso", "这道题正在进行中"),
+"Ouvrir la partie en cours": ("Open the current game", "Huidige partij openen", "Abrir o jogo em curso", "打开进行中的游戏"),
+"Remplacer par la partie abandonnée": ("Replace with the abandoned game", "Vervangen door de opgegeven partij", "Substituir pelo jogo abandonado", "替换为已放弃的游戏"),
+"Partie en cours : %1$@. Partie abandonnée : %2$@. Si tu remplaces la partie en cours, elle est perdue.": (
+    "Current game: %1$@. Abandoned game: %2$@. If you replace the current game, it is lost.",
+    "Huidige partij: %1$@. Opgegeven partij: %2$@. Als je de huidige partij vervangt, ben je ze kwijt.",
+    "Jogo em curso: %1$@. Jogo abandonado: %2$@. Se substituíres o jogo em curso, perde-se.",
+    "进行中的游戏：%1$@。已放弃的游戏：%2$@。如果替换，进行中的游戏将会丢失。"),
+"Ta sauvegarde existe, mais elle ne peut pas être lue pour l'instant. Elle n'est pas effacée et rien n'est enregistré en attendant. Sudokuno réessaiera quand tu reviendras dans l'app ; si tu la fermes avant, ce que tu joues maintenant sera perdu.": (
+    "Your saved data exists but can't be read right now. It hasn't been erased, and nothing is being saved in the meantime. Sudokuno will try again when you come back to the app; if you close it before then, what you play now will be lost.",
+    "Je opgeslagen gegevens bestaan, maar kunnen nu niet worden gelezen. Ze zijn niet gewist en ondertussen wordt niets opgeslagen. Sudokuno probeert het opnieuw wanneer je terugkeert naar de app; sluit je de app eerder af, dan gaat verloren wat je nu speelt.",
+    "Os teus dados guardados existem, mas não podem ser lidos de momento. Não foram apagados e, entretanto, nada é guardado. O Sudokuno tentará de novo quando voltares à app; se a fechares antes, o que jogares agora perde-se.",
+    "你的存档仍然存在，但目前无法读取。存档没有被清除，在此期间也不会保存任何内容。当你返回 App 时，Sudokuno 会重试；如果在那之前关闭 App，现在玩的内容将会丢失。"),
 })
 
 def unit(v):

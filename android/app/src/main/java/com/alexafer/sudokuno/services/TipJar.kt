@@ -20,15 +20,35 @@ import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 
 /**
+ * Chargement d'une liste qui peut échouer (mêmes règles que `TipJar.load` sur iOS) : `loaded` seulement si le magasin a
+ * répondu ; après un échec ou une réponse vide, un nouvel essai est permis.
+ */
+class StoreLoad<T> {
+    var items by mutableStateOf<List<T>>(emptyList()); private set
+    var loaded by mutableStateOf(false); private set
+    var failed by mutableStateOf(false); private set
+    var loading by mutableStateOf(false); private set
+
+    /** Vrai si un essai doit partir maintenant (aucun en cours, rien d'affichable encore). */
+    fun begin(): Boolean {
+        if (loading || (loaded && items.isNotEmpty())) return false
+        loading = true
+        return true
+    }
+    fun succeed(list: List<T>) { items = list; loaded = true; failed = false; loading = false }
+    fun fail() { if (loading) { failed = true; loading = false } }
+}
+
+/**
  * Pot à pourboires : dons facultatifs, produits « consommables » Google Play qui ne débloquent rien.
  * Identifiants identiques à iOS. « Montant libre » : l'achat multiple (quantité) se règle dans la fenêtre
  * de paiement Google Play, si l'option est activée sur le produit dans la console.
  */
 class TipJar(context: Context) : PurchasesUpdatedListener {
-    enum class Tip(val id: String, val emoji: String) {
-        SMALL("com.alexafer.sudokuno.tip.small", "☕️"),
-        MEDIUM("com.alexafer.sudokuno.tip.medium", "☕️☕️"),
-        LARGE("com.alexafer.sudokuno.tip.large", "☕️🥐");
+    enum class Tip(val id: String) {
+        SMALL("com.alexafer.sudokuno.tip.small"),
+        MEDIUM("com.alexafer.sudokuno.tip.medium"),
+        LARGE("com.alexafer.sudokuno.tip.large");
 
         val displayName: String
             get() = when (this) {
@@ -42,8 +62,10 @@ class TipJar(context: Context) : PurchasesUpdatedListener {
 
     enum class Status { IDLE, PURCHASING, THANKED, PENDING, FAILED }
 
-    var products by mutableStateOf<List<ProductDetails>>(emptyList()); private set
-    var loaded by mutableStateOf(false); private set
+    private val store = StoreLoad<ProductDetails>()
+    val products get() = store.items
+    /** Premier chargement ou nouvel essai en cours. */
+    val waiting get() = store.loading || (!store.loaded && !store.failed)
     var status by mutableStateOf(Status.IDLE)
     var purchasingId by mutableStateOf<String?>(null); private set
 
@@ -56,7 +78,9 @@ class TipJar(context: Context) : PurchasesUpdatedListener {
         .enableAutoServiceReconnection()
         .build()
 
+    /** Au démarrage, à l'ouverture des Réglages et sur « Réessayer » : ne fait rien si les dons sont déjà là. */
     fun load() {
+        if (!store.begin()) return
         if (client.isReady) { query(); return }
         client.startConnection(object : BillingClientStateListener {
             override fun onBillingSetupFinished(result: BillingResult) {
@@ -64,12 +88,15 @@ class TipJar(context: Context) : PurchasesUpdatedListener {
                     query()
                     finishPending()
                 } else {
-                    loaded = true
+                    store.fail()
                 }
             }
-            override fun onBillingServiceDisconnected() {}
+            override fun onBillingServiceDisconnected() = store.fail()
         })
     }
+
+    /** Fin de vie du modèle : ferme la connexion à Google Play. */
+    fun close() = client.endConnection()
 
     private fun query() {
         val params = QueryProductDetailsParams.newBuilder().setProductList(
@@ -77,9 +104,9 @@ class TipJar(context: Context) : PurchasesUpdatedListener {
                 QueryProductDetailsParams.Product.newBuilder().setProductId(it.id).setProductType(BillingClient.ProductType.INAPP).build()
             }
         ).build()
-        client.queryProductDetailsAsync(params) { _, result ->
-            products = result.productDetailsList.sortedBy { priceMicros(it) }
-            loaded = true
+        client.queryProductDetailsAsync(params) { r, result ->
+            if (r.responseCode == BillingClient.BillingResponseCode.OK) store.succeed(result.productDetailsList.sortedBy { priceMicros(it) })
+            else store.fail()
         }
     }
 

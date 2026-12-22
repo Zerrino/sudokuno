@@ -26,6 +26,8 @@ struct ExplainView: View {
                     let step = index < steps.count ? steps[index] : nil
                     // La grille reste fixée en haut : on lit le raisonnement dessous sans la perdre de vue.
                     ExplainBoard(givens: givens, step: step, solution: solution, walked: walked)
+                        .cornerDigitForced() // les phrases parlent en chiffres : symbole toujours avec son chiffre
+                        .plainNotesForced() // candidats en chiffres, colorés seulement par l'étape
                         .frame(maxHeight: geo.size.height * 0.48)
                         .padding(.horizontal, 16)
                         .padding(.top, 8)
@@ -116,6 +118,8 @@ struct ExplainView: View {
                     .accessibilityIdentifier("explainTechnique")
                 Text(StepText.reason(step))
                     .fixedSize(horizontal: false, vertical: true)
+                    // VoiceOver : « ligne 2, colonne 5 » au lieu de « L2C5 » (le texte affiché ne change pas).
+                    .accessibilityLabel(StepText.spoken { StepText.reason(step) })
                     .accessibilityIdentifier("explainReason")
                 if let tip = StepText.tip(step.technique) {
                     VStack(alignment: .leading, spacing: 4) {
@@ -134,6 +138,7 @@ struct ExplainView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Palette.accent)
                         .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityLabel(StepText.spoken { StepText.outcome(step) })
                 }
             } else {
                 Label(L("Tu as vu toute la résolution, en %@ étapes.", "\(steps.count)"), systemImage: "checkmark.seal.fill")
@@ -147,43 +152,69 @@ struct ExplainView: View {
     }
 
     /// Preuve par l'absurde : une ligne par conséquence, les suppositions imbriquées en retrait.
-    /// Toucher une ligne montre la grille à ce moment de l'hypothèse, comme on la suivrait au crayon.
+    /// Chaque ligne qui fait avancer l'hypothèse est un bouton (flèche visible) : il montre la grille à ce moment,
+    /// comme on la suivrait au crayon. Le bouton « Dérouler l'hypothèse » fait la même chose depuis le début.
     @ViewBuilder
     private func proofList(_ proof: ForcingProof) -> some View {
+        // Mêmes lignes rédigées pour VoiceOver (« ligne 2, colonne 5 ») : mêmes `id`, même ordre.
+        let spoken = StepText.spoken { StepText.proofLines(proof, detailed: detailed) }
         VStack(alignment: .leading, spacing: 6) {
             ForEach(StepText.proofLines(proof, detailed: detailed)) { line in
                 let dimmed = walked.map { w in line.reached.map { $0 > w } ?? false } ?? false
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                let content = HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(line.isConclusion ? "⇒" : "•").foregroundStyle(line.isConclusion ? Palette.error : Palette.secondaryText)
+                        .accessibilityHidden(true)
                     Text(line.text)
                         .fontWeight(line.isConclusion || line.reached == walked ? .semibold : .regular)
                         .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .accessibilityLabel(line.id < spoken.count ? spoken[line.id].text : line.text)
                 }
                 .font(.subheadline)
                 .padding(.leading, CGFloat(line.indent) * 16)
                 .opacity(dimmed ? 0.35 : 1)
-                .contentShape(.rect)
-                .onTapGesture { if let r = line.reached { withAnimation(.snappy) { walked = min(r, proof.links.count) } } }
+                if let r = line.reached {
+                    Button {
+                        withAnimation(Motion.animation(.snappy)) { walked = min(r, proof.links.count) }
+                    } label: {
+                        HStack(alignment: .firstTextBaseline, spacing: 4) {
+                            content
+                            Image(systemName: "chevron.right.circle")
+                                .font(.subheadline)
+                                .foregroundStyle(Palette.accent)
+                                .accessibilityHidden(true)
+                        }
+                        .frame(minHeight: 44)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityHint(L("Montre la grille à ce moment de l'hypothèse"))
+                    .accessibilityIdentifier("explainProofLine")
+                } else {
+                    content
+                }
             }
         }
         .accessibilityIdentifier("explainProof")
         HStack(spacing: 10) {
             if let w = walked {
                 Button {
-                    withAnimation(.snappy) { walked = w - 1 }
-                } label: { Image(systemName: "chevron.left").frame(minWidth: 36, minHeight: 32) }
+                    withAnimation(Motion.animation(.snappy)) { walked = w - 1 }
+                } label: { Image(systemName: "chevron.left").frame(minWidth: 44, minHeight: 44) }
                     .disabled(w == 0)
+                    .accessibilityLabel(L("Coup précédent de l'hypothèse"))
                     .accessibilityIdentifier("explainWalkBack")
                 Button {
-                    withAnimation(.snappy) { walked = w + 1 }
-                } label: { Image(systemName: "chevron.right").frame(minWidth: 36, minHeight: 32) }
+                    withAnimation(Motion.animation(.snappy)) { walked = w + 1 }
+                } label: { Image(systemName: "chevron.right").frame(minWidth: 44, minHeight: 44) }
                     .disabled(w >= proof.links.count)
+                    .accessibilityLabel(L("Coup suivant de l'hypothèse"))
                     .accessibilityIdentifier("explainWalkForward")
-                Button(L("Revenir à la vue d'ensemble")) { withAnimation(.snappy) { walked = nil } }
+                Button(L("Revenir à la vue d'ensemble")) { withAnimation(Motion.animation(.snappy)) { walked = nil } }
                     .accessibilityIdentifier("explainWalkStop")
             } else {
                 Button {
-                    withAnimation(.snappy) { walked = 0 }
+                    withAnimation(Motion.animation(.snappy)) { walked = 0 }
                 } label: {
                     Label(L("Dérouler l'hypothèse sur la grille"), systemImage: "play.circle")
                 }
@@ -211,7 +242,7 @@ struct ExplainView: View {
             }
             HStack(spacing: 10) {
                 Button {
-                    withAnimation(.snappy) { index -= 1 }
+                    withAnimation(Motion.animation(.snappy)) { index -= 1 }
                 } label: {
                     Label(L("Précédent"), systemImage: "chevron.left").frame(maxWidth: .infinity, minHeight: 44)
                 }
@@ -219,7 +250,7 @@ struct ExplainView: View {
                 .disabled(index == 0)
                 .accessibilityIdentifier("explainPrevious")
                 Button {
-                    withAnimation(.snappy) { index += 1 }
+                    withAnimation(Motion.animation(.snappy)) { index += 1 }
                 } label: {
                     Label(L("Suivant"), systemImage: "chevron.right").labelStyle(.titleAndIcon).frame(maxWidth: .infinity, minHeight: 44)
                 }
@@ -231,7 +262,7 @@ struct ExplainView: View {
             // Saute les singletons pour aller au prochain coup qui fait la difficulté de la grille.
             if let next = steps.indices.first(where: { $0 > index && steps[$0].isKey }) {
                 Button {
-                    withAnimation(.snappy) { index = next }
+                    withAnimation(Motion.animation(.snappy)) { index = next }
                 } label: {
                     Label(L("Étape clé suivante"), systemImage: "forward.end").frame(maxWidth: .infinity, minHeight: 40)
                 }
@@ -239,7 +270,7 @@ struct ExplainView: View {
                 .accessibilityIdentifier("explainNextKey")
             }
             if index > 0 {
-                Button(L("Revenir au début")) { withAnimation(.snappy) { index = 0 } }
+                Button(L("Revenir au début")) { withAnimation(Motion.animation(.snappy)) { index = 0 } }
                     .font(.subheadline)
             }
         }
@@ -254,7 +285,7 @@ struct ExplainView: View {
                 // Touche une technique pour aller à sa première utilisation.
                 Button {
                     if let i = e.steps.firstIndex(where: { $0.technique == item.technique }) {
-                        withAnimation(.snappy) { index = i }
+                        withAnimation(Motion.animation(.snappy)) { index = i }
                     }
                 } label: {
                     HStack {
@@ -305,9 +336,7 @@ private struct ExplainBoard: View {
             ZStack {
                 marks?.background(i) ?? .clear
                 if value != 0 {
-                    Text("\(value)")
-                        .font(.gridDigit(size: size * 0.58, given: givens[i] != 0))
-                        .foregroundStyle(givens[i] != 0 ? Palette.given : Palette.entry)
+                    GridGlyph(digit: value, given: givens[i] != 0, color: givens[i] != 0 ? Palette.given : Palette.entry, size: size)
                 } else if let step, let marks {
                     NotesView(notes: step.candidates[i], size: size) { marks.color(i, $0) }
                 }
@@ -343,9 +372,9 @@ private struct ExplainBoard: View {
                 else if i == last || i == excluded?.cell { Palette.hintCell }
                 else if supposed { Palette.freeze.opacity(0.14) }
                 if value != 0 {
-                    Text("\(value)")
-                        .font(.gridDigit(size: size * 0.58, given: givens[i] != 0))
-                        .foregroundStyle(supposed ? Palette.freeze : (givens[i] != 0 ? Palette.given : Palette.entry))
+                    GridGlyph(digit: value, given: givens[i] != 0,
+                              color: supposed ? Palette.freeze : (givens[i] != 0 ? Palette.given : Palette.entry), size: size,
+                              keepColor: supposed)
                 } else {
                     NotesView(notes: state.candidates[i] | (i == excluded?.cell ? Sudoku.bit(excluded!.digit) : 0), size: size) { d in
                         i == excluded?.cell && d == excluded?.digit ? Palette.error : nil

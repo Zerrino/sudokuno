@@ -4,6 +4,8 @@ public struct Hint: Hashable, Sendable {
     public enum Kind: Hashable, Sendable {
         /// Un chiffre placé par le joueur est faux : l'étape 3 l'efface.
         case mistake
+        /// Les notes d'une case vide ne contiennent pas le chiffre de la solution : l'étape 3 l'ajoute aux notes.
+        case noteMistake
         /// Un chiffre peut être placé logiquement.
         case placement
         /// Aucune de nos techniques ne trouve de coup : on révèle une case.
@@ -23,13 +25,29 @@ public struct Hint: Hashable, Sendable {
 
 public enum HintEngine {
 
-    /// Calcule un indice à partir de l'état ACTUEL de la grille du joueur (sans tenir compte de ses notes).
+    /// Calcule un indice à partir de l'état ACTUEL de la grille du joueur, sans tenir compte de ses notes
+    /// (équivaut à `hint(values:notes:solution:)` avec des notes vides).
     public static func hint(values: [UInt8], solution: Grid) -> Hint? {
+        hint(values: values, notes: [UInt16](repeating: 0, count: 81), solution: solution)
+    }
+
+    /// Calcule un indice à partir de l'état ACTUEL de la grille et des notes du joueur.
+    /// `notes[i]` : masque des chiffres notés dans la case i (`Sudoku.bit(d)` = `1 << (d - 1)`, chiffre 1 = bit 0).
+    /// Priorité : 1) chiffre faux posé ; 2) première case vide (0…80) dont les notes, non vides, n'ont pas le chiffre
+    /// de la solution ; 3) placement logique ; 4) révélation.
+    public static func hint(values: [UInt8], notes: [UInt16], solution: Grid) -> Hint? {
         if let wrong = (0..<81).first(where: { values[$0] != 0 && values[$0] != solution[$0] }) {
             return Hint(kind: .mistake, cell: wrong, digit: solution[wrong], technique: nil, supportingTechnique: nil,
                         region: Sudoku.units[18 + Sudoku.box(wrong)], focus: [wrong])
         }
         guard values.contains(0) else { return nil }
+
+        if let bad = (0..<81).first(where: { i in
+            values[i] == 0 && i < notes.count && notes[i] != 0 && notes[i] & Sudoku.bit(solution[i]) == 0
+        }) {
+            return Hint(kind: .noteMistake, cell: bad, digit: solution[bad], technique: nil, supportingTechnique: nil,
+                        region: Sudoku.units[18 + Sudoku.box(bad)], focus: [bad])
+        }
 
         var solver = LogicalSolver(Grid(cells: values))
         var supporting: Technique?

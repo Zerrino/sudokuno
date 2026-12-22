@@ -40,7 +40,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -63,6 +62,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.material.icons.rounded.Lightbulb
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import com.alexafer.sudokuno.i18n.L
 import com.alexafer.sudokuno.i18n.L10n
 import com.alexafer.sudokuno.kit.DailySchedule
@@ -150,40 +155,66 @@ fun HomeScreen(model: AppModel, router: Router) {
             )
         },
     ) { pad ->
-        Column(
-            Modifier.padding(pad).fillMaxSize().verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                StreakCard(model) { router.push(Route.STREAK) }
-                DailyCard(model, router)
-                model.lastInProgress?.let { ContinueCard(model, router, it, model.inProgress.size - 1) }
-                Text(L("Niveaux"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
-                for (level in Level.entries) LevelRow(model, level) {
-                    if (level == Level.LEGENDE) router.push(Route.LEGENDS) else router.play { model.newLevelGame(level) }
+        val levels = @Composable {
+            Text(L("Niveaux"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
+            for (level in Level.entries) LevelRow(model, level) {
+                if (level == Level.LEGENDE) router.push(Route.LEGENDS) else router.play { model.newLevelGame(level) }
+            }
+        }
+        val shortcuts = @Composable {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Shortcut(L("Bac à sable"), Icons.Rounded.EditNote, Modifier.weight(1f)) { router.push(Route.CREATOR) }
+                Shortcut(L("Entrer un code"), Icons.Rounded.Tag, Modifier.weight(1f)) { router.push(Route.ENTER_CODE) }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Shortcut(L("Mes grilles"), Icons.Rounded.GridView, Modifier.weight(1f)) { router.push(Route.MY_GRIDS) }
+                Shortcut(L("Historique"), Icons.Rounded.History, Modifier.weight(1f)) { router.push(Route.HISTORY) }
+            }
+            Shortcut(L("Statistiques"), Icons.Rounded.BarChart, Modifier.fillMaxWidth()) { router.push(Route.STATS) }
+        }
+        BoxWithConstraints(Modifier.padding(pad).fillMaxSize()) {
+            // Grand écran (≥ 840 dp, tablette ou paysage) : deux colonnes, série, jour, reprise et raccourcis à gauche,
+            // niveaux à droite ; le bloc est centré (avant : une colonne de téléphone au milieu de l'écran).
+            val twoColumns = maxWidth >= 840.dp
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+                if (twoColumns) {
+                    Row(Modifier.widthIn(max = 1180.dp).fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp),
+                        horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            StreakCard(model) { router.push(Route.STREAK) }
+                            DailyCard(model, router)
+                            model.lastInProgress?.let { ContinueCard(model, router, it, model.inProgress.size - 1) }
+                            shortcuts()
+                        }
+                        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) { levels() }
+                    }
+                } else {
+                    Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        StreakCard(model) { router.push(Route.STREAK) }
+                        DailyCard(model, router)
+                        model.lastInProgress?.let { ContinueCard(model, router, it, model.inProgress.size - 1) }
+                        levels()
+                        shortcuts()
+                    }
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Shortcut(L("Bac à sable"), Icons.Rounded.EditNote, Modifier.weight(1f)) { router.push(Route.CREATOR) }
-                    Shortcut(L("Entrer un code"), Icons.Rounded.Tag, Modifier.weight(1f)) { router.push(Route.ENTER_CODE) }
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Shortcut(L("Mes grilles"), Icons.Rounded.GridView, Modifier.weight(1f)) { router.push(Route.MY_GRIDS) }
-                    Shortcut(L("Historique"), Icons.Rounded.History, Modifier.weight(1f)) { router.push(Route.HISTORY) }
-                }
-                Shortcut(L("Statistiques"), Icons.Rounded.BarChart, Modifier.fillMaxWidth()) { router.push(Route.STATS) }
             }
         }
     }
     @Suppress("UNUSED_EXPRESSION") state
 }
 
+/** Très grande police (≥ 1,5) : pas de chevron, il finirait seul sur sa ligne et prendrait la place du texte. */
+@Composable
+private fun showsChevron(): Boolean = LocalDensity.current.fontScale < 1.5f
+
 @Composable
 private fun StreakCard(model: AppModel, onClick: () -> Unit) {
     val p = LocalPalette.current
     val streak = model.state.streak
     val atRisk = streak.isAtRisk(model.today)
-    Row(Modifier.fillMaxWidth().card(p).clickable(onClick = onClick).padding(16.dp).testTag("streakCard"),
+    // Vrai bouton (rôle Button, retour visuel au toucher), comme les autres cartes de l'accueil.
+    Row(Modifier.fillMaxWidth().card(p).clickable(role = Role.Button, onClick = onClick).padding(16.dp).testTag("streakCard"),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         FlameBadge(streak.current, streak.current == 0 || atRisk)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -199,7 +230,7 @@ private fun StreakCard(model: AppModel, onClick: () -> Unit) {
                 Text(L("%lld gels de série", streak.freezes), color = p.freeze, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
             }
         }
-        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Color.Gray)
+        if (showsChevron()) Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = p.secondaryText)
     }
 }
 
@@ -226,7 +257,12 @@ private fun DailyCard(model: AppModel, router: Router) {
         if (result?.onTime == true) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Icon(Icons.Rounded.CheckCircle, null, tint = p.success, modifier = Modifier.size(18.dp))
             Text(L("Réussi en %@", clock(result.seconds)), color = p.success, fontWeight = FontWeight.SemiBold)
-            Text(if (result.hints == 0) L("Sans indice") else "💡 ${result.hints}", color = p.secondaryText)
+            // Icône Material au lieu de l'émoji ; TalkBack lit « 1 indice » / « sans indice ».
+            Row(Modifier.clearAndSetSemantics { contentDescription = ShareContent.hintsPlain(result.hints, true) },
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                Icon(Icons.Rounded.Lightbulb, null, Modifier.size(16.dp), tint = p.secondaryText)
+                Text(if (result.hints == 0) L("Sans indice") else "${result.hints}", color = p.secondaryText)
+            }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(L("Prochaine grille dans %1\$lld h %2\$02lld", remaining / 3600, (remaining % 3600) / 60),
@@ -244,7 +280,7 @@ private fun DailyCard(model: AppModel, router: Router) {
 private fun ContinueCard(model: AppModel, router: Router, saved: SavedGame, others: Int) {
     val p = LocalPalette.current
     val tint = saved.levelValue.tint(p.isDark)
-    Row(Modifier.fillMaxWidth().card(p).clickable { router.activeGame = model.resume(saved) }.padding(16.dp),
+    Row(Modifier.fillMaxWidth().card(p).clickable(role = Role.Button) { router.activeGame = model.resume(saved) }.padding(16.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         Box(Modifier.size(44.dp).clip(CircleShape).background(tint.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
             Icon(Icons.Rounded.PlayArrow, null, tint = tint)
@@ -254,37 +290,28 @@ private fun ContinueCard(model: AppModel, router: Router, saved: SavedGame, othe
             Text(L("%lld/81 cases · %@", saved.filledCount, clock(saved.elapsed)), color = p.secondaryText, style = MaterialTheme.typography.bodyMedium)
             if (others > 0) Text(L("+ %lld autres parties en cours", others), color = p.accent, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold)
         }
-        Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Color.Gray)
+        if (showsChevron()) Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = p.secondaryText)
     }
 }
 
 @Composable
 private fun LevelRow(model: AppModel, level: Level, onClick: () -> Unit) {
     val p = LocalPalette.current
-    val progress = model.state.progress
-    val unlocked = model.isPlayable(level)
-    val tint = if (unlocked) level.tint(p.isDark) else Color.Gray
+    val tint = level.tint(p.isDark)
     val stats = model.state.stats[level.ordinal]
-    Row(Modifier.fillMaxWidth().card(p).clickable(enabled = unlocked, onClick = onClick).padding(16.dp).testTag("level-${level.servicesLetter}"),
+    Row(Modifier.fillMaxWidth().card(p).clickable(role = Role.Button, onClick = onClick).padding(16.dp).testTag("level-${level.servicesLetter}"),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
         Box(Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(tint.copy(alpha = 0.16f)), contentAlignment = Alignment.Center) {
-            Icon(if (unlocked) level.icon else Icons.Rounded.Lock, null, tint = tint)
+            Icon(level.icon, null, tint = tint)
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(level.displayName, fontWeight = FontWeight.SemiBold)
-            val lock = progress.unlockProgress(level)
-            val previous = Level.fromOrdinal(level.ordinal - 1)
-            if (!unlocked && lock != null && previous != null) {
-                Text(L("%1\$lld/%2\$lld victoires en %3\$@ pour débloquer", lock.first, lock.second, previous.displayName),
-                    color = p.secondaryText, style = MaterialTheme.typography.labelMedium)
-                LinearProgressIndicator(progress = { lock.first.toFloat() / lock.second }, color = previous.tint(p.isDark),
-                    modifier = Modifier.fillMaxWidth())
-            } else {
-                Text(level.summary, color = p.secondaryText, style = MaterialTheme.typography.labelMedium)
-            }
+            // Mots simples d'abord, puis les techniques, plus petites (audit 04, I7).
+            Text(level.summary, color = p.secondaryText, style = MaterialTheme.typography.bodySmall)
+            level.techniques?.let { Text(it, color = p.secondaryText, style = MaterialTheme.typography.labelSmall) }
         }
         val best = stats?.bestSeconds
-        if (unlocked && best != null) Column(horizontalAlignment = Alignment.End) {
+        if (best != null) Column(horizontalAlignment = Alignment.End) {
             Text(clock(best), fontWeight = FontWeight.SemiBold)
             Text(L("record"), color = p.secondaryText, fontSize = 11.sp)
         }
@@ -294,7 +321,7 @@ private fun LevelRow(model: AppModel, level: Level, onClick: () -> Unit) {
 @Composable
 private fun Shortcut(title: String, icon: ImageVector, modifier: Modifier, onClick: () -> Unit) {
     val p = LocalPalette.current
-    Column(modifier.card(p).clickable(onClick = onClick).padding(16.dp).testTag("shortcut-$title"),
+    Column(modifier.card(p).clickable(role = Role.Button, onClick = onClick).padding(16.dp).testTag("shortcut-$title"),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Icon(icon, null, tint = p.accent)
         Text(title, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)

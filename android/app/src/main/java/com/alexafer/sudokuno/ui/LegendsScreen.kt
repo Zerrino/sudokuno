@@ -35,8 +35,9 @@ fun LegendsScreen(model: AppModel, router: Router) {
     val p = LocalPalette.current
     SubScreen(L("Légende"), router) {
         Text(
-            L("Ces grilles sont célèbres dans le monde entier pour leur difficulté. Aucune technique de Sudokuno n'en vient à bout : il faudra de très longues chaînes de raisonnement, ou des essais."),
-            color = p.secondaryText, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 4.dp),
+            L("Ces grilles sont célèbres dans le monde entier pour leur difficulté. Aucune technique de Sudokuno n'en vient à bout : il faudra de très longues chaînes de raisonnement, ou des essais.")
+                + " " + L("Les indices ne sont pas proposés au niveau Légende."),
+            color = p.secondaryText, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 4.dp).testTag("legendsIntro"),
         )
         for (legend in Legends.all) {
             LegendRow(legend, model.legendBest(legend), model.legendInProgress(legend)) {

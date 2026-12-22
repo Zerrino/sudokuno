@@ -14,6 +14,7 @@ import com.alexafer.sudokuno.kit.Legends
 import com.alexafer.sudokuno.kit.Level
 import com.alexafer.sudokuno.kit.Puzzle
 import com.alexafer.sudokuno.kit.PuzzleCode
+import com.alexafer.sudokuno.kit.MistakeCounter
 import com.alexafer.sudokuno.kit.MoveJudgement
 import com.alexafer.sudokuno.kit.ScoreTracker
 import com.alexafer.sudokuno.kit.ScoredMove
@@ -74,6 +75,21 @@ data class SavedGame(
     val strict: Boolean? = null,
     /** Entraînement (voir `GameSession.practice`). */
     val practice: Boolean? = null,
+    /**
+     * Défi reçu par un lien pour une partie qui n'est pas une grille partagée (grille du jour, partie de niveau) ;
+     * celui d'une grille partagée est dans `mode`. Absent = aucun.
+     */
+    val challenge: Challenge? = null,
+    /**
+     * Partie ouverte par un lien et pas encore jouée : elle ne compte comme « commencée » qu'au premier chiffre posé
+     * (`AppModel.countStart`). Absent = déjà comptée (sauvegardes d'avant cette règle comprises).
+     */
+    val startPending: Boolean? = null,
+    /**
+     * Cases dont l'erreur est déjà comptée et qui n'ont pas encore reçu leur chiffre juste (`MistakeCounter`). Absent
+     * (sauvegardes d'avant la 1.1.0) : retrouvé à partir du journal, sinon des chiffres faux sur la grille.
+     */
+    val mistakeCells: List<Int>? = null,
 ) {
     val puzzleCode: PuzzleCode get() = PuzzleCode.parse(code)!!
     val levelValue: Level get() = Level.entries[level]
@@ -163,8 +179,14 @@ class GameSession(
     strict: Boolean,
     saved: SavedGame? = null,
     practice: Boolean = false,
+    challenge: Challenge? = null,
+    startPending: Boolean = false,
 ) {
     val id: Long = System.nanoTime()
+    /** Défi à battre : celui d'une grille partagée, ou celui reçu par un lien vers une autre grille (grille du jour…). */
+    val challenge: Challenge? = mode.challenge ?: saved?.challenge ?: challenge
+    /** Ouverte par un lien et pas encore jouée : voir `SavedGame.startPending`. */
+    var startPending: Boolean = if (saved != null) saved.startPending ?: false else startPending
     /**
      * Mode validation : aucune erreur n'est signalée pendant la partie, la grille se valide d'un coup une fois remplie.
      * Toujours actif à partir de Diabolique, et à tous les niveaux avec le réglage « Mode difficile ».
@@ -181,14 +203,29 @@ class GameSession(
     val notes = mutableStateListOf<Int>().apply { addAll(saved?.notes ?: List(81) { 0 }) }
     var selected by mutableStateOf<Int?>(null)
     var notesMode by mutableStateOf(false)
+    /**
+     * Erreurs comptées : une par case tant qu'elle n'a pas reçu son chiffre juste (`MistakeCounter`, même règle que le
+     * score). En mode validation, seulement à `validate()`.
+     */
     var mistakes by mutableIntStateOf(saved?.mistakes ?: 0); private set
     var hintsUsed by mutableIntStateOf(saved?.hintsUsed ?: 0); private set
     var elapsed by mutableIntStateOf(saved?.elapsed ?: 0); private set
     var isComplete by mutableStateOf(false); private set
     /** Grille ratée : trop d'erreurs, ou validation d'une grille fausse. La partie est terminée. */
     var isFailed by mutableStateOf(false); private set
-    /** Suit le réglage tant qu'aucun indice n'a été utilisé dans cette partie ; ensuite les indices restent activés. */
-    val hintsEnabled: Boolean get() = hintsUsed > 0 || settings.hintsEnabled
+    /** Réglage « Indices » : suivi tant qu'aucun indice n'a été utilisé dans cette partie ; ensuite il reste activé. */
+    private val hintsSetting: Boolean get() = hintsUsed > 0 || settings.hintsEnabled
+    val isLegend: Boolean get() = puzzle.level == Level.LEGENDE
+    /**
+     * Indices comptés dans cette partie (fin de partie, historique, partage). Une Légende sans indice s'affiche
+     * « sans aide » ; une ancienne partie Légende qui en avait utilisé garde son compte.
+     */
+    val hintsEnabled: Boolean get() = if (isLegend) hintsUsed > 0 else hintsSetting
+    /**
+     * Indices proposés : partout selon le réglage (en mode validation, un indice peut signaler une erreur : exception
+     * assumée), sauf au niveau Légende, jamais, même en entraînement ou après « Continuer sans compter ».
+     */
+    val hintsAvailable: Boolean get() = hintsSetting && !isLegend
     /** La partie est finie, gagnée ou ratée : plus aucune saisie. */
     val isOver: Boolean get() = isComplete || isFailed
     /** Erreurs tolérées (`null` en mode validation) : une de plus et la grille est ratée. */
@@ -219,6 +256,8 @@ class GameSession(
      */
     private val moves: MutableList<Int>? = if (saved == null) ArrayList() else saved.moves?.toMutableList()
     private var applyingHint = false
+    /** Cases dont l'erreur est déjà comptée (voir `mistakes`). */
+    private var mistakeCounter = MistakeCounter(puzzle.solution)
 
     /** La partie telle qu'elle a été jouée, si son journal est complet. */
     val playback: Playback? get() = moves?.let { Playback(puzzle.givens.string, puzzle.solution.string, it.toList()) }
@@ -265,6 +304,26 @@ class GameSession(
 
     init {
         isComplete = values.toList() == puzzle.solution.cells.toList()
+        if (saved != null) {
+            val cells = saved.mistakeCells
+            if (cells != null) {
+                mistakeCounter = MistakeCounter(puzzle.solution, mistakes, cells)
+            } else if (!this.strict) {
+                // Sauvegarde d'avant la règle « une erreur par case » : on la retrouve dans le journal, et le compteur
+                // ne garde pas plus d'erreurs que la règle n'en compte (comme le score).
+                val wrongNow = (0 until 81).filter { values[it] != 0 && values[it] != puzzle.solution[it] }
+                val log = moves
+                if (log != null) {
+                    val c = MistakeCounter(puzzle.solution)
+                    for (m in log.mapNotNull { Move.unpack(it) }) if (m.isDigit) c.record(m.cell, m.digit)
+                    for (i in wrongNow) c.markWrong(i)
+                    mistakes = minOf(mistakes, c.count)
+                    mistakeCounter = MistakeCounter(puzzle.solution, mistakes, c.pendingCells)
+                } else {
+                    mistakeCounter = MistakeCounter(puzzle.solution, mistakes, wrongNow)
+                }
+            }
+        }
         if (tracker != null) {
             if (moves.isNullOrEmpty()) liveEarned = 0
             moves?.mapNotNull { Move.unpack(it) }?.filter { it.isDigit }?.forEach { feedScore(it.scored, announce = false) }
@@ -277,6 +336,8 @@ class GameSession(
         values = values.toList(), notes = notes.toList(), elapsed = elapsed, mistakes = mistakes,
         hintsUsed = hintsUsed, hintsEnabled = hintsEnabled, updatedAt = System.currentTimeMillis(),
         moves = moves?.toList(), strict = strict, practice = if (practice) true else null,
+        challenge = if (mode.challenge == null) challenge else null, startPending = if (startPending) true else null,
+        mistakeCells = mistakeCounter.pendingCells,
     )
 
     fun isGiven(i: Int) = puzzle.givens[i] != 0
@@ -291,7 +352,7 @@ class GameSession(
      */
     fun placedCount(d: Int) = (0 until 81).count { values[it] == d && (strict || puzzle.solution[it] == d) }
 
-    val hintsRemaining: Int get() = if (hintsEnabled) maxOf(0, MAX_HINTS - hintsUsed) else 0
+    val hintsRemaining: Int get() = if (hintsAvailable) maxOf(0, MAX_HINTS - hintsUsed) else 0
 
     fun select(i: Int) { selected = i }
 
@@ -324,7 +385,9 @@ class GameSession(
         if (looksRight && settings.autoRemoveNotes) {
             for (p in Sudoku.peers[i]) setNotes(p, notes[p] and Sudoku.bit(d).inv())
         }
-        if (!correct && !strict) mistakes++
+        // Une seule erreur par case tant qu'elle n'a pas reçu son chiffre juste. Mode validation : rien n'est compté
+        // avant `validate()` (un chiffre juste résout quand même la case).
+        if ((correct || !strict) && mistakeCounter.record(i, d)) mistakes++
         if (activeHint?.cell == i) clearHint()
         val completedUnits = if (!looksRight) 0 else Sudoku.unitsOfCell[i].count { u ->
             Sudoku.units[u].all { if (strict) values[it] != 0 else values[it] == puzzle.solution[it] }
@@ -344,7 +407,10 @@ class GameSession(
         if (!canValidate) return
         if (values.toList() == puzzle.solution.cells.toList()) win()
         else {
-            mistakes = (0 until 81).count { values[it] != puzzle.solution[it] }
+            // Une case fausse = une erreur (même règle qu'en saisie) ; ces cases restent comptées si la partie continue.
+            val wrong = (0 until 81).filter { values[it] != puzzle.solution[it] }
+            for (i in wrong) mistakeCounter.markWrong(i)
+            mistakes = wrong.size
             fail()
         }
         changed()
@@ -383,23 +449,43 @@ class GameSession(
         if (values[i] != 0) log(i, 0, Move.Kind.PLAYER)
         values[i] = 0
         setNotes(i, 0)
+        // Comme `place` : l'indice ouvert sur cette case ne correspond plus à la grille.
+        if (activeHint?.cell == i) clearHint()
         changed()
     }
 
     fun tick() { if (!isOver) elapsed++ }
 
-    /** 1er appui : consomme un indice et montre la zone ; ensuite la case, puis le coup. */
+    /**
+     * L'indice ne fait que montrer une erreur déjà en rouge à l'écran (réglage « Afficher les erreurs », hors mode
+     * validation) : il n'est pas décompté (ni indice consommé, ni score, classements, défi, historique).
+     */
+    fun hintIsFree(hint: Hint): Boolean =
+        hint.kind == Hint.Kind.MISTAKE && revealsMistakes && isWrong(hint.cell) && settings.showMistakes
+
+    /**
+     * Les 3 indices sont utilisés, mais une erreur est déjà en rouge : l'indice qui la montre et l'efface est gratuit
+     * (`hintIsFree`), il reste donc proposé. `HintEngine` commence toujours par une erreur s'il y en a une.
+     */
+    val freeHintAvailable: Boolean
+        get() = hintsAvailable && hintsRemaining == 0 && !isOver && revealsMistakes && settings.showMistakes && (0 until 81).any(::isWrong)
+
+    /** 1er appui : consomme un indice (sauf `hintIsFree`) et montre la zone ; ensuite la case, puis le coup. */
     fun advanceHint() {
-        if (isOver) return
+        // Légende : aucun indice, quel que soit le réglage.
+        if (isOver || !hintsAvailable) return
         val hint = activeHint
         if (hint != null) {
             hintStage++
             if (hintStage >= 3) applyHint(hint)
             return
         }
-        if (hintsRemaining <= 0) return
-        val h = HintEngine.hint(values.toIntArray(), puzzle.solution) ?: return
-        hintsUsed++
+        if (hintsRemaining <= 0 && !freeHintAvailable) return
+        val h = HintEngine.hint(values.toIntArray(), notes.toIntArray(), puzzle.solution) ?: return
+        if (!hintIsFree(h)) {
+            if (hintsRemaining <= 0) return
+            hintsUsed++
+        }
         activeHint = h
         hintStage = 1
         changed()
@@ -413,6 +499,11 @@ class GameSession(
                 log(hint.cell, 0, Move.Kind.HINT)
                 values[hint.cell] = 0
                 setNotes(hint.cell, 0)
+                changed()
+            }
+            Hint.Kind.NOTE_MISTAKE -> {
+                // Le bon chiffre rejoint les notes de la case (les autres restent), inscrit au journal.
+                setNotes(hint.cell, notes[hint.cell] or Sudoku.bit(hint.digit))
                 changed()
             }
             else -> {

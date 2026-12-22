@@ -57,7 +57,10 @@ fun MyGridsScreen(model: AppModel, router: Router) {
         is PuzzleCode.Daily -> DailySchedule.level(code.day)
         else -> code.level
     }
-    SubScreen(L("Mes grilles"), router) {
+    // Mode « Modifier » : bouton visible pour retirer une grille de la liste (le glissé n'est qu'un raccourci, règle 5.6).
+    var editRequested by remember { mutableStateOf(false) }
+    val editing = editRequested && records.isNotEmpty()
+    SubScreen(L("Mes grilles"), router, actions = { if (records.isNotEmpty()) EditToggle(editing) { editRequested = !editing } }) {
         androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().testTag("myGridsTabs")) {
             listOf(false to L("Créées"), true to L("Reçues")).forEachIndexed { i, (value, label) ->
                 SegmentedButton(
@@ -66,9 +69,10 @@ fun MyGridsScreen(model: AppModel, router: Router) {
                 ) { Text(label) }
             }
         }
-        SectionCard {
+        SectionCard(footer = if (records.isEmpty()) null
+            else L("Touche une grille pour la jouer, ou le bouton de partage pour l'envoyer. Touche Modifier pour en retirer une de la liste (ou glisse-la vers la gauche).")) {
             if (records.isEmpty()) Text(
-                if (received) L("Les grilles reçues par lien ou par code apparaîtront ici.") else L("Aucune grille créée. Crée la tienne avec l'éditeur !"),
+                if (received) L("Les grilles reçues par lien ou par code apparaîtront ici.") else L("Aucune grille créée. Crée la tienne avec le bac à sable !"),
                 color = p.secondaryText, modifier = Modifier.padding(vertical = 10.dp))
             records.toList().forEachIndexed { k, record ->
                 val code = record.puzzleCode ?: return@forEachIndexed
@@ -79,14 +83,17 @@ fun MyGridsScreen(model: AppModel, router: Router) {
                     model.bestTime(record.code) != null -> L("Résolue · %@", clock(model.bestTime(record.code)!!))
                     else -> L("Pas encore jouée")
                 }
-                HistoryRow(GameMode.title(GameMode.Shared(null), code, level ?: Level.FACILE), level ?: Level.FACILE, status, record.date,
-                    if (received) Icons.Rounded.Inbox else Icons.Rounded.EditNote, if (level == null) Color.Gray else null,
-                    onClick = { router.play { model.openGrid(code) } },
-                    trailing = {
-                        IconButton(onClick = { ShareContent.share(context, ShareContent.inviteMessage(code, (level ?: Level.FACILE).displayName)) }) {
-                            Icon(Icons.Rounded.Share, L("Partager cette grille"), tint = p.secondaryText) }
-                        IconButton(onClick = { model.forget(record, received) }) { Icon(Icons.Rounded.Delete, L("Supprimer"), tint = p.secondaryText) }
-                    })
+                androidx.compose.runtime.key(received, record.code) {
+                    SwipeToDelete(enabled = !editing, onDelete = { model.forget(record, received) }) {
+                        HistoryRow(GameMode.title(GameMode.Shared(null), code, level ?: Level.FACILE), level ?: Level.FACILE, status, record.date,
+                            if (received) Icons.Rounded.Inbox else Icons.Rounded.EditNote, if (level == null) Color.Gray else null,
+                            onClick = { router.play { model.openGrid(code) } },
+                            leading = { if (editing) DeleteButton { model.forget(record, received) } },
+                            trailing = {
+                                ShareGridButton { ShareContent.share(context, ShareContent.inviteMessage(code, (level ?: Level.FACILE).displayName)) }
+                            })
+                    }
+                }
             }
         }
     }

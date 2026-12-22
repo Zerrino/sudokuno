@@ -21,6 +21,8 @@ struct CreatorView: View {
     @State private var showRedundant = false
     @State private var completing = false
     @State private var importFailed = false
+    /// Code d'une grille du jour pas encore disponible : refusé, comme dans les liens.
+    @State private var importProblem: LinkProblem?
 
     var body: some View {
         ScrollView {
@@ -41,10 +43,6 @@ struct CreatorView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(L("Importer"), systemImage: "doc.on.clipboard") { importFromClipboard() }
-                    .accessibilityIdentifier("sandboxImport")
-            }
-            ToolbarItem(placement: .topBarTrailing) {
                 Button(L("Tout effacer"), role: .destructive) { confirmClear = true }
                     .disabled(grid.clueCount == 0)
             }
@@ -52,7 +50,12 @@ struct CreatorView: View {
         .alert(L("Rien à importer"), isPresented: $importFailed) {
             Button(L("OK"), role: .cancel) {}
         } message: {
-            Text(L("Copie d'abord une grille (81 chiffres, 0 ou un point pour une case vide) ou un code Sudokuno, puis touche Importer."))
+            Text(L("Copie d'abord une grille (81 chiffres, 0 ou un point pour une case vide) ou un code Sudokuno, puis touche Coller."))
+        }
+        .alert(L("Rien à importer"), isPresented: Binding(get: { importProblem != nil }, set: { if !$0 { importProblem = nil } })) {
+            Button(L("OK"), role: .cancel) {}
+        } message: {
+            Text(importProblem?.message ?? "")
         }
         .confirmationDialog(L("Effacer toute la grille ?"), isPresented: $confirmClear, titleVisibility: .visible) {
             Button(L("Tout effacer"), role: .destructive) { grid = Grid(); selected = 0 }
@@ -89,9 +92,12 @@ struct CreatorView: View {
         }
     }
 
-    /// Importe la grille copiée dans le presse-papiers : 81 chiffres, ou un code Sudokuno (lien compris).
-    private func importFromClipboard() {
-        let text = UIPasteboard.general.string ?? ""
+    /// Importe la grille collée : 81 chiffres, ou un code Sudokuno (lien compris). Une grille du jour à venir est refusée.
+    private func importText(_ text: String) {
+        if case .daily(let day)? = Self.code(in: text), day > model.today {
+            importProblem = .futureDaily(day)
+            return
+        }
         Task {
             if let imported = await Self.grid(from: text) {
                 grid = imported
@@ -104,10 +110,19 @@ struct CreatorView: View {
 
     /// Lit une grille dans un texte : 81 caractères (chiffres, `0` ou `.` pour une case vide), sinon un code Sudokuno.
     static func grid(from text: String) async -> SudokuKit.Grid? {
-        let compact = text.filter { !$0.isWhitespace }
-        if compact.count == 81, let g = SudokuKit.Grid(string: compact) { return g }
+        if let g = grid81(text) { return g }
         guard let code = PuzzleCode.find(in: text) else { return nil }
         return await AppModel.generate(code).givens
+    }
+
+    private static func grid81(_ text: String) -> SudokuKit.Grid? {
+        let compact = text.filter { !$0.isWhitespace }
+        return compact.count == 81 ? SudokuKit.Grid(string: compact) : nil
+    }
+
+    /// Le code Sudokuno du texte, s'il ne s'agit pas d'une grille de 81 chiffres.
+    static func code(in text: String) -> PuzzleCode? {
+        grid81(text) == nil ? PuzzleCode.find(in: text) : nil
     }
 
     // MARK: - Grille
@@ -150,24 +165,34 @@ struct CreatorView: View {
                         grid[i] = grid[i] == UInt8(d) ? 0 : UInt8(d)
                         Haptics.tap()
                     } label: {
-                        Text("\(d)")
-                            .font(.system(size: 26, weight: .semibold, design: .rounded))
-                            .foregroundStyle(Palette.entry)
+                        PadGlyph(digit: UInt8(d), size: 26, color: Palette.entry)
                             .frame(maxWidth: .infinity, minHeight: 50)
                             .contentShape(.rect)
                     }
                     .buttonStyle(.plain)
                     .background(Palette.card, in: .rect(cornerRadius: 12, style: .continuous))
+                    .accessibilityLabel("\(d)") // toujours le chiffre, même avec un jeu de symboles
                     .accessibilityIdentifier("createKey-\(d)")
                 }
             }
-            Button {
-                if let i = selected { grid[i] = 0 }
-            } label: {
-                Label(L("Effacer"), systemImage: "eraser")
-                    .frame(maxWidth: .infinity, minHeight: 40)
+            HStack(spacing: 8) {
+                Button {
+                    if let i = selected { grid[i] = 0 }
+                } label: {
+                    Label(L("Effacer"), systemImage: "eraser")
+                        .frame(maxWidth: .infinity, minHeight: 40)
+                }
+                .buttonStyle(.glass)
+                // Import : bouton Coller du système, dans la page (dans la barre d'outils, iOS redemandait
+                // « Autoriser le collage ? » à chaque fois).
+                PasteButton(payloadType: String.self) { strings in
+                    let text = strings.first ?? ""
+                    Task { @MainActor in importText(text) }
+                }
+                .buttonBorderShape(.capsule)
+                .controlSize(.large)
+                .accessibilityIdentifier("sandboxImport")
             }
-            .buttonStyle(.glass)
         }
     }
 

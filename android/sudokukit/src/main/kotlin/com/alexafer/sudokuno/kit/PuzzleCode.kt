@@ -84,6 +84,8 @@ sealed interface PuzzleCode {
             if (kind == 'J') {
                 if (rest.length != 8 || !rest.all(Char::isDigit)) return null
                 val day = DayStamp.of(rest.substring(0, 4).toInt(), rest.substring(4, 6).toInt(), rest.substring(6, 8).toInt()) ?: return null
+                // Pas de grille du jour avant 1970 : la graine est calculée sur un numéro de jour positif.
+                if (day.dayNumber < 0) return null
                 return Daily(day)
             }
             val legacy = kind == 'X'
@@ -161,7 +163,14 @@ sealed interface PuzzleCode {
             return sum % 31
         }
 
-        /** Cherche un code dans un texte libre (message partagé collé). */
+        /** Séparateurs tolérés entre les groupes d'un code tapé à la main, en plus du tiret (jamais un retour à la ligne). */
+        private val SPACES = setOf(' ', '\t', '\u00A0', '\u202F')
+
+        /**
+         * Cherche un code dans un texte libre (message partagé collé, code tapé avec des espaces).
+         * D'abord le code écrit d'un seul tenant (lettres, chiffres, tirets) ; sinon, s'il a été tapé avec des espaces,
+         * le plus long morceau de la même ligne qui se lit comme un code, coupé entre deux groupes.
+         */
         fun find(text: String): PuzzleCode? {
             val upper = text.uppercase()
             var from = 0
@@ -170,6 +179,11 @@ sealed interface PuzzleCode {
                 if (idx < 0) return null
                 val tail = upper.substring(idx).takeWhile { it.isLetterOrDigit() || it == '-' }
                 parse(tail)?.let { return it }
+                val line = upper.substring(idx).take(160).takeWhile { it.isLetterOrDigit() || it == '-' || it in SPACES }
+                val groups = line.split(*SPACES.toCharArray()).filter { it.isNotEmpty() }
+                if (groups.size > 1) {
+                    for (n in groups.size downTo 2) parse(groups.subList(0, n).joinToString(""))?.let { return it }
+                }
                 from = idx + PREFIX.length
             }
         }

@@ -9,7 +9,8 @@ struct LegendsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                Text(L("Ces grilles sont célèbres dans le monde entier pour leur difficulté. Aucune technique de Sudokuno n'en vient à bout : il faudra de très longues chaînes de raisonnement, ou des essais."))
+                Text(L("Ces grilles sont célèbres dans le monde entier pour leur difficulté. Aucune technique de Sudokuno n'en vient à bout : il faudra de très longues chaînes de raisonnement, ou des essais.")
+                     + " " + L("Les indices ne sont pas proposés au niveau Légende."))
                     .font(.subheadline)
                     .foregroundStyle(Palette.secondaryText)
                     .padding(.horizontal, 4)

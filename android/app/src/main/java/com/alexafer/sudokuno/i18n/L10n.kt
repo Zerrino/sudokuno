@@ -1,7 +1,10 @@
 package com.alexafer.sudokuno.i18n
 
 import android.content.Context
-import org.json.JSONObject
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 import java.util.Locale
 
 /** Langues proposées dans les réglages (mêmes que sur iOS). */
@@ -28,31 +31,38 @@ enum class AppLanguage(val code: String) {
  * les valeurs viennent de assets/i18n.json, généré par tools/translations.py.
  */
 object L10n {
-    private var tables: Map<String, JSONObject> = emptyMap()
-    var code: String = "fr"
+    private var tables: Map<String, JsonObject> = emptyMap()
+    /** Langue utilisée avant [apply] et en repli d'un texte absent de la langue choisie. */
+    const val DEFAULT_CODE = "en"
+
+    var code: String = DEFAULT_CODE
         private set
-    var locale: Locale = Locale.FRENCH
+    var locale: Locale = Locale.forLanguageTag(DEFAULT_CODE)
         private set
 
     fun load(context: Context) {
         if (tables.isNotEmpty()) return
-        val json = JSONObject(context.assets.open("i18n.json").bufferedReader().use { it.readText() })
-        tables = json.keys().asSequence().associateWith { json.getJSONObject(it) }
+        loadJson(context.assets.open("i18n.json").bufferedReader().use { it.readText() })
+    }
+
+    /** Lit les tables de traduction (contenu de i18n.json) ; utilisé aussi par les tests JVM. */
+    fun loadJson(text: String) {
+        tables = Json.parseToJsonElement(text).jsonObject.mapValues { it.value.jsonObject }
     }
 
     fun apply(language: AppLanguage) {
-        code = if (language == AppLanguage.SYSTEM) resolveSystem() else language.code
+        code = if (language == AppLanguage.SYSTEM) resolveSystem(systemLanguages()) else language.code
         locale = Locale.forLanguageTag(code)
     }
 
-    /** Première langue gérée parmi les langues préférées du téléphone ; sinon l'anglais. */
-    private fun resolveSystem(): String {
+    private fun systemLanguages(): List<String> {
         val list = android.os.LocaleList.getDefault()
-        for (i in 0 until list.size()) {
-            supported(list[i].language)?.let { return it }
-        }
-        return "en"
+        return (0 until list.size()).map { list[it].language }
     }
+
+    /** Première langue gérée parmi les langues préférées du téléphone ; sinon l'anglais. */
+    fun resolveSystem(languages: List<String>): String =
+        languages.firstNotNullOfOrNull { supported(it) } ?: DEFAULT_CODE
 
     fun supported(language: String): String? = when (language) {
         "fr" -> "fr"
@@ -63,8 +73,8 @@ object L10n {
         else -> null
     }
 
-    /** Règle de pluriel : français 0 et 1 au singulier ; anglais, néerlandais, portugais 1 ; chinois aucun. */
-    private fun pluralCategory(n: Long): String = when (code) {
+    /** Règle de pluriel de [lang] : français 0 et 1 au singulier ; anglais, néerlandais, portugais 1 ; chinois aucun. */
+    private fun pluralCategory(lang: String, n: Long): String = when (lang) {
         "fr" -> if (n == 0L || n == 1L) "one" else "other"
         "zh-Hans" -> "other"
         else -> if (n == 1L) "one" else "other"
@@ -80,12 +90,17 @@ object L10n {
 
     fun lookup(key: String, count: Long?): String {
         val jkey = toJava(key)
-        val entry = tables[code]?.opt(jkey) ?: tables["fr"]?.opt(jkey)
+        // Langue choisie, puis anglais, puis la clé française ; le pluriel suit la langue du texte trouvé.
+        // En français, pas de repli anglais : la clé est déjà le texte (la table « fr » ne contient que les pluriels).
+        val order = if (code == "fr") listOf("fr") else listOf(code, DEFAULT_CODE, "fr")
+        val (lang, entry) = order.firstNotNullOfOrNull { lang ->
+            tables[lang]?.get(jkey)?.let { lang to it }
+        } ?: (code to null)
         return when (entry) {
-            is String -> entry
-            is JSONObject -> {
-                val cat = if (count != null) pluralCategory(count) else "other"
-                entry.optString(cat, entry.optString("other", jkey))
+            is JsonPrimitive -> entry.content
+            is JsonObject -> {
+                val cat = if (count != null) pluralCategory(lang, count) else "other"
+                ((entry[cat] ?: entry["other"]) as? JsonPrimitive)?.content ?: jkey
             }
             else -> jkey
         }

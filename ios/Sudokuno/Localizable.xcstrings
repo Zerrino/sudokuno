@@ -181,6 +181,35 @@
         }
       }
     },
+    "%1$lld sur %2$lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld van %2$lld"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld de %2$lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$lld 步，共 %2$lld 步"
+          }
+        }
+      }
+    },
     "%@ chiffres peuvent être retirés sans changer la solution.": {
       "extractionState": "manual",
       "localizations": {
@@ -586,6 +615,95 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld 次连胜冻结"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld indices": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hint"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hints"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld indice"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld indices"
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hint"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld hints"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dica"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dicas"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld 次提示"
                 }
               }
             }
@@ -1558,6 +1676,35 @@
         }
       }
     },
+    "Animaux": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animals"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieren"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Animais"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "动物"
+          }
+        }
+      }
+    },
     "Annulation : la case %1$@ revient au %2$@.": {
       "extractionState": "manual",
       "localizations": {
@@ -1622,25 +1769,83 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Undo"
+            "value": "Cancel"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ongedaan"
+            "value": "Annuleren"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anular"
+            "value": "Cancelar"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "撤销"
+            "value": "取消"
+          }
+        }
+      }
+    },
+    "Aperçu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorbeeld"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pré-visualização"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预览"
+          }
+        }
+      }
+    },
+    "Aperçu de la grille": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grid preview"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voorbeeld van het rooster"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pré-visualização da grelha"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "盘面预览"
           }
         }
       }
@@ -1670,6 +1875,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "外观"
+          }
+        }
+      }
+    },
+    "Arc-en-ciel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rainbow"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regenboog"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arco-íris"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "彩虹"
+          }
+        }
+      }
+    },
+    "Arrondie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rounded"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afgerond"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arredondada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圆体"
           }
         }
       }
@@ -1790,31 +2053,31 @@
         }
       }
     },
-    "Aucune grille créée. Crée la tienne avec l'éditeur !": {
+    "Aucune grille créée. Crée la tienne avec le bac à sable !": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No puzzles created yet. Make your own with the editor!"
+            "value": "No puzzles created yet. Make your own in the Sandbox!"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nog geen puzzels gemaakt. Maak je eigen puzzel met de editor!"
+            "value": "Nog geen puzzels gemaakt. Maak je eigen puzzel in de Zandbak!"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ainda não criaste puzzles. Cria o teu com o editor!"
+            "value": "Ainda não criaste puzzles. Cria o teu na Caixa de areia!"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "还没有创建数独。用编辑器创建你自己的吧！"
+            "value": "还没有创建数独。用沙盒创建你自己的吧！"
           }
         }
       }
@@ -1935,31 +2198,31 @@
         }
       }
     },
-    "Battre %1$@ · 💡%2$lld": {
+    "Battre %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beat %1$@ · 💡%2$lld"
+            "value": "Beat %@"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versla %1$@ · 💡%2$lld"
+            "value": "Versla %@"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bater %1$@ · 💡%2$lld"
+            "value": "Bater %@"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "超越 %1$@ · 💡%2$lld"
+            "value": "超越 %@"
           }
         }
       }
@@ -2196,6 +2459,64 @@
         }
       }
     },
+    "Ce SVG contient des scripts ou des liens vers d'autres fichiers : il n'est pas accepté.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This SVG contains scripts or links to other files: it isn't accepted."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze SVG bevat scripts of verwijzingen naar andere bestanden: hij wordt niet geaccepteerd."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este SVG contém scripts ou ligações para outros ficheiros: não é aceite."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 SVG 含有脚本或指向其他文件的链接，无法接受。"
+          }
+        }
+      }
+    },
+    "Ce SVG n'a pas pu être dessiné.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This SVG couldn't be drawn."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze SVG kon niet worden getekend."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível desenhar este SVG."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法绘制此 SVG。"
+          }
+        }
+      }
+    },
     "Ce chiffre ne correspond pas à la solution.": {
       "extractionState": "manual",
       "localizations": {
@@ -2225,6 +2546,122 @@
         }
       }
     },
+    "Ce fichier est trop lourd (30 Mo au plus, 512 Ko pour un SVG).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file is too large (30 MB at most, 512 KB for an SVG)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit bestand is te groot (maximaal 30 MB, 512 kB voor een SVG)."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este ficheiro é demasiado grande (30 MB no máximo, 512 KB para um SVG)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件过大（最大 30 MB，SVG 最大 512 KB）。"
+          }
+        }
+      }
+    },
+    "Ce fichier n'est pas une image lisible (PNG, JPEG, HEIC ou SVG).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file isn't a readable image (PNG, JPEG, HEIC or SVG)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit bestand is geen leesbare afbeelding (PNG, JPEG, HEIC of SVG)."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este ficheiro não é uma imagem legível (PNG, JPEG, HEIC ou SVG)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此文件不是可读取的图片（PNG、JPEG、HEIC 或 SVG）。"
+          }
+        }
+      }
+    },
+    "Ce lien ne contient pas de code de grille valide. Il a peut-être été coupé : colle le message entier dans Accueil › Grille partagée.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This link doesn't contain a valid puzzle code. It may have been cut off: paste the whole message in Home › Shared puzzle."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze link bevat geen geldige puzzelcode. Misschien is hij afgebroken: plak het hele bericht in Start › Gedeelde puzzel."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta ligação não contém um código de grelha válido. Talvez tenha sido cortada: cola a mensagem inteira em Início › Grelha partilhada."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此链接不含有效的谜题代码，可能被截断了：请把完整消息粘贴到 主页 › 分享的谜题。"
+          }
+        }
+      }
+    },
+    "Centrer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Center"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centreren"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Centrar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "居中"
+          }
+        }
+      }
+    },
     "Ces grilles sont célèbres dans le monde entier pour leur difficulté. Aucune technique de Sudokuno n'en vient à bout : il faudra de très longues chaînes de raisonnement, ou des essais.": {
       "extractionState": "manual",
       "localizations": {
@@ -2250,6 +2687,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "这些数独以难度闻名于世。Sudokuno 的任何技巧都无法解开它们：你需要非常长的推理链，或者反复尝试。"
+          }
+        }
+      }
+    },
+    "Ces réglages ne changent que l'affichage : les codes de grille, les scores, les classements et les messages partagés restent les mêmes. Tout est gratuit.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These settings only change the display: grid codes, scores, leaderboards and shared messages stay the same. Everything is free."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze instellingen veranderen alleen de weergave: roostercodes, scores, ranglijsten en gedeelde berichten blijven gelijk. Alles is gratis."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estas definições só mudam a apresentação: os códigos das grelhas, as pontuações, as classificações e as mensagens partilhadas mantêm-se. Tudo é gratuito."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这些设置只改变显示：盘面代码、分数、排行榜和分享的消息都不变。全部免费。"
           }
         }
       }
@@ -2312,6 +2778,64 @@
         }
       }
     },
+    "Cette grille du jour n'est pas encore disponible. Reviens le %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This daily puzzle isn't available yet. Come back on %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze puzzel van de dag is nog niet beschikbaar. Kom terug op %@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta grelha do dia ainda não está disponível. Volta a %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这道每日谜题尚未开放，请于 %@ 再来。"
+          }
+        }
+      }
+    },
+    "Cette grille est déjà en cours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This puzzle is already in progress"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze puzzel is al bezig"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta grelha já está em curso"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这道题正在进行中"
+          }
+        }
+      }
+    },
     "Cette grille n'a pas de solution unique : impossible de l'expliquer.": {
       "extractionState": "manual",
       "localizations": {
@@ -2370,6 +2894,35 @@
         }
       }
     },
+    "Cette image est trop grande (16 000 pixels de côté au plus).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This image is too big (16,000 pixels per side at most)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze afbeelding is te groot (maximaal 16.000 pixels per zijde)."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta imagem é demasiado grande (16 000 píxeis de lado no máximo)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片尺寸过大（每边最多 16000 像素）。"
+          }
+        }
+      }
+    },
     "Change la langue de Sudokuno sans modifier celle de ton iPhone.": {
       "extractionState": "manual",
       "localizations": {
@@ -2395,6 +2948,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "仅更改 Sudokuno 的语言，不影响 iPhone 的语言。"
+          }
+        }
+      }
+    },
+    "Chaque thème existe en clair et en sombre : le mode se choisit sur l'écran Réglages. Les couleurs des erreurs, des indices, de la série et des niveaux restent les mêmes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every theme comes in light and dark: choose the mode on the Settings screen. The colours of mistakes, hints, the streak and the levels stay the same."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elk thema bestaat in licht en donker: kies de modus op het scherm Instellingen. De kleuren van fouten, hints, de reeks en de niveaus blijven hetzelfde."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada tema existe em claro e em escuro: o modo escolhe-se no ecrã Definições. As cores dos erros, das dicas, da série e dos níveis mantêm-se."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个主题都有浅色和深色两种：在“设置”页面选择模式。错误、提示、连胜和难度的颜色保持不变。"
+          }
+        }
+      }
+    },
+    "Chats": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cats"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katten"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gatos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "猫"
           }
         }
       }
@@ -2515,6 +3126,122 @@
         }
       }
     },
+    "Chiffre %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Number %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cijfer %lld"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数字 %lld"
+          }
+        }
+      }
+    },
+    "Chiffre %lld : choisir une image": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Number %lld: choose an image"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cijfer %lld: kies een afbeelding"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número %lld: escolher uma imagem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数字 %lld：选择图片"
+          }
+        }
+      }
+    },
+    "Chiffre %lld : remplacer l'image": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Number %lld: replace the image"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cijfer %lld: vervang de afbeelding"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número %lld: substituir a imagem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数字 %lld：替换图片"
+          }
+        }
+      }
+    },
+    "Chiffres": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cijfers"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Números"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数字"
+          }
+        }
+      }
+    },
     "Choisis une case et compte les chiffres déjà présents dans sa ligne, sa colonne et son bloc. S'il n'en manque qu'un, c'est lui. C'est plus facile dans les zones déjà bien remplies.": {
       "extractionState": "manual",
       "localizations": {
@@ -2540,6 +3267,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "选一个格子，数一数它所在的行、列、宫里已有的数字。如果只缺一个，那就是它。在已经填得较满的区域更容易看出。"
+          }
+        }
+      }
+    },
+    "Choisis une image pour chacun des chiffres 1 à 9, depuis tes photos ou depuis Fichiers (PNG, JPEG, HEIC ou SVG). Les images sont réduites et gardées sur cet appareil seulement : elles ne sont jamais envoyées, et une grille partagée n'emporte que son code, jamais tes images. 10 jeux au plus.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose an image for each of the numbers 1 to 9, from your photos or from Files (PNG, JPEG, HEIC or SVG). Images are reduced and kept on this device only: they are never sent, and a shared grid only carries its code, never your images. Up to 10 sets."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies een afbeelding voor elk van de cijfers 1 tot 9, uit je foto's of uit Bestanden (PNG, JPEG, HEIC of SVG). Afbeeldingen worden verkleind en alleen op dit apparaat bewaard: ze worden nooit verstuurd, en een gedeeld rooster bevat alleen zijn code, nooit je afbeeldingen. Maximaal 10 sets."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolhe uma imagem para cada um dos números 1 a 9, nas tuas fotos ou em Ficheiros (PNG, JPEG, HEIC ou SVG). As imagens são reduzidas e guardadas só neste dispositivo: nunca são enviadas, e uma grelha partilhada leva só o seu código, nunca as tuas imagens. 10 conjuntos no máximo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为数字 1 到 9 各选择一张图片，可来自照片或“文件”（PNG、JPEG、HEIC 或 SVG）。图片会被缩小，并只保存在本设备上：绝不会被发送，分享盘面时只包含代码，不含你的图片。最多 10 套。"
           }
         }
       }
@@ -2718,6 +3474,64 @@
         }
       }
     },
+    "Classique": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classic"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klassiek"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clássico"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "经典"
+          }
+        }
+      }
+    },
+    "Classique : le style d'origine. Contrasté : traits plus marqués. Doux : coins arrondis. Le style s'applique à toutes les grilles : jeu, bac à sable, explication et replay.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classic: the original style. High contrast: bolder lines. Soft: rounded corners. The style applies to every grid: game, sandbox, explanation and replay."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klassiek: de oorspronkelijke stijl. Contrastrijk: duidelijkere lijnen. Zacht: afgeronde hoeken. De stijl geldt voor alle roosters: spel, zandbak, uitleg en herhaling."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clássico: o estilo original. Contrastado: linhas mais marcadas. Suave: cantos arredondados. O estilo aplica-se a todas as grelhas: jogo, caixa de areia, explicação e repetição."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "经典：原始样式。高对比：线条更粗。柔和：圆角。样式适用于所有盘面：游戏、沙盒、讲解和回放。"
+          }
+        }
+      }
+    },
     "Clavier physique": {
       "extractionState": "manual",
       "localizations": {
@@ -2892,31 +3706,118 @@
         }
       }
     },
-    "Code invalide. Vérifie qu'il commence par SKN1.": {
+    "Code incomplet : il manque des caractères.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Invalid code. Check that it starts with SKN1."
+            "value": "Incomplete code: some characters are missing."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ongeldige code. Controleer of hij met SKN1 begint."
+            "value": "Onvolledige code: er ontbreken tekens."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Código inválido. Verifica se começa por SKN1."
+            "value": "Código incompleto: faltam caracteres."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "代码无效。请确认以 SKN1 开头。"
+            "value": "代码不完整：缺少字符。"
+          }
+        }
+      }
+    },
+    "Code invalide : la lettre après SKN1 ne correspond à aucun type de grille.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid code: the letter after SKN1 doesn't match any puzzle type."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongeldige code: de letter na SKN1 hoort bij geen enkel puzzeltype."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código inválido: a letra depois de SKN1 não corresponde a nenhum tipo de grelha."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代码无效：SKN1 后面的字母不对应任何题目类型。"
+          }
+        }
+      }
+    },
+    "Code invalide : un code Sudokuno commence par SKN1.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invalid code: a Sudokuno code starts with SKN1."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongeldige code: een Sudokuno-code begint met SKN1."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código inválido: um código Sudokuno começa por SKN1."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代码无效：Sudokuno 代码以 SKN1 开头。"
+          }
+        }
+      }
+    },
+    "Code mal recopié : un caractère est faux. Vérifie-le caractère par caractère.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code copied wrongly: one character is wrong. Check it character by character."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code verkeerd overgenomen: een teken klopt niet. Controleer hem teken voor teken."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código mal copiado: um carácter está errado. Verifica-o carácter a carácter."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代码抄写有误：有一个字符不对。请逐个字符检查。"
           }
         }
       }
@@ -3004,6 +3905,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "与真实笔记对比"
+          }
+        }
+      }
+    },
+    "Complet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Complete"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volledig"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Completo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完整"
           }
         }
       }
@@ -3269,31 +4199,60 @@
         }
       }
     },
-    "Copie d'abord une grille (81 chiffres, 0 ou un point pour une case vide) ou un code Sudokuno, puis touche Importer.": {
+    "Contrasté": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "First copy a puzzle (81 digits, 0 or a dot for an empty cell) or a Sudokuno code, then tap Import."
+            "value": "High contrast"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kopieer eerst een puzzel (81 cijfers, 0 of een punt voor een leeg vakje) of een Sudokuno-code en tik dan op Importeren."
+            "value": "Contrastrijk"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copia primeiro uma grelha (81 algarismos, 0 ou um ponto para uma casa vazia) ou um código Sudokuno, e depois toca em Importar."
+            "value": "Contrastado"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请先复制一道题（81 个数字，空格用 0 或点表示）或一个 Sudokuno 代码，然后轻点“导入”。"
+            "value": "高对比"
+          }
+        }
+      }
+    },
+    "Copie d'abord une grille (81 chiffres, 0 ou un point pour une case vide) ou un code Sudokuno, puis touche Coller.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First copy a puzzle (81 digits, 0 or a dot for an empty cell) or a Sudokuno code, then tap Paste."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer eerst een puzzel (81 cijfers, 0 of een punt voor een leeg vakje) of een Sudokuno-code en tik dan op Plakken."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copia primeiro uma grelha (81 algarismos, 0 ou um ponto para uma casa vazia) ou um código Sudokuno, e depois toca em Colar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先复制一道题（81 个数字，空格用 0 或点表示）或一个 Sudokuno 代码，然后轻点“粘贴”。"
           }
         }
       }
@@ -3352,6 +4311,151 @@
           "stringUnit": {
             "state": "translated",
             "value": "复制代码 %@"
+          }
+        }
+      }
+    },
+    "Corriger la note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fix the note"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notitie verbeteren"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrigir a nota"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "修正笔记"
+          }
+        }
+      }
+    },
+    "Couleurs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colours"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleuren"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cores"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "颜色"
+          }
+        }
+      }
+    },
+    "Couleurs des chiffres": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Number colours"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleuren van de cijfers"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cores dos números"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数字颜色"
+          }
+        }
+      }
+    },
+    "Couleurs, grille et symboles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colours, grid and symbols"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleuren, rooster en symbolen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cores, grelha e símbolos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "颜色、盘面和符号"
+          }
+        }
+      }
+    },
+    "Coup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jogada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步"
           }
         }
       }
@@ -3443,6 +4547,93 @@
         }
       }
     },
+    "Coup précédent de l'hypothèse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous step of the assumption"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorige stap van de aanname"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passo anterior da hipótese"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "假设的上一步"
+          }
+        }
+      }
+    },
+    "Coup suivant de l'hypothèse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next step of the assumption"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgende stap van de aanname"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passo seguinte da hipótese"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "假设的下一步"
+          }
+        }
+      }
+    },
+    "Créer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maken"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Criar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建"
+          }
+        }
+      }
+    },
     "Créées": {
       "extractionState": "manual",
       "localizations": {
@@ -3497,6 +4688,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "因近乎对称的十字图案而在高手中闻名：已知最难的数独之一。"
+          }
+        }
+      }
+    },
+    "Daltonisme (Okabe-Ito)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colour blindness (Okabe-Ito)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kleurenblindheid (Okabe-Ito)"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daltonismo (Okabe-Ito)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "色盲友好（Okabe-Ito）"
           }
         }
       }
@@ -3617,31 +4837,60 @@
         }
       }
     },
-    "Dans %2$@, le %1$@ n'a de place que dans %3$@. Il occupera forcément ces croisements : on le retire de toutes les autres cases dans %3$@.": {
+    "Dans %2$@, le %1$@ n'a de place que dans %3$@. Chacune de ces colonnes aura son %1$@ dans l'une de ces lignes, jamais deux dans la même : ces lignes reçoivent donc leur %1$@ dans ces colonnes-là. On le retire de toutes les autres cases dans %3$@.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "In %2$@, %1$@ only fits in %3$@. It must take those crossings: remove it from every other cell in %3$@."
+            "value": "In %2$@, %1$@ only fits in %3$@. Each of these columns will have its %1$@ in one of these rows, never two in the same one: so these rows get their %1$@ from these columns. Remove it from every other cell in %3$@."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "In %2$@ past de %1$@ alleen in %3$@. Hij komt zeker op die kruispunten: verwijder hem uit alle andere vakjes in %3$@."
+            "value": "In %2$@ past de %1$@ alleen in %3$@. Elk van deze kolommen krijgt zijn %1$@ in een van deze rijen, nooit twee in dezelfde: deze rijen krijgen hun %1$@ dus in deze kolommen. Verwijder hem uit alle andere vakjes in %3$@."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Em %2$@, o %1$@ só tem lugar em %3$@. Ocupará forçosamente esses cruzamentos: retira-se de todas as outras casas em %3$@."
+            "value": "Em %2$@, o %1$@ só tem lugar em %3$@. Cada uma destas colunas terá o seu %1$@ numa destas linhas, nunca dois na mesma: estas linhas recebem portanto o seu %1$@ nestas colunas. Retira-se de todas as outras casas em %3$@."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在%2$@中，%1$@ 只能落在%3$@。它必定占据这些交叉点：把它从%3$@的其他格子中删除。"
+            "value": "在%2$@中，%1$@ 只能落在%3$@。这几列各自的 %1$@ 都会落在这几行中的某一行，且不会有两个落在同一行：因此这几行的 %1$@ 都来自这几列。把它从%3$@的其他格子中删除。"
+          }
+        }
+      }
+    },
+    "Dans %2$@, le %1$@ n'a de place que dans %3$@. Chacune de ces lignes aura son %1$@ dans l'une de ces colonnes, jamais deux dans la même : ces colonnes reçoivent donc leur %1$@ dans ces lignes-là. On le retire de toutes les autres cases dans %3$@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %2$@, %1$@ only fits in %3$@. Each of these rows will have its %1$@ in one of these columns, never two in the same one: so these columns get their %1$@ from these rows. Remove it from every other cell in %3$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %2$@ past de %1$@ alleen in %3$@. Elk van deze rijen krijgt zijn %1$@ in een van deze kolommen, nooit twee in dezelfde: deze kolommen krijgen hun %1$@ dus in deze rijen. Verwijder hem uit alle andere vakjes in %3$@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em %2$@, o %1$@ só tem lugar em %3$@. Cada uma destas linhas terá o seu %1$@ numa destas colunas, nunca dois na mesma: estas colunas recebem portanto o seu %1$@ nestas linhas. Retira-se de todas as outras casas em %3$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在%2$@中，%1$@ 只能落在%3$@。这几行各自的 %1$@ 都会落在这几列中的某一列，且不会有两个落在同一列：因此这几列的 %1$@ 都来自这几行。把它从%3$@的其他格子中删除。"
           }
         }
       }
@@ -3671,6 +4920,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "在%@中，有一个缺少的数字只能填在这个格子里。是哪个？"
+          }
+        }
+      }
+    },
+    "Dans ce bloc, une case a perdu le bon chiffre de ses notes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In this box, a cell has lost the right number from its notes."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In dit blok mist een vakje het juiste cijfer in zijn notities."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neste bloco, uma casa perdeu o número certo das suas notas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这个宫里，有一格的笔记中缺少了正确的数字。"
           }
         }
       }
@@ -3729,6 +5007,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "在这条链中，括号表示同一宫内排成一线的一组格子：该数字在其中某一格。"
+          }
+        }
+      }
+    },
+    "Dans la grille, un chiffre donné est plus gras et un chiffre saisi porte un point. Les dessins en couleurs (fruits, animaux, chats, tes images) ne sont pas teintés : leur petit chiffre et leurs notes en chiffres prennent la couleur. Une erreur reste rouge.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the grid, a given number is bolder and an entered number has a dot. Colour drawings (fruit, animals, cats, your images) are not tinted: their small number and their number notes take the colour. A mistake stays red."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In het rooster is een gegeven cijfer vetter en heeft een ingevuld cijfer een stip. Gekleurde tekeningen (fruit, dieren, katten, je eigen afbeeldingen) worden niet ingekleurd: hun kleine cijfer en hun notities in cijfers krijgen de kleur. Een fout blijft rood."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na grelha, um número dado fica mais carregado e um número introduzido tem um ponto. Os desenhos a cores (frutas, animais, gatos, as tuas imagens) não são tingidos: o número pequeno e as notas em números ficam com a cor. Um erro continua vermelho."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在盘面中，题目数字更粗，填入的数字带一个圆点。彩色图案（水果、动物、猫、你的图片）不会被着色：它们的小数字和数字笔记会使用该颜色。错误仍显示为红色。"
           }
         }
       }
@@ -3961,6 +5268,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "打赏暂时不可用。"
+          }
+        }
+      }
+    },
+    "Doux": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soft"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zacht"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suave"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "柔和"
           }
         }
       }
@@ -4284,6 +5620,122 @@
         }
       }
     },
+    "Déplacer l'image vers la droite": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the image right"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbeelding naar rechts verplaatsen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a imagem para a direita"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向右移动图片"
+          }
+        }
+      }
+    },
+    "Déplacer l'image vers la gauche": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the image left"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbeelding naar links verplaatsen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a imagem para a esquerda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向左移动图片"
+          }
+        }
+      }
+    },
+    "Déplacer l'image vers le bas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the image down"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbeelding omlaag verplaatsen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a imagem para baixo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向下移动图片"
+          }
+        }
+      }
+    },
+    "Déplacer l'image vers le haut": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move the image up"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbeelding omhoog verplaatsen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover a imagem para cima"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向上移动图片"
+          }
+        }
+      }
+    },
     "Dérouler l'hypothèse sur la grille": {
       "extractionState": "manual",
       "localizations": {
@@ -4313,6 +5765,64 @@
         }
       }
     },
+    "Désactivé": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desativado"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "Désactivés": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desativadas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关闭"
+          }
+        }
+      }
+    },
     "Détailler les preuves imbriquées": {
       "extractionState": "manual",
       "localizations": {
@@ -4338,6 +5848,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "展开嵌套证明"
+          }
+        }
+      }
+    },
+    "Efface de cet appareil les statistiques, la série, les objectifs, les scores, l'historique, les parties en cours et Mes grilles. Les réglages et l'apparence sont gardés.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erases statistics, streak, goals, scores, history, games in progress and My puzzles from this device. Settings and appearance are kept."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wist statistieken, reeks, doelen, scores, geschiedenis, lopende partijen en Mijn puzzels van dit apparaat. Instellingen en weergave blijven bewaard."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apaga deste dispositivo as estatísticas, a série, os objetivos, as pontuações, o histórico, os jogos em curso e Os meus puzzles. As definições e a aparência são mantidas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从此设备清除统计、连胜、目标、分数、历史、进行中的游戏和“我的数独”。设置和外观会保留。"
           }
         }
       }
@@ -4425,6 +5964,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "自动清除笔记"
+          }
+        }
+      }
+    },
+    "Effacer statistiques, série et parties": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erase statistics, streak and games"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistieken, reeks en partijen wissen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar estatísticas, série e jogos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除统计、连胜和游戏"
+          }
+        }
+      }
+    },
+    "Effacer statistiques, série et parties ?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erase statistics, streak and games?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistieken, reeks en partijen wissen?"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar estatísticas, série e jogos?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除统计、连胜和游戏？"
           }
         }
       }
@@ -4628,6 +6225,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "错误"
+          }
+        }
+      }
+    },
+    "Erreurs : %1$lld sur %2$lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mistakes: %1$lld of %2$lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fouten: %1$lld van %2$lld"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erros: %1$lld de %2$lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误：%1$lld/%2$lld"
           }
         }
       }
@@ -4864,6 +6490,64 @@
         }
       }
     },
+    "Fichiers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestanden"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ficheiros"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件"
+          }
+        }
+      }
+    },
+    "Formes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shapes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vormen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "形状"
+          }
+        }
+      }
+    },
     "Forums de passionnés": {
       "extractionState": "manual",
       "localizations": {
@@ -4889,6 +6573,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "爱好者论坛"
+          }
+        }
+      }
+    },
+    "Forêt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forest"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bos"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Floresta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "森林"
+          }
+        }
+      }
+    },
+    "Fruits": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fruit"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fruit"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frutas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水果"
           }
         }
       }
@@ -4951,35 +6693,6 @@
         }
       }
     },
-    "Glisse vers la gauche pour supprimer une partie.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Swipe left to delete a game."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Veeg naar links om een partij te verwijderen."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desliza para a esquerda para apagar um jogo."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "向左滑动可删除游戏。"
-          }
-        }
-      }
-    },
     "Grand café": {
       "extractionState": "manual",
       "localizations": {
@@ -5034,6 +6747,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "大屏模式"
+          }
+        }
+      }
+    },
+    "Graphite": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Graphite"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafiet"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grafite"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "石墨"
+          }
+        }
+      }
+    },
+    "Grille": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grid"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rooster"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grelha"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "盘面"
           }
         }
       }
@@ -5560,6 +7331,184 @@
         }
       }
     },
+    "Il manque %lld images": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld image missing"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld images missing"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Il manque %lld image"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Il manque %lld images"
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nog %lld afbeelding nodig"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nog %lld afbeeldingen nodig"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Falta %lld imagem"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Faltam %lld imagens"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "还缺 %lld 张图片"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Il manque %lld images : le jeu pourra être choisi quand les 9 chiffres auront la leur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld image missing: the set can be chosen once all 9 numbers have one."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld images missing: the set can be chosen once all 9 numbers have one."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Il manque %lld image : le jeu pourra être choisi quand les 9 chiffres auront la leur."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Il manque %lld images : le jeu pourra être choisi quand les 9 chiffres auront la leur."
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nog %lld afbeelding nodig: de set kan gekozen worden zodra alle 9 cijfers er een hebben."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Nog %lld afbeeldingen nodig: de set kan gekozen worden zodra alle 9 cijfers er een hebben."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Falta %lld imagem: o conjunto poderá ser escolhido quando os 9 números tiverem a sua."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Faltam %lld imagens: o conjunto poderá ser escolhido quando os 9 números tiverem a sua."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "还缺 %lld 张图片：9 个数字都有图片后才能选用这套符号。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Il y a une erreur": {
       "extractionState": "manual",
       "localizations": {
@@ -5589,31 +7538,118 @@
         }
       }
     },
-    "Importer": {
+    "Image du chiffre %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Import"
+            "value": "Image for number %lld"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Importeren"
+            "value": "Afbeelding voor cijfer %lld"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Importar"
+            "value": "Imagem do número %lld"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "导入"
+            "value": "数字 %lld 的图片"
+          }
+        }
+      }
+    },
+    "Image à recadrer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image to crop"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bij te snijden afbeelding"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagem a recortar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待裁剪的图片"
+          }
+        }
+      }
+    },
+    "Images": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afbeeldingen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Imagens"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片"
+          }
+        }
+      }
+    },
+    "Import impossible": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import failed"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importeren mislukt"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importação impossível"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法导入"
           }
         }
       }
@@ -5647,31 +7683,31 @@
         }
       }
     },
-    "Indice (si les indices sont activés)": {
+    "Indice (si les indices sont activés, sauf en Légende)": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hint (when hints are on)"
+            "value": "Hint (when hints are on, except in Legend)"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hint (als hints aan staan)"
+            "value": "Hint (als hints aan staan, behalve bij Legende)"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dica (se as dicas estiverem ativas)"
+            "value": "Dica (se as dicas estiverem ativas, exceto em Lenda)"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "提示（开启提示时）"
+            "value": "提示（开启提示时；传奇难度除外）"
           }
         }
       }
@@ -5792,7 +7828,36 @@
         }
       }
     },
-    "Jalon atteint : %lld jours 🎉": {
+    "Indigo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indigo"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indigo"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Índigo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "靛蓝"
+          }
+        }
+      }
+    },
+    "Jalon atteint : %lld jours": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -5801,13 +7866,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Milestone reached: %lld day 🎉"
+                  "value": "Milestone reached: %lld day"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Milestone reached: %lld days 🎉"
+                  "value": "Milestone reached: %lld days"
                 }
               }
             }
@@ -5819,13 +7884,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Jalon atteint : %lld jour 🎉"
+                  "value": "Jalon atteint : %lld jour"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Jalon atteint : %lld jours 🎉"
+                  "value": "Jalon atteint : %lld jours"
                 }
               }
             }
@@ -5837,13 +7902,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Mijlpaal bereikt: %lld dag 🎉"
+                  "value": "Mijlpaal bereikt: %lld dag"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Mijlpaal bereikt: %lld dagen 🎉"
+                  "value": "Mijlpaal bereikt: %lld dagen"
                 }
               }
             }
@@ -5855,13 +7920,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Marco alcançado: %lld dia 🎉"
+                  "value": "Marco alcançado: %lld dia"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Marco alcançado: %lld dias 🎉"
+                  "value": "Marco alcançado: %lld dias"
                 }
               }
             }
@@ -5873,7 +7938,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "达成里程碑：%lld 天 🎉"
+                  "value": "达成里程碑：%lld 天"
                 }
               }
             }
@@ -6084,6 +8149,35 @@
         }
       }
     },
+    "L'aperçu montre un chiffre donné, des chiffres saisis, la case sélectionnée, une case de notes et une erreur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The preview shows a given number, entered numbers, the selected cell, a cell with notes and a mistake."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het voorbeeld toont een gegeven cijfer, ingevulde cijfers, het geselecteerde vakje, een vakje met notities en een fout."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pré-visualização mostra um número dado, números introduzidos, a casa selecionada, uma casa com notas e um erro."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预览显示了题目数字、填入的数字、选中的格子、带笔记的格子和一个错误。"
+          }
+        }
+      }
+    },
     "L'hypothèse est donc fausse : %1$@ ne contient pas le %2$@.": {
       "extractionState": "manual",
       "localizations": {
@@ -6109,6 +8203,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "所以假设不成立：%1$@ 不是 %2$@。"
+          }
+        }
+      }
+    },
+    "La case %1$@ n'a plus qu'un candidat : le %2$@. Les autres chiffres sont soit déjà dans sa ligne, sa colonne ou son bloc, soit éliminés de cette case par les étapes précédentes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cell %1$@ has only one candidate left: %2$@. Every other number is either already in its row, column or box, or was eliminated from this cell by earlier steps."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vakje %1$@ heeft nog maar één kandidaat: de %2$@. Elk ander cijfer staat al in zijn rij, kolom of blok, of is in eerdere stappen uit dit vakje weggestreept."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A casa %1$@ só tem um candidato: o %2$@. Os outros números ou já estão na sua linha, coluna ou bloco, ou foram eliminados desta casa nos passos anteriores."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "格子 %1$@ 只剩一个候选数：%2$@。其他数字要么已出现在它所在的行、列或宫中，要么已在前面的步骤中从这个格子里删除。"
           }
         }
       }
@@ -6374,6 +8497,35 @@
         }
       }
     },
+    "Le bon chiffre manque dans les notes de cette case.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The right number is missing from this cell's notes."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het juiste cijfer ontbreekt in de notities van dit vakje."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Falta o número certo nas notas desta casa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这一格的笔记中缺少正确的数字。"
+          }
+        }
+      }
+    },
     "Le code contient toute ta grille : tes amis retrouvent exactement la même, même hors ligne.": {
       "extractionState": "manual",
       "localizations": {
@@ -6399,6 +8551,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "代码包含整道谜题：朋友即使离线也能获得完全相同的谜题。"
+          }
+        }
+      }
+    },
+    "Le fichier de sauvegarde n'a pas pu être lu : Sudokuno a repris sa copie de secours. Les toutes dernières actions avant la fermeture peuvent manquer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The save file couldn't be read: Sudokuno restored its backup copy. Your very last actions before the app closed may be missing."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het opslagbestand kon niet worden gelezen: Sudokuno heeft de reservekopie teruggezet. Je allerlaatste acties voor het sluiten kunnen ontbreken."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler o ficheiro de dados: o Sudokuno recuperou a cópia de segurança. As últimas ações antes do fecho podem faltar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取存档文件：Sudokuno 已恢复备份副本。关闭前的最后几步操作可能会丢失。"
+          }
+        }
+      }
+    },
+    "Le fichier de sauvegarde n'a pas pu être lu et aucune copie de secours n'était lisible : Sudokuno repart de zéro. L'ancien fichier n'a pas été effacé, il est gardé sur l'appareil sous le nom %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The save file couldn't be read and no readable backup was found: Sudokuno is starting from scratch. The old file hasn't been deleted; it is kept on the device as %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het opslagbestand kon niet worden gelezen en er was geen leesbare reservekopie: Sudokuno begint opnieuw. Het oude bestand is niet gewist; het blijft op het apparaat bewaard als %@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler o ficheiro de dados e nenhuma cópia de segurança era legível: o Sudokuno recomeça do zero. O ficheiro antigo não foi apagado; fica guardado no dispositivo com o nome %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法读取存档文件，也没有可读的备份：Sudokuno 将从头开始。旧文件没有被删除，已以 %@ 为名保存在设备上。"
+          }
+        }
+      }
+    },
+    "Le jeu est complet : choisis-le dans Apparence › Symboles.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The set is complete: choose it in Appearance › Symbols."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De set is volledig: kies hem in Weergave › Symbolen."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O conjunto está completo: escolhe-o em Aparência › Símbolos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这套符号已完整：可在“外观 › 符号”中选用。"
           }
         }
       }
@@ -6486,6 +8725,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "付款仍需确认，感谢你的耐心！"
+          }
+        }
+      }
+    },
+    "Le petit chiffre aide à suivre les explications et à distinguer les symboles sans les couleurs.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The small number helps you follow explanations and tell symbols apart without colours."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het kleine cijfer helpt om de uitleg te volgen en symbolen zonder kleur te onderscheiden."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O número pequeno ajuda a seguir as explicações e a distinguir os símbolos sem as cores."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小数字有助于理解讲解，并在不依赖颜色的情况下区分符号。"
           }
         }
       }
@@ -6693,6 +8961,64 @@
         }
       }
     },
+    "Les indices ne sont pas proposés au niveau Légende.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hints aren't offered at the Legend level."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op het niveau Legende zijn er geen hints."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As dicas não estão disponíveis no nível Lenda."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "传奇难度不提供提示。"
+          }
+        }
+      }
+    },
+    "Les jeux de symboles « Fruits » et « Animaux » utilisent des images Fluent Emoji de Microsoft (style Flat), sous licence MIT. Les formes et les chats ont été dessinés pour Sudokuno.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The “Fruit” and “Animals” symbol sets use Microsoft Fluent Emoji images (Flat style), under the MIT licence. The shapes and the cats were drawn for Sudokuno."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De symboolsets „Fruit” en „Dieren” gebruiken afbeeldingen van Microsoft Fluent Emoji (Flat-stijl), onder de MIT-licentie. De vormen en de katten zijn voor Sudokuno getekend."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os conjuntos de símbolos «Frutas» e «Animais» usam imagens Fluent Emoji da Microsoft (estilo Flat), sob licença MIT. As formas e os gatos foram desenhados para o Sudokuno."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“水果”和“动物”符号集使用了 Microsoft 的 Fluent Emoji 图片（Flat 风格），采用 MIT 许可。形状和猫是为 Sudokuno 绘制的。"
+          }
+        }
+      }
+    },
     "Les quatre cases %1$@ forment un rectangle sur quatre blocs. Autour d'elles, les %2$@ cases vides voisines forment une boucle fermée, et elles ne peuvent contenir que %2$@ chiffres en tout, répartis ainsi : %3$@. Il y a exactement autant de chiffres que de cases : chaque lien de la boucle prend donc tous les siens, et on les retire des autres cases de sa ligne, de sa colonne ou de son bloc.": {
       "extractionState": "manual",
       "localizations": {
@@ -6747,6 +9073,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "经典技巧已经不够用：我们用反证法。假设 %1$@ 填 %2$@，那么必然依次得到："
+          }
+        }
+      }
+    },
+    "Les trois palettes restent lisibles sur toutes les grilles, en clair comme en sombre. « Daltonisme » reprend les teintes d'Okabe et Ito, choisies pour rester distinctes avec les formes de daltonisme les plus courantes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All three palettes stay readable on every grid, light or dark. “Colour blindness” uses the Okabe and Ito hues, chosen to stay distinct with the most common forms of colour blindness."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De drie paletten blijven leesbaar op elk rooster, licht of donker. „Kleurenblindheid” gebruikt de tinten van Okabe en Ito, gekozen om te onderscheiden te blijven bij de meest voorkomende vormen van kleurenblindheid."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As três paletas mantêm-se legíveis em todas as grelhas, em claro ou em escuro. «Daltonismo» usa as tonalidades de Okabe e Ito, escolhidas para continuarem distintas nas formas de daltonismo mais comuns."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三种配色在所有盘面上都清晰可读，浅色深色皆可。“色盲友好”采用 Okabe 和 Ito 的色调，在最常见的色盲类型下也能区分。"
+          }
+        }
+      }
+    },
+    "Licences": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licences"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenties"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licenças"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "许可"
+          }
+        }
+      }
+    },
+    "Lien impossible à ouvrir": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't open this link"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze link kan niet worden geopend"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não é possível abrir esta ligação"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法打开此链接"
           }
         }
       }
@@ -7012,31 +9425,31 @@
         }
       }
     },
-    "Merci ! 💜": {
+    "Merci !": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thank you! 💜"
+            "value": "Thank you!"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bedankt! 💜"
+            "value": "Bedankt!"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Obrigado! 💜"
+            "value": "Obrigado!"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "谢谢！💜"
+            "value": "谢谢！"
           }
         }
       }
@@ -7070,6 +9483,93 @@
         }
       }
     },
+    "Mes symboles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My symbols"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mijn symbolen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os meus símbolos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的符号"
+          }
+        }
+      }
+    },
+    "Mes symboles %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My symbols %lld"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mijn symbolen %lld"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os meus símbolos %lld"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的符号 %lld"
+          }
+        }
+      }
+    },
+    "Mode clair ou sombre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light or dark mode"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lichte of donkere modus"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo claro ou escuro"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浅色或深色模式"
+          }
+        }
+      }
+    },
     "Mode difficile": {
       "extractionState": "manual",
       "localizations": {
@@ -7095,6 +9595,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "困难模式"
+          }
+        }
+      }
+    },
+    "Modifier": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wijzigen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑"
+          }
+        }
+      }
+    },
+    "Monospace": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monospace"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monospace"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monoespaçada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等宽"
+          }
+        }
+      }
+    },
+    "Montre la grille à ce moment de l'hypothèse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the grid at this point of the assumption"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toont het rooster op dit punt van de aanname"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra a grelha neste ponto da hipótese"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示假设进行到此处时的盘面"
           }
         }
       }
@@ -7273,6 +9860,35 @@
         }
       }
     },
+    "Nom": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naam"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称"
+          }
+        }
+      }
+    },
     "Non connecté. Connecte-toi dans Réglages › Game Center pour apparaître dans les classements.": {
       "extractionState": "manual",
       "localizations": {
@@ -7389,6 +10005,64 @@
         }
       }
     },
+    "Notes en symboles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes as symbols"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notities als symbolen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notas em símbolos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "笔记用符号"
+          }
+        }
+      }
+    },
+    "Notes en symboles : chaque note est un mini-symbole, à la place de son chiffre dans la case. Activé d'office pour les formes et tes propres symboles ; les dessins détaillés (fruits, animaux, chats) restent en chiffres, plus lisibles en tout petit, mais tu peux changer ce réglage pour chaque jeu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes as symbols: each note is a mini symbol, in its number's place in the cell. On by default for shapes and your own symbols; detailed drawings (fruit, animals, cats) stay as numbers, easier to read when tiny, but you can change this for each set."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notities als symbolen: elke notitie is een mini-symbool, op de plek van zijn cijfer in het vakje. Standaard aan voor vormen en je eigen symbolen; gedetailleerde tekeningen (fruit, dieren, katten) blijven cijfers, die klein beter leesbaar zijn, maar je kunt dit per set wijzigen."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notas em símbolos: cada nota é um mini-símbolo, no lugar do seu número na casa. Ativado por omissão para as formas e os teus próprios símbolos; os desenhos detalhados (frutas, animais, gatos) ficam em números, mais legíveis em ponto pequeno, mas podes mudar isto para cada conjunto."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "笔记用符号：每个笔记显示为一个迷你符号，位于格子中该数字的位置。形状和你自己的符号默认开启；细节较多的图案（水果、动物、猫）默认仍用数字，缩小后更易辨认，但你可以为每套符号单独更改。"
+          }
+        }
+      }
+    },
     "Notes non enregistrées pour cette partie.": {
       "extractionState": "manual",
       "localizations": {
@@ -7443,6 +10117,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "通知"
+          }
+        }
+      }
+    },
+    "Nouveau jeu de symboles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New symbol set"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe symboolset"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novo conjunto de símbolos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新建符号集"
           }
         }
       }
@@ -7563,6 +10266,35 @@
         }
       }
     },
+    "Océan": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocean"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oceaan"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oceano"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "海洋"
+          }
+        }
+      }
+    },
     "On place le %1$@ en %2$@.": {
       "extractionState": "manual",
       "localizations": {
@@ -7646,6 +10378,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "在沙盒中打开"
+          }
+        }
+      }
+    },
+    "Ouvrir la partie en cours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the current game"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huidige partij openen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir o jogo em curso"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开进行中的游戏"
           }
         }
       }
@@ -7762,6 +10523,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "数对与宫行列交互"
+          }
+        }
+      }
+    },
+    "Palettes prêtes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready-made palettes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kant-en-klare paletten"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paletas prontas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预设配色"
           }
         }
       }
@@ -7965,6 +10755,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "分享我的成绩"
+          }
+        }
+      }
+    },
+    "Partie en cours : %1$@. Partie abandonnée : %2$@. Si tu remplaces la partie en cours, elle est perdue.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Current game: %1$@. Abandoned game: %2$@. If you replace the current game, it is lost."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Huidige partij: %1$@. Opgegeven partij: %2$@. Als je de huidige partij vervangt, ben je ze kwijt."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jogo em curso: %1$@. Jogo abandonado: %2$@. Se substituíres o jogo em curso, perde-se."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行中的游戏：%1$@。已放弃的游戏：%2$@。如果替换，进行中的游戏将会丢失。"
           }
         }
       }
@@ -8201,6 +11020,122 @@
         }
       }
     },
+    "Petit chiffre dans le coin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small number in the corner"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klein cijfer in de hoek"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Número pequeno no canto"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "角落小数字"
+          }
+        }
+      }
+    },
+    "Peu lisible %1$@ (contraste %2$@:1)": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hard to read %1$@ (contrast %2$@:1)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slecht leesbaar %1$@ (contrast %2$@:1)"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pouco legível %1$@ (contraste %2$@:1)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@不易辨认（对比度 %2$@:1）"
+          }
+        }
+      }
+    },
+    "Photothèque": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo library"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotobibliotheek"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fototeca"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "照片图库"
+          }
+        }
+      }
+    },
+    "Pierres précieuses": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemstones"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edelstenen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pedras preciosas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "宝石"
+          }
+        }
+      }
+    },
     "Plus d'options": {
       "extractionState": "manual",
       "localizations": {
@@ -8317,6 +11252,35 @@
         }
       }
     },
+    "Police des chiffres": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Number font"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lettertype van de cijfers"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipo de letra dos números"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数字字体"
+          }
+        }
+      }
+    },
     "Politique de confidentialité": {
       "extractionState": "manual",
       "localizations": {
@@ -8371,6 +11335,122 @@
           "stringUnit": {
             "state": "translated",
             "value": "填入数字（笔记模式下为笔记）"
+          }
+        }
+      }
+    },
+    "Pour débuter": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For beginners"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor beginners"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para começar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "适合入门"
+          }
+        }
+      }
+    },
+    "Pour joueurs aguerris": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For seasoned players"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor doorgewinterde spelers"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para jogadores veteranos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "适合老练的玩家"
+          }
+        }
+      }
+    },
+    "Pour joueurs confirmés": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For experienced players"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor ervaren spelers"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para jogadores experientes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "适合有经验的玩家"
+          }
+        }
+      }
+    },
+    "Pour prendre de l'assurance": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To build confidence"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Om zelfvertrouwen op te bouwen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para ganhar confiança"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提升信心"
           }
         }
       }
@@ -8578,6 +11658,35 @@
         }
       }
     },
+    "Recadrer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crop"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bijsnijden"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recortar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裁剪"
+          }
+        }
+      }
+    },
     "Record": {
       "extractionState": "manual",
       "localizations": {
@@ -8781,6 +11890,64 @@
         }
       }
     },
+    "Remplace les chiffres 1 à 9 dans les cases et sur le pavé. Les indices et les explications parlent toujours en chiffres, et VoiceOver lit toujours le chiffre.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replaces the numbers 1 to 9 in the cells and on the keypad. Hints and explanations always talk in numbers, and VoiceOver always reads the number."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vervangt de cijfers 1 tot 9 in de vakjes en op het toetsenblok. Hints en uitleg spreken altijd in cijfers, en VoiceOver leest altijd het cijfer voor."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Substitui os números 1 a 9 nas casas e no teclado. As dicas e as explicações falam sempre em números, e o VoiceOver lê sempre o número."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在格子和键盘上替代数字 1 到 9。提示和讲解始终使用数字，VoiceOver 也始终朗读数字。"
+          }
+        }
+      }
+    },
+    "Remplacer par la partie abandonnée": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace with the abandoned game"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vervangen door de opgegeven partij"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Substituir pelo jogo abandonado"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "替换为已放弃的游戏"
+          }
+        }
+      }
+    },
     "Reprendre": {
       "extractionState": "manual",
       "localizations": {
@@ -8864,6 +12031,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "先找出只有两个候选数的格子。选一个作枢纽，再找它能看到的两个格子：各与它共有一个不同的数字，并且另一个数字相同。"
+          }
+        }
+      }
+    },
+    "Repère une case à trois candidats : ce sera le pivot. Cherche deux cases à deux candidats qu'elle voit, formées de ses chiffres : elles ont un chiffre en commun, et leur autre chiffre diffère. Seule une case qui voit le pivot et les deux ailes perd ce chiffre commun.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spot a cell with three candidates: it will be the pivot. Look for two cells with two candidates that it sees, made of its numbers: they share one number, and their other number differs. Only a cell that sees the pivot and both wings loses that shared number."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek een vakje met drie kandidaten: dat wordt de spil. Zoek twee vakjes met twee kandidaten die het ziet en die uit zijn cijfers bestaan: ze hebben één cijfer gemeen en hun andere cijfer verschilt. Alleen een vakje dat de spil en beide vleugels ziet, verliest dat gemeenschappelijke cijfer."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identifica uma casa com três candidatos: será o pivô. Procura duas casas com dois candidatos que ela vê, formadas pelos seus números: têm um número em comum, e o outro número é diferente. Só uma casa que vê o pivô e as duas asas perde esse número comum."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找一个有三个候选数的格子作为枢纽。再找它能看到的两个双候选数格子，其候选数都取自枢纽：它们有一个共同的数字，另一个数字各不相同。只有同时看到枢纽和两个翼格的格子，才能删去这个共同数字。"
           }
         }
       }
@@ -9042,6 +12238,35 @@
         }
       }
     },
+    "Rose": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rose"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roze"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rosa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "玫瑰"
+          }
+        }
+      }
+    },
     "Réduction bloc-ligne": {
       "extractionState": "manual",
       "localizations": {
@@ -9067,6 +12292,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "行列区块摒除"
+          }
+        }
+      }
+    },
+    "Réessayer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opnieuw proberen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tentar novamente"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重试"
           }
         }
       }
@@ -9154,35 +12408,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "重置"
-          }
-        }
-      }
-    },
-    "Réinitialiser les statistiques": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reset statistics"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Statistieken herstellen"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Repor estatísticas"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重置统计"
           }
         }
       }
@@ -9303,6 +12528,35 @@
         }
       }
     },
+    "Réussie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solved"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgelost"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resolvida"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成"
+          }
+        }
+      }
+    },
     "Réussis le Sudoku du jour pour allumer la flamme.": {
       "extractionState": "manual",
       "localizations": {
@@ -9357,6 +12611,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示数字"
+          }
+        }
+      }
+    },
+    "Sable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sand"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zand"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Areia"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沙"
           }
         }
       }
@@ -9419,6 +12702,64 @@
         }
       }
     },
+    "Sauvegarde illisible": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved data unreadable"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen gegevens onleesbaar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dados guardados ilegíveis"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "存档无法读取"
+          }
+        }
+      }
+    },
+    "Sauvegarde restaurée": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved data restored"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opgeslagen gegevens hersteld"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dados guardados restaurados"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已恢复存档"
+          }
+        }
+      }
+    },
     "Score": {
       "extractionState": "manual",
       "localizations": {
@@ -9444,6 +12785,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "得分"
+          }
+        }
+      }
+    },
+    "Ses images seront effacées de cet appareil.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its images will be erased from this device."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De afbeeldingen worden van dit apparaat gewist."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As suas imagens serão apagadas deste dispositivo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其图片将从本设备删除。"
           }
         }
       }
@@ -9535,31 +12905,60 @@
         }
       }
     },
-    "Singletons : idéal pour démarrer": {
+    "Singletons": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Singles: perfect to get started"
+            "value": "Singles"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Singles: ideaal om te beginnen"
+            "value": "Singles"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Únicos: ideal para começar"
+            "value": "Únicos"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "唯一数：适合入门"
+            "value": "唯一数"
+          }
+        }
+      }
+    },
+    "Six thèmes de couleurs, trois styles de grille, trois polices, une couleur par chiffre et des symboles (formes, fruits, animaux, chats ou tes propres images) à la place des chiffres. Tout est gratuit.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Six colour themes, three grid styles, three fonts, a colour per number and symbols (shapes, fruit, animals, cats or your own images) instead of numbers. Everything is free."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zes kleurthema's, drie roosterstijlen, drie lettertypen, een kleur per cijfer en symbolen (vormen, fruit, dieren, katten of je eigen afbeeldingen) in plaats van cijfers. Alles is gratis."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seis temas de cores, três estilos de grelha, três tipos de letra, uma cor por número e símbolos (formas, frutas, animais, gatos ou as tuas próprias imagens) em vez de números. Tudo é gratuito."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "六种颜色主题、三种盘面样式、三种字体、每个数字的颜色，以及可替代数字的符号（形状、水果、动物、猫或你自己的图片）。全部免费。"
           }
         }
       }
@@ -9647,6 +13046,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "统计"
+          }
+        }
+      }
+    },
+    "Statistiques, série, objectifs, scores, historique, parties en cours et Mes grilles seront effacés. C'est définitif.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics, streak, goals, scores, history, games in progress and My puzzles will be erased. This can't be undone."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistieken, reeks, doelen, scores, geschiedenis, lopende partijen en Mijn puzzels worden gewist. Dit kan niet ongedaan worden gemaakt."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As estatísticas, a série, os objetivos, as pontuações, o histórico, os jogos em curso e Os meus puzzles serão apagados. É definitivo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计、连胜、目标、分数、历史、进行中的游戏和“我的数独”都将被清除，且无法恢复。"
+          }
+        }
+      }
+    },
+    "Style de grille": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grid style"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roosterstijl"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estilo da grelha"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "盘面样式"
           }
         }
       }
@@ -9941,6 +13398,64 @@
         }
       }
     },
+    "Supprimer ce jeu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this set"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze set verwijderen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar este conjunto"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除这套符号"
+          }
+        }
+      }
+    },
+    "Supprimer ce jeu de symboles ?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete this symbol set?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze symboolset verwijderen?"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar este conjunto de símbolos?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除这套符号？"
+          }
+        }
+      }
+    },
     "Sur une grille qui résiste à tout, cherche quatre chiffres déjà posés qui forment un rectangle sur quatre blocs. Regarde les deux voisines de chacun sur sa ligne et sur sa colonne, à l'intérieur de son bloc : si ces seize cases se partagent peu de chiffres, compte-les.": {
       "extractionState": "manual",
       "localizations": {
@@ -10053,6 +13568,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "高亮行、列和宫"
+          }
+        }
+      }
+    },
+    "Symboles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbols"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symbolen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Símbolos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "符号"
           }
         }
       }
@@ -10173,60 +13717,149 @@
         }
       }
     },
-    "Série, statistiques, objectifs de progression et parties en cours seront effacés.": {
+    "Sérif": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Streak, statistics, progression goals and games in progress will be erased."
+            "value": "Serif"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reeks, statistieken, voortgangsdoelen en lopende partijen worden gewist."
+            "value": "Schreef"
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A série, as estatísticas, os objetivos de progressão e os jogos em curso serão apagados."
+            "value": "Serifada"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连胜、统计、进度目标和进行中的游戏都将被清除。"
+            "value": "衬线"
           }
         }
       }
     },
-    "Ta grille contenait %@ chiffres faux au moment de la validation.": {
+    "Ta grille contenait %lld chiffres faux au moment de la validation.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Your grid had %lld wrong number when you checked it."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Your grid had %lld wrong numbers when you checked it."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ta grille contenait %lld chiffre faux au moment de la validation."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ta grille contenait %lld chiffres faux au moment de la validation."
+                }
+              }
+            }
+          }
+        },
+        "nl": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Je rooster bevatte %lld fout cijfer toen je het controleerde."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Je rooster bevatte %lld foute cijfers toen je het controleerde."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "A tua grelha tinha %lld número errado no momento da validação."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "A tua grelha tinha %lld números errados no momento da validação."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans": {
+          "variations": {
+            "plural": {
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "提交检查时，你的盘面有 %lld 个错误数字。"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Ta sauvegarde existe, mais elle ne peut pas être lue pour l'instant. Elle n'est pas effacée et rien n'est enregistré en attendant. Sudokuno réessaiera quand tu reviendras dans l'app ; si tu la fermes avant, ce que tu joues maintenant sera perdu.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your grid had %@ wrong numbers when you checked it."
+            "value": "Your saved data exists but can't be read right now. It hasn't been erased, and nothing is being saved in the meantime. Sudokuno will try again when you come back to the app; if you close it before then, what you play now will be lost."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je rooster bevatte %@ foute cijfers toen je het controleerde."
+            "value": "Je opgeslagen gegevens bestaan, maar kunnen nu niet worden gelezen. Ze zijn niet gewist en ondertussen wordt niets opgeslagen. Sudokuno probeert het opnieuw wanneer je terugkeert naar de app; sluit je de app eerder af, dan gaat verloren wat je nu speelt."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "A tua grelha tinha %@ números errados no momento da validação."
+            "value": "Os teus dados guardados existem, mas não podem ser lidos de momento. Não foram apagados e, entretanto, nada é guardado. O Sudokuno tentará de novo quando voltares à app; se a fechares antes, o que jogares agora perde-se."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "提交检查时，你的盘面有 %@ 个错误数字。"
+            "value": "你的存档仍然存在，但目前无法读取。存档没有被清除，在此期间也不会保存任何内容。当你返回 App 时，Sudokuno 会重试；如果在那之前关闭 App，现在玩的内容将会丢失。"
           }
         }
       }
@@ -10523,35 +14156,6 @@
         }
       }
     },
-    "Thème": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Theme"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Thema"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tema"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主题"
-          }
-        }
-      }
-    },
     "Ton soutien compte beaucoup pour Sudokuno.": {
       "extractionState": "manual",
       "localizations": {
@@ -10610,6 +14214,35 @@
         }
       }
     },
+    "Touche Modifier pour supprimer une partie en cours (ou glisse-la vers la gauche).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap Edit to delete a game in progress (or swipe it left)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op Wijzigen om een lopende partij te verwijderen (of veeg hem naar links)."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca em Editar para apagar um jogo em curso (ou desliza-o para a esquerda)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点“编辑”可删除进行中的游戏（或向左滑动）。"
+          }
+        }
+      }
+    },
     "Touche un jour passé pour rejouer sa grille (sans effet sur la série).": {
       "extractionState": "manual",
       "localizations": {
@@ -10635,6 +14268,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "点击过去的日期可重玩当天谜题（不影响连胜）。"
+          }
+        }
+      }
+    },
+    "Touche une grille pour la jouer, ou le bouton de partage pour l'envoyer. Touche Modifier pour en retirer une de la liste (ou glisse-la vers la gauche).": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a puzzle to play it, or the share button to send it. Tap Edit to remove one from the list (or swipe it left)."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op een puzzel om hem te spelen, of op de deelknop om hem te versturen. Tik op Wijzigen om er een uit de lijst te halen (of veeg hem naar links)."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca num puzzle para o jogar, ou no botão de partilha para o enviar. Toca em Editar para retirar um da lista (ou desliza-o para a esquerda)."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点数独即可开始，轻点分享按钮可发送。轻点“编辑”可将其从列表中移除（或向左滑动）。"
           }
         }
       }
@@ -10722,35 +14384,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "全部清除"
-          }
-        }
-      }
-    },
-    "Tout réinitialiser ?": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reset everything?"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alles herstellen?"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Repor tudo?"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全部重置？"
           }
         }
       }
@@ -10871,35 +14504,6 @@
         }
       }
     },
-    "Trouvable avec : %1$@. Plus simple ailleurs : %2$@ (+%3$@).": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Findable with: %1$@. Easier elsewhere: %2$@ (+%3$@)."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Te vinden met: %1$@. Elders eenvoudiger: %2$@ (+%3$@)."
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Encontrável com: %1$@. Mais simples noutro sítio: %2$@ (+%3$@)."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可用此技巧找到：%1$@。别处有更简单的：%2$@（+%3$@）。"
-          }
-        }
-      }
-    },
     "Trouvé après un essai faux dans cette case : compté comme un coup de chance (+%@).": {
       "extractionState": "manual",
       "localizations": {
@@ -10929,7 +14533,65 @@
         }
       }
     },
-    "Tu as fait %lld dons. Merci ! 💜": {
+    "Très difficile : tu valides à la fin": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very hard: you check your grid at the end"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeer moeilijk: je controleert je rooster aan het einde"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muito difícil: validas a grelha no fim"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非常难：最后才检查盘面"
+          }
+        }
+      }
+    },
+    "Tu as déjà 10 jeux personnels : supprimes-en un pour en créer un autre.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You already have 10 personal sets: delete one to create another."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt al 10 eigen sets: verwijder er een om een nieuwe te maken."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já tens 10 conjuntos pessoais: apaga um para criar outro."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已有 10 套自定义符号：删除一套后才能新建。"
+          }
+        }
+      }
+    },
+    "Tu as fait %lld dons. Merci !": {
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -10938,13 +14600,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "You've tipped %lld time. Thank you! 💜"
+                  "value": "You've tipped %lld time. Thank you!"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "You've tipped %lld times. Thank you! 💜"
+                  "value": "You've tipped %lld times. Thank you!"
                 }
               }
             }
@@ -10956,13 +14618,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Tu as fait %lld don. Merci ! 💜"
+                  "value": "Tu as fait %lld don. Merci !"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Tu as fait %lld dons. Merci ! 💜"
+                  "value": "Tu as fait %lld dons. Merci !"
                 }
               }
             }
@@ -10974,13 +14636,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Je hebt %lld keer een fooi gegeven. Bedankt! 💜"
+                  "value": "Je hebt %lld keer een fooi gegeven. Bedankt!"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Je hebt %lld keer een fooi gegeven. Bedankt! 💜"
+                  "value": "Je hebt %lld keer een fooi gegeven. Bedankt!"
                 }
               }
             }
@@ -10992,13 +14654,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Fizeste %lld donativo. Obrigado! 💜"
+                  "value": "Fizeste %lld donativo. Obrigado!"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Fizeste %lld donativos. Obrigado! 💜"
+                  "value": "Fizeste %lld donativos. Obrigado!"
                 }
               }
             }
@@ -11010,7 +14672,7 @@
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "你已打赏 %lld 次，谢谢！💜"
+                  "value": "你已打赏 %lld 次，谢谢！"
                 }
               }
             }
@@ -11080,51 +14742,27 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "variations": {
-            "plural": {
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "You earn a freeze every %1$lld days of streak (%2$lld max). A freeze protects your streak if you miss a day."
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "You earn a freeze every %1$lld days of streak (%2$lld max). A freeze protects your streak if you miss a day."
           }
         },
         "nl": {
-          "variations": {
-            "plural": {
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Je verdient een bevriezing per %1$lld dagen reeks (maximaal %2$lld). Een bevriezing beschermt je reeks als je een dag mist."
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je verdient een bevriezing per %1$lld dagen reeks (maximaal %2$lld). Een bevriezing beschermt je reeks als je een dag mist."
           }
         },
         "pt-PT": {
-          "variations": {
-            "plural": {
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Ganhas um congelamento a cada %1$lld dias de série (%2$lld no máximo). Um congelamento protege a tua série se falhares um dia."
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganhas um congelamento a cada %1$lld dias de série (%2$lld no máximo). Um congelamento protege a tua série se falhares um dia."
           }
         },
         "zh-Hans": {
-          "variations": {
-            "plural": {
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "每连胜 %1$lld 天可获得一次冻结（最多 %2$lld 次）。忘记一天时，冻结可以保护你的连胜。"
-                }
-              }
-            }
+          "stringUnit": {
+            "state": "translated",
+            "value": "每连胜 %1$lld 天可获得一次冻结（最多 %2$lld 次）。忘记一天时，冻结可以保护你的连胜。"
           }
         }
       }
@@ -11216,6 +14854,35 @@
         }
       }
     },
+    "Un avertissement apparaît quand une couleur est peu lisible sur le fond de la grille du thème %@ (contraste inférieur à 3:1), en clair ou en sombre. Il ne bloque rien.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A warning appears when a colour is hard to read on the grid background of the %@ theme (contrast below 3:1), light or dark. It doesn't block anything."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er verschijnt een waarschuwing als een kleur slecht leesbaar is op de achtergrond van het rooster in het thema %@ (contrast lager dan 3:1), licht of donker. Het blokkeert niets."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aparece um aviso quando uma cor é pouco legível no fundo da grelha do tema %@ (contraste inferior a 3:1), em claro ou em escuro. Não bloqueia nada."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当某个颜色在“%@”主题的盘面背景上不易辨认时（对比度低于 3:1，浅色或深色），会显示提醒。不会阻止使用。"
+          }
+        }
+      }
+    },
     "Un des chiffres de ce bloc est faux.": {
       "extractionState": "manual",
       "localizations": {
@@ -11241,6 +14908,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "这个宫里有一个数字是错的。"
+          }
+        }
+      }
+    },
+    "Une couleur par chiffre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One colour per number"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén kleur per cijfer"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma cor por número"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个数字一种颜色"
+          }
+        }
+      }
+    },
+    "Une couleur pour chaque chiffre, dans la grille, sur le pavé et dans les notes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A colour for each number, in the grid, on the keypad and in notes."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een kleur voor elk cijfer, in het rooster, op het toetsenblok en in de notities."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma cor para cada número, na grelha, no teclado e nas notas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为每个数字设置颜色，用于盘面、键盘和笔记。"
+          }
+        }
+      }
+    },
+    "Une de tes notes est fausse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One of your notes is wrong"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een van je notities klopt niet"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma das tuas notas está errada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的一个笔记有误"
           }
         }
       }
@@ -11651,6 +15405,64 @@
         }
       }
     },
+    "Zoom": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩放"
+          }
+        }
+      }
+    },
+    "Zoome avec le curseur, déplace l'image avec les flèches (ou fais-la glisser), puis touche OK.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom with the slider, move the image with the arrows (or drag it), then tap OK."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom met de schuifregelaar, verplaats de afbeelding met de pijlen (of sleep hem) en tik dan op OK."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amplia com o cursor, move a imagem com as setas (ou arrasta-a) e depois toca em OK."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用滑块缩放，用箭头移动图片（或拖动），然后轻点“好”。"
+          }
+        }
+      }
+    },
     "cette zone": {
       "extractionState": "manual",
       "localizations": {
@@ -11676,6 +15488,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "这个区域"
+          }
+        }
+      }
+    },
+    "en clair": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in light mode"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in licht"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "em claro"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浅色模式下"
+          }
+        }
+      }
+    },
+    "en clair et en sombre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in light and dark mode"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in licht en donker"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "em claro e em escuro"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浅色和深色模式下"
+          }
+        }
+      }
+    },
+    "en sombre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in dark mode"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in donker"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "em escuro"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深色模式下"
           }
         }
       }
@@ -11970,6 +15869,267 @@
         }
       }
     },
+    "le bloc au milieu à droite": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the middle-right box"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "het blok middenrechts"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o bloco ao meio à direita"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中右宫"
+          }
+        }
+      }
+    },
+    "le bloc au milieu à gauche": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the middle-left box"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "het blok middenlinks"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o bloco ao meio à esquerda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中左宫"
+          }
+        }
+      }
+    },
+    "le bloc du centre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the centre box"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "het middelste blok"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o bloco do centro"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中宫"
+          }
+        }
+      }
+    },
+    "le bloc en bas au milieu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the bottom-middle box"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "het blok middenonder"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o bloco em baixo ao meio"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下中宫"
+          }
+        }
+      }
+    },
+    "le bloc en bas à droite": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the bottom-right box"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "het blok rechtsonder"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o bloco em baixo à direita"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右下宫"
+          }
+        }
+      }
+    },
+    "le bloc en bas à gauche": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the bottom-left box"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "het blok linksonder"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o bloco em baixo à esquerda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左下宫"
+          }
+        }
+      }
+    },
+    "le bloc en haut au milieu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the top-middle box"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "het blok middenboven"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o bloco em cima ao meio"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上中宫"
+          }
+        }
+      }
+    },
+    "le bloc en haut à droite": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the top-right box"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "het blok rechtsboven"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o bloco em cima à direita"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "右上宫"
+          }
+        }
+      }
+    },
+    "le bloc en haut à gauche": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the top-left box"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "het blok linksboven"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "o bloco em cima à esquerda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左上宫"
+          }
+        }
+      }
+    },
     "les colonnes %@": {
       "extractionState": "manual",
       "localizations": {
@@ -12024,6 +16184,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "第 %@ 行"
+          }
+        }
+      }
+    },
+    "ligne %1$@, colonne %2$@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "row %1$@, column %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rij %1$@, kolom %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "linha %1$@, coluna %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$@ 行第 %2$@ 列"
           }
         }
       }
@@ -12111,6 +16300,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "纪录"
+          }
+        }
+      }
+    },
+    "sans aide": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no assists"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zonder hulp"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sem ajuda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无辅助"
+          }
+        }
+      }
+    },
+    "sans indice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no hints"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zonder hints"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sem dicas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无提示"
           }
         }
       }

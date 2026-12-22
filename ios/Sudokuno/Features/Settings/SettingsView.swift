@@ -1,9 +1,27 @@
 import SwiftUI
 import SudokuKit
 
+/// Mode clair / sombre : sélecteur segmenté avec son titre visible (dans un `Form`, le titre d'un `Picker` segmenté
+/// n'est pas affiché).
+struct AppearanceModePicker: View {
+    @AppStorage(SettingKey.theme) private var theme = AppTheme.system.rawValue
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(L("Mode clair ou sombre"))
+                .accessibilityHidden(true)
+            Picker(L("Mode clair ou sombre"), selection: $theme) {
+                ForEach(AppTheme.allCases) { Text($0.label).tag($0.rawValue) }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("themeModePicker")
+        }
+        .padding(.vertical, 2)
+    }
+}
+
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
-    @AppStorage(SettingKey.theme) private var theme = AppTheme.system.rawValue
     @AppStorage(AppLanguage.storageKey) private var language = AppLanguage.system.rawValue
     @AppStorage(SettingKey.hintsEnabled) private var hintsEnabled = true
     @AppStorage(SettingKey.highlightConflicts) private var highlightConflicts = true
@@ -20,18 +38,27 @@ struct SettingsView: View {
     @AppStorage(SettingKey.reminderMinutes) private var reminderMinutes = 20 * 60
     @State private var confirmReset = false
 
-    /// Site hébergé sur GitHub Pages (dossier `site/` du dépôt).
-    static let siteURL = URL(string: "https://zerrino.github.io/sudokuno/")!
-    static let privacyURL = URL(string: "https://zerrino.github.io/sudokuno/privacy.html")!
-    static let legalURL = URL(string: "https://zerrino.github.io/sudokuno/legal.html")!
+    /// Site sudokuno.app (dossier `site/` du dépôt).
+    static let siteURL = URL(string: "https://sudokuno.app/")!
+    static let privacyURL = URL(string: "https://sudokuno.app/privacy.html")!
+    static let legalURL = URL(string: "https://sudokuno.app/legal.html")!
 
     var body: some View {
         Form {
-            Section(L("Apparence")) {
-                Picker(L("Thème"), selection: $theme) {
-                    ForEach(AppTheme.allCases) { Text($0.label).tag($0.rawValue) }
+            Section {
+                // Un seul endroit pour le mode clair / sombre : ici, avec un titre visible. Les « Couleurs » (thèmes
+                // Indigo… Graphite) sont dans Apparence, avec l'aperçu.
+                AppearanceModePicker()
+                NavigationLink {
+                    AppearanceView()
+                } label: {
+                    Label(L("Couleurs, grille et symboles"), systemImage: "paintpalette")
                 }
-                .pickerStyle(.segmented)
+                .accessibilityIdentifier("appearanceLink")
+            } header: {
+                Text(L("Apparence"))
+            } footer: {
+                Text(L("Six thèmes de couleurs, trois styles de grille, trois polices, une couleur par chiffre et des symboles (formes, fruits, animaux, chats ou tes propres images) à la place des chiffres. Tout est gratuit."))
             }
 
             Section {
@@ -53,7 +80,9 @@ struct SettingsView: View {
             } header: {
                 Text(L("Indices"))
             } footer: {
-                Text(L("Le nombre d'indices utilisés apparaît à la fin de la partie et dans les messages partagés. Tu peux changer ce réglage en cours de partie, tant qu'aucun indice n'y a été utilisé."))
+                Text(L("Le nombre d'indices utilisés apparaît à la fin de la partie et dans les messages partagés. Tu peux changer ce réglage en cours de partie, tant qu'aucun indice n'y a été utilisé.")
+                     + " " + L("Les indices ne sont pas proposés au niveau Légende."))
+                    .accessibilityIdentifier("hintsFooter")
             }
 
             Section {
@@ -124,17 +153,27 @@ struct SettingsView: View {
                 Link(L("Aide et contact"), destination: Self.siteURL)
                 Link(L("Politique de confidentialité"), destination: Self.privacyURL)
                 Link(L("Mentions légales"), destination: Self.legalURL)
+                NavigationLink(L("Licences")) { LicensesView() }
+                    .accessibilityIdentifier("licensesLink")
                 Text(L("Sudokuno est gratuit, sans publicité et sans suivi. Les seuls achats sont des dons facultatifs. Tes données restent sur ton appareil."))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
-                Button(L("Réinitialiser les statistiques"), role: .destructive) { confirmReset = true }
+            }
+
+            // Section à part, tout en bas : l'action efface tout l'état de jeu, son nom le dit.
+            Section {
+                Button(L("Effacer statistiques, série et parties"), role: .destructive) { confirmReset = true }
+                    .accessibilityIdentifier("resetAll")
+            } footer: {
+                Text(L("Efface de cet appareil les statistiques, la série, les objectifs, les scores, l'historique, les parties en cours et Mes grilles. Les réglages et l'apparence sont gardés."))
             }
         }
         .navigationTitle(L("Réglages"))
-        .confirmationDialog(L("Tout réinitialiser ?"), isPresented: $confirmReset, titleVisibility: .visible) {
-            Button(L("Réinitialiser"), role: .destructive) { model.resetStatistics() }
+        .confirmationDialog(L("Effacer statistiques, série et parties ?"), isPresented: $confirmReset, titleVisibility: .visible) {
+            Button(L("Tout effacer"), role: .destructive) { model.resetStatistics() }
+            Button(L("Annuler"), role: .cancel) {}
         } message: {
-            Text(L("Série, statistiques, objectifs de progression et parties en cours seront effacés."))
+            Text(L("Statistiques, série, objectifs, scores, historique, parties en cours et Mes grilles seront effacés. C'est définitif."))
         }
         .onChange(of: reminderMinutes) { _, _ in reschedule() }
     }
@@ -144,7 +183,7 @@ struct SettingsView: View {
         Section {
             LabeledContent(L("Poser un chiffre (ou une note en mode notes)"), value: "1 – 9")
             LabeledContent(L("Activer ou couper le mode notes"), value: "N")
-            LabeledContent(L("Indice (si les indices sont activés)"), value: "H")
+            LabeledContent(L("Indice (si les indices sont activés, sauf en Légende)"), value: "H")
         } header: {
             Text(L("Clavier physique"))
         } footer: {

@@ -12,12 +12,18 @@ from google.oauth2 import service_account
 
 PKG = "com.alexafer.sudokuno"
 NOTES = {
-    "en-US": "• Replay now shows the notes you took at each move\n"
-             "• \"Compare with the real notes\": green = still possible, red = already ruled out, faded = possible but not noted\n"
-             "• From 1.0.15: continue a failed puzzle as practice; replayed puzzles don't count",
-    "fr-FR": "• Le replay montre les notes que tu avais prises à chaque coup\n"
-             "• « Comparer avec les vraies notes » : vert = encore possible, rouge = déjà exclu, pâle = possible mais pas noté\n"
-             "• Depuis la 1.0.15 : continuer une grille ratée en entraînement ; une grille rejouée ne compte plus",
+    "en-US": """• Appearance: six themes, three grid styles, three fonts, a colour for each number
+• Play with shapes, animals, fruit or your own images
+• All six levels are open from the start
+• Share puzzles with a web link that opens in Sudokuno
+• A cell counts as one mistake only; a hint on a mistake already in red is free
+• Revised score, also applied to your finished games""",
+    "fr-FR": """• Apparence : six thèmes, trois styles de grille, trois polices, une couleur par chiffre
+• Joue avec des formes, des animaux, des fruits ou tes propres images
+• Les six niveaux sont ouverts dès le départ
+• Partage par lien web qui s'ouvre dans Sudokuno
+• Une case ne compte qu'une erreur ; un indice sur une erreur déjà en rouge est gratuit
+• Score revu, appliqué à tes parties terminées""",
 }
 aab, code, name = sys.argv[1], sys.argv[2], sys.argv[3]
 dry = "--dry" in sys.argv

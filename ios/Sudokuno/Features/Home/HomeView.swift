@@ -4,26 +4,49 @@ import SudokuKit
 struct HomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.horizontalSizeClass) private var sizeClass
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 16) {
-                StreakCard()
-                    .onTapGesture { router.path.append(.streak) }
-                DailyCard()
-                if let saved = model.lastInProgress {
-                    ContinueCard(saved: saved, others: model.inProgress.count - 1)
+            Group {
+                if sizeClass == .regular {
+                    // iPad (pleine largeur ou grande fenêtre) : deux colonnes au lieu d'une colonne de téléphone. Série,
+                    // jour, reprise et raccourcis à gauche ; niveaux à droite. Le bloc (1 200 pt au plus) est centré, et
+                    // le grand titre fait partie du bloc : le titre système resterait collé au bord gauche de l'écran.
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(L("Sudokuno"))
+                            .font(.largeTitle.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        HStack(alignment: .top, spacing: 24) {
+                            VStack(spacing: 16) {
+                                today
+                                shortcuts
+                            }
+                            levels
+                                .padding(.top, -4)
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                    .frame(maxWidth: 1200)
+                    .frame(maxWidth: .infinity)
+                } else {
+                    VStack(spacing: 16) {
+                        today
+                        levels
+                        shortcuts
+                    }
+                    .padding(.horizontal, 16)
+                    .frame(maxWidth: 640)
+                    .frame(maxWidth: .infinity)
                 }
-                levels
-                shortcuts
             }
-            .padding(.horizontal, 16)
             .padding(.bottom, 24)
-            .frame(maxWidth: 640)
-            .frame(maxWidth: .infinity)
         }
         .background(Palette.background.ignoresSafeArea())
         .navigationTitle(L("Sudokuno"))
+        // iPad : le titre est dans le bloc centré (voir plus haut), la barre ne garde que ses boutons.
+        .navigationBarTitleDisplayMode(sizeClass == .regular ? .inline : .large)
+        .toolbar(removing: sizeClass == .regular ? .title : nil)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button { router.path.append(.leaderboard) } label: {
@@ -37,6 +60,18 @@ struct HomeView: View {
                 }
                 .accessibilityLabel(L("Réglages"))
             }
+        }
+    }
+
+    /// Série (un vrai bouton : retour visuel au toucher et trait bouton pour VoiceOver), grille du jour, reprise.
+    @ViewBuilder
+    private var today: some View {
+        Button { router.path.append(.streak) } label: { StreakCard() }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("streakCard")
+        DailyCard()
+        if let saved = model.lastInProgress {
+            ContinueCard(saved: saved, others: model.inProgress.count - 1)
         }
     }
 
@@ -98,14 +133,15 @@ struct StreakCard: View {
                         .foregroundStyle(Palette.freeze)
                 }
             }
-            Spacer()
-            Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+            Spacer(minLength: 0)
+            // Aux tailles d'accessibilité, la carte s'empile : le chevron se retrouvait seul sur une ligne.
+            if !typeSize.isAccessibilitySize {
+                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+            }
         }
         .card()
         .contentShape(.rect)
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("streakCard")
-        .accessibilityAddTraits(.isButton)
     }
 
     private func subtitle(atRisk: Bool, current: Int) -> String {
@@ -119,6 +155,7 @@ struct FlameBadge: View {
     let count: Int
     var dimmed = false
     var size: CGFloat = 56
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -127,7 +164,8 @@ struct FlameBadge: View {
             Image(systemName: "flame.fill")
                 .font(.system(size: size * 0.5))
                 .foregroundStyle(dimmed ? AnyShapeStyle(Color.gray) : AnyShapeStyle(Palette.flame))
-                .symbolEffect(.bounce, value: count)
+                // Réduire les animations : pas de rebond.
+                .symbolEffect(.bounce, value: reduceMotion ? 0 : count)
         }
         .frame(width: size, height: size)
         .accessibilityHidden(true)
@@ -160,8 +198,10 @@ struct DailyCard: View {
                 HStack(spacing: 12) {
                     Label(L("Réussi en %@", TimeFormat.clock(result.seconds)), systemImage: "checkmark.seal.fill")
                         .foregroundStyle(Palette.success)
-                    Text(result.hints == 0 ? L("Sans indice") : "💡 \(result.hints)")
+                    Label(result.hints == 0 ? L("Sans indice") : "\(result.hints)",
+                          systemImage: result.hints == 0 ? "lightbulb.slash" : "lightbulb")
                         .foregroundStyle(Palette.secondaryText)
+                        .accessibilityLabel(ShareContent.hintsPlain(result.hints, enabled: true))
                 }
                 .font(.subheadline.weight(.semibold))
             }
@@ -222,8 +262,10 @@ struct ContinueCard: View {
                             .foregroundStyle(Palette.accent)
                     }
                 }
-                Spacer()
-                Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                Spacer(minLength: 0)
+                if !typeSize.isAccessibilitySize {
+                    Image(systemName: "chevron.right").foregroundStyle(.tertiary)
+                }
             }
             .card()
         }
@@ -247,11 +289,17 @@ struct LevelRow: View {
                     .frame(width: 44, height: 44)
                     .background(level.tint.opacity(0.16), in: .rect(cornerRadius: 12))
                     .foregroundStyle(level.tint)
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 2) {
                     Text(level.name).font(.headline)
+                    // En mots simples d'abord ; les noms des techniques ensuite, pour qui les connaît.
                     Text(level.summary)
                         .font(.caption)
                         .foregroundStyle(Palette.secondaryText)
+                    if let techniques = level.techniques {
+                        Text(techniques)
+                            .font(.caption2)
+                            .foregroundStyle(Palette.secondaryText)
+                    }
                 }
                 Spacer(minLength: 8)
                 if let best = stats?.bestSeconds {

@@ -18,10 +18,23 @@ final class SudokunoUITests: XCTestCase {
     }
 
     private func snap(_ name: String) {
-        let a = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        let shot = XCUIScreen.main.screenshot()
+        let a = XCTAttachment(screenshot: shot)
         a.name = name
         a.lifetime = .keepAlways
         add(a)
+        // Vérification à la main : `TEST_RUNNER_SUDOKUNO_SHOTS=<dossier> xcodebuild … test` y copie aussi chaque capture.
+        if let dir = ProcessInfo.processInfo.environment["SUDOKUNO_SHOTS"] {
+            try? shot.pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent(name + ".png"))
+        }
+    }
+
+    /// Mode validation (Légende) : la seule touche encore active est le chiffre qui manque (une grille à une case vide).
+    private func fillLastCell(_ app: XCUIApplication) {
+        let empty = emptyCells(app)
+        XCTAssertEqual(empty.count, 1)
+        empty[0].tap()
+        (1...9).map { element(app, "key-\($0)") }.first(where: \.isEnabled)!.tap()
     }
 
     private func element(_ app: XCUIApplication, _ id: String) -> XCUIElement {
@@ -313,8 +326,14 @@ final class SudokunoUITests: XCTestCase {
         XCTAssertTrue(small.waitForExistence(timeout: 10) || unavailable.exists)
         snap("70 Pot à pourboires")
         guard small.exists else { throw XCTSkip("StoreKit de test non chargé hors de Xcode : achat à vérifier avec ⌘R") }
+        // Tips.storekit (vitrine France) affiche « 0,99 € ». Lancée par xcodebuild, l'app ne reçoit pas ce fichier (il
+        // n'est attaché qu'à l'action Run du schéma) : elle charge les vrais produits du bac à sable dans la vitrine du
+        // compte (0,99 $ aux États-Unis), et l'achat ouvre la connexion au compte bac à sable au lieu de « Merci ! ».
+        guard small.label.contains("€") else {
+            throw XCTSkip("Produits du vrai bac à sable (\(small.label)), pas de Tips.storekit : achat à vérifier avec ⌘R")
+        }
         small.tap()
-        XCTAssertTrue(app.alerts["Merci ! 💜"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.alerts["Merci !"].waitForExistence(timeout: 30))
         snap("72 Merci")
     }
 
@@ -398,8 +417,9 @@ final class SudokunoUITests: XCTestCase {
         snap("31 iPad partie paysage")
         // Clavier physique : N active les notes, 1 pose une note
         app.typeKey("n", modifierFlags: [])
+        XCTAssertTrue(element(app, "notesButton").label.contains(":"), "N doit activer les notes : \(element(app, "notesButton").label)")
         app.typeKey("1", modifierFlags: [])
-        XCTAssertTrue(element(app, id).label.contains("notes"), "Les raccourcis clavier doivent fonctionner")
+        XCTAssertTrue(element(app, id).label.contains("notes"), "Les raccourcis clavier doivent fonctionner : \(element(app, id).label)")
         // H : indice (les trois touches listées dans Réglages › Clavier physique sont 1-9, N et H).
         app.typeKey("h", modifierFlags: [])
         XCTAssertTrue(element(app, "hintNext").waitForExistence(timeout: 5), "H doit ouvrir l'indice")
@@ -435,7 +455,9 @@ final class SudokunoUITests: XCTestCase {
         snap("92 Partie AI Escargot")
         // Légende : mode validation. Rien n'est signalé, et la grille pleine ne se termine pas toute seule.
         XCTAssertTrue(element(app, "strictMode").exists)
-        XCTAssertTrue(useHint(app))
+        // Pas d'indice au niveau Légende.
+        XCTAssertFalse(element(app, "hintButton").exists)
+        fillLastCell(app)
         let validate = app.buttons["validateButton"].firstMatch
         XCTAssertTrue(validate.waitForExistence(timeout: 10))
         XCTAssertFalse(element(app, "completionTitle").exists)
@@ -544,7 +566,8 @@ final class SudokunoUITests: XCTestCase {
         element(app, "level-L").tap()
         element(app, "legend-escargot").tap()
         XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
-        XCTAssertTrue(useHint(app))
+        XCTAssertFalse(element(app, "hintButton").exists, "pas d'indice au niveau Légende")
+        fillLastCell(app)
         let validate = app.buttons["validateButton"].firstMatch
         XCTAssertTrue(validate.waitForExistence(timeout: 10))
         validate.tap()
@@ -577,19 +600,22 @@ final class SudokunoUITests: XCTestCase {
     }
 
     func test14_LimiteDErreursEtGrilleRatee() {
-        // Facile : 5 erreurs tolérées, la sixième rate la grille.
-        let app = launch(prefill: 3)
+        // Facile : 5 erreurs tolérées, la sixième rate la grille. Une seule erreur comptée par case tant qu'elle n'a pas
+        // reçu son chiffre juste (règle C11) : une erreur dans chacune de six cases différentes.
+        let app = launch(prefill: 12)
         element(app, "level-F").tap()
         XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
-        emptyCells(app)[0].tap()
-        // Dans une même case, au plus un chiffre est juste : tous les autres sont des erreurs.
-        var rounds = 0
-        while !element(app, "failureTitle").exists && rounds < 4 {
+        var cells = 0
+        while !element(app, "failureTitle").exists && cells < 12, let cell = emptyCells(app).first {
+            cell.tap()
             for d in 1...9 where !element(app, "failureTitle").exists {
                 let key = element(app, "key-\(d)")
-                if key.isEnabled { key.tap() }
+                guard key.isEnabled else { continue }
+                key.tap()
+                // Erreur ou chiffre juste : la case n'est plus vide, on passe à la suivante.
+                if !element(app, cell.identifier).label.contains("vide") { break }
             }
-            rounds += 1
+            cells += 1
         }
         XCTAssertTrue(element(app, "failureTitle").waitForExistence(timeout: 5))
         XCTAssertTrue(element(app, "failureReason").label.contains("maximum de 5"))
@@ -611,6 +637,139 @@ final class SudokunoUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'Ratée'")).firstMatch.waitForExistence(timeout: 5))
     }
 
+    /// Feuille de partage du système ouverte (iOS 26 : bouton Fermer / Close, ou la liste d'activités).
+    private func shareSheetShown(_ app: XCUIApplication) -> Bool {
+        let close = app.buttons.matching(NSPredicate(format: "label IN %@", ["Fermer", "Close"])).firstMatch
+        return app.otherElements["ActivityListView"].waitForExistence(timeout: 6) || close.waitForExistence(timeout: 2)
+    }
+
+    private func closeShareSheet(_ app: XCUIApplication) {
+        let close = app.buttons.matching(NSPredicate(format: "label IN %@", ["Fermer", "Close"])).firstMatch
+        if close.exists { close.tap() } else { app.swipeDown(velocity: .fast) }
+        Thread.sleep(forTimeInterval: 1)
+    }
+
+    /// Règle 5.6 (audit 04, B1) : dans l'historique, Partager et Supprimer ont un bouton visible (plus seulement l'appui
+    /// long et le glissé).
+    func test17_HistoriqueBoutonsVisibles() {
+        let app = launch(prefill: 1)
+        // Une partie terminée…
+        element(app, "level-F").tap()
+        XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
+        XCTAssertTrue(useHint(app))
+        XCTAssertTrue(element(app, "completionHome").waitForExistence(timeout: 10))
+        element(app, "completionHome").tap()
+        // … et une partie en cours.
+        element(app, "level-F").tap()
+        XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
+        element(app, "closeGame").tap()
+        app.swipeUp()
+        app.buttons["Historique"].tap()
+
+        // Partager : bouton visible à côté de la partie terminée.
+        let share = app.buttons["shareGrid"].firstMatch
+        XCTAssertTrue(share.waitForExistence(timeout: 5))
+        XCTAssertTrue(share.isHittable)
+        XCTAssertEqual(share.label, "Partager cette grille")
+        XCTAssertGreaterThanOrEqual(share.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(share.frame.height, 44)
+        XCTAssertGreaterThanOrEqual(app.buttons["replayGrid"].firstMatch.frame.height, 44, "Rejouer : 44 pt")
+        snap("100 Historique : Rejouer et Partager visibles")
+        share.tap()
+        XCTAssertTrue(shareSheetShown(app), "Le bouton Partager doit ouvrir la feuille de partage")
+        snap("101 Historique : feuille de partage")
+        closeShareSheet(app)
+
+        // Supprimer : « Modifier » dans la barre, puis le bouton rouge de la ligne.
+        XCTAssertEqual(app.buttons.matching(identifier: "inProgressEntry").count, 1)
+        let edit = app.buttons["editList"].firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        XCTAssertEqual(edit.label, "Modifier")
+        edit.tap()
+        // Bouton rouge « supprimer » (–) en tête de ligne : il fait apparaître le bouton Supprimer.
+        let minus = app.images["minus.circle.fill"].firstMatch
+        XCTAssertTrue(minus.waitForExistence(timeout: 5), "Le mode Modifier doit montrer un bouton de suppression")
+        snap("102 Historique : mode Modifier")
+        minus.tap()
+        let confirm = app.buttons["Supprimer"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(app.staticTexts["Aucune partie en cours."].waitForExistence(timeout: 5), "La partie en cours doit être supprimée")
+        XCTAssertFalse(app.buttons["editList"].exists, "Plus rien à supprimer : plus de bouton Modifier")
+        XCTAssertTrue(app.buttons["historyEntry"].firstMatch.exists, "La partie terminée reste")
+    }
+
+    /// Règle 5.6 (audit 04, B1) : dans Mes grilles, Partager et Supprimer ont un bouton visible.
+    func test18_MesGrillesBoutonsVisibles() {
+        let app = launch()
+        app.buttons["Grille partagée"].tap()
+        let field = element(app, "codeField")
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("skn1-d-0000-0000-0000-2j\n")
+        XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
+        element(app, "closeGame").tap()
+        app.navigationBars.buttons.firstMatch.tap()
+        app.swipeUp()
+        app.buttons["Mes grilles"].tap()
+        app.buttons["Reçues"].tap()
+        XCTAssertTrue(app.staticTexts["Grille partagée · Difficile"].waitForExistence(timeout: 5))
+
+        let share = app.buttons["shareGrid"].firstMatch
+        XCTAssertTrue(share.waitForExistence(timeout: 5))
+        XCTAssertTrue(share.isHittable)
+        XCTAssertGreaterThanOrEqual(share.frame.width, 44)
+        snap("103 Mes grilles : Partager visible")
+        share.tap()
+        XCTAssertTrue(shareSheetShown(app), "Le bouton Partager doit ouvrir la feuille de partage")
+        closeShareSheet(app)
+
+        let edit = app.buttons["editList"].firstMatch
+        XCTAssertTrue(edit.waitForExistence(timeout: 5))
+        edit.tap()
+        // Bouton rouge « supprimer » (–) en tête de ligne : il fait apparaître le bouton Supprimer.
+        let minus = app.images["minus.circle.fill"].firstMatch
+        XCTAssertTrue(minus.waitForExistence(timeout: 5))
+        snap("104 Mes grilles : mode Modifier")
+        minus.tap()
+        let confirm = app.buttons["Supprimer"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        XCTAssertTrue(app.staticTexts["Les grilles reçues par lien ou par code apparaîtront ici."].waitForExistence(timeout: 5))
+    }
+
+    /// Audit 04, I8 et I9 : le bouton qui efface tout dit ce qu'il efface ; un code juste mais incomplet n'est signalé
+    /// qu'après la touche Retour.
+    func test19_EffacerToutEtCodeIncomplet() {
+        let app = launch()
+        app.buttons["Réglages"].firstMatch.tap()
+        let reset = app.buttons["resetAll"].firstMatch
+        for _ in 0..<10 where !(reset.exists && reset.isHittable) { app.swipeUp() }
+        XCTAssertEqual(reset.label, "Effacer statistiques, série et parties")
+        reset.tap()
+        let erase = app.buttons["Tout effacer"].firstMatch
+        XCTAssertTrue(erase.waitForExistence(timeout: 5), "Confirmation « Tout effacer »")
+        snap("105 Réglages : effacer tout")
+        // iPhone : la confirmation est une bulle sans bouton Annuler ; toucher à côté la ferme sans rien effacer.
+        let cancel = app.buttons["Annuler"].firstMatch
+        if cancel.exists && cancel.isHittable { cancel.tap() } else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.6)).tap() }
+        XCTAssertFalse(erase.waitForExistence(timeout: 2))
+        app.navigationBars.buttons.firstMatch.tap()
+
+        app.buttons["Grille partagée"].tap()
+        let field = element(app, "codeField")
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("SKN1-D-1234")
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Code invalide' OR label BEGINSWITH 'Code incomplet' OR label BEGINSWITH 'Code mal'"))
+                        .firstMatch.waitForExistence(timeout: 1),
+                       "Pas d'erreur pendant la frappe")
+        field.typeText("\n")
+        let problem = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Code incomplet")).firstMatch
+        XCTAssertTrue(problem.waitForExistence(timeout: 5), "Message « Code incomplet » après Retour")
+        snap("106 Code incomplet après Retour")
+    }
+
     func test15_ModeDifficileValidationEtScore() {
         // Mode difficile : une grille pleine mais fausse ne dit rien tant qu'on ne la valide pas.
         var app = launch(extra: ["-hardMode", "YES", "-debugFillWithError", "YES"])
@@ -622,7 +781,7 @@ final class SudokunoUITests: XCTestCase {
         XCTAssertFalse(element(app, "failureTitle").exists)
         validate.tap()
         XCTAssertTrue(element(app, "failureTitle").waitForExistence(timeout: 5))
-        XCTAssertTrue(element(app, "failureReason").label.contains("1 chiffres faux"))
+        XCTAssertTrue(element(app, "failureReason").label.contains("1 chiffre faux"), element(app, "failureReason").label)
         snap("99f Validation ratée")
 
         // Même mode, grille juste : la validation gagne la partie, et le score s'affiche.
@@ -642,5 +801,96 @@ final class SudokunoUITests: XCTestCase {
         XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
         XCTAssertTrue(element(app, "key-1").exists && element(app, "eraseButton").exists)
         snap("99h Grand écran")
+    }
+
+    /// Reprendre une partie abandonnée alors que la même grille est en cours : le joueur choisit, rien n'est perdu sinon.
+    func test20_RepriseAvecPartieEnCours() {
+        let app = launch(prefill: 30)
+        let play = element(app, "dailyPlay")
+        XCTAssertTrue(play.waitForExistence(timeout: 10))
+        // Première partie : 52 cases, abandonnée.
+        play.tap()
+        XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
+        XCTAssertTrue(useHint(app))
+        app.buttons["Plus d'options"].tap()
+        XCTAssertTrue(app.buttons["Abandonner la partie"].waitForExistence(timeout: 5))
+        app.buttons["Abandonner la partie"].tap()
+        let confirm = app.buttons.matching(NSPredicate(format: "label == 'Abandonner'")).firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5))
+        confirm.tap()
+        // Deuxième partie de la même grille : 53 cases, laissée en cours.
+        XCTAssertTrue(play.waitForExistence(timeout: 5))
+        play.tap()
+        XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
+        XCTAssertTrue(useHint(app))
+        XCTAssertTrue(useHint(app))
+        XCTAssertEqual(emptyCells(app).count, 28)
+        element(app, "closeGame").tap()
+
+        let history = app.buttons["Historique"]
+        for _ in 0..<4 where !history.isHittable { app.swipeUp() }
+        history.tap()
+        let row = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Abandonnée'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        let alert = app.alerts["Cette grille est déjà en cours"]
+
+        row.tap()
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        XCTAssertTrue(alert.staticTexts.matching(NSPredicate(format: "label CONTAINS '53/81' AND label CONTAINS '52/81'")).firstMatch.exists)
+        snap("100 Reprise avec partie en cours")
+        alert.buttons["Annuler"].tap()
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "Annuler ne change rien")
+
+        row.tap()
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        alert.buttons["Ouvrir la partie en cours"].tap()
+        XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 10))
+        XCTAssertEqual(emptyCells(app).count, 28)
+        element(app, "closeGame").tap()
+
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "la partie abandonnée est toujours là")
+        row.tap()
+        XCTAssertTrue(alert.waitForExistence(timeout: 5))
+        alert.buttons["Remplacer par la partie abandonnée"].tap()
+        XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 10))
+        XCTAssertEqual(emptyCells(app).count, 29)
+    }
+
+    /// Les 3 indices utilisés : le bouton est éteint, sauf si une erreur est en rouge (l'indice qui l'efface est gratuit).
+    func test21_IndiceGratuitQuandTousSontUtilises() {
+        let app = launch(prefill: 30)
+        element(app, "level-F").tap()
+        XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
+        for _ in 0..<3 { XCTAssertTrue(useHint(app)) }
+        let hint = element(app, "hintButton")
+        XCTAssertFalse(hint.isEnabled)
+        sleep(2) // fin des animations
+        snap("101 Indices utilises")
+
+        // Un chiffre au hasard dans une case vide, jusqu'à une erreur.
+        for cell in emptyCells(app).prefix(4) where !hint.isEnabled {
+            cell.tap()
+            (1...9).map { element(app, "key-\($0)") }.first(where: \.isEnabled)!.tap()
+        }
+        XCTAssertTrue(hint.isEnabled)
+        XCTAssertEqual(hint.value as? String, "Il y a une erreur")
+        sleep(2) // fin des animations
+        snap("102 Indice gratuit")
+        XCTAssertTrue(useHint(app))
+        XCTAssertFalse(hint.isEnabled, "l'erreur est effacée, le bouton s'éteint")
+        sleep(2) // fin des animations
+        snap("103 Apres indice gratuit")
+    }
+
+    /// Un code d'avant 1970 reçu par un lien ne plante pas : message, puis l'app reste utilisable.
+    func test22_CodeAvant1970() {
+        let app = launch()
+        XCTAssertTrue(element(app, "level-F").waitForExistence(timeout: 10))
+        app.open(URL(string: "sudokuno://p/SKN1-J-19600101")!)
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 10))
+        snap("104 Code avant 1970")
+        alert.buttons.firstMatch.tap()
+        XCTAssertTrue(element(app, "level-F").waitForExistence(timeout: 5))
     }
 }

@@ -1,0 +1,29 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Sudokuno - zone DNS publique sudokuno.app (domaine achete chez OVH, DNS gere par Route 53).
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: sudokuno.app
+
+Resources:
+  HostedZone:
+    Type: AWS::Route53::HostedZone
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Name: !Ref DomainName
+      HostedZoneConfig:
+        Comment: Sudokuno - site, liens de partage et liens universels
+      HostedZoneTags:
+        - Key: project
+          Value: sudokuno
+
+Outputs:
+  HostedZoneId:
+    Value: !Ref HostedZone
+    Export:
+      Name: sudokuno-hosted-zone-id
+  NameServers:
+    Description: Les 4 serveurs DNS a saisir chez OVH
+    Value: !Join [",", !GetAtt HostedZone.NameServers]

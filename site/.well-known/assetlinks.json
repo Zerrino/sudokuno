@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.alexafer.sudokuno",
+      "sha256_cert_fingerprints": [
+        "00:57:01:7C:E6:A6:C5:20:06:E5:6F:DF:E8:56:0B:08:16:BD:AA:66:A6:C8:08:AD:84:00:52:1C:B0:02:5A:DF"
+      ]
+    }
+  }
+]

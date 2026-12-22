@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page statique : aucun traceur, aucun cookie, aucune requête externe. Les paramètres (c, t, h) restent dans l'adresse. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Sudokuno · Sudoku</title>
+<meta name="description" content="Une grille de Sudoku à jouer dans Sudokuno · A Sudoku puzzle to play in Sudokuno">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sudokuno">
+<meta property="og:title" content="Sudokuno · Sudoku">
+<meta property="og:description" content="Une grille de Sudoku à jouer dans Sudokuno · A Sudoku puzzle to play in Sudokuno">
+<meta property="og:image" content="https://sudokuno.app/icon.png">
+<meta property="og:url" content="https://sudokuno.app/p/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+<script src="p.js" defer></script>
+</head>
+<body>
+<main>
+<header><img src="../icon.png" alt=""><div><h1>Sudokuno</h1><div class="muted" id="tagline">Free Sudoku, no ads</div></div></header>
+<section id="puzzle" hidden>
+  <h2 id="title">A Sudoku puzzle for you</h2>
+  <p id="level" class="big" hidden></p>
+  <p id="challenge" class="big" hidden></p>
+  <div class="buttons">
+    <a class="button primary" id="open" href="#">Open in Sudokuno</a>
+    <a class="button" id="store" href="https://apps.apple.com/app/id6834906138">Download on the App Store</a>
+  </div>
+  <p class="muted" id="openNote">If nothing happens, Sudokuno is not installed on this device yet.</p>
+</section>
+<section id="codeBox" hidden>
+  <h2 id="codeTitle">Puzzle code</h2>
+  <p><code id="code" class="code"></code></p>
+  <div class="buttons"><button type="button" class="button" id="copy">Copy</button></div>
+  <p id="copied" class="muted" hidden>Code copied</p>
+  <p id="pasteHint">In the app: Home › Shared puzzle › paste</p>
+</section>
+<section id="error" hidden>
+  <h2 id="errorTitle">Missing or invalid code</h2>
+  <p id="errorText">This link does not contain a valid puzzle code. Ask for the full message, or paste it in the app: Home › Shared puzzle.</p>
+  <div class="buttons"><a class="button" id="store2" href="https://apps.apple.com/app/id6834906138">Download on the App Store</a></div>
+</section>
+<footer class="muted"><a href="../" id="help">Help</a> · <a href="../privacy.html" id="privacy">Privacy</a></footer>
+</main>
+</body>
+</html>

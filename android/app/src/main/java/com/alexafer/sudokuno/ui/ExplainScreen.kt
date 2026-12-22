@@ -36,6 +36,13 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material3.Icon
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.alexafer.sudokuno.i18n.L
 import com.alexafer.sudokuno.kit.CandidateRef
 import com.alexafer.sudokuno.kit.ExplainedStep
@@ -57,8 +64,39 @@ import kotlinx.coroutines.withContext
  * Même logique et mêmes textes que `StepText.swift` côté iOS.
  */
 object StepText {
-    /** « L3C7 » : ligne 3, colonne 7 (notation habituelle des solveurs). */
-    fun cell(i: Int): String = L("L%1\$@C%2\$@", "${Sudoku.row(i) + 1}", "${Sudoku.col(i) + 1}")
+    /** « L3C7 » : ligne 3, colonne 7 (notation habituelle des solveurs). Pour TalkBack (`spoken`) : « ligne 3, colonne 7 ». */
+    fun cell(i: Int): String =
+        if (speaking) L("ligne %1\$@, colonne %2\$@", "${Sudoku.row(i) + 1}", "${Sudoku.col(i) + 1}")
+        else L("L%1\$@C%2\$@", "${Sudoku.row(i) + 1}", "${Sudoku.col(i) + 1}")
+
+    // --- TalkBack (le texte affiché ne change pas) ---
+
+    /** Vrai pendant `spoken { … }` : les cases et les blocs sont rédigés en clair pour TalkBack (fil principal seulement). */
+    var speaking = false
+        private set
+
+    /**
+     * Le même texte, mais « ligne 2, colonne 5 » au lieu de « L2C5 » et « le bloc en haut à gauche » au lieu de
+     * « le bloc 1 » : à passer en `contentDescription`. L'écran garde la notation courte.
+     */
+    fun <T> spoken(make: () -> T): T {
+        val was = speaking
+        speaking = true
+        try { return make() } finally { speaking = was }
+    }
+
+    /** Bloc `b` (0-8) nommé par sa place dans la grille. */
+    fun boxName(b: Int): String = when (b) {
+        0 -> L("le bloc en haut à gauche")
+        1 -> L("le bloc en haut au milieu")
+        2 -> L("le bloc en haut à droite")
+        3 -> L("le bloc au milieu à gauche")
+        4 -> L("le bloc du centre")
+        5 -> L("le bloc au milieu à droite")
+        6 -> L("le bloc en bas à gauche")
+        7 -> L("le bloc en bas au milieu")
+        else -> L("le bloc en bas à droite")
+    }
 
     fun cells(list: List<Int>): String = list.joinToString(", ") { cell(it) }
 
@@ -66,7 +104,7 @@ object StepText {
     fun unit(u: Int): String = when (val k = Sudoku.unitName(u)) {
         is Sudoku.UnitKind.Row -> L("la ligne %@", "${k.index + 1}")
         is Sudoku.UnitKind.Column -> L("la colonne %@", "${k.index + 1}")
-        is Sudoku.UnitKind.Box -> L("le bloc %@", "${k.index + 1}")
+        is Sudoku.UnitKind.Box -> if (speaking) boxName(k.index) else L("le bloc %@", "${k.index + 1}")
     }
 
     /** « les lignes 2, 7 » (unités toutes du même type). */
@@ -94,7 +132,12 @@ object StepText {
         val digits = step.digits.joinToString(", ")
         return when (step.technique) {
             Technique.NAKED_SINGLE ->
-                L("La case %1\$@ n'a plus qu'un candidat : le %2\$@. Tous les autres chiffres sont déjà dans sa ligne, sa colonne ou son bloc.", cell(step.focus[0]), d)
+                // « Tous les autres chiffres sont déjà dans sa ligne… » n'est vrai que si les chiffres posés suffisent ;
+                // sinon, des candidats ont été retirés par les étapes précédentes.
+                if (onlyPlacedDigitsExclude(s, step.focus[0]))
+                    L("La case %1\$@ n'a plus qu'un candidat : le %2\$@. Tous les autres chiffres sont déjà dans sa ligne, sa colonne ou son bloc.", cell(step.focus[0]), d)
+                else
+                    L("La case %1\$@ n'a plus qu'un candidat : le %2\$@. Les autres chiffres sont soit déjà dans sa ligne, sa colonne ou son bloc, soit éliminés de cette case par les étapes précédentes.", cell(step.focus[0]), d)
             Technique.HIDDEN_SINGLE ->
                 L("Dans %1\$@, le %2\$@ ne peut aller qu'en %3\$@ : il est exclu de toutes les autres cases.", unit(step.unit ?: 0), d, cell(step.focus[0]))
             Technique.POINTING, Technique.BOX_LINE_REDUCTION ->
@@ -104,8 +147,14 @@ object StepText {
             Technique.HIDDEN_PAIR, Technique.HIDDEN_TRIPLE ->
                 L("Dans %1\$@, les chiffres %2\$@ ne peuvent aller que dans les cases %3\$@. Ces cases leur sont réservées : on y retire tous les autres candidats.", unit(step.unit ?: 0), digits, cells(step.focus))
             Technique.X_WING, Technique.SWORDFISH -> {
+                // Le chiffre n'occupe que certains croisements (2 sur 4, 3 sur 9) : on dit ce qui est sûr, colonne par colonne.
                 val n = step.units.size / 2
-                L("Dans %2\$@, le %1\$@ n'a de place que dans %3\$@. Il occupera forcément ces croisements : on le retire de toutes les autres cases dans %3\$@.", d, units(step.units.take(n)), units(step.units.takeLast(n)))
+                val base = units(step.units.take(n))
+                val cover = units(step.units.takeLast(n))
+                if ((step.units.firstOrNull() ?: 0) < 9)
+                    L("Dans %2\$@, le %1\$@ n'a de place que dans %3\$@. Chacune de ces lignes aura son %1\$@ dans l'une de ces colonnes, jamais deux dans la même : ces colonnes reçoivent donc leur %1\$@ dans ces lignes-là. On le retire de toutes les autres cases dans %3\$@.", d, base, cover)
+                else
+                    L("Dans %2\$@, le %1\$@ n'a de place que dans %3\$@. Chacune de ces colonnes aura son %1\$@ dans l'une de ces lignes, jamais deux dans la même : ces lignes reçoivent donc leur %1\$@ dans ces colonnes-là. On le retire de toutes les autres cases dans %3\$@.", d, base, cover)
             }
             Technique.XY_WING ->
                 L("Le pivot %1\$@ n'a que deux candidats. Quel que soit le bon, l'une des deux ailes (%2\$@) prendra le %3\$@. Une case qui voit les deux ailes ne peut donc pas contenir le %3\$@.", cell(step.focus[0]), cells(step.focus.drop(1)), d)
@@ -121,6 +170,13 @@ object StepText {
             Technique.TURBOT_FISH, Technique.X_CHAIN, Technique.XY_CHAIN, Technique.AIC ->
                 L("Suis la chaîne : %@. Le signe = est un lien fort (si l'un est faux, l'autre est vrai) ; le signe – est un lien faible (si l'un est vrai, l'autre est faux). Si le premier maillon est faux, le dernier est vrai : l'un des deux bouts est donc forcément vrai, et tout candidat incompatible avec les deux est retiré.", chain(step.chain))
         }
+    }
+
+    /** Vrai si les chiffres déjà posés dans la ligne, la colonne et le bloc de la case ne lui laissent qu'un candidat. */
+    fun onlyPlacedDigitsExclude(s: ExplainedStep, i: Int): Boolean {
+        var seen = 0
+        for (p in Sudoku.peers[i]) if (s.values[p] != 0) seen = seen or Sudoku.bit(s.values[p])
+        return Integer.bitCount(Sudoku.ALL_DIGITS and seen.inv()) == 1
     }
 
     /** Une ligne d'une preuve par l'absurde ; `indent` > 0 pour une supposition imbriquée. */
@@ -190,8 +246,10 @@ object StepText {
             L("Raisonne par chiffre plutôt que par case : dans une unité, cherche deux chiffres (ou trois) qui n'ont que les mêmes cases possibles. Ces cases cachent souvent d'autres candidats, qu'on peut alors effacer.")
         Technique.X_WING, Technique.SWORDFISH ->
             L("Ne regarde qu'un seul chiffre à la fois. Cherche des lignes où il n'a que deux places (ou trois), et vérifie si ces places tombent dans les mêmes colonnes. Pense aussi à inverser lignes et colonnes.")
-        Technique.XY_WING, Technique.XYZ_WING ->
+        Technique.XY_WING ->
             L("Repère les cases à deux candidats. Prends-en une comme pivot et cherche deux cases qu'elle voit, chacune partageant un chiffre différent avec elle et ayant le même autre chiffre.")
+        Technique.XYZ_WING ->
+            L("Repère une case à trois candidats : ce sera le pivot. Cherche deux cases à deux candidats qu'elle voit, formées de ses chiffres : elles ont un chiffre en commun, et leur autre chiffre diffère. Seule une case qui voit le pivot et les deux ailes perd ce chiffre commun.")
         Technique.SK_LOOP ->
             L("Sur une grille qui résiste à tout, cherche quatre chiffres déjà posés qui forment un rectangle sur quatre blocs. Regarde les deux voisines de chacun sur sa ligne et sur sa colonne, à l'intérieur de son bloc : si ces seize cases se partagent peu de chiffres, compte-les.")
         Technique.TURBOT_FISH, Technique.X_CHAIN, Technique.XY_CHAIN, Technique.AIC, Technique.GROUPED_CHAIN ->
@@ -322,7 +380,8 @@ fun ExplainScreen(givens: Grid, router: Router) {
             if (step != null) {
                 Text(step.technique?.displayName ?: L("Au-delà des techniques classiques"), fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleMedium, modifier = Modifier.testTag("explainTechnique"))
-                Text(StepText.reason(step), modifier = Modifier.testTag("explainReason"))
+                val spokenReason = StepText.spoken { StepText.reason(step) }
+                Text(StepText.reason(step), modifier = Modifier.testTag("explainReason").semantics { contentDescription = spokenReason })
                 StepText.tip(step.technique)?.let { tip ->
                     Column(Modifier.fillMaxWidth().background(p.accent.copy(alpha = 0.08f), RoundedCornerShape(12.dp)).padding(10.dp).testTag("explainTip"),
                         verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -331,29 +390,50 @@ fun ExplainScreen(givens: Grid, router: Router) {
                     }
                 }
                 // Preuve par l'absurde : une ligne par conséquence, les suppositions imbriquées en retrait.
-                // Toucher une ligne montre la grille à ce moment de l'hypothèse, comme on la suivrait au crayon.
+                // Chaque ligne qui fait avancer l'hypothèse est un bouton (flèche visible) : il montre la grille à ce
+                // moment, comme on la suivrait au crayon. « Dérouler l'hypothèse » fait la même chose depuis le début.
                 step.step?.proof?.let { proof ->
-                    Column(Modifier.testTag("explainProof"), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        for (line in StepText.proofLines(proof, detailed)) {
+                    val lines = StepText.proofLines(proof, detailed)
+                    // Mêmes lignes rédigées pour TalkBack (« ligne 2, colonne 5 »), même ordre.
+                    val spokenLines = StepText.spoken { StepText.proofLines(proof, detailed) }
+                    Column(Modifier.testTag("explainProof"), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        lines.forEachIndexed { k, line ->
                             val reached = line.reached
                             val dimmed = w != null && reached != null && reached > w
-                            Row(Modifier.padding(start = (line.indent * 16).dp).alpha(if (dimmed) 0.35f else 1f)
-                                .let { m -> if (reached != null) m.clickable { walked = minOf(reached, proof.links.size) } else m },
-                                horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            val spoken = spokenLines.getOrNull(k)?.text ?: line.text
+                            Row(Modifier.fillMaxWidth().padding(start = (line.indent * 16).dp).alpha(if (dimmed) 0.35f else 1f)
+                                .let { m ->
+                                    if (reached != null) m.heightIn(min = 48.dp)
+                                        .clickable(role = Role.Button, onClickLabel = L("Montre la grille à ce moment de l'hypothèse")) {
+                                            walked = minOf(reached, proof.links.size)
+                                        }
+                                        .testTag("explainProofLine")
+                                    else m.padding(vertical = 3.dp)
+                                }
+                                // Lu d'un bloc, en clair ; le texte affiché reste dans l'arbre (recherche, tests).
+                                .semantics(mergeDescendants = true) { contentDescription = spoken },
+                                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Text(if (line.isConclusion) "⇒" else "•", color = if (line.isConclusion) p.error else p.secondaryText,
                                     style = MaterialTheme.typography.bodyMedium)
-                                Text(line.text, fontWeight = if (line.isConclusion || (w != null && reached == w)) FontWeight.SemiBold else FontWeight.Normal,
+                                Text(line.text, Modifier.weight(1f), fontWeight = if (line.isConclusion || (w != null && reached == w)) FontWeight.SemiBold else FontWeight.Normal,
                                     style = MaterialTheme.typography.bodyMedium)
+                                if (reached != null) Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = p.accent)
                             }
                         }
                     }
                     if (w == null) {
-                        FilledTonalButton(onClick = { walked = 0 }, modifier = Modifier.testTag("explainWalk")) {
+                        FilledTonalButton(onClick = { walked = 0 }, modifier = Modifier.heightIn(min = 48.dp).testTag("explainWalk")) {
                             Text(L("Dérouler l'hypothèse sur la grille"))
                         }
                     } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilledTonalButton(onClick = { walked = w - 1 }, enabled = w > 0, modifier = Modifier.testTag("explainWalkBack")) { Text("‹") }
-                        FilledTonalButton(onClick = { walked = w + 1 }, enabled = w < proof.links.size, modifier = Modifier.testTag("explainWalkForward")) { Text("›") }
+                        FilledTonalButton(onClick = { walked = w - 1 }, enabled = w > 0, modifier = Modifier.size(56.dp, 48.dp).testTag("explainWalkBack"),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+                            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, L("Coup précédent de l'hypothèse"))
+                        }
+                        FilledTonalButton(onClick = { walked = w + 1 }, enabled = w < proof.links.size, modifier = Modifier.size(56.dp, 48.dp).testTag("explainWalkForward"),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+                            Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, L("Coup suivant de l'hypothèse"))
+                        }
                         TextButton(onClick = { walked = null }, modifier = Modifier.testTag("explainWalkStop")) { Text(L("Revenir à la vue d'ensemble")) }
                     }
                     if (proof.isNested) TextButton(onClick = { detailed = !detailed }, modifier = Modifier.testTag("explainProofDetail")) {
@@ -361,7 +441,9 @@ fun ExplainScreen(givens: Grid, router: Router) {
                     }
                 }
                 val outcome = StepText.outcome(step)
-                if (outcome.isNotEmpty()) Text(outcome, color = p.accent, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
+                val spokenOutcome = StepText.spoken { StepText.outcome(step) }
+                if (outcome.isNotEmpty()) Text(outcome, color = p.accent, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.semantics { contentDescription = spokenOutcome })
             } else {
                 Text(L("Tu as vu toute la résolution, en %@ étapes.", "${steps.size}"), color = p.success, fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.testTag("explainDone"))

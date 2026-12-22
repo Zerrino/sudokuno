@@ -29,6 +29,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.alexafer.sudokuno.i18n.L
@@ -68,8 +73,9 @@ fun PlaybackScreen(model: AppModel, entry: HistoryEntry, router: Router) {
     var index by remember { mutableIntStateOf(moves.size) }
     var playing by remember { mutableStateOf(false) }
     val current = if (index > 0) moves[index - 1] else null
-    // Erreurs de la partie (celles comptées en jeu ; en mode validation, les chiffres faux à la fin).
-    val mistakes = remember(playback) { maxOf(entry.mistakes, moves.count { playback.isMistake(it, solution) }) }
+    // Erreurs de la partie (celles comptées en jeu ; en mode validation, les chiffres faux à la fin), et au moins celles
+    // du journal selon la règle de la version 4 : une seule erreur par case tant qu'elle n'a pas reçu son chiffre juste.
+    val mistakes = remember(playback) { maxOf(entry.mistakes, Scoring.countedMistakes(solution, moves.map { it.scored })) }
 
     // Le jugement de chaque coup (technique, chance…), calculé en arrière-plan à l'ouverture.
     var verdicts by remember(playback) { mutableStateOf<List<MoveVerdict>?>(null) }
@@ -83,15 +89,11 @@ fun PlaybackScreen(model: AppModel, entry: HistoryEntry, router: Router) {
         val v = verdicts?.getOrNull(k) ?: return null
         val points = L("%@ pts", "${v.points}")
         return when (val j = v.judgement) {
-            is MoveJudgement.Deduced -> {
-                val easiest = v.easiest ?: j.technique
-                when {
-                    easiest < j.technique -> L("Trouvable avec : %1\$@. Plus simple ailleurs : %2\$@ (+%3\$@).",
-                        j.technique.displayName, easiest.displayName, points) to p.accent
-                    j.technique <= Technique.HIDDEN_SINGLE -> L("%1\$@ (+%2\$@).", j.technique.displayName, points) to p.secondaryText
-                    else -> L("Bien vu ! Technique : %1\$@ (+%2\$@).", j.technique.displayName, points) to p.success
-                }
-            }
+            // Score v3 : la technique du jugement est toujours la plus simple qui donne ce chiffre (`easiest` = `technique`),
+            // la remarque « Plus simple ailleurs » n'a donc plus lieu d'être.
+            is MoveJudgement.Deduced ->
+                if (j.technique <= Technique.HIDDEN_SINGLE) L("%1\$@ (+%2\$@).", j.technique.displayName, points) to p.secondaryText
+                else L("Bien vu ! Technique : %1\$@ (+%2\$@).", j.technique.displayName, points) to p.success
             MoveJudgement.Guessed -> L("Coup de chance : rien ne permettait encore de connaître ce chiffre (+%@).", points) to p.flameStart
             MoveJudgement.Corrected -> L("Trouvé après un essai faux dans cette case : compté comme un coup de chance (+%@).", points) to p.flameStart
             MoveJudgement.Hinted -> L("Donné par un indice : pas de point.") to p.secondaryText
@@ -138,9 +140,10 @@ fun PlaybackScreen(model: AppModel, entry: HistoryEntry, router: Router) {
         BoardFrame(Modifier.testTag("playbackBoard")) { i, size ->
             val wrong = values[i] != 0 && values[i] != solution[i]
             val compare = compareNotes && notes[i] != 0
-            CellView(values[i], notes[i], givens[i] != 0, wrong, { pal ->
-                if (current?.cell == i) (if (wrong) pal.errorFill else pal.selection) else Color.Transparent
-            }, size, Modifier,
+            val isCurrent = current?.cell == i
+            val fill = CellFill.resolve(isError = wrong, hint = null, isSelected = isCurrent, sameDigit = false, related = false)
+            CellView(values[i], notes[i], givens[i] != 0, wrong, { pal -> fill.color(pal) }, size, Modifier,
+                ring = { pal -> CellFill.ring(wrong, isCurrent, pal) },
                 noteColor = if (compare) { d -> if (possible[i] and com.alexafer.sudokuno.kit.Sudoku.bit(d) != 0) p.success else p.error } else null,
                 ghostNotes = if (compare) possible[i] and notes[i].inv() else 0)
         }
@@ -149,11 +152,16 @@ fun PlaybackScreen(model: AppModel, entry: HistoryEntry, router: Router) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(L("Coup %1\$@ sur %2\$@", "$index", "${moves.size}"), Modifier.weight(1f).testTag("playbackProgress"),
                     color = p.secondaryText, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
-                current?.let { Text("⏱ ${clock(it.time)}", color = p.secondaryText, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium) }
+                current?.let {
+                    Icon(Icons.Rounded.Timer, null, Modifier.size(16.dp), tint = p.secondaryText)
+                    Text(" " + clock(it.time), color = p.secondaryText, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
+                }
             }
+            // TalkBack : « ligne 2, colonne 5 » plutôt que « L2C5 » (texte affiché inchangé).
+            val spokenMove = StepText.spoken { current?.let { describe(it) } ?: L("Début de la partie") }
             Text(current?.let { describe(it) } ?: L("Début de la partie"), fontWeight = FontWeight.SemiBold,
                 color = if (current != null && playback.isMistake(current, solution)) p.error else p.given,
-                modifier = Modifier.testTag("playbackMove"))
+                modifier = Modifier.testTag("playbackMove").semantics { contentDescription = spokenMove })
             if (index > 0) comment(index - 1)?.let { (text, color) ->
                 Text(text, color = color, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("playbackComment"))
             }
@@ -171,8 +179,12 @@ fun PlaybackScreen(model: AppModel, entry: HistoryEntry, router: Router) {
                     color = p.secondaryText, style = MaterialTheme.typography.labelMedium)
             } else if (moves.isNotEmpty()) Text(L("Notes non enregistrées pour cette partie."), color = p.secondaryText,
                 style = MaterialTheme.typography.labelMedium)
+            // TalkBack : « Coup, 12 sur 40 » (avant : un nombre seul).
             if (moves.size > 1) Slider(value = index.toFloat(), onValueChange = { index = Math.round(it); playing = false },
-                valueRange = 0f..moves.size.toFloat())
+                valueRange = 0f..moves.size.toFloat(), modifier = Modifier.testTag("playbackSlider").semantics {
+                    contentDescription = L("Coup")
+                    stateDescription = L("%1\$lld sur %2\$lld", index, moves.size)
+                })
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -199,8 +211,9 @@ fun PlaybackScreen(model: AppModel, entry: HistoryEntry, router: Router) {
 
         // Résultat de la partie, puis ce qu'on peut faire de cette grille.
         Column(Modifier.fillMaxWidth().card(p).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            val parts = arrayListOf(GameMode.title(entry.mode, entry.puzzleCode, entry.levelValue), "⏱ ${clock(entry.seconds)}",
-                L("%lld erreurs", mistakes), ShareContent.hintsText(entry.hints, entry.hintsEnabled))
+            // Sans émoji dans l'app (ils restent dans les messages partagés).
+            val parts = arrayListOf(GameMode.title(entry.mode, entry.puzzleCode, entry.levelValue), clock(entry.seconds),
+                L("%lld erreurs", mistakes), ShareContent.hintsPlain(entry.hints, entry.hintsEnabled))
             if (entry.failed) parts.add(1, L("Ratée"))
             if (entry.practice) parts.add(1, L("Entraînement"))
             if (entry.isAbandoned) parts.add(1, L("Abandonnée"))

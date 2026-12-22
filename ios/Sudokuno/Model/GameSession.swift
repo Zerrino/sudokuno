@@ -42,6 +42,15 @@ struct SavedGame: Codable, Hashable {
     var strict: Bool?
     /// Entraînement (voir `GameSession.practice`). Absent = non.
     var practice: Bool?
+    /// Défi reçu par un lien pour une partie qui n'est pas une grille partagée (grille du jour, partie de niveau) ;
+    /// celui d'une grille partagée est dans `mode`. Absent = aucun.
+    var challenge: Challenge?
+    /// Partie ouverte par un lien et pas encore jouée : elle ne compte comme « commencée » qu'au premier chiffre posé
+    /// (`AppModel.countStart`). Absent = déjà comptée (sauvegardes d'avant cette règle comprises).
+    var startPending: Bool?
+    /// Cases dont l'erreur est déjà comptée et qui n'ont pas encore reçu leur chiffre juste (`MistakeCounter`). Absent
+    /// (sauvegardes d'avant la 1.1.0) : retrouvé à partir du journal, sinon des chiffres faux sur la grille.
+    var mistakeCells: [Int]?
 }
 
 extension SavedGame {
@@ -69,8 +78,19 @@ final class GameSession: Identifiable {
     let id = UUID()
     let puzzle: Puzzle
     let mode: GameMode
-    /// Suit le réglage tant qu'aucun indice n'a été utilisé dans cette partie ; ensuite les indices restent activés.
-    private(set) var hintsEnabled: Bool
+    /// Défi à battre : celui d'une grille partagée, ou celui reçu par un lien vers une autre grille (grille du jour…).
+    let challenge: Challenge?
+    /// Réglage « Indices » : suivi tant qu'aucun indice n'a été utilisé dans cette partie ; ensuite il reste activé.
+    private var hintsSetting: Bool
+    /// Indices comptés dans cette partie (fin de partie, historique, partage). Une Légende sans indice s'affiche
+    /// « sans aide » ; une ancienne partie Légende qui en avait utilisé garde son compte.
+    var hintsEnabled: Bool { isLegend ? hintsUsed > 0 : hintsSetting }
+    /// Indices proposés : partout selon le réglage (en mode validation, un indice peut signaler une erreur : exception
+    /// assumée), sauf au niveau Légende, jamais, même en entraînement ou après « Continuer sans compter ».
+    var hintsAvailable: Bool { hintsSetting && !isLegend }
+    var isLegend: Bool { puzzle.level == .legende }
+    /// Ouverte par un lien et pas encore jouée : voir `SavedGame.startPending`.
+    var startPending: Bool
     /// Mode validation : aucune erreur n'est signalée pendant la partie, la grille se valide d'un coup une fois remplie.
     /// Toujours actif à partir de Diabolique, et à tous les niveaux avec le réglage « Mode difficile ». Fixé au début
     /// (levé seulement quand on continue une grille ratée).
@@ -83,7 +103,11 @@ final class GameSession: Identifiable {
     private(set) var notes: [UInt16]
     var selected: Int?
     var notesMode = false
+    /// Erreurs comptées : une par case tant qu'elle n'a pas reçu son chiffre juste (`MistakeCounter`, même règle que
+    /// le score). En mode validation, seulement à `validate()`.
     private(set) var mistakes: Int
+    /// Cases dont l'erreur est déjà comptée (voir `mistakes`).
+    @ObservationIgnored private var mistakeCounter: MistakeCounter
     private(set) var hintsUsed: Int
     private(set) var elapsed: Int
     private(set) var isComplete = false
@@ -129,10 +153,13 @@ final class GameSession: Identifiable {
     /// Les coups partent vers un seul calcul en arrière-plan, dans l'ordre (juger un coup peut prendre un instant).
     @ObservationIgnored private var scoreFeed: AsyncStream<ScoredMove>.Continuation?
 
-    init(puzzle: Puzzle, mode: GameMode, hintsEnabled: Bool, strict: Bool, practice: Bool = false, saved: SavedGame? = nil) {
+    init(puzzle: Puzzle, mode: GameMode, hintsEnabled: Bool, strict: Bool, practice: Bool = false, saved: SavedGame? = nil,
+         challenge: Challenge? = nil, startPending: Bool = false) {
         self.puzzle = puzzle
         self.mode = mode
-        self.hintsEnabled = (saved?.hintsUsed ?? 0) > 0 || hintsEnabled
+        self.challenge = mode.challenge ?? saved?.challenge ?? challenge
+        self.startPending = saved.map { $0.startPending ?? false } ?? startPending
+        self.hintsSetting = (saved?.hintsUsed ?? 0) > 0 || hintsEnabled
         // Une partie reprise garde les règles avec lesquelles elle a commencé.
         self.strict = saved.map { $0.strict ?? false } ?? strict
         self.practice = saved.map { $0.practice ?? false } ?? practice
@@ -142,6 +169,25 @@ final class GameSession: Identifiable {
         hintsUsed = saved?.hintsUsed ?? 0
         elapsed = saved?.elapsed ?? 0
         moves = saved == nil ? [] : saved?.moves
+        mistakeCounter = MistakeCounter(solution: puzzle.solution)
+        if let saved {
+            if let cells = saved.mistakeCells {
+                mistakeCounter = MistakeCounter(solution: puzzle.solution, count: mistakes, pendingCells: cells)
+            } else {
+                // Sauvegarde d'avant la règle « une erreur par case » : on la retrouve dans le journal, et le compteur
+                // ne garde pas plus d'erreurs que la règle n'en compte (comme le score).
+                let wrongNow = (0..<81).filter { values[$0] != 0 && values[$0] != puzzle.solution[$0] }
+                if !self.strict, let moves {
+                    var c = MistakeCounter(solution: puzzle.solution)
+                    for m in moves.compactMap(Move.init(packed:)) where m.isDigit { c.record(cell: m.cell, digit: m.digit) }
+                    for i in wrongNow { c.markWrong(i) }
+                    mistakes = min(mistakes, c.count)
+                    mistakeCounter = MistakeCounter(solution: puzzle.solution, count: mistakes, pendingCells: c.pendingCells)
+                } else if !self.strict {
+                    mistakeCounter = MistakeCounter(solution: puzzle.solution, count: mistakes, pendingCells: wrongNow)
+                }
+            }
+        }
         isComplete = values == puzzle.solution.cells
         startLiveScore()
     }
@@ -182,7 +228,8 @@ final class GameSession: Identifiable {
         SavedGame(code: puzzle.code, mode: mode, level: puzzle.level, givens: puzzle.givens, solution: puzzle.solution,
                   values: values, notes: notes, elapsed: elapsed, mistakes: mistakes, hintsUsed: hintsUsed,
                   hintsEnabled: hintsEnabled, updatedAt: .now, moves: moves, strict: strict,
-                  practice: practice ? true : nil)
+                  practice: practice ? true : nil, challenge: mode.challenge == nil ? challenge : nil,
+                  startPending: startPending ? true : nil, mistakeCells: mistakeCounter.pendingCells)
     }
 
     /// La partie telle qu'elle a été jouée, si son journal est complet.
@@ -219,7 +266,7 @@ final class GameSession: Identifiable {
         (0..<81).reduce(0) { $0 + (values[$1] == d && (strict || puzzle.solution[$1] == d) ? 1 : 0) }
     }
 
-    var hintsRemaining: Int { hintsEnabled ? max(0, Self.maxHints - hintsUsed) : 0 }
+    var hintsRemaining: Int { hintsAvailable ? max(0, Self.maxHints - hintsUsed) : 0 }
     /// La partie est finie, gagnée ou ratée : plus aucune saisie.
     var isOver: Bool { isComplete || isFailed }
     /// Erreurs tolérées (`nil` en mode validation) : une de plus et la grille est ratée.
@@ -231,9 +278,9 @@ final class GameSession: Identifiable {
 
     /// Le réglage des indices a changé : il s'applique tout de suite, sauf si un indice a déjà servi dans cette partie.
     func syncHints(_ enabled: Bool) {
-        guard hintsUsed == 0, hintsEnabled != enabled else { return }
-        hintsEnabled = enabled
-        if !enabled { clearHint() }
+        guard hintsUsed == 0, hintsSetting != enabled else { return }
+        hintsSetting = enabled
+        if !hintsAvailable { clearHint() }
         changed()
     }
     var filledCount: Int { values.filter { $0 != 0 }.count }
@@ -265,7 +312,9 @@ final class GameSession: Identifiable {
         if looksRight && SettingKey.bool(SettingKey.autoRemoveNotes) {
             for p in Sudoku.peers[i] { setNotes(p, notes[p] & ~Sudoku.bit(d)) }
         }
-        if !correct && !strict { mistakes += 1 }
+        // Une seule erreur par case tant qu'elle n'a pas reçu son chiffre juste. Mode validation : rien n'est compté
+        // avant `validate()` (un chiffre juste résout quand même la case).
+        if (correct || !strict) && mistakeCounter.record(cell: i, digit: d) { mistakes += 1 }
         if activeHint?.cell == i { clearHint() }
 
         let completedUnits = looksRight
@@ -289,7 +338,10 @@ final class GameSession: Identifiable {
         if values == puzzle.solution.cells {
             win()
         } else {
-            mistakes = (0..<81).filter { values[$0] != puzzle.solution[$0] }.count
+            // Une case fausse = une erreur (même règle qu'en saisie) ; ces cases restent comptées si la partie continue.
+            let wrong = (0..<81).filter { values[$0] != puzzle.solution[$0] }
+            for i in wrong { mistakeCounter.markWrong(i) }
+            mistakes = wrong.count
             fail()
         }
         changed()
@@ -325,6 +377,8 @@ final class GameSession: Identifiable {
         if values[i] != 0 { log(i, 0, .player) }
         values[i] = 0
         setNotes(i, 0)
+        // Comme `place` : l'indice ouvert sur cette case ne correspond plus à la grille.
+        if activeHint?.cell == i { clearHint() }
         changed()
     }
 
@@ -335,16 +389,34 @@ final class GameSession: Identifiable {
 
     // MARK: - Indices
 
-    /// 1er appui : consomme un indice et montre la zone. Appuis suivants : montre la case, puis joue le coup.
+    /// L'indice ne fait que montrer une erreur déjà en rouge à l'écran (réglage « Afficher les erreurs », hors mode
+    /// validation) : il n'est pas décompté (ni indice consommé, ni score, classements, défi, historique).
+    func hintIsFree(_ hint: Hint) -> Bool {
+        hint.kind == .mistake && revealsMistakes && isWrong(hint.cell) && SettingKey.bool(SettingKey.showMistakes)
+    }
+
+    /// Les 3 indices sont utilisés, mais une erreur est déjà en rouge : l'indice qui la montre et l'efface est gratuit
+    /// (`hintIsFree`), il reste donc proposé. `HintEngine` commence toujours par une erreur s'il y en a une.
+    var freeHintAvailable: Bool {
+        hintsAvailable && hintsRemaining == 0 && !isOver && revealsMistakes && SettingKey.bool(SettingKey.showMistakes)
+            && (0..<81).contains(where: isWrong)
+    }
+
+    /// 1er appui : consomme un indice (sauf `hintIsFree`) et montre la zone. Appuis suivants : montre la case, puis
+    /// joue le coup.
     func advanceHint() {
-        guard !isOver else { return }
+        // Légende : aucun indice, quel que soit le réglage.
+        guard !isOver, hintsAvailable else { return }
         if let hint = activeHint {
             hintStage += 1
             if hintStage >= 3 { applyHint(hint) }
             return
         }
-        guard hintsRemaining > 0, let hint = HintEngine.hint(values: values, solution: puzzle.solution) else { return }
-        hintsUsed += 1
+        guard hintsRemaining > 0 || freeHintAvailable, let hint = HintEngine.hint(values: values, notes: notes, solution: puzzle.solution) else { return }
+        if !hintIsFree(hint) {
+            guard hintsRemaining > 0 else { return }
+            hintsUsed += 1
+        }
         activeHint = hint
         hintStage = 1
         changed()
@@ -358,6 +430,10 @@ final class GameSession: Identifiable {
             log(hint.cell, 0, .hint)
             values[hint.cell] = 0
             setNotes(hint.cell, 0)
+            changed()
+        case .noteMistake:
+            // Le bon chiffre rejoint les notes de la case, les autres notes restent.
+            setNotes(hint.cell, notes[hint.cell] | Sudoku.bit(hint.digit))
             changed()
         case .placement, .revelation:
             applyingHint = true

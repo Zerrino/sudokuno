@@ -53,13 +53,65 @@ App iOS/iPadOS de Sudoku (SwiftUI, iOS 26+), gratuite, sans pub ni tracking. Pla
   Un entraînement ne compte nulle part (`AppModel.completePractice`) : ni stats, déblocage, série, succès, total ni classements.
   But : empêcher d'apprendre une grille par cœur à force d'essais. `HistoryEntry.isWin` exclut l'entraînement.
 - Indices : `GameSession.hintsEnabled` suit le réglage tant qu'aucun indice n'a servi dans la partie (`syncHints`). Plus de bouton Annuler.
-- Score v2 : `Scoring` / `ScoreTracker` (moteur, identique des deux côtés, valeurs dans `CrossPlatformTest.scoresMatchSwift`).
-  Chaque chiffre juste est jugé quand il est posé : déductible, il rapporte les points de la technique la plus simple qui
-  permettait alors d'avancer dans la grille (`Scoring.points`, le « goulot » : remplir d'abord les cases dures ne rapporte pas
-  plus), × 0,5 à 1,5 selon le temps depuis le chiffre juste précédent ; sinon c'est un coup de chance (2 points), de même
-  qu'un chiffre trouvé après un essai faux dans la case. −25 par erreur. En Légende, la recherche va jusqu'aux preuves par
+- Erreurs (depuis Scoring.version 4, 1.1.0) : une case ne compte qu'UNE erreur tant qu'elle n'a pas reçu son chiffre juste
+  (`MistakeCounter`, même règle dans `GameSession` : compteur, limite, historique ; et dans `ScoreTracker` : score). Effacer
+  ne remet pas à zéro ; après le bon chiffre, un faux posé par-dessus est une nouvelle erreur. Mode validation : rien avant
+  `validate()`, puis une erreur par case fausse (ces cases restent comptées si on continue). `ScoreTracker.score(mistakes:)`
+  retient au plus ses propres erreurs comptées (`min`) : l'historique d'avant la v4 est recalculé avec la règle. Le journal
+  garde tous les coups. `SavedGame.mistakeCells` facultatif (absent : reconstitué depuis le journal).
+- Indice gratuit : un indice qui ne fait que signaler un chiffre faux déjà en rouge (« Afficher les erreurs », hors mode
+  validation) ne compte pas (`GameSession.hintIsFree`) : ni indice consommé, ni score, classements, défi, historique, ni
+  blocage du réglage Indices. En mode validation il reste compté ; indice « note fausse » toujours compté.
+- Effacer la case visée par l'indice ouvert ferme l'indice (`erase`, comme `place`).
+- Interface (audit 04) : une erreur garde toujours son fond rouge pâle et un cadre rouge (`CellFill.resolve`, `GridGlyph`),
+  la sélection devient un contour. Couleurs à sens commun à tous les thèmes : `SemanticColors` (testées par
+  `testThemeContrast`). Toute animation passe par `Motion` ou lit `accessibilityReduceMotion`. Dans l'app, pas d'émoji :
+  SF Symbols et `ShareContent.hintsPlain` ; les émojis restent seulement dans les messages partagés (`hintsText`). Textes
+  VoiceOver de cases et blocs : `StepText.spoken { … }`. Chaque action d'une liste a un bouton visible (`ShareGridButton`,
+  `EditToggle`) ; glissé et appui long ne sont que des raccourcis (règle 5.6).
+- Score v4 : `Scoring` / `ScoreTracker` (moteur, identique des deux côtés, valeurs dans `CrossPlatformTest.scoresMatchSwift`
+  et `scoreOrderMatchesSwift`). Le moteur garde ce que le joueur sait (ses chiffres justes et tout ce qu'il a fallu déduire
+  pour les trouver). Chaque chiffre juste est jugé quand il est posé : on rejoue `nextStep` depuis cet état, chiffres
+  d'autres cases compris (faits de tête), jusqu'à connaître la case. Chaque goulot franchi (les coups sans chiffre posé qui
+  mènent au chiffre suivant) rapporte une seule fois les points de sa technique la plus difficile (`Scoring.points`) ; un
+  chiffre déjà connu vaut un singleton. Tout ordre d'écriture de chiffres déductibles rapporte donc les mêmes points de
+  technique que l'ordre de l'explication (remplir d'abord les cases dures ne rapporte ni plus ni moins), × 0,5 à 1,5 selon
+  le temps depuis le chiffre juste précédent. Un chiffre que la logique ne permet pas d'atteindre, ou trouvé après un essai
+  faux dans la case, est un coup de chance (2 points). −25 par erreur comptée. En Légende, la recherche va jusqu'aux preuves par
   l'absurde (score seulement : jamais dans `nextStep`, `Grader` ni le générateur). Changer le calcul = incrémenter
   `Scoring.version` (l'historique est recalculé au lancement).
+  Conséquence assumée de la v3 : dans une grille F à Z, tout chiffre juste est déductible, donc « coup de chance » ne reste
+  que pour un chiffre posé après un essai faux ou quand le moteur est bloqué. Une limite du nombre de chiffres « de tête »
+  a été mesurée puis écartée : elle risquait de requalifier en chance des coups honnêtes joués dans un autre ordre.
+- Liens de partage : `ShareContent.url` produit `https://sudokuno.app/p/?c=<code>&t=<s>&h=<n>` (`t`/`h` seulement avec un
+  défi ; page statique `site/p/`, bouton « Ouvrir dans Sudokuno » vers `sudokuno://p/<code>?t&h`, sans redirection automatique).
+  Universal Links : entitlement `applinks:sudokuno.app` (`project.yml` + `Sudokuno.entitlements`, capability Associated
+  Domains activée sur l'App ID le 21/12/2026), fichier `site/.well-known/apple-app-site-association` (chemins `/p`, `/p/*`) ;
+  ils arrivent par `.onOpenURL` → `open`. `ShareContent.parse(url:)` lit `sudokuno://p/<code>`, `https://(www.)sudokuno.app/p/?c=…`
+  (ou `/p?c=…`) et l'ancienne page `https://zerrino.github.io/sudokuno/p/?c=…` (messages de la 1.0.16, à garder) ; hôte sans
+  casse, tout autre hôte/chemin → `LinkProblem` (jamais muet).
+- Site sudokuno.app : `site/` servi par CloudFront (compte AWS perso, us-east-1, stacks `sudokuno-dns` et `sudokuno-site`,
+  `infra/*.yaml`). Mise en ligne : `sh infra/deploy-site.sh files`. Le site doit être en ligne avant toute version de l'app
+  qui envoie ces liens. Garder aussi l'ancienne page GitHub Pages en ligne.
+- Langue par défaut : anglais (région de développement `en`, valeurs initiales de `L10n` en `en`). Un texte absent de la
+  langue choisie est cherché dans `en.lproj` (règle de pluriel anglaise), puis la clé française. En français, jamais de
+  repli anglais (la clé est le texte). Clés et `sourceLanguage` du xcstrings restent en français. Tests :
+  `LocalizationDefaultTests`.
+- Un lien vers une grille en cours la reprend telle quelle (`AppModel.resume(_:challenge:)`) : le défi reçu remplace celui de
+  la sauvegarde, rien d'autre ne change. Défi hors grille partagée (grille du jour…) : `SavedGame.challenge` /
+  `GameSession.challenge`, affiché et comparé à la fin, sans effet sur série, stats ni classements.
+- Partie ouverte par un lien : « commencée » au premier chiffre posé (`SavedGame.startPending`, `AppModel.countStart`).
+  Un entraînement ne compte jamais comme commencé.
+- Sauvegarde : écriture dans `sudokuno-state.json.new` puis rotation (l'état précédent devient `sudokuno-state.backup.json`).
+  Fichier illisible : copie de secours reprise, sinon fichier renommé `sudokuno-state.damaged-<date>.json` (jamais supprimé),
+  et `AppModel.storageNotice` prévient une fois. Tout champ ajouté à l'état doit rester facultatif (une 1.0.16 doit encore
+  lire le fichier).
+- Indices : aucun au niveau Légende (`GameSession.hintsAvailable`, même en entraînement ou après « Continuer sans compter »),
+  dit dans Réglages et dans la liste des Légendes. En mode validation hors Légende (Diabolique, réglage « Mode difficile »),
+  l'indice peut signaler une erreur : exception assumée (décision du 18/12/2026) à la règle « rien ne trahit une erreur
+  avant `validate()` ».
+- Phrase du singleton nu : « Tous les autres chiffres sont déjà… » seulement si les chiffres posés suffisent
+  (`StepText.onlyPlacedDigitsExclude`), sinon la phrase « éliminés par les étapes précédentes ».
 - Score calculé en arrière-plan après la victoire (`AppModel.scoreWin`), enregistré dans `HistoryEntry.score`, puis envoyé aux
   classements notés dans `HistoryEntry.boards`. Tous les classements sont au score (version 1.0.14, identifiants neufs : les
   anciens au temps ne servent plus). Total = meilleur score de chaque grille réussie (`PersistedState.scoredCodes`).
@@ -81,6 +133,16 @@ App iOS/iPadOS de Sudoku (SwiftUI, iOS 26+), gratuite, sans pub ni tracking. Pla
   Pas de parcours d'achat autre que les trois
   dons, pas de comportement qui dépend de la région, de la date d'installation ou d'une configuration à distance. Toute nouvelle
   fonction ou touche doit être visible dans l'app ET décrite dans les notes de `docs/APP_STORE.md`.
+- Recalcul de l'historique : erreurs = `min(enregistrées, Scoring.countedMistakes)`, replay en `max` ; parties ratées ou
+  abandonnées non recalculées.
+- `unrankedCodes` : grilles exclues des classements, gardées même après suppression. Ne jamais l'afficher (il trahirait une
+  erreur en mode validation). `scorePending` : victoire à créditer au relancement, une seule fois.
+- Sauvegarde présente mais impossible à lire : ne rien écrire, réessayer au premier plan, puis fusionner ; la sauvegarde a priorité.
+- Reprendre une partie abandonnée quand la même grille est en cours : demander (ouvrir, remplacer, annuler).
+- Codes de grille du jour d'avant 1970 : refusés à la lecture (ils faisaient planter l'app jusqu'à la 1.0.16).
+- Dons : un achat échoue sous `xcodebuild` (`SKInternalErrorDomain 3`) ; le vérifier dans Xcode avec ⌘R (`Tips.storekit`, prix France).
+- Accueil iPad : titre dans le bloc centré, titre système retiré en largeur regular.
+- Pavé numérique en AZERTY : sans effet en 1.1 (la rangée du haut marche) ; décision assumée, voir la règle 5.6 ci-dessus.
 - Réglage « Grand écran » (`SettingKey.bigScreen`) : marges réduites, touches et notes agrandies.
 - Écran de jeu : ce qui change chaque seconde (chrono, temps à battre) vit dans ses propres vues (`GameClock`, `ChallengeLabel`).
   Lu dans le `body` de `GameView`, il redessinait tout l'écran et un tap sur un élément du menu « … » ouvert se perdait.

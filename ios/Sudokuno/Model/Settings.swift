@@ -41,6 +41,20 @@ enum SettingKey {
     static let bigScreen = "bigScreen"
     /// Score en direct pendant la partie (jamais en mode validation).
     static let showScore = "showScore"
+    /// Apparence (Réglages › Apparence) : thème de couleurs, style de grille, police des chiffres, jeu de symboles,
+    /// petit chiffre dans le coin des symboles. Affichage seulement.
+    static let colorTheme = "colorTheme"
+    static let boardStyle = "boardStyle"
+    static let digitFont = "digitFont"
+    static let symbolSet = "symbolSet"
+    static let cornerDigit = "cornerDigit"
+    /// « Notes en symboles », un choix par set (`NoteSymbolsSetting`). Vide = valeurs par défaut de chaque set.
+    static let noteSymbols = "noteSymbols"
+    /// Couleurs des chiffres (`DigitColors`) : désactivées par défaut.
+    static let digitColorsEnabled = "digitColorsEnabled"
+    static let digitColors = "digitColors"
+    /// Toutes les clés d'apparence (remises à zéro par `-debugReset` dans les tests).
+    static let appearanceKeys = [colorTheme, boardStyle, digitFont, symbolSet, cornerDigit, noteSymbols, digitColorsEnabled, digitColors]
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [
@@ -58,6 +72,14 @@ enum SettingKey {
             hardMode: false,
             bigScreen: false,
             showScore: true,
+            colorTheme: ColorTheme.indigo.rawValue,
+            boardStyle: BoardStyle.classic.rawValue,
+            digitFont: DigitFont.rounded.rawValue,
+            symbolSet: SymbolSet.digits.rawValue,
+            cornerDigit: true,
+            noteSymbols: "",
+            digitColorsEnabled: false,
+            digitColors: DigitColors.encode(DigitPalette.rainbow.colors),
         ])
     }
 
@@ -76,21 +98,35 @@ extension Level {
         }
     }
 
+    /// Pour qui ne connaît pas les techniques : en mots simples.
     var summary: String {
         switch self {
-        case .facile: L("Singletons : idéal pour démarrer")
+        case .facile: L("Pour débuter")
+        case .moyen: L("Pour prendre de l'assurance")
+        case .difficile: L("Pour joueurs confirmés")
+        case .expert: L("Pour joueurs aguerris")
+        case .diabolique: L("Très difficile : tu valides à la fin")
+        case .legende: L("Les grilles les plus dures du monde")
+        }
+    }
+
+    /// Techniques demandées, en second (`nil` pour Légende).
+    var techniques: String? {
+        switch self {
+        case .facile: L("Singletons")
         case .moyen: L("Paires et interactions bloc-ligne")
         case .difficile: L("Triplets et X-Wing")
         case .expert: "Swordfish, XY-Wing, XYZ-Wing"
         case .diabolique: L("Chaînes : X-Chain, XY-Chain, AIC")
-        case .legende: L("Les grilles les plus dures du monde")
+        case .legende: nil
         }
     }
 
     var symbol: String {
         switch self {
         case .facile: "leaf.fill"
-        case .moyen: "flame"
+        // Pas la flamme : c'est le symbole de la série.
+        case .moyen: "circle.lefthalf.filled"
         case .difficile: "bolt.fill"
         case .expert: "crown.fill"
         case .diabolique: "theatermasks.fill"

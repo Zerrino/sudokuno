@@ -15,6 +15,7 @@ struct GameView: View {
     @State private var showFailure = false
     @State private var codeCopied = false
     @State private var confirmAbandon = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var timerRunning: Bool { scenePhase == .active && !session.isOver }
 
@@ -51,10 +52,13 @@ struct GameView: View {
                     VStack(spacing: 14) {
                         header
                         infoRow
-                        Spacer(minLength: 0)
-                        BoardView(session: session)
-                        hintBanner
-                        Spacer(minLength: 0)
+                        // Le bandeau d'indice s'affiche sous la grille sans la faire bouger (avant, elle remontait de
+                        // 80 pt à chaque indice).
+                        BoardWithHint(spacing: 14) {
+                            BoardView(session: session)
+                            hintBanner
+                        }
+                        .padding(.top, 4)
                         validateButton
                         ControlsView(session: session, big: bigScreen)
                         NumberPad(session: session, layout: .row, big: bigScreen)
@@ -65,14 +69,19 @@ struct GameView: View {
                     .frame(maxWidth: bigScreen ? .infinity : (geo.size.width > 700 ? 820 : 640))
                     .frame(maxWidth: .infinity)
                 }
-
-                if let summary {
-                    CompletionView(summary: summary, givens: session.puzzle.givens)
-                        .transition(.opacity.combined(with: .scale(scale: 0.95)))
-                }
-                if showFailure {
-                    FailureView(session: session) { withAnimation { showFailure = false } }
-                        .transition(.opacity.combined(with: .scale(scale: 0.95)))
+            }
+            // Écran de fin affiché : VoiceOver ne doit plus atteindre la grille ni les touches en dessous.
+            .accessibilityHidden(summary != nil || showFailure)
+            .overlay {
+                ZStack {
+                    if let summary {
+                        CompletionView(summary: summary, givens: session.puzzle.givens)
+                            .transition(Motion.transition(.opacity.combined(with: .scale(scale: 0.95)), reduced: reduceMotion))
+                    }
+                    if showFailure {
+                        FailureView(session: session) { withAnimation(Motion.animation(.default)) { showFailure = false } }
+                            .transition(Motion.transition(.opacity.combined(with: .scale(scale: 0.95)), reduced: reduceMotion))
+                    }
                 }
             }
         }
@@ -96,11 +105,11 @@ struct GameView: View {
                 if !correct { Haptics.error() } else if units > 0 { Haptics.unit() } else { Haptics.tap() }
             case .completed:
                 Haptics.success()
-                withAnimation(.spring(duration: 0.5)) { summary = model.complete(session) }
+                withAnimation(Motion.animation(.spring(duration: 0.5))) { summary = model.complete(session) }
             case .failed:
                 Haptics.error()
                 model.fail(session)
-                withAnimation(.spring(duration: 0.5)) { showFailure = true }
+                withAnimation(Motion.animation(.spring(duration: 0.5))) { showFailure = true }
             case nil:
                 break
             }
@@ -116,7 +125,7 @@ struct GameView: View {
     private var validateButton: some View {
         if session.canValidate {
             Button {
-                withAnimation(.snappy) { session.validate() }
+                withAnimation(Motion.animation(.snappy)) { session.validate() }
             } label: {
                 Label(L("Valider la grille"), systemImage: "checkmark.seal.fill")
                     .font(.headline)
@@ -125,10 +134,10 @@ struct GameView: View {
             .buttonStyle(.glassProminent)
             .tint(Palette.accentStrong)
             .accessibilityIdentifier("validateButton")
-            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .transition(Motion.transition(.move(edge: .bottom).combined(with: .opacity), reduced: reduceMotion))
         } else if session.isFailed && !showFailure {
             Button {
-                withAnimation { showFailure = true }
+                withAnimation(Motion.animation(.default)) { showFailure = true }
             } label: {
                 Label(L("Grille ratée"), systemImage: "xmark.octagon.fill").frame(maxWidth: .infinity, minHeight: 46)
             }
@@ -225,10 +234,12 @@ struct GameView: View {
                 // Erreurs commises, et le maximum toléré à ce niveau.
                 Label(session.mistakeLimit.map { "\(session.mistakes)/\($0)" } ?? "\(session.mistakes)", systemImage: "xmark.circle")
                     .foregroundStyle(session.mistakes > 0 ? Palette.error : Palette.secondaryText)
-                    .accessibilityLabel(L("%lld erreurs", session.mistakes))
+                    .accessibilityLabel(session.mistakeLimit.map { L("Erreurs : %1$lld sur %2$lld", session.mistakes, $0) }
+                                        ?? L("%lld erreurs", session.mistakes))
                     .accessibilityIdentifier("mistakes")
             }
-            if session.hintsEnabled {
+            // Légende : ni indice ni compteur d'indices (`GameSession.hintsAvailable`).
+            if session.hintsAvailable {
                 Label("\(session.hintsUsed)/\(GameSession.maxHints)", systemImage: "lightbulb")
                     .foregroundStyle(Palette.secondaryText)
                     .accessibilityLabel(L("%1$lld indices utilisés sur %2$lld", session.hintsUsed, GameSession.maxHints))
@@ -237,7 +248,7 @@ struct GameView: View {
                     .foregroundStyle(Palette.secondaryText)
             }
             Spacer()
-            if let challenge = session.mode.challenge {
+            if let challenge = session.challenge {
                 ChallengeLabel(session: session, challenge: challenge)
             }
         }
@@ -249,11 +260,37 @@ struct GameView: View {
     private var hintBanner: some View {
         if let hint = session.activeHint {
             HintBanner(hint: hint, stage: session.hintStage) {
-                withAnimation(.snappy) { session.advanceHint() }
+                withAnimation(Motion.animation(.snappy)) { session.advanceHint() }
             } onClose: {
-                withAnimation(.snappy) { session.clearHint() }
+                withAnimation(Motion.animation(.snappy)) { session.clearHint() }
             }
-            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .transition(Motion.transition(.move(edge: .bottom).combined(with: .opacity), reduced: reduceMotion))
+        }
+    }
+}
+
+/// La grille en haut de la place libre, le bandeau d'indice (s'il y en a un) juste dessous. La grille garde sa taille
+/// et sa place quand le bandeau s'ouvre ou se ferme, tant qu'il tient dans la place libre ; sinon (petit écran) elle
+/// rétrécit juste de ce qu'il faut.
+struct BoardWithHint: Layout {
+    var spacing: CGFloat = 14
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 360
+        let banner = subviews.count > 1 ? subviews[1].sizeThatFits(ProposedViewSize(width: width, height: nil)).height : 0
+        return CGSize(width: width, height: proposal.height ?? width + (banner > 0 ? banner + spacing : 0))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let board = subviews.first else { return }
+        let width = bounds.width
+        let bannerHeight = subviews.count > 1 ? subviews[1].sizeThatFits(ProposedViewSize(width: width, height: nil)).height : 0
+        let room = bounds.height - (bannerHeight > 0 ? bannerHeight + spacing : 0)
+        let side = max(0, min(width, room))
+        board.place(at: CGPoint(x: bounds.midX, y: bounds.minY), anchor: .top, proposal: ProposedViewSize(width: width, height: side))
+        if subviews.count > 1 {
+            subviews[1].place(at: CGPoint(x: bounds.minX, y: bounds.minY + side + spacing), anchor: .topLeading,
+                              proposal: ProposedViewSize(width: width, height: bannerHeight))
         }
     }
 }
@@ -273,29 +310,34 @@ struct ControlsView: View {
                 session.notesMode.toggle()
             }
             .keyboardShortcut("n", modifiers: [])
-            if session.hintsEnabled {
-                control(L("Indice"), "lightbulb", id: "hintButton", enabled: (session.hintsRemaining > 0 || session.activeHint != nil) && !session.isOver,
-                        badge: session.hintsRemaining) {
-                    withAnimation(.snappy) { session.advanceHint() }
+            if session.hintsAvailable {
+                // Plus d'indice, mais une erreur en rouge : l'indice gratuit reste proposé, avec « ! » à la place de « 0 ».
+                let free = session.freeHintAvailable
+                control(L("Indice"), "lightbulb", id: "hintButton",
+                        enabled: (session.hintsRemaining > 0 || free || session.activeHint != nil) && !session.isOver,
+                        badge: free ? "!" : "\(session.hintsRemaining)", badgeActive: free || session.hintsRemaining > 0) {
+                    withAnimation(Motion.animation(.snappy)) { session.advanceHint() }
                 }
+                .accessibilityValue(free ? L("Il y a une erreur") : "\(session.hintsRemaining)")
                 .keyboardShortcut("h", modifiers: [])
             }
         }
     }
 
-    private func control(_ title: String, _ symbol: String, id: String, enabled: Bool, active: Bool = false, badge: Int? = nil,
-                         action: @escaping () -> Void) -> some View {
+    private func control(_ title: String, _ symbol: String, id: String, enabled: Bool, active: Bool = false, badge: String? = nil,
+                         badgeActive: Bool = false, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             VStack(spacing: 4) {
                 Image(systemName: symbol)
                     .font(.title3)
                     .overlay(alignment: .topTrailing) {
                         if let badge {
-                            Text("\(badge)")
+                            // Fond foncé dans les deux modes : le blanc sur l'accent clair du mode sombre tombait à 1,6:1.
+                            Text(badge)
                                 .font(.caption2.weight(.bold))
                                 .foregroundStyle(.white)
                                 .frame(minWidth: 16, minHeight: 16)
-                                .background(badge > 0 ? Palette.accent : .gray, in: .circle)
+                                .background(badgeActive ? Palette.accentStrong : Palette.badgeEmpty, in: .circle)
                                 .offset(x: 12, y: -8)
                         }
                     }
@@ -338,9 +380,9 @@ struct NumberPad: View {
             session.input(d)
         } label: {
             VStack(spacing: 0) {
-                Text("\(d)")
-                    .font(.system(size: (layout == .grid ? 34 : 28) + (big ? 6 : 0), weight: session.notesMode ? .regular : .semibold, design: .rounded))
-                    .foregroundStyle(session.notesMode ? Palette.note : Palette.entry)
+                // Avec un jeu de symboles : le symbole et son chiffre ; en mode notes, le chiffre seul, sauf avec « Notes en symboles ».
+                PadGlyph(digit: d, size: (layout == .grid ? 34 : 28) + (big ? 6 : 0), color: session.notesMode ? Palette.note : Palette.entry,
+                         weight: session.notesMode ? .regular : .semibold, notesMode: session.notesMode)
                 if !done {
                     Text("\(9 - session.placedCount(d))")
                         .font(.caption2)
@@ -370,34 +412,53 @@ struct HintBanner: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Image(systemName: hint.kind == .mistake ? "exclamationmark.triangle.fill" : "lightbulb.fill")
+            Image(systemName: isError ? "exclamationmark.triangle.fill" : "lightbulb.fill")
                 .font(.title3)
-                .foregroundStyle(hint.kind == .mistake ? Palette.error : Palette.flameEnd)
+                .foregroundStyle(isError ? Palette.error : Palette.flameEnd)
             VStack(alignment: .leading, spacing: 4) {
                 Text(title).font(.subheadline.weight(.bold))
                 Text(message).font(.subheadline).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
-                Button(stage >= 2 ? (hint.kind == .mistake ? L("Effacer l'erreur") : L("Révéler le chiffre")) : L("Montrer la case"),
-                       action: onNext)
+                    // VoiceOver : « le bloc en haut à gauche » plutôt que « le bloc 1 » (texte affiché inchangé).
+                    .accessibilityLabel(StepText.spoken { message })
+                Button(stage >= 2 ? actionTitle : L("Montrer la case"), action: onNext)
                     .font(.subheadline.weight(.semibold))
+                    .frame(minHeight: 44)
+                    .contentShape(.rect)
                     .accessibilityIdentifier("hintNext")
-                    .padding(.top, 2)
             }
             Spacer(minLength: 0)
             Button(action: onClose) {
-                Image(systemName: "xmark").font(.caption.weight(.bold))
+                Image(systemName: "xmark").font(.footnote.weight(.bold))
+                    .frame(width: 44, height: 44)
+                    .contentShape(.rect)
             }
             .buttonStyle(.plain)
             .foregroundStyle(.secondary)
+            // La croix reste dans le coin : sa zone de toucher de 44 pt déborde sur la marge du bandeau.
+            .padding(.top, -12)
+            .padding(.trailing, -12)
             .accessibilityLabel(L("Fermer l'indice"))
+            .accessibilityIdentifier("hintClose")
         }
         .padding(14)
         .glassEffect(.regular, in: .rect(cornerRadius: 18))
     }
 
+    private var isError: Bool { hint.kind == .mistake || hint.kind == .noteMistake }
+
+    private var actionTitle: String {
+        switch hint.kind {
+        case .mistake: L("Effacer l'erreur")
+        case .noteMistake: L("Corriger la note")
+        case .placement, .revelation: L("Révéler le chiffre")
+        }
+    }
+
     private var title: String {
         switch hint.kind {
         case .mistake: L("Il y a une erreur")
+        case .noteMistake: L("Une de tes notes est fausse")
         case .revelation: L("Coup difficile")
         case .placement: hint.technique?.name ?? L("Indice")
         }
@@ -407,6 +468,9 @@ struct HintBanner: View {
         switch hint.kind {
         case .mistake:
             return stage >= 2 ? L("Ce chiffre ne correspond pas à la solution.") : L("Un des chiffres de ce bloc est faux.")
+        case .noteMistake:
+            return stage >= 2 ? L("Le bon chiffre manque dans les notes de cette case.")
+                : L("Dans ce bloc, une case a perdu le bon chiffre de ses notes.")
         case .revelation:
             return stage >= 2 ? L("Cette case est la plus contrainte de la grille.")
                 : L("Aucune technique classique ne s'applique ici. Regarde ce bloc.")
@@ -432,7 +496,7 @@ struct HintBanner: View {
             switch Sudoku.unitName(u) {
             case .row(let r): return L("la ligne %lld", r + 1)
             case .column(let c): return L("la colonne %lld", c + 1)
-            case .box(let b): return L("le bloc %lld", b + 1)
+            case .box(let b): return StepText.speaking ? StepText.boxName(b) : L("le bloc %lld", b + 1)
             }
         }
         return L("cette zone")
@@ -444,6 +508,7 @@ private struct LiveScoreLabel: View {
     let score: Int
     let gain: GameSession.Gain?
     @State private var shown: GameSession.Gain?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         HStack(spacing: 4) {
@@ -451,20 +516,20 @@ private struct LiveScoreLabel: View {
                 .font(.subheadline.weight(.semibold))
                 .monospacedDigit()
                 .foregroundStyle(Palette.accent)
-                .contentTransition(.numericText())
-                .animation(.snappy, value: score)
+                .contentTransition(reduceMotion ? .opacity : .numericText())
+                .animation(Motion.animation(.snappy, reduced: reduceMotion), value: score)
                 .accessibilityIdentifier("liveScore")
             if let shown {
                 Text(shown.lucky ? L("+%@ (chance)", "\(shown.points)") : "+\(shown.points)")
                     .font(.caption.weight(.bold))
                     .monospacedDigit()
                     .foregroundStyle(shown.lucky ? Palette.secondaryText : Palette.success)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .transition(Motion.transition(.move(edge: .bottom).combined(with: .opacity), reduced: reduceMotion))
             }
         }
         .task(id: gain?.nonce) {
             guard let gain else { return }
-            withAnimation(.snappy) { shown = gain }
+            withAnimation(Motion.animation(.snappy)) { shown = gain }
             try? await Task.sleep(for: .seconds(1.2))
             guard !Task.isCancelled else { return }
             withAnimation(.easeOut) { shown = nil }
@@ -503,8 +568,15 @@ private struct ChallengeLabel: View {
     let challenge: Challenge
 
     var body: some View {
-        Label(L("Battre %1$@ · 💡%2$lld", TimeFormat.clock(challenge.seconds), challenge.hints), systemImage: "flag.checkered")
-            .foregroundStyle(session.elapsed < challenge.seconds ? Palette.accent : Palette.error)
-            .monospacedDigit()
+        // Symboles SF à la place des émojis ; l'émoji 💡 reste dans les messages partagés.
+        HStack(spacing: 6) {
+            Label(L("Battre %@", TimeFormat.clock(challenge.seconds)), systemImage: "flag.checkered")
+            Label("\(challenge.hints)", systemImage: "lightbulb")
+                .labelStyle(.titleAndIcon)
+        }
+        .foregroundStyle(session.elapsed < challenge.seconds ? Palette.accent : Palette.error)
+        .monospacedDigit()
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L("Battre %@", TimeFormat.clock(challenge.seconds)) + ", " + ShareContent.hintsPlain(challenge.hints, enabled: true))
     }
 }

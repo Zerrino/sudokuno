@@ -28,7 +28,32 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Liens de partage : sudokuno://p/<code>?t=…&h=… -->
+            <!-- App Links : liens de partage https://sudokuno.app/p/?c=<code>&t=…&h=… (et /p sans slash), vérifiés par
+                 https://sudokuno.app/.well-known/assetlinks.json (empreinte de Play App Signing). Seulement /p et /p/… :
+                 un simple préfixe « /p » prendrait aussi /privacy.html, que Réglages ouvre dans le navigateur.
+                 Lus par ShareContent.parseUrl (MainActivity.pendingUrl). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="sudokuno.app" />
+                <data android:path="/p" />
+                <data android:pathPrefix="/p/" />
+            </intent-filter>
+            <!-- www.sudokuno.app : même chemin, mais SANS autoVerify tant que https://www.sudokuno.app/.well-known/assetlinks.json
+                 répond par une redirection 301 (Android ne suit pas les redirections ; avant Android 12, un seul hôte non
+                 vérifié dans un filtre autoVerify fait échouer la vérification de tous les hôtes de l'app). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="www.sudokuno.app" />
+                <data android:path="/p" />
+                <data android:pathPrefix="/p/" />
+            </intent-filter>
+            <!-- Liens de partage de la 1.0.16 : sudokuno://p/<code>?t=…&h=… (à garder) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

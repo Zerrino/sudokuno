@@ -40,7 +40,7 @@ import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.HighlightOff
 import androidx.compose.material.icons.rounded.Lightbulb
-import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SportsScore
@@ -89,9 +89,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.foundation.layout.offset
+import androidx.compose.material.icons.rounded.Celebration
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -173,8 +180,11 @@ fun GameScreen(model: AppModel, router: Router, session: GameSession) {
     ) {
         val mw = maxWidth
         val wide = maxWidth > maxHeight && maxWidth > 700.dp
+        // Écran de fin affiché : TalkBack ne doit plus atteindre la grille ni les touches en dessous (fenêtre modale).
+        val covered = summary != null || showFailure
+        val hidden = if (covered) Modifier.clearAndSetSemantics {} else Modifier
         if (wide) {
-            Row(Modifier.fillMaxSize().padding(if (big) 10.dp else 24.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+            Row(Modifier.fillMaxSize().padding(if (big) 10.dp else 24.dp).then(hidden), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
                 Box(Modifier.weight(1f).fillMaxSize(), contentAlignment = Alignment.Center) { Board(model, session) }
                 Column(Modifier.width(minOf(400.dp, mw * 0.38f)).fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Header(model, router, session)
@@ -191,15 +201,14 @@ fun GameScreen(model: AppModel, router: Router, session: GameSession) {
                 // Grand écran : la grille va d'un bord à l'autre, sans largeur maximale.
                 Modifier.fillMaxSize().padding(horizontal = if (big) 4.dp else 16.dp, vertical = if (big) 4.dp else 8.dp)
                     .let { if (big) it else it.widthIn(max = if (mw > 700.dp) 820.dp else 640.dp) }
-                    .align(Alignment.TopCenter),
+                    .align(Alignment.TopCenter).then(hidden),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Header(model, router, session)
                 InfoRow(session, settings.showMistakes)
-                Spacer(Modifier.weight(1f))
-                Board(model, session)
-                HintArea(session)
-                Spacer(Modifier.weight(1f))
+                // Le bandeau d'indice s'affiche sous la grille sans la faire bouger (avant, elle remontait à chaque indice).
+                BoardWithHint(Modifier.weight(1f).fillMaxWidth().padding(top = 4.dp), 12.dp,
+                    board = { Board(model, session) }, banner = { HintArea(session, resize = false) })
                 ValidateArea(session, showFailure) { showFailure = true }
                 Controls(session, big)
                 NumberPad(session, grid = false, big = big)
@@ -209,6 +218,33 @@ fun GameScreen(model: AppModel, router: Router, session: GameSession) {
         if (showFailure) FailureOverlay(model, router, session) { showFailure = false }
     }
 }
+
+/**
+ * La grille en haut de la zone, le bandeau d'indice dessous (`BoardWithHint` en Swift) : la grille ne bouge pas quand le
+ * bandeau s'ouvre ; elle ne rétrécit (carrée et centrée) que s'il n'y a pas la place pour les deux. Elle garde au moins
+ * `MIN_BOARD` : c'est alors le texte du bandeau qui défile.
+ */
+@Composable
+private fun BoardWithHint(modifier: Modifier, spacing: Dp, board: @Composable () -> Unit, banner: @Composable () -> Unit) {
+    Layout(contents = listOf(board, banner), modifier = modifier) { (boardParts, bannerParts), c ->
+        val width = c.maxWidth
+        val bannerMax = if (c.hasBoundedHeight) maxOf(0, c.maxHeight - spacing.roundToPx() - minOf(width, MIN_BOARD.roundToPx())) else Constraints.Infinity
+        val bannerPlaced = bannerParts.map { it.measure(Constraints(maxWidth = width, maxHeight = bannerMax)) }
+        val bannerHeight = bannerPlaced.maxOfOrNull { it.height } ?: 0
+        val gap = if (bannerHeight > 0) spacing.roundToPx() else 0
+        val room = if (c.hasBoundedHeight) c.maxHeight - bannerHeight - gap else width
+        val side = maxOf(0, minOf(width, room))
+        val boardPlaced = boardParts.map { it.measure(Constraints.fixed(side, side)) }
+        val height = if (c.hasBoundedHeight) c.maxHeight else side + gap + bannerHeight
+        layout(width, height) {
+            boardPlaced.forEach { it.place((width - side) / 2, 0) }
+            bannerPlaced.forEach { it.place(0, side + gap) }
+        }
+    }
+}
+
+/** Côté minimal de la grille quand le bandeau d'indice prend de la place : cases de près de 22 dp. */
+private val MIN_BOARD = 195.dp
 
 private fun handleKey(session: GameSession, key: Key, command: Boolean): Boolean {
     val digits = mapOf(Key.One to 1, Key.Two to 2, Key.Three to 3, Key.Four to 4, Key.Five to 5, Key.Six to 6,
@@ -286,7 +322,7 @@ private fun Header(model: AppModel, router: Router, session: GameSession) {
 @Composable
 fun RoundIcon(icon: androidx.compose.ui.graphics.vector.ImageVector, description: String, tag: String, onClick: () -> Unit) {
     val p = LocalPalette.current
-    IconButton(onClick = onClick, modifier = Modifier.size(44.dp).clip(CircleShape).background(p.card).testTag(tag)) {
+    IconButton(onClick = onClick, modifier = Modifier.size(48.dp).clip(CircleShape).background(p.card).testTag(tag)) {
         Icon(icon, description, tint = p.accent)
     }
 }
@@ -305,23 +341,32 @@ private fun InfoRow(session: GameSession, showMistakes: Boolean) {
                 Text(" " + L("Validation à la fin"), color = p.secondaryText, fontWeight = FontWeight.SemiBold)
             }
         } else if (showMistakes || limit != null || session.isFailed) Row(verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.testTag("mistakes").semantics { contentDescription = L("%lld erreurs", session.mistakes) }) {
+            // TalkBack : « Erreurs : 1 sur 3 » (le maximum aussi, comme « 1/3 » à l'écran).
+            modifier = Modifier.testTag("mistakes").clearAndSetSemantics {
+                contentDescription = limit?.let { L("Erreurs : %1\$lld sur %2\$lld", session.mistakes, it) } ?: L("%lld erreurs", session.mistakes)
+            }) {
             // Erreurs commises, et le maximum toléré à ce niveau.
             Icon(Icons.Rounded.HighlightOff, null, Modifier.size(18.dp), tint = if (session.mistakes > 0) p.error else p.secondaryText)
             Text(" ${session.mistakes}" + (limit?.let { "/$it" } ?: ""), color = if (session.mistakes > 0) p.error else p.secondaryText,
                 fontWeight = FontWeight.SemiBold)
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // Légende : ni indice ni compteur d'indices (`GameSession.hintsAvailable`).
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("hintsInfo")) {
             Icon(Icons.Rounded.Lightbulb, null, Modifier.size(18.dp), tint = p.secondaryText)
-            Text(if (session.hintsEnabled) " ${session.hintsUsed}/${GameSession.MAX_HINTS}" else " " + L("Sans aide"),
+            Text(if (session.hintsAvailable) " ${session.hintsUsed}/${GameSession.MAX_HINTS}" else " " + L("Sans aide"),
                 color = p.secondaryText, fontWeight = FontWeight.SemiBold)
         }
         Spacer(Modifier.weight(1f))
-        session.mode.challenge?.let { c ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.SportsScore, null, Modifier.size(18.dp), tint = if (session.elapsed < c.seconds) p.accent else p.error)
-                Text(" " + L("Battre %1\$@ · 💡%2\$lld", clock(c.seconds), c.hints), color = if (session.elapsed < c.seconds) p.accent else p.error,
-                    fontWeight = FontWeight.SemiBold)
+        session.challenge?.let { c ->
+            // Pas d'émoji dans l'app : icônes Material (les émojis restent dans les messages partagés).
+            val tint = if (session.elapsed < c.seconds) p.accent else p.error
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("challengeLabel").semantics(mergeDescendants = true) {
+                contentDescription = L("Battre %@", clock(c.seconds)) + ", " + ShareContent.hintsPlain(c.hints, true)
+            }) {
+                Icon(Icons.Rounded.SportsScore, null, Modifier.size(18.dp), tint = tint)
+                Text(" " + L("Battre %@", clock(c.seconds)), color = tint, fontWeight = FontWeight.SemiBold)
+                Icon(Icons.Rounded.Lightbulb, null, Modifier.padding(start = 6.dp).size(16.dp), tint = tint)
+                Text("${c.hints}", color = tint, fontWeight = FontWeight.SemiBold)
             }
         }
     }
@@ -334,12 +379,13 @@ fun Board(model: AppModel, session: GameSession) {
     val s = model.settings
     BoardFrame { i, cell ->
         val error = isError(session, s.showMistakes, s.highlightConflicts, i)
+        val fill = fill(session, s.highlightSameDigits, s.highlightRelated, error, i)
         CellView(session.values[i], session.notes[i], session.isGiven(i), error,
-            background(session, s.highlightSameDigits, s.highlightRelated, error, i), cell,
+            { p -> fill.color(p) }, cell,
             Modifier.clickable { session.select(i) }.testTag("cell-$i").semantics {
                 contentDescription = cellLabel(session, i, error)
                 selected = session.selected == i
-            }, bigNotes = s.bigScreen)
+            }, bigNotes = s.bigScreen, ring = { p -> CellFill.ring(error, session.selected == i, p) })
     }
 }
 
@@ -368,20 +414,23 @@ private fun isError(session: GameSession, showMistakes: Boolean, conflicts: Bool
     return (showMistakes && session.revealsMistakes && session.isWrong(i)) || (conflicts && session.hasConflict(i))
 }
 
-private fun background(session: GameSession, same: Boolean, related: Boolean, error: Boolean, i: Int): (Palette) -> Color = { p ->
+/** Fond d'une case : une erreur montrée garde toujours son fond rouge pâle (`CellFill.resolve`). */
+private fun fill(session: GameSession, same: Boolean, related: Boolean, error: Boolean, i: Int): CellFill {
     val hint = session.activeHint
-    val sel = session.selected
-    when {
-        hint != null && session.hintStage >= 2 && hint.cell == i -> p.hintCell
-        hint != null && session.hintStage >= 2 && i in hint.focus -> p.hintCell.copy(alpha = 0.45f)
-        hint != null && i in hint.region -> p.hintRegion
-        sel == null -> Color.Transparent
-        sel == i -> p.selection
-        same && session.values[sel] != 0 && session.values[i] == session.values[sel] -> p.sameDigit
-        error -> p.errorFill
-        related && (Sudoku.row(i) == Sudoku.row(sel) || Sudoku.col(i) == Sudoku.col(sel) || Sudoku.box(i) == Sudoku.box(sel)) -> p.related
-        else -> Color.Transparent
+    val hintFill = when {
+        hint == null -> null
+        session.hintStage >= 2 && hint.cell == i -> CellFill.HINT_CELL
+        session.hintStage >= 2 && i in hint.focus -> CellFill.HINT_FOCUS
+        i in hint.region -> CellFill.HINT_REGION
+        else -> null
     }
+    val sel = session.selected
+    val v = sel?.let { session.values[it] } ?: 0
+    return CellFill.resolve(
+        isError = error, hint = hintFill, isSelected = sel == i,
+        sameDigit = same && v != 0 && session.values[i] == v,
+        related = related && sel != null && (Sudoku.row(i) == Sudoku.row(sel) || Sudoku.col(i) == Sudoku.col(sel) || Sudoku.box(i) == Sudoku.box(sel)),
+    )
 }
 
 private fun cellLabel(session: GameSession, i: Int, error: Boolean): String {
@@ -398,14 +447,21 @@ private fun cellLabel(session: GameSession, i: Int, error: Boolean): String {
     return parts.joinToString(", ")
 }
 
+/**
+ * Une case. Erreur montrée : chiffre rouge ET cadre rouge dans la case (le cadre ne dépend pas de la couleur : un joueur
+ * daltonien voit l'erreur). `ring` : contour de la case sélectionnée quand son fond est pris par l'erreur.
+ */
 @Composable
 fun CellView(value: Int, notes: Int, isGiven: Boolean, isError: Boolean, background: (Palette) -> Color, size: Dp, modifier: Modifier,
-             bigNotes: Boolean = false, noteColor: ((Int) -> Color?)? = null, ghostNotes: Int = 0) {
+             bigNotes: Boolean = false, noteColor: ((Int) -> Color?)? = null, ghostNotes: Int = 0, ring: (Palette) -> Color? = { null }) {
     val p = LocalPalette.current
     val fontSize = with(LocalDensity.current) { (size * 0.58f).toSp() }
     Box(modifier.size(size).background(background(p)), contentAlignment = Alignment.Center) {
+        ring(p)?.let { Box(Modifier.matchParentSize().border(maxOf(2.dp, size * 0.06f), it, RoundedCornerShape(size * 0.06f))) }
+        if (value != 0 && isError) Box(Modifier.matchParentSize().padding(size * 0.07f)
+            .border(maxOf(1.5.dp, size * 0.05f), p.error, RoundedCornerShape(size * 0.16f)))
         if (value != 0) {
-            Text("$value", fontSize = fontSize, fontWeight = if (isGiven) FontWeight.SemiBold else FontWeight.Medium,
+            Text("$value", fontSize = fontSize, lineHeight = fontSize, fontWeight = if (isGiven) FontWeight.SemiBold else FontWeight.Medium,
                 color = if (isError) p.error else if (isGiven) p.given else p.entry)
         } else if (notes != 0 || ghostNotes != 0) {
             NotesGrid(notes, size, big = bigNotes, highlight = noteColor, ghost = ghostNotes)
@@ -484,23 +540,32 @@ private fun Controls(session: GameSession, big: Boolean) {
         Control(L("Effacer"), Icons.Rounded.Backspace, "eraseButton", !session.isOver, Modifier.weight(1f), big) { session.erase() }
         Control(if (session.notesMode) L("Notes : oui") else L("Notes"), if (session.notesMode) Icons.Rounded.EditNote else Icons.Rounded.Edit,
             "notesButton", !session.isOver, Modifier.weight(1f), big, active = session.notesMode) { session.notesMode = !session.notesMode }
-        if (session.hintsEnabled) Control(L("Indice"), Icons.Rounded.Lightbulb, "hintButton",
-            (session.hintsRemaining > 0 || session.activeHint != null) && !session.isOver, Modifier.weight(1f), big, badge = session.hintsRemaining) {
-            session.advanceHint()
+        if (session.hintsAvailable) {
+            // Plus d'indice, mais une erreur en rouge : l'indice gratuit reste proposé, avec « ! » à la place de « 0 ».
+            val free = session.freeHintAvailable
+            val spoken = L("Il y a une erreur")
+            Control(L("Indice"), Icons.Rounded.Lightbulb, "hintButton",
+                (session.hintsRemaining > 0 || free || session.activeHint != null) && !session.isOver,
+                Modifier.weight(1f).semantics { if (free) stateDescription = spoken }, big,
+                badge = if (free) "!" else "${session.hintsRemaining}", badgeActive = free || session.hintsRemaining > 0) {
+                session.advanceHint()
+            }
         }
     }
 }
 
 @Composable
 private fun Control(title: String, icon: androidx.compose.ui.graphics.vector.ImageVector, tag: String, enabled: Boolean, modifier: Modifier,
-                    big: Boolean = false, active: Boolean = false, badge: Int? = null, onClick: () -> Unit) {
+                    big: Boolean = false, active: Boolean = false, badge: String? = null, badgeActive: Boolean = true, onClick: () -> Unit) {
     val p = LocalPalette.current
     Column(
         modifier.heightIn(min = if (big) 70.dp else 56.dp).clip(RoundedCornerShape(28.dp)).background(p.card)
-            .clickable(enabled = enabled, onClick = onClick).padding(vertical = 8.dp).alpha(if (enabled) 1f else 0.4f).testTag(tag),
+            .clickable(enabled = enabled, role = Role.Button, onClick = onClick).padding(vertical = 8.dp).alpha(if (enabled) 1f else 0.4f).testTag(tag),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
     ) {
-        BadgedBox(badge = { if (badge != null) Badge(containerColor = if (badge > 0) p.accent else Color.Gray) { Text("$badge") } }) {
+        // Pastille : chiffre blanc sur l'accent foncé (≥ 4,5:1 en clair et en sombre), gris foncé quand il n'en reste plus.
+        BadgedBox(badge = { if (badge != null) Badge(containerColor = if (badgeActive) p.accentStrong else p.badgeEmpty,
+            contentColor = Color.White) { Text(badge, fontWeight = FontWeight.Bold) } }) {
             Icon(icon, null, tint = if (active) p.accent else MaterialTheme.colorScheme.onSurface)
         }
         Text(title, style = if (big) MaterialTheme.typography.labelLarge else MaterialTheme.typography.labelSmall,
@@ -544,10 +609,14 @@ private fun Key(session: GameSession, d: Int, modifier: Modifier, size: Int) {
 
 // --- Indice ---
 
+/** `resize` : le bandeau s'ouvre en glissant (colonne de côté) ; sinon fondu seul, il ne pousse rien (sous la grille). */
 @Composable
-private fun HintArea(session: GameSession) {
+private fun HintArea(session: GameSession, resize: Boolean = true) {
     val hint = session.activeHint
-    AnimatedVisibility(hint != null) {
+    val reduced = Motion.reduced()
+    AnimatedVisibility(hint != null,
+        enter = if (resize) Motion.enter(reduced) else Motion.fadeAppear(reduced),
+        exit = if (resize) Motion.exit(reduced) else Motion.fadeAway(reduced)) {
         if (hint != null) HintBanner(hint, session.hintStage, onNext = { session.advanceHint() }, onClose = { session.clearHint() })
     }
 }
@@ -558,11 +627,15 @@ private fun HintBanner(hint: Hint, stage: Int, onNext: () -> Unit, onClose: () -
     val region = regionName(hint)
     val title = when (hint.kind) {
         Hint.Kind.MISTAKE -> L("Il y a une erreur")
+        Hint.Kind.NOTE_MISTAKE -> L("Une de tes notes est fausse")
         Hint.Kind.REVELATION -> L("Coup difficile")
         Hint.Kind.PLACEMENT -> hint.technique?.displayName ?: L("Indice")
     }
     val message = when (hint.kind) {
         Hint.Kind.MISTAKE -> if (stage >= 2) L("Ce chiffre ne correspond pas à la solution.") else L("Un des chiffres de ce bloc est faux.")
+        // Note fausse : la zone, puis la case (même parcours qu'une erreur).
+        Hint.Kind.NOTE_MISTAKE -> if (stage >= 2) L("Le bon chiffre manque dans les notes de cette case.")
+            else L("Dans ce bloc, une case a perdu le bon chiffre de ses notes.")
         Hint.Kind.REVELATION -> if (stage >= 2) L("Cette case est la plus contrainte de la grille.") else L("Aucune technique classique ne s'applique ici. Regarde ce bloc.")
         Hint.Kind.PLACEMENT -> if (stage >= 2) when (hint.technique) {
             Technique.NAKED_SINGLE -> L("Dans cette case, un seul chiffre est encore possible. Lequel ?")
@@ -570,19 +643,36 @@ private fun HintBanner(hint: Hint, stage: Int, onNext: () -> Unit, onClose: () -
             else -> L("Cette case n'a plus qu'une possibilité.")
         } else L("Regarde %@.", region) + (hint.supportingTechnique?.let { " " + L("Pense d'abord à éliminer des candidats (%@).", it.displayName) } ?: "")
     }
-    Row(Modifier.fillMaxWidth().card(p).padding(14.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Icon(if (hint.kind == Hint.Kind.MISTAKE) Icons.Rounded.Warning else Icons.Rounded.Lightbulb, null,
-            tint = if (hint.kind == Hint.Kind.MISTAKE) p.error else p.flameEnd)
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(title, fontWeight = FontWeight.Bold)
-            Text(message, color = p.secondaryText, style = MaterialTheme.typography.bodyMedium)
-            Text(
-                if (stage >= 2) (if (hint.kind == Hint.Kind.MISTAKE) L("Effacer l'erreur") else L("Révéler le chiffre")) else L("Montrer la case"),
-                color = p.accent, fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.clickable(onClick = onNext).padding(top = 2.dp).testTag("hintNext"),
-            )
+    // TalkBack : « le bloc en haut à gauche » plutôt que « le bloc 1 » (texte affiché inchangé).
+    val spokenMessage = message.replace(region, StepText.spoken { regionName(hint) })
+    Row(Modifier.fillMaxWidth().card(p).padding(start = 14.dp, top = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        val warning = hint.kind == Hint.Kind.MISTAKE || hint.kind == Hint.Kind.NOTE_MISTAKE
+        Icon(if (warning) Icons.Rounded.Warning else Icons.Rounded.Lightbulb, null,
+            tint = if (warning) p.error else p.flameEnd)
+        Column(Modifier.weight(1f)) {
+            // Le texte défile si la place manque (petit écran avec une grande police) ; le bouton reste toujours visible.
+            Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
+                Text(title, fontWeight = FontWeight.Bold, lineHeight = 20.sp, modifier = Modifier.testTag("hintTitle"))
+                Text(message, color = p.secondaryText, style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.semantics { contentDescription = spokenMessage })
+            }
+            // Vrai bouton de 48 dp de haut (avant : un texte touchable de la hauteur d'une ligne).
+            TextButton(onClick = onNext, modifier = Modifier.heightIn(min = 48.dp).testTag("hintNext"),
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 0.dp)) {
+                Text(
+                    if (stage >= 2) when (hint.kind) {
+                        Hint.Kind.MISTAKE -> L("Effacer l'erreur")
+                        Hint.Kind.NOTE_MISTAKE -> L("Corriger la note")
+                        else -> L("Révéler le chiffre")
+                    } else L("Montrer la case"),
+                    color = p.accent, fontWeight = FontWeight.SemiBold,
+                )
+            }
         }
-        Icon(Icons.Rounded.Close, L("Fermer l'indice"), Modifier.size(18.dp).clickable(onClick = onClose), tint = p.secondaryText)
+        // La croix reste dans le coin ; sa zone de toucher fait 48 dp (avant : 18 dp).
+        IconButton(onClick = onClose, modifier = Modifier.offset(y = (-6).dp).size(48.dp).testTag("hintClose")) {
+            Icon(Icons.Rounded.Close, L("Fermer l'indice"), Modifier.size(18.dp), tint = p.secondaryText)
+        }
     }
 }
 
@@ -592,7 +682,7 @@ private fun regionName(hint: Hint): String {
         return when (val k = Sudoku.unitName(u)) {
             is Sudoku.UnitKind.Row -> L("la ligne %lld", k.index + 1)
             is Sudoku.UnitKind.Column -> L("la colonne %lld", k.index + 1)
-            is Sudoku.UnitKind.Box -> L("le bloc %lld", k.index + 1)
+            is Sudoku.UnitKind.Box -> if (StepText.speaking) StepText.boxName(k.index) else L("le bloc %lld", k.index + 1)
         }
     }
     return L("cette zone")
@@ -623,7 +713,8 @@ private fun CompletionOverlay(model: AppModel, router: Router, summary: Completi
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Stat(clock(summary.seconds), L("Temps"), Icons.Rounded.Timer, Modifier.weight(1f))
                 Stat("${summary.mistakes}", L("Erreurs"), Icons.Rounded.HighlightOff, Modifier.weight(1f))
-                Stat(if (summary.hintsEnabled) "${summary.hints}" else "–", L("Indices"), Icons.Rounded.Lightbulb, Modifier.weight(1f))
+                Stat(if (summary.hintsEnabled) "${summary.hints}" else "–", L("Indices"), Icons.Rounded.Lightbulb, Modifier.weight(1f),
+                    spokenValue = if (summary.hintsEnabled) null else L("Désactivés"))
             }
             // Le score arrive un instant après la victoire (il faut rejouer la logique de chaque coup) : l'historique le reçoit.
             val score = summary.entryId?.let { id -> model.state.history.firstOrNull { it.id == id }?.score }
@@ -643,7 +734,7 @@ private fun CompletionOverlay(model: AppModel, router: Router, summary: Completi
             val prev = summary.previousBest
             if (summary.practice) Banner(L("Entraînement : grille déjà jouée, cette partie ne compte pas."), Icons.Rounded.Replay, p.secondaryText)
             if (summary.isNewRecord && prev != null) Banner(L("Nouveau record ! (avant : %@)", clock(prev)), Icons.Rounded.EmojiEvents, p.flameEnd)
-            summary.mode.challenge?.let { c ->
+            summary.challenge?.let { c ->
                 val won = summary.seconds < c.seconds
                 val diff = clock(kotlin.math.abs(c.seconds - summary.seconds))
                 Banner(if (won) L("Défi réussi : %@ plus rapide !", diff) else L("Défi raté de %@. Retente ta chance !", diff),
@@ -657,11 +748,14 @@ private fun CompletionOverlay(model: AppModel, router: Router, summary: Completi
                 FlameBadge(s, false, 48)
                 Column {
                     Text(L("%lld jours de série", s), fontWeight = FontWeight.SemiBold)
-                    Text(summary.milestone?.let { L("Jalon atteint : %lld jours 🎉", it) } ?: L("Reviens demain pour la prolonger."),
-                        color = p.secondaryText, style = MaterialTheme.typography.bodyMedium)
+                    val milestone = summary.milestone
+                    if (milestone != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Icon(Icons.Rounded.Celebration, null, Modifier.size(16.dp), tint = p.flameStart)
+                        Text(L("Jalon atteint : %lld jours", milestone), color = p.secondaryText, style = MaterialTheme.typography.bodyMedium)
+                    } else Text(L("Reviens demain pour la prolonger."), color = p.secondaryText, style = MaterialTheme.typography.bodyMedium)
                 }
             }
-            summary.unlocked?.let { Banner(L("Niveau %@ débloqué !", it.displayName), Icons.Rounded.LockOpen, it.tint(p.isDark)) }
+            summary.levelMilestone?.let { Banner(L("Palier %@ atteint !", it.displayName), Icons.Rounded.Flag, it.tint(p.isDark)) }
             Button(onClick = { ShareContent.share(context, ShareContent.resultMessage(summary, streak)) },
                 colors = ButtonDefaults.buttonColors(containerColor = p.accentStrong), modifier = Modifier.fillMaxWidth().height(48.dp)) {
                 Icon(Icons.Rounded.Share, null); Spacer(Modifier.width(8.dp)); Text(L("Partager mon temps"), fontWeight = FontWeight.SemiBold)
@@ -677,10 +771,12 @@ private fun CompletionOverlay(model: AppModel, router: Router, summary: Completi
     }
 }
 
+/** Tuile de l'écran de fin, lue d'un bloc par TalkBack : « Erreurs, 0 » (l'icône est décorative). */
 @Composable
-private fun Stat(value: String, label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier) {
+private fun Stat(value: String, label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier, spokenValue: String? = null) {
     val p = LocalPalette.current
-    Column(modifier.background(p.background, RoundedCornerShape(14.dp)).padding(vertical = 12.dp),
+    Column(modifier.background(p.background, RoundedCornerShape(14.dp)).padding(vertical = 12.dp)
+        .clearAndSetSemantics { contentDescription = "$label, ${spokenValue ?: value}" },
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(icon, null, tint = p.accent)
         Text(value, fontSize = 22.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Default)
@@ -716,7 +812,8 @@ object ScoreText {
 @Composable
 private fun FailureOverlay(model: AppModel, router: Router, session: GameSession, onClose: () -> Unit) {
     val p = LocalPalette.current
-    val reason = if (session.strict) L("Ta grille contenait %@ chiffres faux au moment de la validation.", "${session.mistakes}")
+    // Pluriel selon le nombre (« 1 chiffre faux », « 2 chiffres faux ») : le nombre est passé comme entier.
+    val reason = if (session.strict) L("Ta grille contenait %lld chiffres faux au moment de la validation.", session.mistakes)
         else L("Trop d'erreurs : %1\$@, pour un maximum de %2\$@ en %3\$@.", "${session.mistakes}", "${session.mistakeLimit ?: 0}", session.puzzle.level.displayName)
     Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.3f)).clickable(enabled = false) {}, contentAlignment = Alignment.Center) {
         Column(
@@ -761,7 +858,10 @@ private fun LiveScoreLabel(score: Int, gain: GameSession.Gain?) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(L("%@ pts", ScoreText.points(score)), color = p.accent, fontWeight = FontWeight.SemiBold,
             style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("liveScore"))
-        AnimatedVisibility(visible = shown != null) {
+        val reduced = Motion.reduced()
+        AnimatedVisibility(visible = shown != null,
+            enter = if (reduced) Motion.fadeAppear(true) else androidx.compose.animation.fadeIn() + androidx.compose.animation.expandHorizontally(),
+            exit = if (reduced) Motion.fadeAway(true) else androidx.compose.animation.fadeOut() + androidx.compose.animation.shrinkHorizontally()) {
             val g = shown ?: return@AnimatedVisibility
             Text(if (g.lucky) L("+%@ (chance)", "${g.points}") else "+${g.points}",
                 color = if (g.lucky) p.secondaryText else p.success, fontWeight = FontWeight.Bold,

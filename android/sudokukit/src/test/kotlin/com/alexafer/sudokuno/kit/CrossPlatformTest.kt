@@ -217,14 +217,15 @@ class CrossPlatformTest {
     }
 
     /**
-     * Score v2 : mêmes résultats qu'en Swift (`ScoringTests.signature`, 14/11/2026). Jeu logique instantané | technique la plus
-     * difficile | jeu logique à 20 s par chiffre avec 2 erreurs | sa rapidité | remplissage à l'aveugle | déduits | chance.
+     * Score v3 : mêmes résultats qu'en Swift (`ScoringTests.signature`, recalculés le 18/12/2026 avec `Scoring.version` = 3).
+     * Jeu logique instantané | technique la plus difficile | jeu logique à 20 s par chiffre avec 2 erreurs | sa rapidité |
+     * remplissage dans l'ordre des cases | déduits | chance.
      */
     @Test fun scoresMatchSwift() {
         val refs = listOf(
-            Triple(".1.9..5..6.3.58...89.41..36.59.214..1..3.58...82.497..56..8...4...56...1.37..2.5.", Level.FACILE, "645|0|294|834|561|43|0"),
-            Triple("3..41.5.7.....84..5..7...2....92..4.9.......1.1..86....7...5..4..36.....1.4.97..2", Level.DIFFICILE, "900|8|468|842|645|49|4"),
-            Triple(".146..2....72.5...5.....8.64....9....9.1.3.7....4....11.2.....4...8.29....8..476.", Level.DIABOLIQUE, "1290|15|843|854|612|46|7"),
+            Triple(".1.9..5..6.3.58...89.41..36.59.214..1..3.58...82.497..56..8...4...56...1.37..2.5.", Level.FACILE, "645|0|344|834|561|43|0"),
+            Triple("3..41.5.7.....84..5..7...2....92..4.9.......1.1..86....7...5..4..36.....1.4.97..2", Level.DIFFICILE, "900|8|518|842|796|53|0"),
+            Triple(".146..2....72.5...5.....8.64....9....9.1.3.7....4....11.2.....4...8.29....8..476.", Level.DIABOLIQUE, "1290|15|893|854|1178|53|0"),
         )
         for ((puzzle, level, expected) in refs) {
             val grid = Grid.parse(puzzle)!!
@@ -247,5 +248,73 @@ class CrossPlatformTest {
                 .joinToString("|")
             assertEquals(puzzle, expected, got)
         }
+    }
+
+    /**
+     * Score v3, reproductions de l'audit (I1 : chiffre déductible noté « chance » ; I2 : score dépendant de l'ordre) :
+     * mêmes résultats qu'en Swift (`ScoreOrderTests.reproSignature`, 18/12/2026). Ordre de l'explication, puis deux coups
+     * voisins inversés, un chiffre toutes les 12 s : total | déduits | chance | technique la plus difficile | rapidité |
+     * points des deux coups inversés.
+     */
+    @Test fun scoreOrderMatchesSwift() {
+        val refs = listOf(
+            Triple("SKN1-F-45WX-96S6-4ETZ-37", 20, "473|43|0|0|1100|11|11|473|43|0|0|1100|11|11"),
+            Triple("SKN1-Z-660S-V1JH-RKGT-TF", 21, "1183|55|0|15|1115|11|286|1183|55|0|15|1115|286|11"),
+        )
+        for ((code, swap, expected) in refs) {
+            val p = PuzzleFactory.make(PuzzleCode.parse(code)!!)
+            val order = Explainer.explain(p.givens, p.solution)!!.steps.flatMap { it.placements }.map { it.cell }
+            val swapped = order.toMutableList().also { val t = it[swap]; it[swap] = it[swap + 1]; it[swap + 1] = t }
+            val parts = ArrayList<Int>()
+            for (o in listOf(order, swapped)) {
+                val moves = o.mapIndexed { i, c -> ScoredMove(c, p.solution[c], false, (i + 1) * 12) }
+                val v = Scoring.analyze(p.givens, p.solution, p.level, moves)
+                val s = Scoring.score(p.givens, p.solution, p.level, moves, 0)
+                parts += listOf(s.total, s.deduced, s.guessed, s.hardest ?: -1, s.timePermille, v[swap].points, v[swap + 1].points)
+            }
+            assertEquals(code, expected, parts.joinToString("|"))
+            // I1 : le chiffre posé avant le singleton qui le donnait est déduit, pas une chance.
+            val moves = swapped.mapIndexed { i, c -> ScoredMove(c, p.solution[c], false, (i + 1) * 12) }
+            assertTrue(code, Scoring.analyze(p.givens, p.solution, p.level, moves).all { it.judgement is MoveJudgement.Deduced })
+        }
+    }
+
+    /**
+     * Score v4, une erreur par case tant qu'elle n'a pas reçu son chiffre juste : mêmes résultats qu'en Swift
+     * (`MistakeRuleTests.messySignature`, 21/12/2026). Coups logiques toutes les 20 s ; la 2e case reçoit 4 chiffres faux
+     * (effacée entre le 2e et le 3e) puis le bon, la 4e un faux, le bon, un faux par-dessus, puis le bon.
+     * Erreurs comptées | total avec 6, 3, 0 et 1 erreurs annoncées | déduits | chance.
+     */
+    @Test fun mistakesPerCellMatchSwift() {
+        val grid = Grid.parse(".1.9..5..6.3.58...89.41..36.59.214..1..3.58...82.497..56..8...4...56...1.37..2.5.")!!
+        val solution = Solver.solutions(grid, 2)!!.first()
+        fun wrong(cell: Int, k: Int) = (solution[cell] + k - 1) % 9 + 1
+        val solver = LogicalSolver(grid)
+        val logical = ArrayList<ScoredMove>()
+        while (!solver.isSolved) {
+            val step = solver.nextStep() ?: break
+            for (p in step.placements) logical.add(ScoredMove(p.cell, p.digit, false, (logical.size + 1) * 20))
+            solver.apply(step)
+        }
+        val a = logical[1]
+        val b = logical[3]
+        val moves = ArrayList<ScoredMove>()
+        for ((i, m) in logical.withIndex()) {
+            if (i == 1) {
+                for (k in 1..2) moves.add(ScoredMove(a.cell, wrong(a.cell, k), false, m.time))
+                moves.add(ScoredMove(a.cell, 0, false, m.time))
+                for (k in 3..4) moves.add(ScoredMove(a.cell, wrong(a.cell, k), false, m.time))
+            }
+            if (i == 3) {
+                moves.add(ScoredMove(b.cell, wrong(b.cell, 1), false, m.time))
+                moves.add(m)
+                moves.add(ScoredMove(b.cell, wrong(b.cell, 2), false, m.time))
+            }
+            moves.add(m)
+        }
+        val totals = listOf(6, 3, 0, 1).map { Scoring.score(grid, solution, Level.FACILE, moves, it) }
+        val got = (listOf(Scoring.countedMistakes(solution, moves)) + totals.map { it.total } + listOf(totals[0].deduced, totals[0].guessed))
+            .joinToString("|")
+        assertEquals("3|257|257|332|307|41|2", got)
     }
 }

@@ -91,7 +91,8 @@ struct LeaderboardView: View {
                                     .foregroundStyle(row.isLocalPlayer ? AnyShapeStyle(Palette.accent) : AnyShapeStyle(.primary))
                                     .lineLimit(1)
                                 if board.perfectOnly {
-                                    Text(ShareContent.hintsText(row.context.hints, enabled: row.context.hintsEnabled))
+                                    Label(ShareContent.hintsPlain(row.context.hints, enabled: row.context.hintsEnabled),
+                                          systemImage: row.context.hintsEnabled ? "lightbulb" : "lightbulb.slash")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
                                 }
