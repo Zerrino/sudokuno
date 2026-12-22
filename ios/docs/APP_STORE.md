@@ -241,6 +241,9 @@ python3 Tools/export_screenshots.py /tmp/shots.xcresult docs/AppStore/screenshot
 > NETWORK
 > Game Center and StoreKit. About and Licences links open in the browser. iOS checks sudokuno.app for Universal Links.
 
+### Soumission de la 1.1.0
+Build 1, soumis le 22/12/2026 : publication manuelle, notes ci-dessus et vidéo de démonstration (`ReviewTourTests`, 3 min 45).
+
 ### Historique des refus (règle 5.6, « features that appear to have been intentionally hidden »)
 Apple n'a jamais désigné de fonction précise.
 - Build 1 (16/11/2026) : niveaux verrouillés par la progression.

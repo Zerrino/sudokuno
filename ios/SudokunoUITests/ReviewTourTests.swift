@@ -111,6 +111,24 @@ final class ReviewTourTests: XCTestCase {
 
         // Réglages, jusqu'en bas : clavier physique, dons (trois achats intégrés), à propos.
         app.buttons["Settings"].tap(); pause(2)
+
+        // Apparence (1.1.0) : thème, symboles, « My symbols », puis une partie avec les fruits.
+        el("appearanceLink").tap(); pause(2)
+        el("theme-ocean").tap(); pause(1.5)
+        scrollTo(el("symbols-fruits"))
+        el("symbols-fruits").tap(); pause(1.5)
+        scrollTo(el("customSymbolsLink"))
+        el("customSymbolsLink").tap(); pause(2.5)
+        back()
+        app.swipeUp(velocity: .slow); pause(2)
+        back(); back()
+        scrollTo(el("level-M"))
+        el("level-M").tap()
+        XCTAssertTrue(el("cell-0").waitForExistence(timeout: 60))
+        pause(3)
+        el("closeGame").tap(); pause(1)
+        app.swipeDown(velocity: .fast); app.swipeDown(velocity: .fast)
+        app.buttons["Settings"].tap(); pause(2)
         for _ in 0..<9 { app.swipeUp(velocity: .slow); pause(1.4) }
         pause(2)
         back()
