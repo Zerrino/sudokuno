@@ -150,7 +150,7 @@ Resources:
             ReferrerPolicy: no-referrer
             Override: true
           ContentSecurityPolicy:
-            ContentSecurityPolicy: "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+            ContentSecurityPolicy: "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
             Override: true
 
   Distribution:

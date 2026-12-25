@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Page statique : aucun traceur, aucun cookie, aucune requête externe. Les paramètres (c, t, h) restent dans l'adresse. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>Sudokuno · Sudoku</title>
@@ -21,7 +21,7 @@
 <script src="p.js" defer></script>
 </head>
 <body>
-<main>
+<main class="doc">
 <header><img src="../icon.png" alt=""><div><h1>Sudokuno</h1><div class="muted" id="tagline">Free Sudoku, no ads</div></div></header>
 <section id="puzzle" hidden>
   <h2 id="title">A Sudoku puzzle for you</h2>

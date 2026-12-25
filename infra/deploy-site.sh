@@ -27,6 +27,11 @@ case "${1:-}" in
     # Pages : cache court ; images/CSS/JS : 1 jour ; fichiers de liens : type JSON impose par Apple/Google.
     aws s3 sync site/ "s3://$BUCKET/" --delete --exclude ".DS_Store" --exclude ".well-known/*" \
       --cache-control "public, max-age=300"
+    # Types explicites : avec nosniff, une image envoyee sans son type ne s'affiche pas.
+    aws s3 cp site/img "s3://$BUCKET/img" --recursive --exclude "*" --include "*.webp" \
+      --content-type image/webp --cache-control "public, max-age=300"
+    aws s3 cp site/fonts "s3://$BUCKET/fonts" --recursive --exclude "*" --include "*.woff2" \
+      --content-type font/woff2 --cache-control "public, max-age=300"
     aws s3 cp site/.well-known/apple-app-site-association "s3://$BUCKET/.well-known/apple-app-site-association" \
       --content-type application/json --cache-control "public, max-age=3600"
     if [ -f site/.well-known/assetlinks.json ]; then

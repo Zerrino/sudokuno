@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="en" href="https://sudokuno.app/">
+<link rel="alternate" hreflang="fr" href="https://sudokuno.app/fr/">
+<link rel="alternate" hreflang="x-default" href="https://sudokuno.app/">
+<meta name="apple-itunes-app" content="app-id=6834906138">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sudokuno">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="https://sudokuno.app/img/og-{{lang}}.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{base}}icon.png">
+<link rel="apple-touch-icon" href="{{base}}icon.png">
+<link rel="preload" href="{{base}}fonts/mplusrounded-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}style.css">
+<script src="{{base}}lang.js"></script>
+<script src="{{base}}site.js" defer></script>
+</head>
+<body class="home">
+<div class="hero">
+  <header class="bar">
+    <a class="brand" href="./"><img src="{{base}}icon.png" alt="" width="40" height="40">Sudokuno</a>
+    <nav aria-label="{{navLabel}}"><a href="#help">{{navHelp}}</a><a href="{{other}}" hreflang="{{otherCode}}" lang="{{otherCode}}">{{otherName}}</a></nav>
+  </header>
+  <main class="intro">
+    <div class="pitch">
+      <h1>{{h1}}</h1>
+      <p class="lead">{{lead}}</p>
+      <a class="get" href="https://apps.apple.com/app/id6834906138">{{store}}</a>
+      <p class="fine">{{requires}}</p>
+    </div>
+    <div class="play" id="play" data-givens="{{heroGivens}}" data-strings="{{strings}}">
+      <div class="board" id="board" role="grid" aria-label="{{boardLabel}}">
+{{board}}
+      </div>
+      <div class="coach">
+        <div id="coach" aria-live="polite"><strong id="coachTitle">{{firstTitle}}</strong><p id="coachText">{{look}}</p></div>
+        <button type="button" id="coachNext">{{firstAction}}</button>
+      </div>
+      <div class="keys" role="group" aria-label="{{keysLabel}}">{{keys}}<button type="button" data-key="0" aria-label="{{erase}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11v14H9l-6-7zM12 9.5l5 5M17 9.5l-5 5"/></svg></button></div>
+      <p class="fine"><a href="{{base}}p/?c={{heroCode}}">{{openHero}}</a></p>
+    </div>
+  </main>
+</div>
+
+<section class="taste">
+  <h2>{{tasteTitle}}</h2>
+  <p class="wide">{{tasteText}}</p>
+  <div class="tiles" aria-hidden="true">{{tiles}}</div>
+  <div class="choices">
+    <div role="group" aria-label="{{themeLabel}}">{{themes}}</div>
+    <div role="group" aria-label="{{symLabel}}"><button type="button" data-set-sym="digits" aria-pressed="true">{{symDigits}}</button><button type="button" data-set-sym="shapes" aria-pressed="false">{{symShapes}}</button><button type="button" data-set-sym="cats" aria-pressed="false">{{symCats}}</button></div>
+  </div>
+</section>
+
+<section class="levels">
+  <h2>{{levelsTitle}}</h2>
+  <p class="wide">{{levelsText}}</p>
+  <ol>
+{{levels}}
+  </ol>
+</section>
+
+<section class="screens">
+  <figure><img src="{{base}}img/{{lang}}-streak.webp" width="640" height="1391" loading="lazy" alt="{{streakAlt}}"><figcaption><h2>{{streakTitle}}</h2><p>{{streakText}}</p></figcaption></figure>
+  <figure><img src="{{base}}img/{{lang}}-win.webp" width="640" height="1391" loading="lazy" alt="{{winAlt}}"><figcaption><h2>{{winTitle}}</h2><p>{{winText}}</p></figcaption></figure>
+  <figure><img src="{{base}}img/{{lang}}-sandbox.webp" width="640" height="1391" loading="lazy" alt="{{sandboxAlt}}"><figcaption><h2>{{sandboxTitle}}</h2><p>{{sandboxText}}</p></figcaption></figure>
+</section>
+
+<section class="help" id="help">
+  <h2>{{helpTitle}}</h2>
+  <div>
+{{faq}}
+  </div>
+</section>
+
+<footer class="foot">
+  <a class="get" href="https://apps.apple.com/app/id6834906138">{{store}}</a>
+  <nav aria-label="{{footLabel}}"><a href="{{base}}privacy.html">{{privacy}}</a><a href="{{base}}legal.html">{{legal}}</a><a href="https://github.com/Zerrino/sudokuno/issues">{{contact}}</a></nav>
+  <p>© 2026 Zerrino</p>
+</footer>
+</body>
+</html>

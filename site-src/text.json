@@ -1,0 +1,282 @@
+{
+ "en": {
+  "title": "Sudokuno: the Sudoku that teaches you to solve it",
+  "description": "Free Sudoku for iPhone and iPad with no ads, no account and no tracking. Hints that explain, a Daily Sudoku and six levels.",
+  "navLabel": "Navigation",
+  "navHelp": "Help",
+  "otherCode": "fr",
+  "otherName": "Français",
+  "h1": "The Sudoku that teaches you to solve it",
+  "lead": "Free on iPhone and iPad. No ads, no account, no tracking.",
+  "store": "Download on the App Store",
+  "requires": "Requires iOS or iPadOS 26",
+  "boardLabel": "Sudoku puzzle to try",
+  "firstTitle": "Naked single",
+  "firstAction": "Show the cell",
+  "keysLabel": "Numbers",
+  "erase": "Erase",
+  "openHero": "Play this puzzle in the app",
+  "tasteTitle": "Play with numbers, or cats",
+  "tasteText": "Six themes, three grid styles, three fonts and four symbol sets, plus your own images. All free. Try it here: the whole page changes, and so does the puzzle above.",
+  "themeLabel": "Colour theme",
+  "symLabel": "Symbols",
+  "symDigits": "Numbers",
+  "symShapes": "Shapes",
+  "symCats": "Cats",
+  "levelsTitle": "Six levels, all open from the start",
+  "levelsText": "A puzzle is graded by the hardest technique it needs. Here is one from each level: tap it to play it in the app.",
+  "miniAlt": "Starting grid, %s level",
+  "streakTitle": "One puzzle a day, the same for everyone",
+  "streakText": "Solve it to extend your streak. Every 7 days you earn a freeze that protects it if you miss a day.",
+  "streakAlt": "The app’s Streak screen: a 12-day streak, milestones and a calendar",
+  "winTitle": "Beat a friend’s time",
+  "winText": "Share your puzzle and your time. Your friend taps the link and plays the exact same grid. The explained solution then shows you every move.",
+  "winAlt": "The app’s win screen: time, mistakes, hints and score",
+  "sandboxTitle": "Create your own puzzles",
+  "sandboxText": "Build a grid or paste one in. The app checks that it has a single solution, grades it and gives you a code to share.",
+  "sandboxAlt": "The app’s Sandbox: a player-made grid and its analysis",
+  "helpTitle": "Help",
+  "footLabel": "Information",
+  "privacy": "Privacy",
+  "legal": "Legal notice",
+  "contact": "Contact",
+  "themes": {
+   "indigo": "Indigo",
+   "ocean": "Ocean",
+   "forest": "Forest",
+   "sand": "Sand",
+   "rose": "Rose",
+   "graphite": "Graphite"
+  },
+  "levels": {
+   "easy": {
+    "name": "Easy",
+    "text": "Singles. 5 mistakes allowed."
+   },
+   "medium": {
+    "name": "Medium",
+    "text": "Pairs and box-line interactions. 3 mistakes allowed."
+   },
+   "hard": {
+    "name": "Hard",
+    "text": "Triples and X-Wing. 1 mistake allowed."
+   },
+   "expert": {
+    "name": "Expert",
+    "text": "Swordfish, XY-Wing, XYZ-Wing. 1 mistake allowed."
+   },
+   "diabolical": {
+    "name": "Diabolical",
+    "text": "Chains. Your mistakes are only shown at the end."
+   },
+   "legend": {
+    "name": "Legend",
+    "text": "Eight famously hard puzzles, such as AI Escargot. No hints."
+   }
+  },
+  "faq": [
+   [
+    "When does the Daily Sudoku change?",
+    "Every day at midnight UTC. Everyone plays the same puzzle."
+   ],
+   [
+    "How does the streak work?",
+    "It grows by 1 each time you solve the Daily Sudoku. Every 7 days of streak you earn a freeze (2 max) that protects your streak if you miss a day."
+   ],
+   [
+    "How do hints work?",
+    "You get 3 per puzzle, except in Legend. A hint first shows the area and the technique, then the cell, then the number. You can turn them off in Settings."
+   ],
+   [
+    "How do I share a puzzle?",
+    "Every puzzle has a code, such as <code>SKN1-D-…</code>. After you win, share the message: its link opens the puzzle in Sudokuno, or offers to download the app. Your friend can also paste the message in Home › Shared puzzle."
+   ],
+   [
+    "A friend sent me a puzzle. What do I do?",
+    "Tap the link. If Sudokuno is installed, the puzzle opens with the time to beat."
+   ],
+   [
+    "What do tips unlock?",
+    "Nothing. Sudokuno is completely free and tips (Settings › Support Sudokuno) are optional."
+   ],
+   [
+    "Is there an Android version?",
+    "Not yet. It has not been published so far."
+   ],
+   [
+    "A problem or an idea?",
+    "Open an issue on <a href=\"https://github.com/Zerrino/sudokuno/issues\">GitHub</a>."
+   ]
+  ],
+  "js": {
+   "cell": "Row %r, column %c",
+   "given": "%s, given",
+   "empty": "empty",
+   "wrong": "mistake",
+   "naked": "Naked single",
+   "hidden": "Hidden single",
+   "look": "Look at box %s.",
+   "lookRow": "Look at row %s.",
+   "lookCol": "Look at column %s.",
+   "nakedText": "Only one number is still possible in this cell. Which one?",
+   "hiddenText": "One of the numbers missing from this area can only go in this cell. Which one?",
+   "showCell": "Show the cell",
+   "reveal": "Reveal the number",
+   "next": "Next hint",
+   "hint": "Hint",
+   "nakedWhy": "The other eight numbers are already in its row, column or box.",
+   "hiddenWhy": "This is the only place for it in this area.",
+   "itIs": "It’s a %s",
+   "idleTitle": "Your turn",
+   "idleText": "Pick a cell, then a number. If you get stuck, ask for a hint.",
+   "goodTitle": "Well spotted",
+   "goodText": "Keep going, or ask for a hint.",
+   "wrongTitle": "There is a mistake",
+   "wrongText": "This number doesn’t match the solution.",
+   "fix": "Erase the mistake",
+   "doneTitle": "Well done!",
+   "doneText": "Puzzle solved. A new one is waiting every day in the app.",
+   "again": "Start again"
+  }
+ },
+ "fr": {
+  "title": "Sudokuno : le sudoku qui t’apprend à le résoudre",
+  "description": "Sudoku gratuit pour iPhone et iPad, sans pub, sans compte et sans suivi. Des indices qui expliquent, un Sudoku du jour et six niveaux.",
+  "navLabel": "Navigation",
+  "navHelp": "Aide",
+  "otherCode": "en",
+  "otherName": "English",
+  "h1": "Le sudoku qui t’apprend à le résoudre",
+  "lead": "Gratuit sur iPhone et iPad. Sans pub, sans compte, sans suivi.",
+  "store": "Télécharger sur l’App Store",
+  "requires": "iOS ou iPadOS 26 minimum",
+  "boardLabel": "Grille de sudoku à essayer",
+  "firstTitle": "Singleton nu",
+  "firstAction": "Montrer la case",
+  "keysLabel": "Chiffres",
+  "erase": "Effacer",
+  "openHero": "Jouer cette grille dans l’app",
+  "tasteTitle": "Joue avec des chiffres, ou des chats",
+  "tasteText": "Six thèmes, trois styles de grille, trois polices et quatre jeux de symboles, plus tes propres images. Tout est gratuit. Essaie ici : la page entière change, la grille du haut aussi.",
+  "themeLabel": "Thème de couleurs",
+  "symLabel": "Symboles",
+  "symDigits": "Chiffres",
+  "symShapes": "Formes",
+  "symCats": "Chats",
+  "levelsTitle": "Six niveaux, tous ouverts dès le départ",
+  "levelsText": "Une grille est classée selon la technique la plus difficile qu’elle demande. En voici une par niveau : touche-la pour la jouer dans l’app.",
+  "miniAlt": "Grille de départ, niveau %s",
+  "streakTitle": "Une grille par jour, la même pour tous",
+  "streakText": "Réussis-la pour prolonger ta série. Tous les 7 jours, tu gagnes un gel qui la protège si tu oublies un jour.",
+  "streakAlt": "Écran Série de l’app : 12 jours de série, jalons et calendrier",
+  "winTitle": "Bats le temps d’un ami",
+  "winText": "Partage ta grille et ton temps. Ton ami touche le lien et joue exactement la même. La résolution expliquée te montre ensuite chaque coup.",
+  "winAlt": "Écran de victoire de l’app : temps, erreurs, indices et score",
+  "sandboxTitle": "Crée tes propres grilles",
+  "sandboxText": "Compose une grille ou colle-la. L’app vérifie qu’elle n’a qu’une solution, calcule sa difficulté et te donne un code à partager.",
+  "sandboxAlt": "Bac à sable de l’app : une grille créée et son analyse",
+  "helpTitle": "Aide",
+  "footLabel": "Informations",
+  "privacy": "Confidentialité",
+  "legal": "Mentions légales",
+  "contact": "Contact",
+  "themes": {
+   "indigo": "Indigo",
+   "ocean": "Océan",
+   "forest": "Forêt",
+   "sand": "Sable",
+   "rose": "Rose",
+   "graphite": "Graphite"
+  },
+  "levels": {
+   "easy": {
+    "name": "Facile",
+    "text": "Singletons. 5 erreurs permises."
+   },
+   "medium": {
+    "name": "Moyen",
+    "text": "Paires et interactions bloc-ligne. 3 erreurs permises."
+   },
+   "hard": {
+    "name": "Difficile",
+    "text": "Triplets et X-Wing. 1 erreur permise."
+   },
+   "expert": {
+    "name": "Expert",
+    "text": "Swordfish, XY-Wing, XYZ-Wing. 1 erreur permise."
+   },
+   "diabolical": {
+    "name": "Diabolique",
+    "text": "Chaînes. Tes erreurs ne sont montrées qu’à la fin."
+   },
+   "legend": {
+    "name": "Légende",
+    "text": "Huit grilles célèbres pour leur difficulté, comme AI Escargot. Sans indice."
+   }
+  },
+  "faq": [
+   [
+    "Quand change le Sudoku du jour ?",
+    "Chaque jour à minuit UTC, soit 1 h du matin en France en hiver et 2 h en été. Tout le monde joue la même grille."
+   ],
+   [
+    "Comment fonctionne la série ?",
+    "Elle augmente de 1 chaque fois que tu réussis le Sudoku du jour. Tous les 7 jours de série, tu gagnes un gel (2 au maximum) qui protège ta série si tu oublies un jour."
+   ],
+   [
+    "Comment fonctionnent les indices ?",
+    "Tu en as 3 par grille, sauf en Légende. Un indice montre d’abord la zone et la technique, puis la case, puis le chiffre. Tu peux les désactiver dans les réglages."
+   ],
+   [
+    "Comment partager une grille ?",
+    "Chaque grille a un code, par exemple <code>SKN1-D-…</code>. Après ta victoire, partage le message : son lien ouvre la grille dans Sudokuno, ou propose de télécharger l’app. Ton ami peut aussi coller le message dans Accueil › Grille partagée."
+   ],
+   [
+    "Un ami m’a envoyé une grille, que faire ?",
+    "Touche son lien. Si Sudokuno est installée, la grille s’ouvre avec le temps à battre."
+   ],
+   [
+    "Que débloquent les dons ?",
+    "Rien. Sudokuno est entièrement gratuite et les dons (Réglages › Soutenir Sudokuno) sont facultatifs."
+   ],
+   [
+    "Y a-t-il une version Android ?",
+    "Pas encore. Elle n’est pas publiée pour le moment."
+   ],
+   [
+    "Un problème, une idée ?",
+    "Ouvre un ticket sur <a href=\"https://github.com/Zerrino/sudokuno/issues\">GitHub</a>."
+   ]
+  ],
+  "js": {
+   "cell": "Ligne %r, colonne %c",
+   "given": "%s, donné",
+   "empty": "vide",
+   "wrong": "erreur",
+   "naked": "Singleton nu",
+   "hidden": "Singleton caché",
+   "look": "Regarde le bloc %s.",
+   "lookRow": "Regarde la ligne %s.",
+   "lookCol": "Regarde la colonne %s.",
+   "nakedText": "Dans cette case, un seul chiffre est encore possible. Lequel ?",
+   "hiddenText": "Un des chiffres manquants de cette zone ne peut aller que dans cette case. Lequel ?",
+   "showCell": "Montrer la case",
+   "reveal": "Révéler le chiffre",
+   "next": "Indice suivant",
+   "hint": "Indice",
+   "nakedWhy": "Les huit autres chiffres sont déjà dans sa ligne, sa colonne ou son bloc.",
+   "hiddenWhy": "C’est la seule place possible pour lui dans cette zone.",
+   "itIs": "C’est un %s",
+   "idleTitle": "À toi de jouer",
+   "idleText": "Choisis une case, puis un chiffre. Si tu bloques, demande un indice.",
+   "goodTitle": "Bien vu",
+   "goodText": "Continue, ou demande un indice.",
+   "wrongTitle": "Il y a une erreur",
+   "wrongText": "Ce chiffre ne correspond pas à la solution.",
+   "fix": "Effacer l’erreur",
+   "doneTitle": "Bravo !",
+   "doneText": "Grille réussie. Une nouvelle t’attend chaque jour dans l’app.",
+   "again": "Recommencer"
+  }
+ }
+}

@@ -20,7 +20,8 @@ Site, confidentialité et mentions légales : https://sudokuno.app/
 | `ios/` | App iOS/iPadOS (SwiftUI) et moteur `SudokuKit` en Swift. Publication : `ios/docs/APP_STORE.md` |
 | `android/` | App Android (Jetpack Compose) et moteur `sudokukit` en Kotlin. Publication : `android/docs/PLAY_STORE.md` |
 | `tools/translations.py` | Traductions communes : génère le catalogue iOS et `android/app/src/main/assets/i18n.json` |
-| `site/` | Site GitHub Pages (aide, confidentialité, mentions légales) |
+| `site/` | Site sudokuno.app, tel que publié (`infra/deploy-site.sh`) |
+| `site-src/` | Sources de l'accueil FR et EN : `python3 site-src/build.py` écrit `site/index.html`, `site/fr/index.html` et `site/style.css` |
 
 ## iOS
 Prérequis : Xcode 26, XcodeGen (`brew install xcodegen`).
