@@ -114,6 +114,9 @@ class LogicalSolver(grid: Grid, val chains: Boolean = true) {
     /** Première case vide ayant le moins de candidats : celle qu'on révèle quand la logique est à court. */
     fun mostConstrainedCell(): Int = (0 until 81).filter { values[it] == 0 }.minBy { popcount(candidates[it]) }
 
+    /** Impose les candidats d'une case (moteur du Coach, jamais pendant le classement). */
+    internal fun restrict(i: Int, mask: Int) { candidates[i] = mask }
+
     internal fun place(i: Int, d: Int) {
         if (values[i] != 0) return
         values[i] = d

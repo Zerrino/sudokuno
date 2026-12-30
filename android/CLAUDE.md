@@ -44,6 +44,8 @@
   Après un test de l'APK release sur l'émulateur, le désinstaller avant les tests (signature différente).
 - Écrans : un fichier par écran dans `ui/` ; les éléments partagés (`SectionCard`, `LinkRow`, `ChevronRow`, `StatusLine`…) sont dans
   `ui/Components.kt`, le cadre de grille commun `BoardFrame` dans `ui/GameScreen.kt`.
+- Moteur du Coach (`kit/coach/`, mis en mots par `ui/CoachText.kt`) : copie exacte du Swift, prouvée par `CoachTest` et
+  `../tools/coach-corpus.txt`. Règles : section « Moteur du Coach » de `../ios/CLAUDE.md`.
 - Explication pas à pas : `ui/ExplainScreen.kt` (extra de debug `debugExplain` = grille de 81 caractères). Mêmes phrases qu'iOS (`StepText`).
 - Classements : seules les grilles parfaites sont envoyées, voir `AppModel.complete` et `../ios/CLAUDE.md`.
 - Légendes expliquées par l'absurde (`kit/ForcingChains.kt`) et replay de l'historique (`ui/PlaybackScreen.kt`, journal `Move` dans

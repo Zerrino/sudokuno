@@ -32,6 +32,7 @@ struct SettingsView: View {
     @AppStorage(SettingKey.showTimer) private var showTimer = true
     @AppStorage(SettingKey.showScore) private var showScore = true
     @AppStorage(SettingKey.haptics) private var haptics = true
+    @AppStorage(SettingKey.uniqueness) private var uniqueness = true
     @AppStorage(SettingKey.hardMode) private var hardMode = false
     @AppStorage(SettingKey.bigScreen) private var bigScreen = false
     @AppStorage(SettingKey.reminderEnabled) private var reminderEnabled = false
@@ -113,6 +114,15 @@ struct SettingsView: View {
                 Text(L("Jeu"))
             } footer: {
                 Text(L("Le score n'apparaît jamais en mode validation : il trahirait les erreurs."))
+            }
+
+            Section {
+                Toggle(L("Techniques de solution unique"), isOn: $uniqueness)
+                    .accessibilityIdentifier("uniquenessToggle")
+            } header: {
+                Text(L("Explications"))
+            } footer: {
+                Text(L("Les rectangles uniques et le BUG+1 s'appuient sur le fait qu'une grille n'a qu'une solution. Certains joueurs préfèrent s'en passer : l'explication prend alors un autre chemin."))
             }
 
             keyboardSection

@@ -64,6 +64,9 @@ public struct LogicalSolver: Sendable {
         for e in step.eliminations { candidates[e.cell] &= ~Sudoku.bit(e.digit) }
     }
 
+    /// Impose les candidats d'une case (moteur du Coach, jamais pendant le classement).
+    mutating func restrict(_ i: Int, to mask: UInt16) { candidates[i] = mask }
+
     mutating func place(_ i: Int, _ d: UInt8) {
         guard values[i] == 0 else { return }
         values[i] = d

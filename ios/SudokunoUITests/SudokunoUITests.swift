@@ -521,6 +521,60 @@ final class SudokunoUITests: XCTestCase {
         snap("98 Explication : fin")
     }
 
+    /// Le raisonnement suivi sur la grille, temps par temps, sur une grille qui demande une chaîne.
+    func test11b_CoachTempsParTemps() {
+        let grid = "9..31..8.....7...586.5.4..16.......2...84....3....7.....1...2...8....37..9.....18"
+        let app = launch(extra: ["-creatorDraft", grid])
+        app.buttons["Bac à sable"].tap()
+        XCTAssertTrue(element(app, "validPuzzle").waitForExistence(timeout: 10))
+        app.swipeUp()
+        app.buttons["explainCustom"].firstMatch.tap()
+        XCTAssertTrue(element(app, "explainProgress").waitForExistence(timeout: 10))
+        snap("97a Coach : première étape")
+        let technique = element(app, "explainTechnique")
+        var tries = 0
+        while !technique.label.contains("AIC"), tries < 40 {
+            let key = app.buttons["explainNextKey"].firstMatch
+            var scrolls = 0
+            while !key.isHittable, scrolls < 6 { app.swipeUp(); scrolls += 1 }
+            key.tap()
+            tries += 1
+        }
+        XCTAssertTrue(technique.label.contains("AIC"), "La grille demande une chaîne")
+        snap("97b Coach : chaîne, vue d'ensemble")
+        let start = app.buttons["explainBeats"].firstMatch
+        var scrolls = 0
+        while !start.isHittable, scrolls < 8 { app.swipeUp(); scrolls += 1 }
+        start.tap()
+        let forward = app.buttons["explainBeatForward"].firstMatch
+        XCTAssertTrue(forward.waitForExistence(timeout: 5))
+        forward.tap()
+        forward.tap()
+        snap("97c Coach : deuxième lien")
+        while forward.isEnabled { forward.tap() }
+        snap("97d Coach : conclusion")
+        // Changer d'étape depuis le dernier temps : l'étape suivante en a souvent moins (plantage évité le 30/12/2026).
+        let next = app.buttons["explainNext"].firstMatch
+        scrolls = 0
+        while !next.isHittable, scrolls < 8 { app.swipeUp(); scrolls += 1 }
+        next.tap()
+        XCTAssertTrue(app.buttons["explainBeats"].firstMatch.waitForExistence(timeout: 5), "La nouvelle étape s'ouvre sur sa vue d'ensemble")
+        let previous = app.buttons["explainPrevious"].firstMatch
+        scrolls = 0
+        while !previous.isHittable, scrolls < 8 { app.swipeUp(); scrolls += 1 }
+        previous.tap()
+        scrolls = 0
+        while !start.isHittable, scrolls < 8 { app.swipeUp(); scrolls += 1 }
+        start.tap()
+        app.buttons["explainBeatStop"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["explainBeats"].firstMatch.waitForExistence(timeout: 5))
+        // Toucher un temps le montre directement.
+        let second = app.buttons["explainBeat-1"].firstMatch
+        XCTAssertTrue(second.waitForExistence(timeout: 5))
+        second.tap()
+        XCTAssertTrue(element(app, "explainCurrentBeat").waitForExistence(timeout: 5))
+    }
+
     func test12_HistoriqueErreursEtReplay() {
         let app = launch(prefill: 3)
         element(app, "level-F").tap()
@@ -580,7 +634,7 @@ final class SudokunoUITests: XCTestCase {
         var found = false
         while !found && Date() < deadline {
             let reason = element(app, "explainReason")
-            found = reason.exists && reason.label.contains("Supposons que")
+            found = reason.exists && reason.label.contains("on raisonne par l'absurde")
             if found { break }
             let key = app.buttons["explainNextKey"].firstMatch
             if key.exists { key.tap() } else { Thread.sleep(forTimeInterval: 0.5) }

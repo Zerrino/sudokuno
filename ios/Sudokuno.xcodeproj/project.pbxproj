@@ -48,6 +48,7 @@
 		9EE06935B3DE927C92448A63 /* CustomSymbolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82731E3507058FF3D86997CB /* CustomSymbolsView.swift */; };
 		A20BBA07CB0BB81FD0D1F63C /* CustomSymbols.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C452D34D1DCEF47EC8539ED /* CustomSymbols.swift */; };
 		A7406226BB22FD587779FCC6 /* BoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8B70B2DE3F2B4CFFF9CB0C1 /* BoardView.swift */; };
+		A7A0EF0BD0D7F84A8C75CD2E /* CoachText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D383EB6EADEFF4BA506E477 /* CoachText.swift */; };
 		AA3B5072E68F0FA1411A9E9C /* Localization.swift in Sources */ = {isa = PBXBuildFile; fileRef = A771944E059117E653752913 /* Localization.swift */; };
 		B2F7CECA437FDA7E7FBDD94A /* AppearanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C509C29407623157AB1910 /* AppearanceView.swift */; };
 		B4D0F028492E8BADD6139D44 /* AppearanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86EE05411BFA56175A0E67E /* AppearanceTests.swift */; };
@@ -102,6 +103,7 @@
 		4A4F1C8C08A9B62683E6CA31 /* Tips.storekit */ = {isa = PBXFileReference; path = Tips.storekit; sourceTree = "<group>"; };
 		4EA824B16E6E40E20411FEF1 /* StepTextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepTextTests.swift; sourceTree = "<group>"; };
 		59E4E5A2D6358DFD8766901E /* ExplainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExplainView.swift; sourceTree = "<group>"; };
+		5D383EB6EADEFF4BA506E477 /* CoachText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoachText.swift; sourceTree = "<group>"; };
 		6013F87EC72DE514B3C1562E /* SudokunoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SudokunoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		60DA7DA63BD75F41269CB54E /* SudokunoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SudokunoUITests.swift; sourceTree = "<group>"; };
 		618EF07AD96A5F01E541F8BC /* SudokunoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SudokunoApp.swift; sourceTree = "<group>"; };
@@ -325,6 +327,7 @@
 		7FBD04677A9D0693854E989F /* Explain */ = {
 			isa = PBXGroup;
 			children = (
+				5D383EB6EADEFF4BA506E477 /* CoachText.swift */,
 				59E4E5A2D6358DFD8766901E /* ExplainView.swift */,
 				ED73B97657FE075123FB7CF0 /* StepText.swift */,
 			);
@@ -573,6 +576,7 @@
 				020F5610382FBB90742DF721 /* Appearance.swift in Sources */,
 				B2F7CECA437FDA7E7FBDD94A /* AppearanceView.swift in Sources */,
 				A7406226BB22FD587779FCC6 /* BoardView.swift in Sources */,
+				A7A0EF0BD0D7F84A8C75CD2E /* CoachText.swift in Sources */,
 				6EC588CC99F6422E48F634E4 /* CompletionView.swift in Sources */,
 				53EF7D30910990F86DB5E5EE /* CreatorView.swift in Sources */,
 				A20BBA07CB0BB81FD0D1F63C /* CustomSymbols.swift in Sources */,

@@ -2,14 +2,18 @@ package com.alexafer.sudokuno
 
 import android.content.Intent
 import android.graphics.Bitmap
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsNodeInteraction
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -22,12 +26,15 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ActivityScenario
 import androidx.test.platform.app.InstrumentationRegistry
 import com.alexafer.sudokuno.kit.DayStamp
+import com.alexafer.sudokuno.kit.coach.InferenceNode
+import com.alexafer.sudokuno.ui.LinkGeometry
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import java.io.File
+import kotlin.math.roundToInt
 
 /** Parcours joués dans l'émulateur (équivalents des tests d'interface iOS), avec captures. */
 class SudokunoUiTest {
@@ -361,7 +368,7 @@ class SudokunoUiTest {
         // Grille Diabolique : on saute aux étapes clés, puis on va jusqu'au bout.
         launch { putExtra("debugExplain", ".146..2....72.5...5.....8.64....9....9.1.3.7....4....11.2.....4...8.29....8..476.") }
         rule.waitTag("explainProgress")
-        rule.waitText("sur 63")
+        rule.waitText("sur 61")
         var keys = 0
         while (rule.onAllNodesWithTag("explainNextKey").fetchSemanticsNodes().isNotEmpty() && keys < 40) {
             tap("explainNextKey")
@@ -441,7 +448,7 @@ class SudokunoUiTest {
             rule.waitForIdle()
         }
         assertTrue("Une preuve par l'absurde doit être affichée", found)
-        rule.waitText("Supposons que")
+        rule.waitText("on raisonne par l'absurde")
         rule.waitText("Contradiction")
         snap("99c-explication-legende")
         // Le coach : comment repérer la technique, puis l'hypothèse déroulée sur la grille.
@@ -452,6 +459,113 @@ class SudokunoUiTest {
         snap("99d-hypothese-deroulee")
         tap("explainWalkStop")
         rule.waitTag("explainBoard")
+    }
+
+    /** Le raisonnement suivi sur la grille, temps par temps, sur une grille qui demande une chaîne (`test11b` d'iOS). */
+    @Test fun t11b_coachTempsParTemps() = coach("light")
+    @Test fun t11c_coachTempsParTempsSombre() = coach("dark")
+
+    private fun has(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+    private fun text(tag: String) =
+        rule.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.joinToString() ?: ""
+
+    private fun coach(theme: String) {
+        val grid = "9..31..8.....7...586.5.4..16.......2...84....3....7.....1...2...8....37..9.....18"
+        ctx.getSharedPreferences("creator", 0).edit().putString("draft", grid).commit()
+        launch(theme = theme)
+        rule.waitTag("level-F")
+        tap("shortcut-Bac à sable")
+        rule.waitTag("explainCustom", 10_000)
+        tap("explainCustom")
+        rule.waitTag("explainProgress")
+        rule.waitUntil(60_000) { !has("explainComputing") }
+        assertTrue("pas de légende hors des chaînes", !has("explainLegend"))
+        snap("97a-coach-premiere-etape-$theme")
+        var tries = 0
+        while (!text("explainTechnique").contains("AIC") && tries++ < 40) { tap("explainNextKey"); rule.waitForIdle() }
+        assertTrue("La grille demande une chaîne", text("explainTechnique").contains("AIC"))
+        // Nouvelle étape : on relit depuis le haut, sans avoir à remonter.
+        rule.onNodeWithTag("explainTechnique").assertIsDisplayed()
+        snap("97b-coach-chaine-ensemble-$theme")
+        checkNotesAreWhereLinksEnd()
+        assertTrue(description("explainReason").contains("ligne 2, colonne 2"))
+        tap("explainBeats")
+        rule.waitTag("explainCurrentBeat")
+        rule.onNodeWithTag("explainTechnique").assertIsDisplayed()
+        assertTrue("seule la phrase en cours est affichée", !has("explainReason") && !has("explainBeat-1"))
+        rule.onNodeWithTag("explainBeatBack").assertIsNotEnabled()
+        rule.waitText("1 / 9")
+        tap("explainBeatForward")
+        tap("explainBeatForward")
+        rule.waitText("3 / 9")
+        rule.onNodeWithTag("explainLegend").assertExists()
+        snap("97c-coach-deuxieme-lien-$theme")
+        repeat(6) { tap("explainBeatForward") }
+        rule.waitText("9 / 9")
+        rule.onNodeWithTag("explainBeatForward").assertIsNotEnabled()
+        snap("97d-coach-conclusion-$theme")
+        // L'étape suivante a moins de temps : on revient à sa vue d'ensemble.
+        val progress = text("explainProgress")
+        tap("explainNext")
+        rule.waitUntil(5_000) { text("explainProgress") != progress }
+        assertTrue(has("explainReason") && !has("explainCurrentBeat"))
+        tap("explainPrevious")
+        // Toucher un temps le montre directement.
+        rule.waitTag("explainBeat-1")
+        tap("explainBeat-1")
+        rule.waitTag("explainCurrentBeat")
+        rule.waitText("2 / 9")
+        tap("explainBeatStop")
+        rule.waitTag("explainBeats")
+    }
+
+    /** Les petits chiffres sont, au pixel près, là où les liens commencent et finissent (`LinkGeometry`). */
+    private fun checkNotesAreWhereLinksEnd() {
+        val frame = rule.onNodeWithTag("explainBoard").fetchSemanticsNode()
+        val side = frame.size.width
+        val density = ctx.resources.displayMetrics.density
+        val cell = side / density / 9
+        val geometry = LinkGeometry(side.toFloat(), (cell * density).roundToInt(), (cell * 0.05f * density).roundToInt())
+        var notes = 0
+        var worst = 0f
+        for (node in rule.onAllNodes(hasAnyAncestor(hasTestTag("explainBoard")), useUnmergedTree = true).fetchSemanticsNodes()) {
+            val digit = node.config.getOrNull(SemanticsProperties.Text)?.joinToString()?.toIntOrNull() ?: continue
+            // Position dans la fenêtre, sans la coupe des bords ; un chiffre posé est deux fois plus haut qu'une note.
+            if (node.size.height > side / 9 * 0.45f) continue
+            val center = node.positionInRoot - frame.positionInRoot + Offset(node.size.width / 2f, node.size.height / 2f)
+            val index = (center.y / (side / 9f)).toInt() * 9 + (center.x / (side / 9f)).toInt()
+            worst = maxOf(worst, (geometry.center(InferenceNode(digit, index)) - center).getDistance())
+            notes++
+        }
+        android.util.Log.i("SudokunoUiTest", "notes mesurées : $notes, écart maximal avec les liens : $worst px (case : ${side / 9f} px)")
+        assertTrue("$notes notes mesurées", notes > 80)
+        assertTrue("écart de $worst px", worst <= 2f)
+    }
+
+    /** Le réglage « Techniques de solution unique » change l'explication. */
+    @Test fun t11d_sansSolutionUnique() {
+        val grid = "9..31..8.....7...586.5.4..16.......2...84....3....7.....1...2...8....37..9.....18"
+        fun usesUniqueness(): Boolean {
+            launch { putExtra("debugExplain", grid) }
+            rule.waitTag("explainProgress")
+            rule.waitText("Techniques utilisées", 60_000)
+            val found = rule.onAllNodes(hasText("Rectangle caché")).fetchSemanticsNodes().isNotEmpty()
+            scenario?.close()
+            return found
+        }
+        fun toggle() {
+            launch()
+            rule.waitTag("settingsButton")
+            rule.onNodeWithTag("settingsButton").performClick()
+            rule.waitTag("uniquenessToggle")
+            rule.onNodeWithTag("uniquenessToggle").performScrollTo()
+            rule.onNode(isToggleable() and hasAnyAncestor(hasTestTag("uniquenessToggle"))).performClick()
+            snap("97e-reglage-solution-unique")
+            scenario?.close()
+        }
+        assertTrue("activé par défaut", usesUniqueness())
+        toggle()
+        try { assertTrue("désactivé : un autre chemin", !usesUniqueness()) } finally { toggle() }
     }
 
     @Test fun t12_limiteDErreursEtGrilleRatee() {

@@ -303,6 +303,9 @@ fun SettingsScreen(model: AppModel, router: Router) {
             Box(Modifier.testTag("showScoreToggle")) { ToggleRow(L("Afficher le score en jouant"), s.showScore) { s.showScore = it } }
             ToggleRow(L("Vibrations"), s.haptics) { s.haptics = it }
         }
+        SectionCard(L("Explications"), L("Les rectangles uniques et le BUG+1 s'appuient sur le fait qu'une grille n'a qu'une solution. Certains joueurs préfèrent s'en passer : l'explication prend alors un autre chemin.")) {
+            Box(Modifier.testTag("uniquenessToggle")) { ToggleRow(L("Techniques de solution unique"), s.uniqueness) { s.uniqueness = it } }
+        }
         SectionCard(L("Notifications"), L("Une notification locale si le Sudoku du jour n'est pas encore fait. Rien n'est envoyé sur Internet.")) {
             ToggleRow(L("Rappel de série"), s.reminderEnabled) { on ->
                 s.reminderEnabled = on

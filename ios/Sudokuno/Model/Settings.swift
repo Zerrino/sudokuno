@@ -39,6 +39,8 @@ enum SettingKey {
     static let hardMode = "hardMode"
     /// Grand écran : la grille et les touches prennent le plus de place possible.
     static let bigScreen = "bigScreen"
+    /// Explications : autoriser les techniques qui supposent une solution unique (rectangles, BUG+1).
+    static let uniqueness = "uniquenessTechniques"
     /// Score en direct pendant la partie (jamais en mode validation).
     static let showScore = "showScore"
     /// Apparence (Réglages › Apparence) : thème de couleurs, style de grille, police des chiffres, jeu de symboles,
@@ -71,6 +73,7 @@ enum SettingKey {
             reminderMinutes: 20 * 60,
             hardMode: false,
             bigScreen: false,
+            uniqueness: true,
             showScore: true,
             colorTheme: ColorTheme.indigo.rawValue,
             boardStyle: BoardStyle.classic.rawValue,

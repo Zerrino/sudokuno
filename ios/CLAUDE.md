@@ -23,7 +23,22 @@ App iOS/iPadOS de Sudoku (SwiftUI, iOS 26+), gratuite, sans pub ni tracking. Pla
 ## Codes de grille
 - `SKN1-F/M/D/E/Z-…` : graine du générateur (`X` = ancien Diabolique v1, toujours lu) ; `SKN1-J-AAAAMMJJ` : grille du jour ; `SKN1-C-…` : grille créée ou Légende, le code contient la grille.
 
+## Moteur du Coach (explications)
+- Deux moteurs. `LogicalSolver` / `Technique` : FIGÉS, ils classent les grilles et comptent le score. `SudokuKit/Coach`
+  (`CoachSolver`, `Tactic`) : libre d'évoluer, sert à l'écran « Explication pas à pas ». Il ne doit jamais être appelé par
+  `Generator`, `Grader`, `PuzzleAnalysis` ni `Scoring`.
+- Une explication est une suite de temps (`Beat` : regarde, pourquoi, donc), chacun avec ses phrases (`Say`) et son surlignage
+  (`Paint`). Les phrases sont écrites en français dans le moteur et servent de clés de traduction
+  (`tools/translations_coach.py`) ; l'app les traduit et met en forme les cases (`CoachText`).
+- Les chaînes viennent d'un seul graphe (`InferenceGraph`) : chaque lien est une implication prouvée par une seule règle.
+  Le nom de la technique se lit dans les liens (`CoachBoard.name`). Ordre de recherche : `CoachBoard.stages`.
+- Techniques d'unicité : réglage `SettingKey.uniqueness`, et seulement sur une grille à solution unique vérifiée.
+- `tools/coach-corpus.txt` : empreintes communes à iOS et Android (coups ET textes). Après un changement voulu, voir l'en-tête de
+  `CoachTests.swift` pour les réenregistrer, puis porter le changement en Kotlin et relancer `:sudokukit:test --rerun`.
+- `Tactic.rawValue` : identifiant stable, ne jamais le renommer.
+
 ## Explication pas à pas et classements
+- Ci-dessous, `Explainer`, `LogicStep` et `StepText.tip` décrivent l'ancien moteur, gardé pour le score ; l'écran utilise le Coach.
 - `Explainer.explain` (moteur) déroule toute la résolution ; `LogicStep.digits / units / chain` ne servent qu'à l'expliquer et ne doivent
   jamais influencer les coups trouvés. Les phrases sont dans `Features/Explain/StepText.swift` (copie exacte : `ui/ExplainScreen.kt` côté Android).
 - Toutes les grilles (jeu, créateur, explication) passent par `BoardFrame`.

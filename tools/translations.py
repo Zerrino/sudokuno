@@ -979,13 +979,27 @@ T.update({
     "你的存档仍然存在，但目前无法读取。存档没有被清除，在此期间也不会保存任何内容。当你返回 App 时，Sudokuno 会重试；如果在那之前关闭 App，现在玩的内容将会丢失。"),
 })
 
+# Textes du Coach (explications du moteur), dans leur propre fichier.
+from translations_coach import COACH
+T.update(COACH)
+
+def formats(s):
+    """Les valeurs insérées dans un texte : une traduction doit toutes les reprendre, sinon l'app affiche n'importe quoi."""
+    return sorted(set(re.findall(r'%(?:\d+\$)?(?:0?\d*lld|@)', s)))
+
+for k, values in COACH.items():
+    assert len(values) == len(LANGS), f"4 langues attendues : {k}"
+    for v in values:
+        assert formats(v) == formats(k), f"Valeurs différentes : {k} → {v}"
+
 def unit(v):
     return {"stringUnit": {"state": "translated", "value": v}}
 
-def scan(folder, pattern):
+def scan(folder, pattern, call="L"):
+    """Clés des appels L("…") de l'app, ou Say("…") du moteur du Coach."""
     keys = set()
     for f in glob.glob(os.path.join(folder, "**", pattern), recursive=True):
-        for m in re.finditer(r'\bL\("((?:[^"\\]|\\.)*)"', open(f, encoding="utf-8").read()):
+        for m in re.finditer(r'\b' + call + r'\("((?:[^"\\]|\\.)*)"', open(f, encoding="utf-8").read()):
             keys.add(m.group(1).replace('\\$', '$'))
     return keys
 
@@ -1005,8 +1019,8 @@ def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ios_app = os.path.join(root, "ios", "Sudokuno")
     android_src = os.path.join(root, "android", "app", "src", "main", "java")
-    swift_keys = scan(ios_app, "*.swift")
-    kotlin_keys = scan(android_src, "*.kt")
+    swift_keys = scan(ios_app, "*.swift") | scan(os.path.join(root, "ios", "Packages", "SudokuKit", "Sources"), "*.swift", "Say")
+    kotlin_keys = scan(android_src, "*.kt") | scan(os.path.join(root, "android", "sudokukit", "src", "main"), "*.kt", "Say")
     check(swift_keys, "iOS")
     check(kotlin_keys, "Android")
 

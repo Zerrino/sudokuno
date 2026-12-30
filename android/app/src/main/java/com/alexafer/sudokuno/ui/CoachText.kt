@@ -1,0 +1,176 @@
+package com.alexafer.sudokuno.ui
+
+import com.alexafer.sudokuno.i18n.L
+import com.alexafer.sudokuno.kit.coach.Beat
+import com.alexafer.sudokuno.kit.coach.CoachStep
+import com.alexafer.sudokuno.kit.coach.Say
+import com.alexafer.sudokuno.kit.coach.Tactic
+
+/**
+ * Met en mots ce que dit le moteur du Coach. Les phrases elles-mêmes sont écrites dans le moteur (`Say`), pour que
+ * l'explication reste à côté du raisonnement ; ici on les traduit et on met en forme cases, chiffres et unités.
+ * Même logique que `CoachText.swift` côté iOS.
+ */
+object CoachText {
+    fun text(s: Say): String {
+        // Tous les arguments sont du texte (%1$@…).
+        val args = s.args.map { arg(it) }.toTypedArray()
+        return (if (args.isEmpty()) L(s.key) else L(s.key, *args)).capitalizedFirst()
+    }
+
+    fun text(beat: Beat): String = beat.lines.joinToString(" ") { text(it) }
+
+    /** Un temps lu par TalkBack : « ligne 2, colonne 5 » au lieu de « L2C5 » (le texte affiché ne change pas). */
+    fun spoken(beat: Beat): String = StepText.spoken { role(beat.role) + ". " + text(beat) }
+
+    private fun arg(a: Say.Arg): String = when (a) {
+        is Say.Arg.Digit -> "${a.digit}"
+        is Say.Arg.Digits -> list(a.digits.map { "$it" })
+        is Say.Arg.Cell -> StepText.cell(a.cell)
+        is Say.Arg.Cells -> list(a.cells.map { StepText.cell(it) })
+        is Say.Arg.Zone -> StepText.unit(a.unit)
+        is Say.Arg.Zones -> units(a.units)
+        is Say.Arg.Count -> "${a.number}"
+        is Say.Arg.Node -> L("le %1\$@ en %2\$@", "${a.node.digit}",
+            a.node.cells.cells.joinToString(if (StepText.speaking) ", " else "/") { StepText.cell(it) })
+        is Say.Arg.Color -> if (a.side == 0) L("verte") else L("bleue")
+    }
+
+    /** « les lignes 2 et 7 » si toutes les unités sont des lignes (ou des colonnes), sinon l'une après l'autre. */
+    private fun units(u: List<Int>): String {
+        val first = u.firstOrNull() ?: return ""
+        if (u.size > 1 && first < 18 && u.all { it / 9 == first / 9 }) {
+            val numbers = list(u.map { "${it % 9 + 1}" })
+            return if (first < 9) L("les lignes %@", numbers) else L("les colonnes %@", numbers)
+        }
+        return list(u.map { StepText.unit(it) })
+    }
+
+    /** « 1, 3 et 4 ». */
+    fun list(items: List<String>): String =
+        if (items.size < 2) items.firstOrNull() ?: ""
+        else L("%1\$@ et %2\$@", items.dropLast(1).joinToString(", "), items.last())
+
+    fun title(step: CoachStep): String = if (step.isRing) L("%@ (boucle)", step.tactic.displayName) else step.tactic.displayName
+
+    fun role(r: Beat.Role): String = when (r) {
+        Beat.Role.LOOK -> L("Regarde")
+        Beat.Role.WHY -> L("Pourquoi")
+        Beat.Role.CONCLUDE -> L("Donc")
+    }
+
+    /** Comment repérer soi-même cette technique sur une grille. */
+    fun tip(t: Tactic): String = when (t) {
+        Tactic.FULL_HOUSE ->
+            L("Commence toujours par les lignes, colonnes et blocs presque pleins : s'il ne reste qu'une case, le chiffre manquant y va.")
+        Tactic.HIDDEN_SINGLE_BOX, Tactic.HIDDEN_SINGLE_LINE ->
+            L("Concentre-toi sur un chiffre et un bloc. Barre mentalement les lignes et les colonnes qui contiennent déjà ce chiffre : s'il ne reste qu'une case libre dans le bloc, elle est pour lui.")
+        Tactic.NAKED_SINGLE ->
+            L("Choisis une case et compte les chiffres déjà présents dans sa ligne, sa colonne et son bloc. S'il n'en manque qu'un, c'est lui. C'est plus facile dans les zones déjà bien remplies.")
+        Tactic.POINTING, Tactic.CLAIMING ->
+            L("Dans un bloc, regarde où un chiffre peut encore aller. Si toutes ses places sont alignées, ce chiffre est réservé à cet alignement. Fais aussi le contrôle inverse : une ligne dont les places tiennent dans un seul bloc.")
+        Tactic.LOCKED_PAIR, Tactic.NAKED_PAIR, Tactic.LOCKED_TRIPLE, Tactic.NAKED_TRIPLE, Tactic.NAKED_QUAD ->
+            L("Dans une ligne, une colonne ou un bloc, cherche des cases qui n'ont presque plus de candidats. Deux cases avec les deux mêmes candidats (ou trois cases qui s'en partagent trois) se réservent ces chiffres.")
+        Tactic.HIDDEN_PAIR, Tactic.HIDDEN_TRIPLE, Tactic.HIDDEN_QUAD ->
+            L("Raisonne par chiffre plutôt que par case : dans une unité, cherche deux chiffres (ou trois) qui n'ont que les mêmes cases possibles. Ces cases cachent souvent d'autres candidats, qu'on peut alors effacer.")
+        Tactic.X_WING, Tactic.SWORDFISH, Tactic.JELLYFISH ->
+            L("Ne regarde qu'un seul chiffre à la fois. Cherche des lignes où il n'a que deux places (ou trois), et vérifie si ces places tombent dans les mêmes colonnes. Pense aussi à inverser lignes et colonnes.")
+        Tactic.FINNED_X_WING, Tactic.SASHIMI_X_WING, Tactic.FINNED_SWORDFISH, Tactic.SASHIMI_SWORDFISH,
+        Tactic.FINNED_JELLYFISH, Tactic.SASHIMI_JELLYFISH, Tactic.FRANKEN_SWORDFISH ->
+            L("Cherche un X-Wing ou un Swordfish raté de peu : une ou deux places en trop, toutes dans le même bloc. Regarde alors les cases de ce bloc que le motif complet aurait nettoyées.")
+        Tactic.SKYSCRAPER, Tactic.TWO_STRING_KITE, Tactic.CRANE, Tactic.EMPTY_RECTANGLE ->
+            L("Ne regarde qu'un chiffre. Repère deux zones où il n'a que deux places, puis cherche une place de l'une qui voit une place de l'autre. Les deux places restantes font alors le travail.")
+        Tactic.XY_WING ->
+            L("Repère les cases à deux candidats. Prends-en une comme pivot et cherche deux cases qu'elle voit, chacune partageant un chiffre différent avec elle et ayant le même autre chiffre.")
+        Tactic.W_WING ->
+            L("Repère deux cases éloignées qui ont exactement les deux mêmes candidats. Cherche ensuite une zone où l'un de ces chiffres n'a que deux places, chacune vue par une des deux cases.")
+        Tactic.XYZ_WING ->
+            L("Repère une case à trois candidats : ce sera le pivot. Cherche deux cases à deux candidats qu'elle voit, formées de ses chiffres : elles ont un chiffre en commun, et leur autre chiffre diffère. Seule une case qui voit le pivot et les deux ailes perd ce chiffre commun.")
+        Tactic.SIMPLE_COLORING, Tactic.MEDUSA ->
+            L("Choisis un chiffre qui a souvent deux places seulement dans une zone, et colorie-les en alternant. Quand tu ne peux plus avancer, cherche une couleur qui se contredit, ou un candidat qui voit les deux.")
+        Tactic.REMOTE_PAIR ->
+            L("Quand quatre cases ou plus ont les deux mêmes candidats, essaie de passer de l'une à l'autre. Après un nombre impair de pas, les deux bouts sont forcément différents.")
+        Tactic.UNIQUE_RECTANGLE_1, Tactic.UNIQUE_RECTANGLE_2, Tactic.UNIQUE_RECTANGLE_3, Tactic.UNIQUE_RECTANGLE_4,
+        Tactic.UNIQUE_RECTANGLE_5, Tactic.UNIQUE_RECTANGLE_6, Tactic.HIDDEN_RECTANGLE, Tactic.AVOIDABLE_RECTANGLE ->
+            L("Repère deux cases à deux candidats identiques sur une même ligne ou colonne, puis cherche les mêmes chiffres en face, dans un seul autre bloc. Si le rectangle se ferme, une de ses cases doit casser le motif.")
+        Tactic.BUG_PLUS_ONE ->
+            L("En fin de grille, quand presque toutes les cases ont deux candidats, cherche la seule qui en a trois. Le bon chiffre est celui qui a trois places dans sa ligne, sa colonne et son bloc.")
+        Tactic.WXYZ_WING, Tactic.ALS_XZ, Tactic.SUE_DE_COQ, Tactic.ALS_XY_WING,
+        Tactic.ALS_CHAIN, Tactic.ALS_AIC, Tactic.DEATH_BLOSSOM ->
+            L("Dans chaque zone, cherche de petits groupes de cases avec juste un chiffre de plus que de cases. Une case à deux candidats en est déjà un. Relie-les par un chiffre qui ne peut pas être dans les deux à la fois.")
+        Tactic.X_CHAIN, Tactic.GROUPED_X_CHAIN, Tactic.XY_CHAIN, Tactic.AIC, Tactic.GROUPED_AIC, Tactic.RECTANGLE_AIC ->
+            L("Pars d'un « soit l'un, soit l'autre » : un chiffre qui n'a que deux places dans une unité, ou une case à deux candidats. Suis ces liens de proche en proche, en alternant. Quand les deux bouts visent un même candidat, il tombe.")
+        Tactic.SK_LOOP ->
+            L("Sur une grille qui résiste à tout, cherche quatre chiffres déjà posés qui forment un rectangle sur quatre blocs. Regarde les deux voisines de chacun sur sa ligne et sur sa colonne, à l'intérieur de son bloc : si ces seize cases se partagent peu de chiffres, compte-les.")
+        Tactic.CELL_FORCING_CHAIN, Tactic.UNIT_FORCING_CHAIN ->
+            L("Prends une case à deux ou trois candidats, ou un chiffre qui a peu de places dans une zone. Suis les conséquences de chaque possibilité : si elles se rejoignent, la conclusion est sûre.")
+        Tactic.CONTRADICTION_CHAIN, Tactic.FORCING_CHAIN, Tactic.FORCING_NET ->
+            L("C'est l'outil de dernier recours des experts, quand aucun motif ne se voit. Choisis un candidat dans une case très contrainte et déroule ses conséquences obligatoires, au crayon. Si tu arrives à une impossibilité, le candidat de départ est faux.")
+    }
+}
+
+val Tactic.displayName: String
+    get() = when (this) {
+        Tactic.FULL_HOUSE -> L("Dernière case")
+        Tactic.HIDDEN_SINGLE_BOX -> L("Singleton caché (bloc)")
+        Tactic.HIDDEN_SINGLE_LINE -> L("Singleton caché (ligne ou colonne)")
+        Tactic.NAKED_SINGLE -> L("Singleton nu")
+        Tactic.POINTING -> L("Pointage")
+        Tactic.CLAIMING -> L("Réduction bloc-ligne")
+        Tactic.LOCKED_PAIR -> L("Paire verrouillée")
+        Tactic.NAKED_PAIR -> L("Paire nue")
+        Tactic.HIDDEN_PAIR -> L("Paire cachée")
+        Tactic.LOCKED_TRIPLE -> L("Triplet verrouillé")
+        Tactic.NAKED_TRIPLE -> L("Triplet nu")
+        Tactic.HIDDEN_TRIPLE -> L("Triplet caché")
+        Tactic.NAKED_QUAD -> L("Quadruplet nu")
+        Tactic.HIDDEN_QUAD -> L("Quadruplet caché")
+        Tactic.X_WING -> "X-Wing"
+        Tactic.SWORDFISH -> "Swordfish"
+        Tactic.JELLYFISH -> "Jellyfish"
+        Tactic.FINNED_X_WING -> L("%@ à nageoire", "X-Wing")
+        Tactic.SASHIMI_X_WING -> L("%@ sashimi", "X-Wing")
+        Tactic.FINNED_SWORDFISH -> L("%@ à nageoire", "Swordfish")
+        Tactic.SASHIMI_SWORDFISH -> L("%@ sashimi", "Swordfish")
+        Tactic.FINNED_JELLYFISH -> L("%@ à nageoire", "Jellyfish")
+        Tactic.SASHIMI_JELLYFISH -> L("%@ sashimi", "Jellyfish")
+        Tactic.FRANKEN_SWORDFISH -> L("Poisson Franken")
+        Tactic.SKYSCRAPER -> L("Gratte-ciel")
+        Tactic.TWO_STRING_KITE -> L("Cerf-volant à deux cordes")
+        Tactic.CRANE -> L("Grue")
+        Tactic.EMPTY_RECTANGLE -> L("Rectangle vide")
+        Tactic.XY_WING -> "XY-Wing"
+        Tactic.W_WING -> "W-Wing"
+        Tactic.XYZ_WING -> "XYZ-Wing"
+        Tactic.WXYZ_WING -> "WXYZ-Wing"
+        Tactic.SIMPLE_COLORING -> L("Coloriage simple")
+        Tactic.MEDUSA -> L("Méduse 3D")
+        Tactic.REMOTE_PAIR -> L("Paires à distance")
+        Tactic.UNIQUE_RECTANGLE_1 -> L("Rectangle unique, type %@", "1")
+        Tactic.UNIQUE_RECTANGLE_2 -> L("Rectangle unique, type %@", "2")
+        Tactic.UNIQUE_RECTANGLE_3 -> L("Rectangle unique, type %@", "3")
+        Tactic.UNIQUE_RECTANGLE_4 -> L("Rectangle unique, type %@", "4")
+        Tactic.UNIQUE_RECTANGLE_5 -> L("Rectangle unique, type %@", "5")
+        Tactic.UNIQUE_RECTANGLE_6 -> L("Rectangle unique, type %@", "6")
+        Tactic.HIDDEN_RECTANGLE -> L("Rectangle caché")
+        Tactic.AVOIDABLE_RECTANGLE -> L("Rectangle évitable")
+        Tactic.BUG_PLUS_ONE -> "BUG+1"
+        Tactic.ALS_XZ -> "ALS-XZ"
+        Tactic.ALS_XY_WING -> "ALS-XY-Wing"
+        Tactic.ALS_CHAIN -> L("Chaîne d'ALS")
+        Tactic.ALS_AIC -> "ALS-AIC"
+        Tactic.SUE_DE_COQ -> "Sue de Coq"
+        Tactic.X_CHAIN -> "X-Chain"
+        Tactic.GROUPED_X_CHAIN -> L("%@ groupée", "X-Chain")
+        Tactic.XY_CHAIN -> "XY-Chain"
+        Tactic.AIC -> L("Chaîne d'inférences (AIC)")
+        Tactic.GROUPED_AIC -> L("Chaîne d'inférences groupée")
+        Tactic.RECTANGLE_AIC -> L("Chaîne par rectangle unique")
+        Tactic.SK_LOOP -> "SK-Loop"
+        Tactic.DEATH_BLOSSOM -> "Death Blossom"
+        Tactic.CELL_FORCING_CHAIN -> L("Chaîne forcée par une case")
+        Tactic.UNIT_FORCING_CHAIN -> L("Chaîne forcée par une zone")
+        Tactic.CONTRADICTION_CHAIN -> L("Chaîne de contradiction")
+        Tactic.FORCING_CHAIN -> L("Preuve par l'absurde")
+        Tactic.FORCING_NET -> L("Réseau forcé")
+    }

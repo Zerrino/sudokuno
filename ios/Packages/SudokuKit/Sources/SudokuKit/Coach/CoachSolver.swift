@@ -1,0 +1,179 @@
+/// Le moteur du Coach : trouve le coup logique le plus simple de tout le catalogue `Tactic`, et l'explique.
+///
+/// Séparé de `LogicalSolver`, qui est figé (classement des grilles, codes partagés, score). Ici on peut ajouter,
+/// réordonner et améliorer librement : rien de ce que fait ce moteur n'influence une grille générée.
+/// Copie Kotlin : `android/sudokukit/.../coach/`, à garder identique.
+public struct CoachSolver: Sendable {
+    public private(set) var values: [UInt8]
+    public private(set) var candidates: [UInt16]
+    /// Chiffres de départ (nécessaires au seul rectangle évitable). `nil` : inconnus.
+    public let givens: Grid?
+    /// Autoriser les techniques qui supposent une solution unique. À n'activer que sur une grille vérifiée.
+    public let uniqueness: Bool
+
+    public init(_ grid: Grid, uniqueness: Bool = true) {
+        self.init(values: grid.cells, givens: grid, uniqueness: uniqueness)
+    }
+
+    /// Depuis une partie en cours : `values` = chiffres posés (supposés justes).
+    public init(values: [UInt8], givens: Grid?, uniqueness: Bool = true) {
+        self.values = values
+        self.givens = givens
+        self.uniqueness = uniqueness
+        candidates = LogicalSolver(Grid(cells: values)).candidates
+    }
+
+    /// Depuis un état précis (exercice, test).
+    public init(values: [UInt8], candidates: [UInt16], givens: Grid?, uniqueness: Bool = true) {
+        self.values = values
+        self.candidates = candidates
+        self.givens = givens
+        self.uniqueness = uniqueness
+    }
+
+    public var isSolved: Bool { !values.contains(0) }
+
+    public mutating func apply(_ step: CoachStep) {
+        for p in step.placements { place(p.cell, p.digit) }
+        for e in step.eliminations { candidates[e.cell] &= ~Sudoku.bit(e.digit) }
+    }
+
+    public mutating func place(_ cell: Int, _ digit: UInt8) {
+        values[cell] = digit
+        candidates[cell] = 0
+        for p in Sudoku.peers[cell] { candidates[p] &= ~Sudoku.bit(digit) }
+    }
+
+    /// Le coup le plus simple. `limit` : ne pas chercher au-delà de cette technique.
+    /// `solution` sert seulement à ne pas essayer des hypothèses justes dans les preuves par l'absurde ; sans elle,
+    /// ces preuves (les deux dernières techniques) ne sont pas cherchées.
+    public func nextStep(upTo limit: Tactic = .forcingNet, solution: Grid? = nil) -> CoachStep? {
+        let board = CoachBoard(self)
+        if board.isBroken { return nil }
+        for stage in CoachBoard.stages where stage.first <= limit {
+            if let step = stage.find(board, nil), step.tactic <= limit { return step }
+        }
+        if let solution, limit >= .forcingChain { return board.proofStep(solution: solution) }
+        return nil
+    }
+
+    /// Un coup de cette technique précise, si la grille en contient un (exercices, campagne).
+    public func step(using tactic: Tactic, solution: Grid? = nil) -> CoachStep? {
+        let board = CoachBoard(self)
+        if board.isBroken || (tactic.needsUniqueness && !uniqueness) { return nil }
+        for stage in CoachBoard.stages where stage.tactics.contains(tactic) {
+            if let step = stage.find(board, tactic), step.tactic == tactic { return step }
+        }
+        if tactic >= .forcingChain, let solution, let s = board.proofStep(solution: solution), s.tactic == tactic { return s }
+        return nil
+    }
+}
+
+/// État d'une grille préparé pour la recherche : places de chaque chiffre, nombre de candidats…
+struct CoachBoard {
+    let values: [UInt8]
+    let cand: [UInt16]
+    let givens: Grid?
+    let uniqueness: Bool
+    /// `places[d]` : cases où le chiffre d (1…9) est encore possible.
+    let places: [CellSet]
+    let empty: CellSet
+    let bivalue: [Int]
+
+    init(_ s: CoachSolver) {
+        values = s.values
+        cand = s.candidates
+        givens = s.givens
+        uniqueness = s.uniqueness
+        var p = [CellSet](repeating: CellSet(), count: 10)
+        var e = CellSet()
+        var two: [Int] = []
+        for c in 0..<81 where s.values[c] == 0 {
+            e.insert(c)
+            for d in Sudoku.digits(s.candidates[c]) { p[Int(d)].insert(c) }
+            if s.candidates[c].nonzeroBitCount == 2 { two.append(c) }
+        }
+        places = p
+        empty = e
+        bivalue = two
+    }
+
+    var isBroken: Bool { empty.cells.contains { cand[$0] == 0 } }
+
+    /// Une étape de recherche : les techniques qu'elle peut trouver, de la plus simple à la plus difficile.
+    /// Avec `only`, elle ne rend que cette technique-là.
+    struct Stage: Sendable {
+        let tactics: [Tactic]
+        let find: @Sendable (CoachBoard, Tactic?) -> CoachStep?
+        var first: Tactic { tactics[0] }
+    }
+
+    /// Longueur (en maillons) d'une chaîne qu'on suit encore sans se perdre.
+    static let readable = 10
+
+    /// L'ordre de recherche. Une technique plus simple passe toujours avant.
+    static let stages: [Stage] = [
+        Stage(tactics: [.fullHouse]) { b, _ in b.fullHouse() },
+        Stage(tactics: [.hiddenSingleBox]) { b, _ in b.hiddenSingle(units: 18..<27, .hiddenSingleBox) },
+        Stage(tactics: [.hiddenSingleLine]) { b, _ in b.hiddenSingle(units: 0..<18, .hiddenSingleLine) },
+        Stage(tactics: [.nakedSingle]) { b, _ in b.nakedSingle() },
+        Stage(tactics: [.pointing]) { b, _ in b.lockedCandidates(units: 18..<27, .pointing) },
+        Stage(tactics: [.claiming]) { b, _ in b.lockedCandidates(units: 0..<18, .claiming) },
+        Stage(tactics: [.lockedPair]) { b, _ in b.lockedSubset(2) },
+        Stage(tactics: [.nakedPair]) { b, _ in b.nakedSubset(2, .nakedPair) },
+        Stage(tactics: [.hiddenPair]) { b, _ in b.hiddenSubset(2, .hiddenPair) },
+        Stage(tactics: [.lockedTriple]) { b, _ in b.lockedSubset(3) },
+        Stage(tactics: [.nakedTriple]) { b, _ in b.nakedSubset(3, .nakedTriple) },
+        Stage(tactics: [.hiddenTriple]) { b, _ in b.hiddenSubset(3, .hiddenTriple) },
+        Stage(tactics: [.xWing]) { b, _ in b.fish(2) },
+        Stage(tactics: [.skyscraper, .twoStringKite, .crane]) { b, only in
+            // Trois motifs cousins, trouvés par la même recherche : on garde le plus simple des trois.
+            for t in only.map({ [$0] }) ?? [.skyscraper, .twoStringKite, .crane] {
+                if let s = b.chain(.digit, maxNodes: 4, only: t) { return s }
+            }
+            return nil
+        },
+        Stage(tactics: [.emptyRectangle]) { b, _ in b.chain(.groupedDigit, maxNodes: 4, only: .emptyRectangle) },
+        Stage(tactics: [.xyWing]) { b, _ in b.xyWing() },
+        Stage(tactics: [.wWing]) { b, _ in b.wWing() },
+        Stage(tactics: [.xyzWing]) { b, _ in b.xyzWing() },
+        Stage(tactics: [.swordfish]) { b, _ in b.fish(3) },
+        Stage(tactics: [.nakedQuad]) { b, _ in b.nakedSubset(4, .nakedQuad) },
+        Stage(tactics: [.simpleColoring]) { b, _ in b.coloring(multiDigit: false) },
+        Stage(tactics: [.remotePair]) { b, _ in b.remotePair() },
+        Stage(tactics: [.uniqueRectangle1, .uniqueRectangle2, .uniqueRectangle4, .uniqueRectangle5, .uniqueRectangle6,
+                        .uniqueRectangle3, .hiddenRectangle]) { b, only in b.uniqueRectangle(only) },
+        Stage(tactics: [.avoidableRectangle]) { b, _ in b.avoidableRectangle() },
+        Stage(tactics: [.bugPlusOne]) { b, _ in b.bugPlusOne() },
+        Stage(tactics: [.hiddenQuad]) { b, _ in b.hiddenSubset(4, .hiddenQuad) },
+        Stage(tactics: [.finnedXWing]) { b, _ in b.finnedFish(2, sashimi: false) },
+        Stage(tactics: [.sashimiXWing]) { b, _ in b.finnedFish(2, sashimi: true) },
+        Stage(tactics: [.jellyfish]) { b, _ in b.fish(4) },
+        Stage(tactics: [.finnedSwordfish]) { b, _ in b.finnedFish(3, sashimi: false) },
+        Stage(tactics: [.sashimiSwordfish]) { b, _ in b.finnedFish(3, sashimi: true) },
+        Stage(tactics: [.finnedJellyfish]) { b, _ in b.finnedFish(4, sashimi: false) },
+        Stage(tactics: [.sashimiJellyfish]) { b, _ in b.finnedFish(4, sashimi: true) },
+        Stage(tactics: [.wxyzWing]) { b, _ in b.alsXZ(totals: [4], .wxyzWing) },
+        Stage(tactics: [.alsXZ]) { b, _ in b.alsXZ(totals: [3, 5], .alsXZ) },
+        Stage(tactics: [.sueDeCoq]) { b, _ in b.sueDeCoq() },
+        Stage(tactics: [.xChain]) { b, _ in b.chain(.digit, only: .xChain) },
+        Stage(tactics: [.groupedXChain]) { b, _ in b.chain(.groupedDigit, only: .groupedXChain) },
+        Stage(tactics: [.xyChain]) { b, _ in b.chain(.bivalue, only: .xyChain) },
+        Stage(tactics: [.medusa]) { b, _ in b.coloring(multiDigit: true) },
+        Stage(tactics: [.aic]) { b, _ in b.chain(.basic, maxNodes: readable, only: .aic) },
+        Stage(tactics: [.groupedAIC]) { b, _ in b.chain(.grouped, maxNodes: readable, only: .groupedAIC) },
+        // Grands ensembles, puis chaînes longues : plus pénibles à suivre que ce qui précède.
+        Stage(tactics: [.alsXZ]) { b, _ in b.alsXZ(totals: [6, 7, 8, 9, 10], .alsXZ) },
+        Stage(tactics: [.alsXYWing]) { b, _ in b.chain(.lockedSets, maxNodes: 6, only: .alsXYWing) },
+        Stage(tactics: [.aic]) { b, _ in b.chain(.basic, only: .aic) },
+        Stage(tactics: [.groupedAIC]) { b, _ in b.chain(.grouped, only: .groupedAIC) },
+        Stage(tactics: [.alsChain]) { b, _ in b.chain(.lockedSets, only: .alsChain) },
+        Stage(tactics: [.alsAIC]) { b, _ in b.chain(.everything(rectangles: false), only: .alsAIC) },
+        Stage(tactics: [.rectangleAIC]) { b, _ in
+            b.uniqueness ? b.chain(.everything(rectangles: true), only: .rectangleAIC) : nil
+        },
+        Stage(tactics: [.frankenSwordfish]) { b, _ in b.frankenFish() },
+        Stage(tactics: [.skLoop]) { b, _ in b.skLoopStep() },
+        Stage(tactics: [.deathBlossom, .cellForcingChain, .unitForcingChain, .contradictionChain]) { b, only in b.forcing(only) },
+    ]
+}

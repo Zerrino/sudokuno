@@ -1,0 +1,71 @@
+/// Le catalogue complet du Coach, dans l'ordre où il essaie les techniques (de la plus simple à la plus difficile).
+///
+/// À ne pas confondre avec `Technique`, le catalogue FIGÉ qui classe les grilles et compte les points : `Tactic` ne sert
+/// qu'à expliquer, aider et entraîner. On peut donc l'enrichir sans changer un seul code de grille.
+/// La valeur brute est un identifiant stable (sauvegardes, progression) : ne jamais la renommer.
+public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
+    // Placements
+    case fullHouse, hiddenSingleBox, hiddenSingleLine, nakedSingle
+    // Bases
+    case pointing, claiming
+    case lockedPair, nakedPair, hiddenPair, lockedTriple, nakedTriple, hiddenTriple
+    // Motifs à un chiffre, ailes, coloriage
+    case xWing, skyscraper, twoStringKite, crane, emptyRectangle
+    case xyWing, wWing, xyzWing, swordfish, nakedQuad, simpleColoring, remotePair
+    // Unicité
+    case uniqueRectangle1, uniqueRectangle2, uniqueRectangle4, uniqueRectangle5, uniqueRectangle6
+    case uniqueRectangle3, hiddenRectangle, avoidableRectangle, bugPlusOne
+    // Poissons à nageoire, quadruplets
+    case hiddenQuad, finnedXWing, sashimiXWing, jellyfish, finnedSwordfish, sashimiSwordfish
+    case finnedJellyfish, sashimiJellyfish
+    // Ensembles presque verrouillés et chaînes
+    case wxyzWing, alsXZ, sueDeCoq
+    case xChain, groupedXChain, xyChain, medusa, aic, groupedAIC
+    case alsXYWing, alsChain, alsAIC, rectangleAIC
+    case frankenSwordfish, skLoop
+    // Dernier recours
+    case deathBlossom, cellForcingChain, unitForcingChain, contradictionChain, forcingChain, forcingNet
+
+    public enum Family: String, CaseIterable, Sendable {
+        case singles, intersections, subsets, fish, singleDigit, wings, coloring, uniqueness, lockedSets, chains, lastResort
+    }
+
+    private static let order: [Tactic: Int] = Dictionary(uniqueKeysWithValues: allCases.enumerated().map { ($1, $0) })
+    public var rank: Int { Self.order[self]! }
+    public static func < (a: Tactic, b: Tactic) -> Bool { a.rank < b.rank }
+
+    public var family: Family {
+        switch self {
+        case .fullHouse, .hiddenSingleBox, .hiddenSingleLine, .nakedSingle: .singles
+        case .pointing, .claiming: .intersections
+        case .lockedPair, .nakedPair, .hiddenPair, .lockedTriple, .nakedTriple, .hiddenTriple, .nakedQuad, .hiddenQuad: .subsets
+        case .xWing, .swordfish, .jellyfish, .finnedXWing, .sashimiXWing, .finnedSwordfish, .sashimiSwordfish,
+             .finnedJellyfish, .sashimiJellyfish, .frankenSwordfish: .fish
+        case .skyscraper, .twoStringKite, .crane, .emptyRectangle: .singleDigit
+        case .xyWing, .wWing, .xyzWing, .wxyzWing: .wings
+        case .simpleColoring, .medusa: .coloring
+        case .uniqueRectangle1, .uniqueRectangle2, .uniqueRectangle3, .uniqueRectangle4, .uniqueRectangle5, .uniqueRectangle6,
+             .hiddenRectangle, .avoidableRectangle, .bugPlusOne: .uniqueness
+        case .alsXZ, .sueDeCoq, .alsXYWing, .alsChain, .deathBlossom, .skLoop: .lockedSets
+        case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC: .chains
+        case .cellForcingChain, .unitForcingChain, .contradictionChain, .forcingChain, .forcingNet: .lastResort
+        }
+    }
+
+    /// Repose sur l'hypothèse que la grille n'a qu'une solution (désactivable, voir `CoachSolver.uniqueness`).
+    public var needsUniqueness: Bool { family == .uniqueness || self == .rectangleAIC }
+
+    public var isPlacement: Bool { self <= .nakedSingle }
+
+    /// Niveau auquel un joueur rencontre la technique (couleur, ordre de la campagne). N'influence jamais le classement d'une grille.
+    public var level: Level {
+        switch self {
+        case ...(.nakedSingle): .facile
+        case ...(.hiddenPair): .moyen
+        case ...(.xWing): .difficile
+        case ...(.bugPlusOne): .expert
+        case ...(.groupedAIC): .diabolique
+        default: .legende
+        }
+    }
+}
