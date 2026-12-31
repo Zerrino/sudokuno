@@ -1,0 +1,13 @@
+{
+  "idee": "Le même compte que le Jellyfish Franken, mais avec des lignes et des colonnes mêlées du même côté : quatre zones de départ, quatre zones d'arrivée, un seul chiffre.",
+  "quand": "Juste après le Jellyfish Franken, et rarement. On le repère difficilement à l'œil : c'est surtout le Coach qui le montre.",
+  "reperer": [
+    "Choisis un chiffre et quatre zones où il a peu de places, de n'importe quel genre.",
+    "Couvre ces places avec quatre autres zones, elles aussi de n'importe quel genre.",
+    "Note la nageoire : les places non couvertes, et toute place commune à deux zones de départ.",
+    "Vise une case d'une zone d'arrivée, hors des zones de départ, qui voit toute la nageoire.",
+    "Suppose que le chiffre y est, puis compte les zones de départ une par une : il ne leur reste que trois zones d'arrivée."
+  ],
+  "pourquoi": "Le genre des zones ne compte pas. Chaque zone de départ demande un exemplaire du chiffre, chaque zone d'arrivée n'en accepte qu'un. Si la case visée en prend une, quatre exemplaires doivent tenir dans trois zones : c'est impossible.",
+  "piege": "Une ligne et une colonne de départ se croisent toujours. Si le chiffre est possible à leur croisement, cette place fait partie de la nageoire et la case visée doit la voir."
+}

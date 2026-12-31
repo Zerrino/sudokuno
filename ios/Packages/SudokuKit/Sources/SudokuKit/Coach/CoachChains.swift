@@ -654,8 +654,9 @@ extension CoachBoard {
                 }
             }
         }
-        if only == nil || only == .krakenFish {
-            for size in 2...3 { for d in UInt8(1)...9 { for (base, cover) in [(0..<9, 9..<18), (9..<18, 0..<9)] {
+        if only == nil || only == .krakenFish || only == .krakenJellyfish {
+            // Taille 4 : seulement quand on la demande. Dans une résolution, elle n'a jamais été la plus courte (tools/coach/lots/Poissons.md).
+            for size in only == .krakenJellyfish ? 4...4 : 2...3 { for d in UInt8(1)...9 { for (base, cover) in [(0..<9, 9..<18), (9..<18, 0..<9)] {
                 let lines = base.filter { (2...(size + 2)).contains(inUnit($0, d).count) }, columns = cover.filter { !inUnit($0, d).isEmpty }
                 guard lines.count >= size, columns.count > size else { continue }
                 let covers = combinations(columns, size).map { c in (c, c.reduce(CellSet()) { $0 | CellSet.units[$1] }) }
@@ -666,11 +667,12 @@ extension CoachBoard {
                         guard (1...3).contains(fins.count) else { continue }
                         let options = fins.cells.compactMap { g.find(d, cell: $0) }
                         for x in (places[Int(d)] & covered - cells).cells {
-                            guard let node = g.find(d, cell: x), let cost = reach(options, node), cost + 2 * size < (motif?.cost ?? .max) else { continue }
+                            guard let node = g.find(d, cell: x), let cost = reach(options, node), cost + 2 * size < (motif?.cost ?? .max),
+                                  size < 4 || isKrakenJellyfish(d, x, fins) else { continue }
                             let paint = fishPaint(d, combo, c, cells - fins, fins)
                             let without = Paint(units: combo, cells: (cells - fins).cells, on: refs(cells - fins, d), otherUnits: c,
                                                 excluded: [CandidateRef(cell: x, digit: d)], faded: refs(fins, d))
-                            motif = (.krakenFish, cost + 2 * size, options, node,
+                            motif = (size == 4 ? .krakenJellyfish : .krakenFish, cost + 2 * size, options, node,
                                      [Beat(.look, finnedLook(d, combo, c), finSay(fins), paint: paint),
                                       Beat(.look, Say("Si aucune case de la nageoire n'a le %1$@, le motif est complet et %2$@ perd le %1$@. Il reste à vérifier que chaque case de la nageoire donne le même résultat.", .digit(d), .cell(x)), paint: without)],
                                      paint)

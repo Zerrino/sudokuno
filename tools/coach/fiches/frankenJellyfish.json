@@ -1,0 +1,13 @@
+{
+  "idee": "Quatre zones de départ pour un chiffre, avec des blocs parmi les lignes ou les colonnes, et quatre zones d'arrivée qui couvrent presque toutes leurs places.",
+  "quand": "Très tard, quand les poissons plus petits et les chaînes à un chiffre ne donnent rien. Il montre un motif là où il faudrait sinon compter toutes les façons de placer le chiffre.",
+  "reperer": [
+    "Choisis un chiffre et quatre zones de départ où il a peu de places : des lignes et des blocs, ou des colonnes et des blocs.",
+    "Cherche quatre zones d'arrivée de l'autre sens, blocs compris, qui couvrent presque toutes ces places.",
+    "Note la nageoire : les places non couvertes, et toute place commune à deux zones de départ.",
+    "Vise une case d'une zone d'arrivée, hors des zones de départ, qui voit toute la nageoire. Suppose que le chiffre y est.",
+    "Compte les zones de départ une par une. Si leurs places restantes tiennent dans les trois autres zones d'arrivée, efface le chiffre de la case visée."
+  ],
+  "pourquoi": "Le chiffre dans la case visée occupe une zone d'arrivée et vide la nageoire. Les quatre zones de départ attendent encore chacune le leur, mais il ne reste que trois zones d'arrivée, qui n'en acceptent qu'un chacune. Il manque une place.",
+  "piege": "Deux zones de départ peuvent se croiser sur une place du chiffre. Cette place servirait aux deux à la fois : compte-la toujours dans la nageoire, même si une zone d'arrivée la contient."
+}

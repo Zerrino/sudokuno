@@ -50,7 +50,8 @@ struct DigitWitness {
     /// Les techniques qui ne regardent qu'un chiffre. Toute nouvelle technique de ce genre s'ajoute ici.
     static let tactics: [Tactic] = [.hiddenSingleBox, .hiddenSingleLine, .pointing, .claiming, .xWing, .skyscraper, .twoStringKite, .crane, .emptyRectangle,
                                     .swordfish, .simpleColoring, .brokenWing, .finnedXWing, .sashimiXWing, .jellyfish, .finnedSwordfish, .sashimiSwordfish,
-                                    .finnedJellyfish, .sashimiJellyfish, .xChain, .groupedXChain, .frankenSwordfish, .mutantFish, .digitTemplates]
+                                    .finnedJellyfish, .sashimiJellyfish, .xChain, .groupedXChain, .frankenSwordfish, .mutantFish, .frankenJellyfish, .mutantJellyfish,
+                                    .digitTemplates]
 
     /// Le coup ne dépasse pas ce qu'un chiffre seul permet de démontrer dans cet état.
     static func check(_ step: CoachStep, _ s: CoachSolver) {

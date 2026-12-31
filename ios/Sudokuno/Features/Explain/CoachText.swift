@@ -171,6 +171,9 @@ extension Tactic {
         case .reverseBug: L("BUG inversé")
         case .brokenWing: L("Aile brisée")
         case .digitTemplates: L("Gabarits à un chiffre")
+        case .frankenJellyfish: L("Jellyfish Franken")
+        case .mutantJellyfish: L("Jellyfish mutant")
+        case .krakenJellyfish: L("Jellyfish Kraken")
         case .exocet: "Exocet"
         case .alignedExocet: L("Exocet à cibles alignées")
         case .singleTargetExocet: L("Exocet à une cible")

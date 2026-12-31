@@ -1337,6 +1337,38 @@ extension TacticGuide {
                 example: CoachExample(givens: "000000001000002030004015000000034600047008010603107800078000106300080074406701380",
                                       values: "000000001000002030004015008000034607047008013603107840078000106300080074406701380",
                                       candidates: "6i448idcb894ao120061518g58380028008ga21600940000a012004jcj8j8i0000008g008i00009i9i008i0000008i00008i000000828i00008u0q84008g00008j8j9i00900i0000008i00008i0000008i"))
+        case .frankenJellyfish:
+            TacticGuide(
+                idea: Say("Quatre zones de départ pour un chiffre, avec des blocs parmi les lignes ou les colonnes, et quatre zones d'arrivée qui couvrent presque toutes leurs places."),
+                whenToLook: Say("Très tard, quand les poissons plus petits et les chaînes à un chiffre ne donnent rien. Il montre un motif là où il faudrait sinon compter toutes les façons de placer le chiffre."),
+                spotting: [
+                    Say("Choisis un chiffre et quatre zones de départ où il a peu de places : des lignes et des blocs, ou des colonnes et des blocs."),
+                    Say("Cherche quatre zones d'arrivée de l'autre sens, blocs compris, qui couvrent presque toutes ces places."),
+                    Say("Note la nageoire : les places non couvertes, et toute place commune à deux zones de départ."),
+                    Say("Vise une case d'une zone d'arrivée, hors des zones de départ, qui voit toute la nageoire. Suppose que le chiffre y est."),
+                    Say("Compte les zones de départ une par une. Si leurs places restantes tiennent dans les trois autres zones d'arrivée, efface le chiffre de la case visée."),
+                ],
+                why: Say("Le chiffre dans la case visée occupe une zone d'arrivée et vide la nageoire. Les quatre zones de départ attendent encore chacune le leur, mais il ne reste que trois zones d'arrivée, qui n'en acceptent qu'un chacune. Il manque une place."),
+                trap: Say("Deux zones de départ peuvent se croiser sur une place du chiffre. Cette place servirait aux deux à la fois : compte-la toujours dans la nageoire, même si une zone d'arrivée la contient."),
+                example: CoachExample(givens: "100000560209030000007010000003800000070300910600070030001060300000000008000908006",
+                                      values: "134080569209030781807019003013890607078306910692071830981060300706153098305908176",
+                                      candidates: "000000220022000000001g001o000o000000001g001q00000a0a000o000000000q000q000o0000000a0000000q0000000o000000000o0000002a002a000q0q000a000000000a0000000a00000a00000000"))
+        case .mutantJellyfish:
+            TacticGuide(
+                idea: Say("Le même compte que le Jellyfish Franken, mais avec des lignes et des colonnes mêlées du même côté : quatre zones de départ, quatre zones d'arrivée, un seul chiffre."),
+                whenToLook: Say("Juste après le Jellyfish Franken, et rarement. On le repère difficilement à l'œil : c'est surtout le Coach qui le montre."),
+                spotting: [
+                    Say("Choisis un chiffre et quatre zones où il a peu de places, de n'importe quel genre."),
+                    Say("Couvre ces places avec quatre autres zones, elles aussi de n'importe quel genre."),
+                    Say("Note la nageoire : les places non couvertes, et toute place commune à deux zones de départ."),
+                    Say("Vise une case d'une zone d'arrivée, hors des zones de départ, qui voit toute la nageoire."),
+                    Say("Suppose que le chiffre y est, puis compte les zones de départ une par une : il ne leur reste que trois zones d'arrivée."),
+                ],
+                why: Say("Le genre des zones ne compte pas. Chaque zone de départ demande un exemplaire du chiffre, chaque zone d'arrivée n'en accepte qu'un. Si la case visée en prend une, quatre exemplaires doivent tenir dans trois zones : c'est impossible."),
+                trap: Say("Une ligne et une colonne de départ se croisent toujours. Si le chiffre est possible à leur croisement, cette place fait partie de la nageoire et la case visée doit la voir."),
+                example: CoachExample(givens: "000000600030800002400530000000400030500910020800000100006350000000000310000020085",
+                                      values: "058102603631807052400536801100468530560913028803275160086351200205780316310620085",
+                                      candidates: "a0000000880000a80000000000880088000000228200000000a0000022820000000000a0000028000000280000008800000000000088a00000000000008828008800000088000000000028000088a00000"))
         case .digitTemplates:
             TacticGuide(
                 idea: Say("Un gabarit est une façon complète de placer un chiffre dans la grille : une case par ligne, par colonne et par bloc. Une place qui n'est dans aucun gabarit est fausse. Une place qui est dans tous est juste."),
@@ -1507,6 +1539,22 @@ extension TacticGuide {
                 example: CoachExample(givens: "508300000020000001040065000000000007390000060000610803400090000005100908930000700",
                                       values: "508321009023000001149065302816000007390000160050610803480090006005100908930006700",
                                       candidates: "003000000000182800300000e868e81g6g000000006000000060000000008o0s8e0q8a0000002a6a6o6a00000o22002a0000aa008a000000212i00240i0l00323000002c2e000e000000034q4o00000h0o"))
+        case .krakenJellyfish:
+            TacticGuide(
+                idea: Say("Un Jellyfish (quatre lignes, quatre colonnes) dont la case visée ne voit pas toute la nageoire : des chaînes font le reste."),
+                whenToLook: Say("Presque jamais nécessaire : une chaîne plus courte existe d'habitude. À travailler comme exercice, quand on sait déjà lire un poisson Kraken."),
+                spotting: [
+                    Say("Prends un chiffre et quatre lignes dont presque toutes les places tombent dans quatre colonnes, ou l'inverse."),
+                    Say("Note la nageoire, trois places au plus. Elles peuvent être loin l'une de l'autre."),
+                    Say("Choisis une case que le motif complet effacerait."),
+                    Say("Suppose le chiffre dans chaque place de la nageoire, l'une après l'autre, et suis les conséquences jusqu'à cette case."),
+                    Say("Si chacune l'exclut, efface le chiffre de cette case."),
+                ],
+                why: Say("Si la nageoire est vide, le Jellyfish est complet et exclut la case. Si une de ses places a le chiffre, la chaîne partie d'elle exclut la case. Il n'y a pas d'autre possibilité."),
+                trap: Say("Ne garde pas une ligne inutile. Si trois lignes et trois colonnes suffisent avec la même nageoire, le motif est un poisson Kraken plus simple."),
+                example: CoachExample(givens: "000000091004000500005400280008700030020093000950000000000000900840200007002050300",
+                                      values: "300502491204300576005400283408725039020093845953000702530000920849230057002950300",
+                                      candidates: "00703000700000000000c1000041c100000031b1000031b1000000001100000000110000310031110000000000000000515959001100000031517979000048000000000011110000313100000079001148"))
         case .tridagonChain:
             TacticGuide(
                 idea: Say("Un tridagone a plusieurs candidats en plus : au moins un est juste, et tous mènent au même effacement."),

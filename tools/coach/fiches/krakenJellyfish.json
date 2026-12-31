@@ -1,0 +1,13 @@
+{
+  "idee": "Un Jellyfish (quatre lignes, quatre colonnes) dont la case visée ne voit pas toute la nageoire : des chaînes font le reste.",
+  "quand": "Presque jamais nécessaire : une chaîne plus courte existe d'habitude. À travailler comme exercice, quand on sait déjà lire un poisson Kraken.",
+  "reperer": [
+    "Prends un chiffre et quatre lignes dont presque toutes les places tombent dans quatre colonnes, ou l'inverse.",
+    "Note la nageoire, trois places au plus. Elles peuvent être loin l'une de l'autre.",
+    "Choisis une case que le motif complet effacerait.",
+    "Suppose le chiffre dans chaque place de la nageoire, l'une après l'autre, et suis les conséquences jusqu'à cette case.",
+    "Si chacune l'exclut, efface le chiffre de cette case."
+  ],
+  "pourquoi": "Si la nageoire est vide, le Jellyfish est complet et exclut la case. Si une de ses places a le chiffre, la chaîne partie d'elle exclut la case. Il n'y a pas d'autre possibilité.",
+  "piege": "Ne garde pas une ligne inutile. Si trois lignes et trois colonnes suffisent avec la même nageoire, le motif est un poisson Kraken plus simple."
+}

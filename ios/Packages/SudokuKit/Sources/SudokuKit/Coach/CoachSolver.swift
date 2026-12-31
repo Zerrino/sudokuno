@@ -226,11 +226,13 @@ struct CoachBoard {
         },
         Stage(tactics: [.frankenSwordfish]) { b, _ in b.frankenFish() },
         Stage(tactics: [.mutantFish]) { b, _ in b.mutantFish() },
+        // Le mutant se lit moins bien que les gabarits, qui suivent : il ne sort que si on le demande (fiche, exercices).
+        Stage(tactics: [.frankenJellyfish, .mutantJellyfish]) { b, only in b.complexJellyfish(only ?? .frankenJellyfish) },
         Stage(tactics: [.digitTemplates]) { b, _ in b.digitTemplates() },
         Stage(tactics: [.tridagon]) { b, _ in b.tridagon() },
         Stage(tactics: [.skLoop]) { b, _ in b.skLoopStep() },
         Stage(tactics: [.exocet, .alignedExocet, .singleTargetExocet, .seniorExocet, .doubleExocet]) { b, only in b.exocets(only) },
         Stage(tactics: [.multiSector]) { b, _ in b.multiSectorLockedSet() },
-        Stage(tactics: [.deathBlossom, .krakenFish, .tridagonChain, .cellForcingChain, .unitForcingChain, .contradictionChain]) { b, only in b.forcing(only) },
+        Stage(tactics: [.deathBlossom, .krakenFish, .krakenJellyfish, .tridagonChain, .cellForcingChain, .unitForcingChain, .contradictionChain]) { b, only in b.forcing(only) },
     ]
 }

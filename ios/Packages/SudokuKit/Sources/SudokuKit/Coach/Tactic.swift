@@ -28,10 +28,10 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     case wxyzWing, alsXZ, sueDeCoq, disjointSubset, subsetCount, fatRing, fireworkTriple, fireworkQuad, alignedPair, bivalueOddagon
     case xChain, groupedXChain, xyChain, medusa, mWing, sWing, hWing, lWing, aic, groupedAIC
     case alsXYWing, alsWWing, alsChain, alsAIC, rectangleAIC
-    case frankenSwordfish, mutantFish, digitTemplates, tridagon, skLoop, exocet
+    case frankenSwordfish, mutantFish, frankenJellyfish, mutantJellyfish, digitTemplates, tridagon, skLoop, exocet
     case alignedExocet, singleTargetExocet, seniorExocet, doubleExocet, multiSector
     // Dernier recours
-    case deathBlossom, krakenFish, tridagonChain, cellForcingChain, unitForcingChain, contradictionChain, forcingChain
+    case deathBlossom, krakenFish, krakenJellyfish, tridagonChain, cellForcingChain, unitForcingChain, contradictionChain, forcingChain
     case cellForcingNet, regionForcingNet, forcingNet
 
     public enum Family: String, CaseIterable, Sendable {
@@ -48,7 +48,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
         case .pointing, .claiming, .almostLockedPair, .almostLockedTriple: .intersections
         case .lockedPair, .nakedPair, .hiddenPair, .lockedTriple, .nakedTriple, .hiddenTriple, .nakedQuad, .hiddenQuad: .subsets
         case .xWing, .swordfish, .jellyfish, .finnedXWing, .sashimiXWing, .finnedSwordfish, .sashimiSwordfish,
-             .finnedJellyfish, .sashimiJellyfish, .frankenSwordfish, .mutantFish, .krakenFish: .fish
+             .finnedJellyfish, .sashimiJellyfish, .frankenSwordfish, .mutantFish, .frankenJellyfish, .mutantJellyfish, .krakenFish, .krakenJellyfish: .fish
         case .skyscraper, .twoStringKite, .crane, .emptyRectangle, .brokenWing, .digitTemplates: .singleDigit
         case .xyWing, .wWing, .chuteRemotePair, .erip, .xyzWing, .xyzRing, .wxyzWing, .mWing, .sWing, .hWing, .lWing: .wings
         case .simpleColoring, .medusa: .coloring
