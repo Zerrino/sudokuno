@@ -230,9 +230,11 @@ struct CoachBoard {
         Stage(tactics: [.frankenJellyfish, .mutantJellyfish]) { b, only in b.complexJellyfish(only ?? .frankenJellyfish) },
         Stage(tactics: [.digitTemplates]) { b, _ in b.digitTemplates() },
         Stage(tactics: [.tridagon]) { b, _ in b.tridagon() },
+        Stage(tactics: [.threeDigitPattern]) { b, _ in b.impossiblePattern(3) },
         Stage(tactics: [.skLoop]) { b, _ in b.skLoopStep() },
         Stage(tactics: [.exocet, .alignedExocet, .singleTargetExocet, .seniorExocet, .doubleExocet]) { b, only in b.exocets(only) },
         Stage(tactics: [.multiSector]) { b, _ in b.multiSectorLockedSet() },
+        Stage(tactics: [.fourDigitPattern]) { b, _ in b.impossiblePattern(4) },
         Stage(tactics: [.deathBlossom, .krakenFish, .krakenJellyfish, .tridagonChain, .cellForcingChain, .unitForcingChain, .contradictionChain]) { b, only in b.forcing(only) },
     ]
 }

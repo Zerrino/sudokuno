@@ -1,0 +1,13 @@
+{
+  "idee": "Certains groupes de cases ne peuvent pas se remplir avec trois chiffres seulement, même si aucune zone n'en contient plus de trois. Si un tel groupe n'a que ces trois chiffres et quelques candidats en plus, l'un de ces candidats est vrai.",
+  "quand": "Sur une grille très difficile, quand les trois mêmes chiffres reviennent seuls dans au moins sept cases réparties sur plusieurs blocs. Aucune supposition sur le nombre de solutions.",
+  "reperer": [
+    "Choisis trois chiffres. Entoure les cases vides qui n'ont pas d'autre candidat qu'eux.",
+    "Ajoute une ou deux cases qui ont ces chiffres et des candidats en plus. Mets ces candidats de côté.",
+    "Essaie de remplir le groupe avec les trois chiffres. Commence par une zone où il a trois cases, ou par une case à deux candidats.",
+    "Suis tout ce qui est forcé. S'il reste un choix, essaie chaque chiffre. Si tout échoue, le groupe est un motif impossible.",
+    "Une seule case a des candidats en plus : efface-y les trois chiffres. Deux cases ont le même candidat en plus : efface-le des cases qui les voient toutes les deux."
+  ],
+  "pourquoi": "Si aucun candidat en plus n'était vrai, chaque case du groupe prendrait un des trois chiffres. Tu viens de voir que tous les essais échouent. Au moins un candidat en plus est donc vrai.",
+  "piege": "Il faut mener chaque essai jusqu'à une impossibilité. Si un seul essai remplit le groupe, le motif n'existe pas. Avec deux candidats en plus, on sait qu'au moins un est vrai, pas lequel, et ils peuvent l'être tous les deux."
+}

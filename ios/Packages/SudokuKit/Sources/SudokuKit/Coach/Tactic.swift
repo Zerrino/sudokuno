@@ -28,8 +28,8 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     case wxyzWing, alsXZ, sueDeCoq, disjointSubset, subsetCount, fatRing, fireworkTriple, fireworkQuad, alignedPair, bivalueOddagon
     case xChain, groupedXChain, xyChain, medusa, mWing, sWing, hWing, lWing, aic, groupedAIC
     case alsXYWing, alsWWing, alsChain, alsAIC, rectangleAIC
-    case frankenSwordfish, mutantFish, frankenJellyfish, mutantJellyfish, digitTemplates, tridagon, skLoop, exocet
-    case alignedExocet, singleTargetExocet, seniorExocet, doubleExocet, multiSector
+    case frankenSwordfish, mutantFish, frankenJellyfish, mutantJellyfish, digitTemplates, tridagon, threeDigitPattern, skLoop, exocet
+    case alignedExocet, singleTargetExocet, seniorExocet, doubleExocet, multiSector, fourDigitPattern
     // Dernier recours
     case deathBlossom, krakenFish, krakenJellyfish, tridagonChain, cellForcingChain, unitForcingChain, contradictionChain, forcingChain
     case cellForcingNet, regionForcingNet, forcingNet
@@ -59,7 +59,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
              .clueCover, .gurthSymmetry, .antiGurth, .reverseBugLite, .reverseBug: .uniqueness
         case .alsXZ, .sueDeCoq, .disjointSubset, .subsetCount, .fatRing, .alsXYWing, .alsWWing, .alsChain, .deathBlossom, .alignedPair: .lockedSets
         case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC: .chains
-        case .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .tridagonChain, .skLoop, .exocet,
+        case .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .threeDigitPattern, .fourDigitPattern, .tridagonChain, .skLoop, .exocet,
              .alignedExocet, .singleTargetExocet, .seniorExocet, .doubleExocet, .multiSector: .exotic
         case .cellForcingChain, .unitForcingChain, .contradictionChain, .forcingChain, .cellForcingNet, .regionForcingNet, .forcingNet: .lastResort
         }

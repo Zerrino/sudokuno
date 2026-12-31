@@ -1,0 +1,13 @@
+{
+  "idee": "Le même raisonnement que le motif à trois chiffres, avec quatre : un groupe de cases que quatre chiffres ne suffisent pas à remplir. Au moins un candidat en plus est vrai.",
+  "quand": "Sur une grille qui résiste à tout, quand beaucoup de cases à deux ou trois candidats n'utilisent que les quatre mêmes chiffres.",
+  "reperer": [
+    "Choisis quatre chiffres. Entoure les cases vides qui n'ont pas d'autre candidat qu'eux : il en faut au moins six.",
+    "Ajoute une ou deux cases qui ont aussi des candidats en plus, et mets ces candidats de côté.",
+    "Pars d'une case à un ou deux candidats et suis tout ce qui est forcé. Regarde aussi les zones où le groupe a quatre cases : elles prennent les quatre chiffres.",
+    "S'il reste un choix, essaie chaque chiffre. Si tout échoue, le groupe est un motif impossible.",
+    "Une seule case a des candidats en plus : efface-y les quatre chiffres. Deux cases ont le même candidat en plus : efface-le des cases qui les voient toutes les deux."
+  ],
+  "pourquoi": "Si aucun candidat en plus n'était vrai, le groupe se remplirait avec les quatre chiffres. Tous les essais montrent que c'est impossible. Au moins un candidat en plus est donc vrai.",
+  "piege": "Ne compte pas seulement les cases : beaucoup de groupes de quatre chiffres se remplissent très bien. C'est l'essai complet qui prouve le motif, pas son dessin."
+}

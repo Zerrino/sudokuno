@@ -1400,6 +1400,22 @@ extension TacticGuide {
                 example: CoachExample(givens: "000000001000002430004015060000034600047008010603127840078040106300080074406701380",
                                       values: "000400001000002430004015060000034607047008013603127840078040106310080074406701380",
                                       candidates: "eg568i00b094ai8i00ah1g8hd0b0000000cga20600c40000a200c2cj428j8g0000008i008i00009g9g008i0000008g0000000000008g8i00008m0084008i0000008i9i00908g0000008i00008g00000082"))
+        case .threeDigitPattern:
+            TacticGuide(
+                idea: Say("Certains groupes de cases ne peuvent pas se remplir avec trois chiffres seulement, même si aucune zone n'en contient plus de trois. Si un tel groupe n'a que ces trois chiffres et quelques candidats en plus, l'un de ces candidats est vrai."),
+                whenToLook: Say("Sur une grille très difficile, quand les trois mêmes chiffres reviennent seuls dans au moins sept cases réparties sur plusieurs blocs. Aucune supposition sur le nombre de solutions."),
+                spotting: [
+                    Say("Choisis trois chiffres. Entoure les cases vides qui n'ont pas d'autre candidat qu'eux."),
+                    Say("Ajoute une ou deux cases qui ont ces chiffres et des candidats en plus. Mets ces candidats de côté."),
+                    Say("Essaie de remplir le groupe avec les trois chiffres. Commence par une zone où il a trois cases, ou par une case à deux candidats."),
+                    Say("Suis tout ce qui est forcé. S'il reste un choix, essaie chaque chiffre. Si tout échoue, le groupe est un motif impossible."),
+                    Say("Une seule case a des candidats en plus : efface-y les trois chiffres. Deux cases ont le même candidat en plus : efface-le des cases qui les voient toutes les deux."),
+                ],
+                why: Say("Si aucun candidat en plus n'était vrai, chaque case du groupe prendrait un des trois chiffres. Tu viens de voir que tous les essais échouent. Au moins un candidat en plus est donc vrai."),
+                trap: Say("Il faut mener chaque essai jusqu'à une impossibilité. Si un seul essai remplit le groupe, le motif n'existe pas. Avec deux candidats en plus, on sait qu'au moins un est vrai, pas lequel, et ils peuvent l'être tous les deux."),
+                example: CoachExample(givens: "023065089900004005500900000600300018380590002000086300230000006807020003096053820",
+                                      values: "023065089900004005500900000600300018380590002000086300230000006807620003096053820",
+                                      candidates: "2900002100002900000031416325003334000039490025633b3c29002o8q002822ao0000000009000021383800292p8r2b000000ao2800000p6929e1apao00000p000000818p8o00090000290000000029"))
         case .skLoop:
             TacticGuide(
                 idea: Say("Huit petits groupes de cases forment un anneau autour d'un rectangle et se partagent juste assez de chiffres : tous ces chiffres sont pris là. On l'appelle aussi Domino Loop ou Virus Loop."),
@@ -1509,6 +1525,22 @@ extension TacticGuide {
                 example: CoachExample(givens: "987600000650000700000080000400000030006900800000020001005800900060010054000003020",
                                       values: "987600000650000780000080000400000030006900800000020001005800900060010354000003028",
                                       candidates: "000000000k0r0b090m00000f0f8c8b000086070f0f2v00ar1r999m00a3c32h3g501i009i0n2700000s0p00282i6ka4c42c007g1ob800070f0000181a0031306200c22200a200000021a9892obo00110000"))
+        case .fourDigitPattern:
+            TacticGuide(
+                idea: Say("Le même raisonnement que le motif à trois chiffres, avec quatre : un groupe de cases que quatre chiffres ne suffisent pas à remplir. Au moins un candidat en plus est vrai."),
+                whenToLook: Say("Sur une grille qui résiste à tout, quand beaucoup de cases à deux ou trois candidats n'utilisent que les quatre mêmes chiffres."),
+                spotting: [
+                    Say("Choisis quatre chiffres. Entoure les cases vides qui n'ont pas d'autre candidat qu'eux : il en faut au moins six."),
+                    Say("Ajoute une ou deux cases qui ont aussi des candidats en plus, et mets ces candidats de côté."),
+                    Say("Pars d'une case à un ou deux candidats et suis tout ce qui est forcé. Regarde aussi les zones où le groupe a quatre cases : elles prennent les quatre chiffres."),
+                    Say("S'il reste un choix, essaie chaque chiffre. Si tout échoue, le groupe est un motif impossible."),
+                    Say("Une seule case a des candidats en plus : efface-y les quatre chiffres. Deux cases ont le même candidat en plus : efface-le des cases qui les voient toutes les deux."),
+                ],
+                why: Say("Si aucun candidat en plus n'était vrai, le groupe se remplirait avec les quatre chiffres. Tous les essais montrent que c'est impossible. Au moins un candidat en plus est donc vrai."),
+                trap: Say("Ne compte pas seulement les cases : beaucoup de groupes de quatre chiffres se remplissent très bien. C'est l'essai complet qui prouve le motif, pas son dessin."),
+                example: CoachExample(givens: "980760500704050680000004000800070900030000020000100000500000000096500800078090050",
+                                      values: "980760500704050680065004000840070900030040020050100000500007000096500800078090050",
+                                      candidates: "000007000007000d0f000300860087000087060000c2470027a5a700000316001i00151l1100a090004g21004g1200a00006d02c3c780003054e45000e90900e0000000707002d2f0f00001e0016070007"))
         case .deathBlossom:
             TacticGuide(
                 idea: Say("Une case, la tige, dont chaque candidat fait réagir un groupe voisin, un pétale : tous les pétales excluent le même candidat."),
