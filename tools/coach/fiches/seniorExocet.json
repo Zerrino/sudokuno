@@ -1,0 +1,13 @@
+{
+  "idee": "Un Exocet dont une cible est cachée plus loin, hors des trois blocs de la base. Les deux cibles prennent toujours les deux chiffres de la base.",
+  "quand": "Quand un Exocet échoue de peu : une seule cible dans les blocs voisins, et plusieurs chiffres de la base qui tiennent trois fois ailleurs.",
+  "reperer": [
+    "La base : deux cases vides d'un bloc, sur la même rangée (ligne ou colonne), avec trois ou quatre candidats en tout.",
+    "Suis trois files (la direction qui coupe la rangée), une par bloc : celle de la troisième case de la base, et une dans chaque bloc voisin. Dans ces voisins, hors de la rangée de la base, une case au plus peut prendre un chiffre de la base.",
+    "Regarde les chiffres de la base qui tiennent trois fois dans ces files, hors des trois blocs. Cherche là une case qui les a tous comme candidats.",
+    "Mets cette case de côté. Si chaque chiffre de la base ne tient plus que deux fois au plus, c'est la seconde cible.",
+    "Efface des deux cibles les chiffres absents de la base."
+  ],
+  "pourquoi": "Un chiffre juste de la base va une fois dans chaque file. Sans les cibles, il n'y tient que deux fois : il occupe donc au moins une cible. Deux chiffres pour deux cibles : une chacun. Rien n'oblige une cible à être près de la base.",
+  "piege": "La case mise de côté doit vraiment suffire. Si un seul chiffre de la base tient encore trois fois sans elle, on ne peut rien conclure."
+}

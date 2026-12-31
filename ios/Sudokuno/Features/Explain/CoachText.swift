@@ -147,6 +147,10 @@ extension Tactic {
         case .tridagon: L("Tridagone")
         case .tridagonChain: L("Chaîne par tridagone")
         case .exocet: "Exocet"
+        case .alignedExocet: L("Exocet à cibles alignées")
+        case .singleTargetExocet: L("Exocet à une cible")
+        case .seniorExocet: L("Exocet Senior")
+        case .doubleExocet: L("Double Exocet")
         case .multiSector: L("Ensemble multi-secteurs (MSLS)")
         case .cellForcingNet: L("Filet forcé par une case")
         case .regionForcingNet: L("Filet forcé par une zone")

@@ -1,0 +1,13 @@
+{
+  "idee": "Une base de deux cases, mais une seule cible. Un seul chiffre de la base peut se passer d'elle : il est donc forcément juste.",
+  "quand": "Quand tu cherches un Exocet et qu'un des deux blocs voisins n'offre aucune cible.",
+  "reperer": [
+    "La base : deux cases vides d'un bloc, sur la même rangée (ligne ou colonne), avec trois ou quatre candidats en tout.",
+    "Suis trois files (la direction qui coupe la rangée), une par bloc : celle de la troisième case de la base, et une dans chaque bloc voisin.",
+    "Dans les blocs voisins, hors de la rangée de la base, une seule case de ces files doit pouvoir prendre un chiffre de la base : la cible.",
+    "Hors des trois blocs, compte combien de fois chaque chiffre de la base tient dans les trois files. Tous sauf un doivent y tenir deux fois au plus.",
+    "Le chiffre qui y tient trois fois est juste dans la base. Efface-le de la cible et des cases qui voient les deux cases de la base. La cible ne garde que les autres chiffres de la base."
+  ],
+  "pourquoi": "Un chiffre juste de la base va une fois dans chaque file. S'il ne tient que deux fois hors des trois blocs, il lui faut la cible. Deux chiffres ne peuvent pas la prendre : le second chiffre de la base est donc celui qui n'en a pas besoin.",
+  "piege": "Si deux chiffres tiennent trois fois hors des blocs, tu sais seulement que l'un d'eux au moins est juste, pas lequel : n'efface rien."
+}

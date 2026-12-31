@@ -202,7 +202,7 @@ struct CoachBoard {
         Stage(tactics: [.mutantFish]) { b, _ in b.mutantFish() },
         Stage(tactics: [.tridagon]) { b, _ in b.tridagon() },
         Stage(tactics: [.skLoop]) { b, _ in b.skLoopStep() },
-        Stage(tactics: [.exocet]) { b, _ in b.exocet() },
+        Stage(tactics: [.exocet, .alignedExocet, .singleTargetExocet, .seniorExocet, .doubleExocet]) { b, only in b.exocets(only) },
         Stage(tactics: [.multiSector]) { b, _ in b.multiSectorLockedSet() },
         Stage(tactics: [.deathBlossom, .krakenFish, .tridagonChain, .cellForcingChain, .unitForcingChain, .contradictionChain]) { b, only in b.forcing(only) },
     ]

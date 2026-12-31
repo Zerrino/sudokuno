@@ -1036,6 +1036,70 @@ extension TacticGuide {
                 example: CoachExample(givens: "980700600000095040000000009600300000030082000002070300400000010060200700001000005",
                                       values: "980703600000095040000000009608300000030082000002070380400000010060200700001000405",
                                       candidates: "00000o000b00000i03072334510000430024270h3s5912584h240000a900000h898g222321008g1900000hbg180h8p009p009000001900a0241g1k608200564k008k000909008444622200c014e0001400"))
+        case .alignedExocet:
+            TacticGuide(
+                idea: Say("Le même raisonnement que l'Exocet, avec deux cibles sur la même rangée ou dans la même file : elles prennent exactement les deux chiffres de la base."),
+                whenToLook: Say("Sur une grille qui résiste à tout, quand tu as trouvé une base mais que les deux cibles ne sont pas en diagonale."),
+                spotting: [
+                    Say("La base : deux cases vides d'un bloc, sur la même rangée (ligne ou colonne), avec trois ou quatre candidats en tout."),
+                    Say("Suis trois files (la direction qui coupe la rangée), une par bloc : celle de la troisième case de la base, et une dans chaque bloc voisin."),
+                    Say("Dans les blocs voisins, hors de la rangée de la base, ces files ont quatre cases. Exactement deux doivent pouvoir prendre un chiffre de la base : ce sont les cibles. Les deux autres sont les compagnes."),
+                    Say("Hors des trois blocs, chaque chiffre de la base doit tenir deux fois au plus dans les trois files : toutes ses places sont dans deux rangées, dans une rangée et une file, ou dans deux files."),
+                    Say("Si tout est vérifié, efface des cibles les chiffres absents de la base."),
+                ],
+                why: Say("Un chiffre juste de la base va une fois dans chacune des trois files. Hors des trois blocs, il n'y va que deux fois au plus, et dans ces blocs les cibles sont sa seule place : il occupe donc au moins une cible. Deux chiffres, deux cibles : une chacun. La position des cibles ne compte pas."),
+                trap: Say("Une compagne qui garde un seul chiffre de la base suffit à tout casser. Regarde aussi les cases remplies : une compagne où ce chiffre est déjà posé compte aussi."),
+                example: CoachExample(givens: "000000012000003004004020500001060050070000600800900040005010020090007000300800000",
+                                      values: "000000012000003004004020500001060050070000600800900040005010020090007000300800000",
+                                      candidates: "bg5kf43oeodoe40000bj5jf23heg00e0f000b155003100d100f4f48a0e002e004ae600e48q00860v4s4r00c4c5001m16002k0j2700253858001c0098ec00f41b00521u0s004d545l001b32008o9qa9b0bh"))
+        case .singleTargetExocet:
+            TacticGuide(
+                idea: Say("Une base de deux cases, mais une seule cible. Un seul chiffre de la base peut se passer d'elle : il est donc forcément juste."),
+                whenToLook: Say("Quand tu cherches un Exocet et qu'un des deux blocs voisins n'offre aucune cible."),
+                spotting: [
+                    Say("La base : deux cases vides d'un bloc, sur la même rangée (ligne ou colonne), avec trois ou quatre candidats en tout."),
+                    Say("Suis trois files (la direction qui coupe la rangée), une par bloc : celle de la troisième case de la base, et une dans chaque bloc voisin."),
+                    Say("Dans les blocs voisins, hors de la rangée de la base, une seule case de ces files doit pouvoir prendre un chiffre de la base : la cible."),
+                    Say("Hors des trois blocs, compte combien de fois chaque chiffre de la base tient dans les trois files. Tous sauf un doivent y tenir deux fois au plus."),
+                    Say("Le chiffre qui y tient trois fois est juste dans la base. Efface-le de la cible et des cases qui voient les deux cases de la base. La cible ne garde que les autres chiffres de la base."),
+                ],
+                why: Say("Un chiffre juste de la base va une fois dans chaque file. S'il ne tient que deux fois hors des trois blocs, il lui faut la cible. Deux chiffres ne peuvent pas la prendre : le second chiffre de la base est donc celui qui n'en a pas besoin."),
+                trap: Say("Si deux chiffres tiennent trois fois hors des blocs, tu sais seulement que l'un d'eux au moins est juste, pas lequel : n'efface rien."),
+                example: CoachExample(givens: "001000070390000800800100900009300700000042060200000004003700600000010050050006007",
+                                      values: "001000070390000800800100900009300700000042060200000004003700600000010050050006007",
+                                      candidates: "1o1a00dqdmcs0u001m00003q1q3i2o000b1j003a3q003m2s000e1m1p5900005g4h00434j2h656gcg00000l00cl00757gdgfgeh0lc500894b0000cico00cbc3b87a7aca00cc0e00c689004acac6000fcf00"))
+        case .seniorExocet:
+            TacticGuide(
+                idea: Say("Un Exocet dont une cible est cachée plus loin, hors des trois blocs de la base. Les deux cibles prennent toujours les deux chiffres de la base."),
+                whenToLook: Say("Quand un Exocet échoue de peu : une seule cible dans les blocs voisins, et plusieurs chiffres de la base qui tiennent trois fois ailleurs."),
+                spotting: [
+                    Say("La base : deux cases vides d'un bloc, sur la même rangée (ligne ou colonne), avec trois ou quatre candidats en tout."),
+                    Say("Suis trois files (la direction qui coupe la rangée), une par bloc : celle de la troisième case de la base, et une dans chaque bloc voisin. Dans ces voisins, hors de la rangée de la base, une case au plus peut prendre un chiffre de la base."),
+                    Say("Regarde les chiffres de la base qui tiennent trois fois dans ces files, hors des trois blocs. Cherche là une case qui les a tous comme candidats."),
+                    Say("Mets cette case de côté. Si chaque chiffre de la base ne tient plus que deux fois au plus, c'est la seconde cible."),
+                    Say("Efface des deux cibles les chiffres absents de la base."),
+                ],
+                why: Say("Un chiffre juste de la base va une fois dans chaque file. Sans les cibles, il n'y tient que deux fois : il occupe donc au moins une cible. Deux chiffres pour deux cibles : une chacun. Rien n'oblige une cible à être près de la base."),
+                trap: Say("La case mise de côté doit vraiment suffire. Si un seul chiffre de la base tient encore trois fois sans elle, on ne peut rien conclure."),
+                example: CoachExample(givens: "007000098600900700500000600000030040020001009006500000000004010000020003008700900",
+                                      values: "007000098600900700500000600000030040020001009006500000000004010000020003008700900",
+                                      candidates: "0f0d001f1p1m0v0000004d0f004p4m000m0r00cd8f4f696600060be1eh8h5200f24j003j6c000s5878004k7k00eded0000e8e2476623a6bk8m54dg004i003ia9bp8p5100dg4o7g000f1t00001h1k001i1q"))
+        case .doubleExocet:
+            TacticGuide(
+                idea: Say("Deux Exocets dans les trois mêmes blocs, avec quatre chiffres en tout. Les deux bases se les partagent : chaque chiffre est juste, et beaucoup de cases les perdent."),
+                whenToLook: Say("Sur une grille extrême, dès que tu as trouvé un Exocet à quatre chiffres : regarde aussitôt si les blocs voisins cachent une seconde base."),
+                spotting: [
+                    Say("Trouve un premier Exocet : sa base, ses deux cibles et ses trois files."),
+                    Say("Cherche une seconde base dans un autre de ces trois blocs et sur une autre rangée. Il faut les trois mêmes files, et quatre chiffres en tout pour les deux bases."),
+                    Say("Vérifie que c'est aussi un Exocet, que ses cibles sont deux autres cases, et que chaque cible du premier voit les deux cases de la seconde base."),
+                    Say("Efface chacun des quatre chiffres des cases qui voient toutes les cases de base où il est possible, et de celles qui voient toutes ses cibles possibles."),
+                    Say("Dans les trois files, chaque chiffre va une fois dans une cible et deux fois hors des trois blocs. Efface-le des cases qui fermeraient une de ces places."),
+                ],
+                why: Say("Les chiffres justes de la première base sont dans ses cibles, et ces cibles voient toute la seconde base : elle ne peut pas les avoir aussi. Deux chiffres d'un côté, deux autres de l'autre : les quatre sont justes, chacun une fois."),
+                trap: Say("Si les deux Exocets partagent une cible, son chiffre est dans les deux bases à la fois, et cette règle devient fausse."),
+                example: CoachExample(givens: "090000030200000000003010907006000000000060370000108006008030001007080003000400050",
+                                      values: "090000030200000000003010907006000000000060370000108006008030001007080003000400050",
+                                      candidates: "7p000p7i2q3q5r004q007p0pfkaobs5p594o5o5o005i001q005a00et6v00amaqau4rcbcqcp4r8r8i008q0000cqas2u8q00aq000q8a009o1q00bi00bi3a9a009p1r009i009j1a9a0095178300a2b37200c2"))
         case .multiSector:
             TacticGuide(
                 idea: Say("On prend des cases au croisement de quelques lignes et colonnes, et on compte les chiffres qu'elles peuvent recevoir : s'il y en a juste assez, ils sont tous pris là."),

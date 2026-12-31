@@ -23,7 +23,8 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     case wxyzWing, alsXZ, sueDeCoq, fireworkTriple, fireworkQuad, alignedPair, bivalueOddagon
     case xChain, groupedXChain, xyChain, medusa, aic, groupedAIC
     case alsXYWing, alsChain, alsAIC, rectangleAIC
-    case frankenSwordfish, mutantFish, tridagon, skLoop, exocet, multiSector
+    case frankenSwordfish, mutantFish, tridagon, skLoop, exocet
+    case alignedExocet, singleTargetExocet, seniorExocet, doubleExocet, multiSector
     // Dernier recours
     case deathBlossom, krakenFish, tridagonChain, cellForcingChain, unitForcingChain, contradictionChain, forcingChain
     case cellForcingNet, regionForcingNet, forcingNet
@@ -51,7 +52,8 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
              .incompleteRectangle, .avoidableRectangle2, .avoidableRectangle3, .extendedRectangle4, .extendedRectangle3, .largeRectangle: .uniqueness
         case .alsXZ, .sueDeCoq, .alsXYWing, .alsChain, .deathBlossom, .alignedPair: .lockedSets
         case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC: .chains
-        case .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .tridagonChain, .skLoop, .exocet, .multiSector: .exotic
+        case .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .tridagonChain, .skLoop, .exocet,
+             .alignedExocet, .singleTargetExocet, .seniorExocet, .doubleExocet, .multiSector: .exotic
         case .cellForcingChain, .unitForcingChain, .contradictionChain, .forcingChain, .cellForcingNet, .regionForcingNet, .forcingNet: .lastResort
         }
     }

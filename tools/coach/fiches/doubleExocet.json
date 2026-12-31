@@ -1,0 +1,13 @@
+{
+  "idee": "Deux Exocets dans les trois mêmes blocs, avec quatre chiffres en tout. Les deux bases se les partagent : chaque chiffre est juste, et beaucoup de cases les perdent.",
+  "quand": "Sur une grille extrême, dès que tu as trouvé un Exocet à quatre chiffres : regarde aussitôt si les blocs voisins cachent une seconde base.",
+  "reperer": [
+    "Trouve un premier Exocet : sa base, ses deux cibles et ses trois files.",
+    "Cherche une seconde base dans un autre de ces trois blocs et sur une autre rangée. Il faut les trois mêmes files, et quatre chiffres en tout pour les deux bases.",
+    "Vérifie que c'est aussi un Exocet, que ses cibles sont deux autres cases, et que chaque cible du premier voit les deux cases de la seconde base.",
+    "Efface chacun des quatre chiffres des cases qui voient toutes les cases de base où il est possible, et de celles qui voient toutes ses cibles possibles.",
+    "Dans les trois files, chaque chiffre va une fois dans une cible et deux fois hors des trois blocs. Efface-le des cases qui fermeraient une de ces places."
+  ],
+  "pourquoi": "Les chiffres justes de la première base sont dans ses cibles, et ces cibles voient toute la seconde base : elle ne peut pas les avoir aussi. Deux chiffres d'un côté, deux autres de l'autre : les quatre sont justes, chacun une fois.",
+  "piege": "Si les deux Exocets partagent une cible, son chiffre est dans les deux bases à la fois, et cette règle devient fausse."
+}

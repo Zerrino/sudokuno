@@ -1,0 +1,13 @@
+{
+  "idee": "Le même raisonnement que l'Exocet, avec deux cibles sur la même rangée ou dans la même file : elles prennent exactement les deux chiffres de la base.",
+  "quand": "Sur une grille qui résiste à tout, quand tu as trouvé une base mais que les deux cibles ne sont pas en diagonale.",
+  "reperer": [
+    "La base : deux cases vides d'un bloc, sur la même rangée (ligne ou colonne), avec trois ou quatre candidats en tout.",
+    "Suis trois files (la direction qui coupe la rangée), une par bloc : celle de la troisième case de la base, et une dans chaque bloc voisin.",
+    "Dans les blocs voisins, hors de la rangée de la base, ces files ont quatre cases. Exactement deux doivent pouvoir prendre un chiffre de la base : ce sont les cibles. Les deux autres sont les compagnes.",
+    "Hors des trois blocs, chaque chiffre de la base doit tenir deux fois au plus dans les trois files : toutes ses places sont dans deux rangées, dans une rangée et une file, ou dans deux files.",
+    "Si tout est vérifié, efface des cibles les chiffres absents de la base."
+  ],
+  "pourquoi": "Un chiffre juste de la base va une fois dans chacune des trois files. Hors des trois blocs, il n'y va que deux fois au plus, et dans ces blocs les cibles sont sa seule place : il occupe donc au moins une cible. Deux chiffres, deux cibles : une chacun. La position des cibles ne compte pas.",
+  "piege": "Une compagne qui garde un seul chiffre de la base suffit à tout casser. Regarde aussi les cases remplies : une compagne où ce chiffre est déjà posé compte aussi."
+}
