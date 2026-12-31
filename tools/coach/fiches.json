@@ -728,7 +728,7 @@
   "piege": "Avec deux blocs dans chaque sens, ou quatre dans le même, les douze cases se remplissent très bien. Vérifie le sens avant d'effacer."
  },
  "skLoop": {
-  "idee": "Huit petits groupes de cases forment un anneau autour d'un rectangle et se partagent juste assez de chiffres : tous ces chiffres sont pris là.",
+  "idee": "Huit petits groupes de cases forment un anneau autour d'un rectangle et se partagent juste assez de chiffres : tous ces chiffres sont pris là. On l'appelle aussi Domino Loop ou Virus Loop.",
   "quand": "Sur une grille extrême, quand quatre chiffres posés sont aux coins d'un rectangle sur quatre blocs, et que leurs voisines ont trois ou quatre candidats.",
   "reperer": [
    "Prends quatre cases en rectangle sur quatre blocs. Dans chaque bloc, regarde les deux voisines du coin sur sa ligne et les deux sur sa colonne : cela fait huit groupes en anneau.",

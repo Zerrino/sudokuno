@@ -12,7 +12,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     case almostLockedPair, almostLockedTriple
     // Motifs à un chiffre, ailes, coloriage
     case xWing, skyscraper, twoStringKite, crane, emptyRectangle
-    case xyWing, wWing, chuteRemotePair, erip, xyzWing, swordfish, nakedQuad, simpleColoring, remotePair
+    case xyWing, wWing, chuteRemotePair, erip, xyzWing, xyzRing, swordfish, nakedQuad, simpleColoring, remotePair
     // Unicité
     case uniqueRectangle1, uniqueRectangle2, uniqueRectangle4, uniqueRectangle5, uniqueRectangle6
     case uniqueRectangle3, hiddenRectangle, avoidableRectangle, bugPlusOne, extendedRectangle
@@ -22,7 +22,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     case hiddenQuad, finnedXWing, sashimiXWing, jellyfish, finnedSwordfish, sashimiSwordfish
     case finnedJellyfish, sashimiJellyfish
     // Ensembles presque verrouillés et chaînes
-    case wxyzWing, alsXZ, sueDeCoq, fireworkTriple, fireworkQuad, alignedPair, bivalueOddagon
+    case wxyzWing, alsXZ, sueDeCoq, disjointSubset, subsetCount, fatRing, fireworkTriple, fireworkQuad, alignedPair, bivalueOddagon
     case xChain, groupedXChain, xyChain, medusa, mWing, sWing, hWing, lWing, aic, groupedAIC
     case alsXYWing, alsWWing, alsChain, alsAIC, rectangleAIC
     case frankenSwordfish, mutantFish, tridagon, skLoop, exocet
@@ -47,13 +47,13 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
         case .xWing, .swordfish, .jellyfish, .finnedXWing, .sashimiXWing, .finnedSwordfish, .sashimiSwordfish,
              .finnedJellyfish, .sashimiJellyfish, .frankenSwordfish, .mutantFish, .krakenFish: .fish
         case .skyscraper, .twoStringKite, .crane, .emptyRectangle: .singleDigit
-        case .xyWing, .wWing, .chuteRemotePair, .erip, .xyzWing, .wxyzWing, .mWing, .sWing, .hWing, .lWing: .wings
+        case .xyWing, .wWing, .chuteRemotePair, .erip, .xyzWing, .xyzRing, .wxyzWing, .mWing, .sWing, .hWing, .lWing: .wings
         case .simpleColoring, .medusa: .coloring
         case .uniqueRectangle1, .uniqueRectangle2, .uniqueRectangle3, .uniqueRectangle4, .uniqueRectangle5, .uniqueRectangle6,
              .hiddenRectangle, .avoidableRectangle, .bugPlusOne, .extendedRectangle,
              .incompleteRectangle, .avoidableRectangle2, .avoidableRectangle3, .extendedRectangle4, .extendedRectangle3, .largeRectangle,
              .uniqueLoop, .bugPlusN, .bugLite: .uniqueness
-        case .alsXZ, .sueDeCoq, .alsXYWing, .alsWWing, .alsChain, .deathBlossom, .alignedPair: .lockedSets
+        case .alsXZ, .sueDeCoq, .disjointSubset, .subsetCount, .fatRing, .alsXYWing, .alsWWing, .alsChain, .deathBlossom, .alignedPair: .lockedSets
         case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC: .chains
         case .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .tridagonChain, .skLoop, .exocet,
              .alignedExocet, .singleTargetExocet, .seniorExocet, .doubleExocet, .multiSector: .exotic

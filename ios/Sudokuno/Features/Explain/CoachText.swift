@@ -158,6 +158,10 @@ extension Tactic {
         case .hWing: "H-Wing"
         case .lWing: "L-Wing"
         case .alsWWing: "ALS-W-Wing"
+        case .xyzRing: L("Anneau XYZ")
+        case .disjointSubset: L("Ensemble réparti")
+        case .subsetCount: L("Comptage de sous-ensemble")
+        case .fatRing: L("Grand anneau (Fat Ring)")
         case .exocet: "Exocet"
         case .alignedExocet: L("Exocet à cibles alignées")
         case .singleTargetExocet: L("Exocet à une cible")

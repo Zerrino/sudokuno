@@ -1,0 +1,12 @@
+{
+  "idee": "On compte combien de fois chaque chiffre peut servir dans un groupe de cases. Un seul peut servir deux fois. S'il y a tout juste de quoi remplir les cases, on sait où vont les chiffres.",
+  "quand": "Quand un ensemble réparti est presque là, mais qu'un chiffre a deux places qui ne se voient pas.",
+  "reperer": [
+    "Prends quatre à sept cases sur plusieurs zones, avec peu de chiffres différents.",
+    "Pour chaque chiffre, demande-toi combien de fois il peut servir : une fois si ses places se voient toutes, deux fois sinon. Garde les groupes où un seul chiffre sert deux fois.",
+    "Additionne. Si le total égale le nombre de cases, tout doit servir : retire un chiffre des cases qui l'empêcheraient d'y arriver.",
+    "Si le total dépasse d'une unité, seul le chiffre double est utile : il est au moins une fois dans le groupe. Retire-le des cases qui voient toutes ses places."
+  ],
+  "pourquoi": "Chaque case prend un chiffre. Si, après un essai, les chiffres ne peuvent plus servir assez de fois pour remplir toutes les cases, l'essai est faux.",
+  "piege": "Un total trop petit donne un retrait faux. Pour chaque chiffre, cherche deux de ses places qui ne se voient pas, puis trois."
+}

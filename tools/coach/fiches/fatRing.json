@@ -1,0 +1,12 @@
+{
+  "idee": "Des cases d'une ligne et d'une colonne ont autant de chiffres que de cases. Un ou deux chiffres semblent pouvoir servir deux fois, mais une autre zone l'interdit : chaque chiffre sert une fois.",
+  "quand": "Quand une ligne et une colonne qui se croisent ont plusieurs cases à deux ou trois candidats, avec les mêmes chiffres.",
+  "reperer": [
+    "Choisis une ligne et une colonne, puis quelques cases vides de l'une et de l'autre qui ont autant de chiffres que de cases.",
+    "Mets de côté les chiffres dont les places se voient toutes : ils servent une fois au plus.",
+    "Pour un chiffre qui a des places sur la ligne et sur la colonne, cherche un appui : une autre zone où il n'aurait plus de place s'il servait deux fois.",
+    "Si chaque chiffre double a son appui, le compte est juste. Retire chaque chiffre des cases qui voient toutes ses places dans le groupe."
+  ],
+  "pourquoi": "Avec le même chiffre dans deux cases du groupe, la zone d'appui n'en aurait plus. Chaque chiffre sert donc une fois au plus. Comme il y a autant de chiffres que de cases, ils servent tous.",
+  "piege": "Il faut un appui pour chacun des chiffres qui pourraient servir deux fois. Sans lui, le compte a une unité de trop et les retraits seraient faux."
+}

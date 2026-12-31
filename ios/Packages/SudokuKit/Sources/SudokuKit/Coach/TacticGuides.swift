@@ -358,6 +358,22 @@ extension TacticGuide {
                 example: CoachExample(givens: "100780000004069005009005070002004061000000000980100500030600900600340700000092003",
                                       values: "105783400074269105009415070752934861416508000983106500231657900698341752547892613",
                                       candidates: "0012000000000082904400000000000044004412000000000600500000000000000000000000000022000686a0000000002200000a28000000000000004848000000000000000000000000000000000000"))
+        case .xyzRing:
+            TacticGuide(
+                idea: Say("Une aile XY ou XYZ dont le chiffre commun ne peut servir qu'une fois, car une zone en a besoin ailleurs. Les trois cases contiennent alors leurs trois chiffres, une fois chacun."),
+                whenToLook: Say("Quand tu as trouvé une aile XY ou XYZ. Avant de passer à la suite, cherche si elle se referme : elle retire alors bien plus de candidats."),
+                spotting: [
+                    Say("Prends une aile : trois cases, trois chiffres. Un pivot voit les deux autres cases, qui ne se voient pas."),
+                    Say("Cherche le chiffre z présent dans les deux ailes. Chacun des deux autres chiffres doit tenir dans une seule zone."),
+                    Say("Trouve une ligne, une colonne ou un bloc où chaque place de z est vue par une des deux ailes. C'est l'appui."),
+                    Say("Chaque chiffre sert alors exactement une fois : retire-le des cases qui voient toutes ses places dans l'aile."),
+                    Say("Pour z, essaie ses places dans l'aile une par une. Retire z des cases que l'aile ou l'appui voit à chaque essai."),
+                ],
+                why: Say("Si z était dans les deux ailes, la zone d'appui n'aurait plus aucune place pour lui. Il ne sert donc qu'une fois. Trois cases à remplir, trois chiffres qui servent une fois au plus : ils servent tous."),
+                trap: Say("Toutes les places de z dans la zone d'appui doivent être vues. S'il en reste une seule, l'anneau ne se ferme pas et tu n'as qu'une aile."),
+                example: CoachExample(givens: "000004000090000050810009000000400700000205109063000008040003000907006000000800035",
+                                      values: "375004000496002051812059070159468723784235169263001548548023607937506000621807035",
+                                      candidates: "000000114100c2c0120000002460004400000000001400000c0018000000000000000000000000000000000000000000a0a0000000000000008100000081000000000009004a410a000000008800880000"))
         case .swordfish:
             TacticGuide(
                 idea: Say("Sur trois lignes, un chiffre n'a de place que dans trois colonnes : il disparaît du reste de ces trois colonnes. Cela marche aussi en échangeant lignes et colonnes."),
@@ -865,6 +881,52 @@ extension TacticGuide {
                 example: CoachExample(givens: "090100500406000090003004100680400050000001009900068000230000000054020073009000025",
                                       values: "090100500416000090503004100680400050340001009900068000230040010154020073069010425",
                                       candidates: "600062002432000c3a0000002m6k2i260062002200b0e00000507200002300a4a626002300002i2i2g0050500000222h2m0000260c2b000060fg00bgd00050000000d00090d00000600000640024000000"))
+        case .disjointSubset:
+            TacticGuide(
+                idea: Say("Des cases réparties sur plusieurs zones ont exactement autant de chiffres que de cases, et chaque chiffre y tient dans une seule zone. Elles se comportent comme un ensemble nu."),
+                whenToLook: Say("Quand les paires, les triplets et Sue de Coq ne donnent plus rien, autour d'un bloc traversé par une ligne et une colonne avec beaucoup de cases à deux ou trois candidats."),
+                spotting: [
+                    Say("Pars d'un bloc et prends une ligne et une colonne qui le traversent. Avec ces trois zones, le motif s'appelle aussi Sue de Coq en trois dimensions."),
+                    Say("Choisis des cases à peu de candidats qui partagent leurs chiffres, et écris la liste de ces chiffres."),
+                    Say("Vérifie chaque chiffre : toutes ses places dans le groupe doivent tenir dans une même ligne, une même colonne ou un même bloc."),
+                    Say("Compte. S'il y a autant de chiffres que de cases, chaque chiffre sert exactement une fois."),
+                    Say("Retire chaque chiffre des autres cases qui voient toutes ses places dans le groupe."),
+                ],
+                why: Say("Un chiffre qui tient dans une seule zone sert une fois au plus. Avec six cases et six chiffres, il faut que chacun serve. Si une case de l'extérieur prenait l'un d'eux à toutes ses places, il ne resterait que cinq chiffres pour six cases."),
+                trap: Say("Un seul chiffre placé dans deux cases qui ne se voient pas suffit à tout fausser : il pourrait servir deux fois. Vérifie-les tous."),
+                example: CoachExample(givens: "351000060400900008060002340000080400020100700005000010004090000090600000000700500",
+                                      values: "351478060472936158968512347019080400023100700045060010034890670097600000086700500",
+                                      candidates: "00000000000082008200000000000000000000000000000000000030000006002g00061g500000000o8o00c01g6000000600a0c000060j000000000h0000030j0000000q0t42460f030000000a0d00848f"))
+        case .subsetCount:
+            TacticGuide(
+                idea: Say("On compte combien de fois chaque chiffre peut servir dans un groupe de cases. Un seul peut servir deux fois. S'il y a tout juste de quoi remplir les cases, on sait où vont les chiffres."),
+                whenToLook: Say("Quand un ensemble réparti est presque là, mais qu'un chiffre a deux places qui ne se voient pas."),
+                spotting: [
+                    Say("Prends quatre à sept cases sur plusieurs zones, avec peu de chiffres différents."),
+                    Say("Pour chaque chiffre, demande-toi combien de fois il peut servir : une fois si ses places se voient toutes, deux fois sinon. Garde les groupes où un seul chiffre sert deux fois."),
+                    Say("Additionne. Si le total égale le nombre de cases, tout doit servir : retire un chiffre des cases qui l'empêcheraient d'y arriver."),
+                    Say("Si le total dépasse d'une unité, seul le chiffre double est utile : il est au moins une fois dans le groupe. Retire-le des cases qui voient toutes ses places."),
+                ],
+                why: Say("Chaque case prend un chiffre. Si, après un essai, les chiffres ne peuvent plus servir assez de fois pour remplir toutes les cases, l'essai est faux."),
+                trap: Say("Un total trop petit donne un retrait faux. Pour chaque chiffre, cherche deux de ses places qui ne se voient pas, puis trois."),
+                example: CoachExample(givens: "008090600500020008000700030080000900060050001000108004400000086006070000370000100",
+                                      values: "208090607507620408601780030184237965763050821900168374409010786816070043370846100",
+                                      candidates: "000c000s000l000h0000840000000500810000880000000o0i0082000000000000000000000000880088000000000i0i000000000000000i000k00060000000000008g008i0i000000000i000000008g82"))
+        case .fatRing:
+            TacticGuide(
+                idea: Say("Des cases d'une ligne et d'une colonne ont autant de chiffres que de cases. Un ou deux chiffres semblent pouvoir servir deux fois, mais une autre zone l'interdit : chaque chiffre sert une fois."),
+                whenToLook: Say("Quand une ligne et une colonne qui se croisent ont plusieurs cases à deux ou trois candidats, avec les mêmes chiffres."),
+                spotting: [
+                    Say("Choisis une ligne et une colonne, puis quelques cases vides de l'une et de l'autre qui ont autant de chiffres que de cases."),
+                    Say("Mets de côté les chiffres dont les places se voient toutes : ils servent une fois au plus."),
+                    Say("Pour un chiffre qui a des places sur la ligne et sur la colonne, cherche un appui : une autre zone où il n'aurait plus de place s'il servait deux fois."),
+                    Say("Si chaque chiffre double a son appui, le compte est juste. Retire chaque chiffre des cases qui voient toutes ses places dans le groupe."),
+                ],
+                why: Say("Avec le même chiffre dans deux cases du groupe, la zone d'appui n'en aurait plus. Chaque chiffre sert donc une fois au plus. Comme il y a autant de chiffres que de cases, ils servent tous."),
+                trap: Say("Il faut un appui pour chacun des chiffres qui pourraient servir deux fois. Sans lui, le compte a une unité de trop et les retraits seraient faux."),
+                example: CoachExample(givens: "004006010100000000002000074000902000027060000006140008000400030809000402000098050",
+                                      values: "004086010105004080082019074018902040427860090006140028001420839809001462243698050",
+                                      candidates: "a4a4002m00008m000k00b4002624009600141400000k00001k00000k0000002k003k003k00000000000k0l000l8k8k0000002k2k00003g3g0000002g000000002g002k2k00000000000000000000210021"))
         case .fireworkTriple:
             TacticGuide(
                 idea: Say("Trois chiffres n'ont, sur une ligne et une colonne qui se croisent, que les trois mêmes cases utiles : ils les remplissent."),
@@ -1198,7 +1260,7 @@ extension TacticGuide {
                                       candidates: "eg568i00b094ai8i00ah1g8hd0b0000000cga20600c40000a200c2cj428j8g0000008i008i00009g9g008i0000008g0000000000008g8i00008m0084008i0000008i9i00908g0000008i00008g00000082"))
         case .skLoop:
             TacticGuide(
-                idea: Say("Huit petits groupes de cases forment un anneau autour d'un rectangle et se partagent juste assez de chiffres : tous ces chiffres sont pris là."),
+                idea: Say("Huit petits groupes de cases forment un anneau autour d'un rectangle et se partagent juste assez de chiffres : tous ces chiffres sont pris là. On l'appelle aussi Domino Loop ou Virus Loop."),
                 whenToLook: Say("Sur une grille extrême, quand quatre chiffres posés sont aux coins d'un rectangle sur quatre blocs, et que leurs voisines ont trois ou quatre candidats."),
                 spotting: [
                     Say("Prends quatre cases en rectangle sur quatre blocs. Dans chaque bloc, regarde les deux voisines du coin sur sa ligne et les deux sur sa colonne : cela fait huit groupes en anneau."),

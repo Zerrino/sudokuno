@@ -1,0 +1,13 @@
+{
+  "idee": "Des cases réparties sur plusieurs zones ont exactement autant de chiffres que de cases, et chaque chiffre y tient dans une seule zone. Elles se comportent comme un ensemble nu.",
+  "quand": "Quand les paires, les triplets et Sue de Coq ne donnent plus rien, autour d'un bloc traversé par une ligne et une colonne avec beaucoup de cases à deux ou trois candidats.",
+  "reperer": [
+    "Pars d'un bloc et prends une ligne et une colonne qui le traversent. Avec ces trois zones, le motif s'appelle aussi Sue de Coq en trois dimensions.",
+    "Choisis des cases à peu de candidats qui partagent leurs chiffres, et écris la liste de ces chiffres.",
+    "Vérifie chaque chiffre : toutes ses places dans le groupe doivent tenir dans une même ligne, une même colonne ou un même bloc.",
+    "Compte. S'il y a autant de chiffres que de cases, chaque chiffre sert exactement une fois.",
+    "Retire chaque chiffre des autres cases qui voient toutes ses places dans le groupe."
+  ],
+  "pourquoi": "Un chiffre qui tient dans une seule zone sert une fois au plus. Avec six cases et six chiffres, il faut que chacun serve. Si une case de l'extérieur prenait l'un d'eux à toutes ses places, il ne resterait que cinq chiffres pour six cases.",
+  "piege": "Un seul chiffre placé dans deux cases qui ne se voient pas suffit à tout fausser : il pourrait servir deux fois. Vérifie-les tous."
+}

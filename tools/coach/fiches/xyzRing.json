@@ -1,0 +1,13 @@
+{
+  "idee": "Une aile XY ou XYZ dont le chiffre commun ne peut servir qu'une fois, car une zone en a besoin ailleurs. Les trois cases contiennent alors leurs trois chiffres, une fois chacun.",
+  "quand": "Quand tu as trouvé une aile XY ou XYZ. Avant de passer à la suite, cherche si elle se referme : elle retire alors bien plus de candidats.",
+  "reperer": [
+    "Prends une aile : trois cases, trois chiffres. Un pivot voit les deux autres cases, qui ne se voient pas.",
+    "Cherche le chiffre z présent dans les deux ailes. Chacun des deux autres chiffres doit tenir dans une seule zone.",
+    "Trouve une ligne, une colonne ou un bloc où chaque place de z est vue par une des deux ailes. C'est l'appui.",
+    "Chaque chiffre sert alors exactement une fois : retire-le des cases qui voient toutes ses places dans l'aile.",
+    "Pour z, essaie ses places dans l'aile une par une. Retire z des cases que l'aile ou l'appui voit à chaque essai."
+  ],
+  "pourquoi": "Si z était dans les deux ailes, la zone d'appui n'aurait plus aucune place pour lui. Il ne sert donc qu'une fois. Trois cases à remplir, trois chiffres qui servent une fois au plus : ils servent tous.",
+  "piege": "Toutes les places de z dans la zone d'appui doivent être vues. S'il en reste une seule, l'anneau ne se ferme pas et tu n'as qu'une aile."
+}
