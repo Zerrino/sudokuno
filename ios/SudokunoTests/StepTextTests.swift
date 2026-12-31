@@ -43,9 +43,22 @@ final class StepTextTests: XCTestCase {
         }
     }
 
-    func testEveryTacticHasItsOwnNameAndATip() {
+    /// Un nom et un repérage propres à chaque technique (avant : 27 conseils pour 75 techniques), et une liste complète.
+    func testEveryTacticHasItsOwnNameAndGuide() throws {
         XCTAssertEqual(Set(Tactic.allCases.map(\.name)).count, Tactic.allCases.count)
-        for t in Tactic.allCases { XCTAssertFalse(CoachText.tip(t).isEmpty) }
+        let guides = try Tactic.allCases.map { try XCTUnwrap($0.guide, "\($0)") }
+        XCTAssertEqual(Set(guides.map(\.spotting)).count, guides.count)
+        XCTAssertEqual(Set(guides.map(\.idea)).count, guides.count)
+        XCTAssertEqual(TechniquesView.order.count, Tactic.allCases.count)
+        XCTAssertEqual(Set(TechniquesView.order), Set(Tactic.allCases))
+        XCTAssertEqual(Set(Tactic.Family.allCases.map(\.name)).count, Tactic.Family.allCases.count)
+    }
+
+    /// Un paquet de cases se lit « ou » : le chiffre est dans l'une d'elles (jamais « L3C1/L3C2 »).
+    func testGroupsReadAsOr() {
+        let group = Say.Arg.node(InferenceNode(1, CellSet([18, 19])))
+        XCTAssertEqual(CoachText.text(Say("Donc sans %1$@, on a forcément %2$@. Au moins un des deux est vrai, peut-être les deux.", group, .node(InferenceNode(1, cell: 0)))),
+                       "Donc sans le 1 en L3C1 ou L3C2, on a forcément le 1 en L1C1. Au moins un des deux est vrai, peut-être les deux.")
     }
 
     func testLists() {

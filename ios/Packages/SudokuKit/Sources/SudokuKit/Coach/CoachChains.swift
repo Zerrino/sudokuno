@@ -355,16 +355,31 @@ extension CoachBoard {
         if l.isStrong {
             switch l.reason {
             case .cell(let c): return Say("Sans le %1$@, la case %2$@ n'a plus qu'un candidat : elle prend le %3$@.", .digit(l.from.digit), .cell(c), .digit(l.to.digit))
-            case .unit(let u): return Say("Dans %2$@, le %1$@ n'a alors plus qu'un endroit possible : %3$@ est vrai.", .digit(l.to.digit), .unit(u), .node(l.to))
+            case .unit(let u):
+                // Dans un bloc en croix, les deux paquets peuvent partager le croisement : il vient d'être exclu.
+                let left = l.to.cells - l.from.cells
+                return left.count == 1 ? Say("Dans %2$@, le %1$@ n'a alors plus que cette place : %3$@ est vrai.", .digit(l.to.digit), .unit(u), .node(InferenceNode(l.to.digit, left)))
+                    : Say("Dans %2$@, le %1$@ n'a alors plus que ces places : %3$@. Il est dans l'une d'elles.", .digit(l.to.digit), .unit(u), .cells(left.cells))
             case .lockedSet(let cells, let digits):
-                return Say("Les %1$@ cases %2$@ se partagent les chiffres %3$@. Sans le %4$@, il reste autant de chiffres que de cases : elles les prennent tous, donc aussi le %5$@.", .number(cells.count), .cells(cells.cells), .digits(digits), .digit(l.from.digit), .digit(l.to.digit))
+                return Say("Les %1$@ cases %2$@ n'ont que ces chiffres : %3$@, un de plus que de cases. Sans le %4$@, il en reste juste assez : elles les prennent tous, donc aussi le %5$@.", .number(cells.count), .cells(cells.cells), .digits(digits), .digit(l.from.digit), .digit(l.to.digit))
             case .rectangle(let cells, let digits):
-                return Say("Le rectangle %1$@ ne doit pas contenir seulement %2$@, sinon la grille aurait deux solutions. Sans le %3$@, c'est donc que %4$@ est vrai.", .cells(cells.cells), .digits(digits), .digit(l.from.digit), .node(l.to))
+                return l.to.isSingle
+                    ? Say("Le rectangle %1$@ ne peut pas se remplir avec %2$@ seulement, sinon la grille aurait deux solutions. Il n'a que deux chiffres en plus. Sans le %3$@, il reste l'autre : %4$@ est vrai.", .cells(cells.cells), .digits(digits), .digit(l.from.digit), .node(l.to))
+                    : Say("Le rectangle %1$@ ne peut pas se remplir avec %2$@ seulement, sinon la grille aurait deux solutions. Il n'a que deux chiffres en plus. Sans le %3$@, il reste l'autre, le %4$@ : au moins une de ces cases l'a, %5$@.", .cells(cells.cells), .digits(digits), .digit(l.from.digit), .digit(l.to.digit), .cells(l.to.cells.cells))
             case .sight: break
             }
         }
         if case .cell(let c) = l.reason { return Say("La case %1$@ est donc prise par le %2$@ : le %3$@ n'y est pas.", .cell(c), .digit(l.from.digit), .digit(l.to.digit)) }
-        if case .unit(let u) = l.reason { return Say("Il ne peut pas y avoir deux %1$@ dans %2$@ : %3$@ est donc faux.", .digit(l.from.digit), .unit(u), .node(l.to)) }
+        if case .unit(let u) = l.reason {
+            return l.to.isSingle ? Say("Il ne peut pas y avoir deux %1$@ dans %2$@ : %3$@ est donc faux.", .digit(l.from.digit), .unit(u), .node(l.to))
+                : Say("Il ne peut pas y avoir deux %1$@ dans %2$@. Aucune de ces cases n'a donc le %1$@ : %3$@.", .digit(l.from.digit), .unit(u), .cells(l.to.cells.cells))
+        }
+        switch (l.from.isSingle, l.to.isSingle) {
+        case (true, true): break
+        case (false, true): return Say("Une de ces cases a le %1$@ : %2$@. %3$@ les voit toutes et ne peut donc pas l'avoir.", .digit(l.from.digit), .cells(l.from.cells.cells), .cell(l.to.cells.first))
+        case (true, false): return Say("%1$@ a le %2$@ et voit toutes ces cases, qui le perdent : %3$@.", .cell(l.from.cells.first), .digit(l.from.digit), .cells(l.to.cells.cells))
+        case (false, false): return Say("Une de ces cases a le %1$@ : %2$@. Chacune voit toutes les cases suivantes, qui le perdent donc : %3$@.", .digit(l.from.digit), .cells(l.from.cells.cells), .cells(l.to.cells.cells))
+        }
         return Say("%1$@ voit %2$@ : le %3$@ ne peut pas être aux deux endroits, donc %2$@ est faux.", .node(l.from), .node(l.to), .digit(l.from.digit))
     }
 
@@ -373,10 +388,12 @@ extension CoachBoard {
         var p = Paint()
         let shown = links.prefix(k + 1)
         for (i, l) in shown.enumerated() {
-            let (whenFrom, whenTo) = (l.isStrong ? l.from.candidates : [], l.isStrong ? l.to.candidates : [])
-            p.off += whenFrom
-            p.on += whenTo
-            if !l.isStrong { p.on += l.from.candidates; p.off += l.to.candidates }
+            // Deux ensembles peuvent partager une case : le dernier état établi l'emporte, un candidat n'a jamais deux couleurs.
+            let (isTrue, isFalse) = l.isStrong ? (l.to.candidates.filter { !l.from.candidates.contains($0) }, l.from.candidates) : (l.from.candidates.filter { !p.off.contains($0) }, l.to.candidates)
+            p.off.removeAll(where: isTrue.contains)
+            p.on.removeAll(where: isFalse.contains)
+            p.on += isTrue
+            p.off += isFalse
             guard i == k else { continue }
             p.cells = (l.from.cells | l.to.cells).cells
             switch l.reason {
@@ -404,30 +421,40 @@ extension CoachBoard {
             if case .rectangle(let c, _) = l.reason { return set | c }
             return set | l.from.cells | l.to.cells
         }.cells
-        // Dans la vue d'ensemble : maillons de départ et d'arrivée de chaque lien fort, en deux couleurs.
-        whole.off = links.filter(\.isStrong).flatMap(\.from.candidates).uniqued()
-        whole.on = links.filter(\.isStrong).flatMap(\.to.candidates).uniqued()
+        // Ensembles de cases (ALS) : un sur deux dans la seconde teinte, pour les distinguer.
+        let sets = Self.sets(links)
+        if [.wxyzWing, .alsXZ, .alsXYWing, .alsChain].contains(tactic) {
+            whole.cells = sets.enumerated().filter { $0.offset % 2 == 0 }.flatMap(\.element.cells).uniqued()
+            whole.otherCells = sets.enumerated().filter { $0.offset % 2 == 1 }.flatMap(\.element.cells).uniqued().filter { !whole.cells.contains($0) }
+        }
 
+        // Première image : toute la chaîne. Seconde : son départ.
         var opening = Paint()
         opening.off = first.candidates
         opening.cells = first.cells.cells
-        var all = [Beat(role: .look, lines: [intro(tactic, links), Say("Pars de ce point : que se passe-t-il si %1$@ est faux ?", .node(first))], paint: opening)]
+        let truth = Say("« Vrai » veut dire que le chiffre est dans la case, « faux » qu'il n'y est pas.")
+        let start = first.isSingle ? Say("Pars d'ici : que se passe-t-il si %1$@ est faux ?", .node(first))
+                                   : Say("Pars d'ici : que se passe-t-il si aucune de ces cases n'a le %1$@ ? %2$@.", .digit(first.digit), .cells(first.cells.cells))
+        var all = intro(tactic, links, sets, whole) + [Beat(.look, truth, start, paint: opening)]
         all += beats(for: links)
 
         var end: [Say]
+        let single = first.isSingle && last.isSingle
         if ring {
-            end = [Say("La chaîne revient à son point de départ : c'est une boucle. Dans chaque lien, exactement un des deux maillons est vrai, même si on ne sait pas encore lequel."),
-                   Say("Tout candidat qui gêne les deux maillons d'un même lien est donc impossible.")]
+            end = [Say("La chaîne revient à son point de départ : c'est une boucle, et on peut la suivre dans les deux sens. Entre deux étapes qui se suivent, exactement une est vraie, même si on ne sait pas encore laquelle."),
+                   Say("Un candidat qui ne peut être vrai avec aucune de ces deux étapes est donc faux.")]
             if links.contains(where: { if case .lockedSet = $0.reason { true } else { false } }) {
-                end.append(Say("Les ensembles traversés gardent aussi tous leurs autres chiffres : ces chiffres sont exclus des cases qui voient toutes leurs places."))
+                end.append(Say("Chaque groupe traversé contient aussi tous ses autres chiffres. Une case qui voit toutes les places d'un tel chiffre dans le groupe le perd donc."))
             }
         } else if let placement {
-            end = [Say("Supposer que %1$@ est faux oblige à ce qu'il soit vrai : c'est impossible, donc il est vrai.", .node(InferenceNode(placement.digit, cell: placement.cell)))]
+            end = [Self.absurd(InferenceNode(placement.digit, cell: placement.cell))]
         } else if first == last {
-            end = [Say("Supposer que %1$@ est faux oblige à ce qu'il soit vrai : c'est impossible, donc il est vrai.", .node(first))]
+            end = first.isSingle ? [Self.absurd(first)]
+                : [Say("En supposant qu'aucune de ces cases n'a le %1$@, on arrive à ce que l'une d'elles l'ait : %2$@. La supposition était donc fausse : une case qui les voit toutes ne peut pas avoir le %1$@.", .digit(first.digit), .cells(first.cells.cells))]
         } else {
-            end = [Say("Donc si %1$@ est faux, %2$@ est vrai : l'un des deux est toujours vrai.", .node(first), .node(last)),
-            ] + consequence(first, last, elim)
+            end = [single ? Say("Donc si %1$@ est faux, %2$@ est vrai. Au moins un des deux est vrai, peut-être les deux.", .node(first), .node(last))
+                          : Say("Donc sans %1$@, on a forcément %2$@. Au moins un des deux est vrai, peut-être les deux.", .node(first), .node(last))]
+                + consequence(first, last, elim)
         }
         var step = CoachStep(tactic, placements: placement.map { [$0] } ?? [], eliminations: elim, beats: all, overview: whole, conclusion: end)
         step.links = links
@@ -435,9 +462,27 @@ extension CoachBoard {
         return step
     }
 
-    /// Pourquoi « l'un des deux est vrai » exclut ces candidats-là.
+    private static func absurd(_ n: InferenceNode) -> Say {
+        Say("En supposant que %1$@ est faux, on arrive à ce qu'il soit vrai. La supposition était donc fausse : %1$@ est vrai.", .node(n))
+    }
+
+    /// Les ensembles presque verrouillés traversés, dans l'ordre (une case à deux candidats en est un).
+    private static func sets(_ links: [InferenceLink]) -> [(cells: [Int], digits: [UInt8])] {
+        links.filter(\.isStrong).compactMap { l in
+            switch l.reason {
+            case .lockedSet(let c, let d): (c.cells, d)
+            case .cell(let c): ([c], [l.from.digit, l.to.digit].sorted())
+            default: nil
+            }
+        }
+    }
+
+    /// Pourquoi « au moins un des deux est vrai » exclut ces candidats-là.
     private func consequence(_ a: InferenceNode, _ z: InferenceNode, _ elim: [CandidateRef]) -> [Say] {
-        if a.digit == z.digit { return [Say("Une case qui voit ces deux endroits à la fois ne peut donc pas contenir le %1$@.", .digit(a.digit))] }
+        if a.digit == z.digit {
+            return [a.isSingle && z.isSingle ? Say("Une case qui voit les deux bouts de la chaîne ne peut donc pas contenir le %1$@.", .digit(a.digit))
+                                             : Say("Une case qui voit toutes les cases des deux bouts ne peut donc pas contenir le %1$@.", .digit(a.digit))]
+        }
         if a.cells == z.cells { return [Say("La case %1$@ prendra donc l'un de ces deux chiffres : ses autres candidats sont impossibles.", .cell(a.cells.first))] }
         return elim.map { e in
             let (own, other) = a.isSingle && a.cells.first == e.cell ? (a, z) : (z, a)
@@ -445,24 +490,62 @@ extension CoachBoard {
         }
     }
 
-    /// Ce que le joueur doit repérer, technique par technique.
-    private func intro(_ t: Tactic, _ links: [InferenceLink]) -> Say {
+    /// Ce que le joueur doit repérer, technique par technique. La première image montre toute la chaîne.
+    private func intro(_ t: Tactic, _ links: [InferenceLink], _ sets: [(cells: [Int], digits: [UInt8])], _ whole: Paint) -> [Beat] {
         let d = links[0].from.digit
-        let units = links.filter(\.isStrong).compactMap { l -> Int? in if case .unit(let u) = l.reason { return u } else { return nil } }
+        let units = links.filter(\.isStrong).compactMap { l -> Int? in if case .unit(let u) = l.reason { return u } else { return nil } }.sorted()
+        var paint = whole
+        func one(_ lines: Say...) -> [Beat] { [Beat(role: .look, lines: lines, paint: paint)] }
         switch t {
-        case .skyscraper: return Say("Ne regarde que le %1$@. Il n'a que deux places dans %2$@, et deux de ces places sont alignées : c'est la base du gratte-ciel.", .digit(d), .units(units))
-        case .twoStringKite: return Say("Ne regarde que le %1$@. Il n'a que deux places dans %2$@, et une place de chaque se retrouve dans le même bloc : ce sont les deux cordes du cerf-volant.", .digit(d), .units(units))
-        case .crane: return Say("Ne regarde que le %1$@. Il n'a que deux places dans %2$@, et deux de ces places se voient.", .digit(d), .units(units))
-        case .emptyRectangle: return Say("Ne regarde que le %1$@. Dans un des blocs, ses places tiennent sur une ligne et une colonne qui se croisent. Regarde %2$@.", .digit(d), .units(units))
-        case .xChain: return Say("Ne regarde que le %1$@, et suis les lignes, colonnes et blocs où il n'a que deux places.", .digit(d))
-        case .groupedXChain: return Say("Ne regarde que le %1$@. Ses places peuvent aller par groupes de deux ou trois cases alignées dans un bloc : on les traite comme une seule.", .digit(d))
-        case .xyChain: return Say("Suis des cases à deux candidats : chacune partage un chiffre avec la suivante, et la voit.")
-        case .wxyzWing, .alsXZ: return Say("Repère deux ensembles de cases où il y a juste un chiffre de plus que de cases. On les appelle « presque verrouillés » : retire un chiffre, et tous les autres sont fixés.")
-        case .alsXYWing, .alsChain: return Say("Suis des ensembles « presque verrouillés » : des cases avec juste un chiffre de plus que de cases. Retire un chiffre à l'un, et tous ses autres chiffres sont fixés.")
-        case .alsAIC: return Say("Suis une chaîne qui passe par un ensemble « presque verrouillé » : des cases avec juste un chiffre de plus que de cases.")
-        case .rectangleAIC: return Say("Suis une chaîne qui passe par un rectangle : ses quatre cases ne peuvent pas contenir seulement deux chiffres, car la grille n'a qu'une solution.")
-        case .groupedAIC: return Say("Suis une chaîne de « soit l'un, soit l'autre ». Un maillon peut être un groupe de cases alignées dans un bloc.")
-        default: return Say("Suis une chaîne de « soit l'un, soit l'autre » : un chiffre qui n'a que deux places dans une ligne, une colonne ou un bloc, ou une case à deux candidats.")
+        case .skyscraper, .twoStringKite, .crane:
+            // Deux zones, quatre places : celles du milieu se voient, les deux autres vont conclure.
+            let middle = [links[0].to.cells.first, links[1].to.cells.first].sorted(), ends = [links[0].from.cells.first, links[2].to.cells.first].sorted()
+            paint.units = [units[0]]; paint.otherUnits = [units[1]]; paint.cells = middle; paint.otherCells = ends
+            switch t {
+            case .skyscraper:
+                return one(Say("Ne regarde que le %1$@. Il n'a que deux places dans chacune de ces zones : %2$@. Une place de chacune est dans le même alignement : c'est la base du gratte-ciel. Les deux autres sont les toits.", .digit(d), .units(units)),
+                           Say("La base : %1$@. Les toits, en bleu : %2$@.", .cells(middle), .cells(ends)))
+            case .twoStringKite:
+                return one(Say("Ne regarde que le %1$@. Il n'a que deux places dans chacune de ces zones, les deux cordes : %2$@. Un bout de chaque corde est dans le même bloc. Les deux autres bouts vont conclure.", .digit(d), .units(units)),
+                           Say("Dans le même bloc : %1$@. Les deux autres bouts, en bleu : %2$@.", .cells(middle), .cells(ends)))
+            default:
+                return one(Say("Ne regarde que le %1$@. Il n'a que deux places dans chacune de ces zones : %2$@. Une place de l'une voit une place de l'autre. Les deux autres places vont conclure.", .digit(d), .units(units)),
+                           Say("Celles qui se voient : %1$@. Les deux autres, en bleu : %2$@.", .cells(middle), .cells(ends)))
+            }
+        case .emptyRectangle:
+            let box = units.last!, line = units[0]
+            paint.units = [box]; paint.otherUnits = [line]
+            paint.cells = inUnit(box, d).cells; paint.otherCells = inUnit(line, d).cells
+            paint.on = refs(inUnit(box, d), d); paint.off = refs(inUnit(line, d) - inUnit(box, d), d)
+            return one(Say("Ne regarde que le %1$@ dans %2$@. Dans le bloc, ses places forment une croix : elles sont toutes sur une ligne et une colonne qui se coupent. Dans l'autre zone, il n'a que deux places.", .digit(d), .units([box, line])),
+                       Say("La croix : %1$@. Les deux places, en bleu : %2$@.", .cells(paint.cells), .cells(paint.otherCells)))
+        case .xChain: return one(Say("Ne regarde que le %1$@. La chaîne passe par des lignes, des colonnes ou des blocs où il n'a que deux places : si l'une est fausse, l'autre est vraie.", .digit(d)))
+        case .groupedXChain: return one(Say("Ne regarde que le %1$@. Deux ou trois cases alignées dans un bloc comptent ici comme une seule place : « le %1$@ est dans l'une d'elles ».", .digit(d)))
+        case .xyChain: return one(Say("Suis des cases à deux candidats. Chacune voit la suivante et partage un chiffre avec elle : quand l'une prend ce chiffre, l'autre le perd et prend son autre candidat."))
+        case .wxyzWing, .alsXZ:
+            var lines = [Say("Repère deux groupes de cases « presque verrouillés » : dans une même ligne, colonne ou bloc, juste un chiffre de plus que de cases. Si un groupe perd un chiffre, il doit utiliser tous les autres.")]
+            if sets.contains(where: { $0.cells.count == 1 }) { lines.append(Say("Une case à deux candidats est déjà un tel groupe.")) }
+            let linked = Say("Premier groupe : %1$@ (%2$@). Second groupe, en bleu : %3$@ (%4$@). Le %5$@ les relie : il ne peut pas être dans les deux à la fois.",
+                             .cells(sets[0].cells), .digits(sets[0].digits), .cells(sets[1].cells), .digits(sets[1].digits), .digit(links[1].from.digit))
+            return [Beat(role: .look, lines: lines, paint: paint), Beat(.look, linked, paint: paint)]
+        case .alsXYWing, .alsChain:
+            return [Beat(.look, Say("Suis des groupes de cases « presque verrouillés » : dans une même ligne, colonne ou bloc, juste un chiffre de plus que de cases. Quand un groupe perd un chiffre, il utilise tous les autres et exclut l'un d'eux chez le suivant."), paint: paint)]
+                + sets.enumerated().map { i, s in
+                    var only = paint
+                    only.cells = s.cells; only.otherCells = []
+                    return Beat(.look, Say("Groupe %1$@ : %2$@ (%3$@).", .number(i + 1), .cells(s.cells), .digits(s.digits)), paint: only)
+                }
+        case .alsAIC:
+            let crossed = sets.filter { $0.cells.count > 1 }
+            return one(Say("Suis une chaîne qui traverse un groupe « presque verrouillé » : dans une même ligne, colonne ou bloc, juste un chiffre de plus que de cases. S'il perd un chiffre, il utilise tous les autres."))
+                + crossed.map { s in
+                    var only = paint
+                    only.cells = s.cells
+                    return Beat(.look, Say("Groupe traversé : %1$@ (%2$@).", .cells(s.cells), .digits(s.digits)), paint: only)
+                }
+        case .rectangleAIC: return one(Say("Suis une chaîne qui passe par un rectangle de quatre cases sur deux blocs. Avec deux chiffres seulement, on pourrait les échanger et la grille aurait deux solutions. Au moins un des candidats en plus est donc vrai."))
+        case .groupedAIC: return one(Say("Suis une chaîne : chaque fois qu'un candidat est faux, un autre est vrai. Ici, deux ou trois cases alignées dans un bloc peuvent compter comme une seule place."))
+        default: return one(Say("Suis une chaîne : chaque fois qu'un candidat est faux, un autre est vrai. Cela arrive quand un chiffre n'a que deux places dans une ligne, une colonne ou un bloc, ou quand une case n'a que deux candidats."))
         }
     }
 
@@ -546,7 +629,7 @@ extension CoachBoard {
             }
         }
         // Motifs « l'un de ces candidats est vrai » : nageoires d'un poisson, gardiens d'un tridagone.
-        var motif: (tactic: Tactic, cost: Int, options: [Int], target: Int, look: [Say], paint: Paint)?
+        var motif: (tactic: Tactic, cost: Int, options: [Int], target: Int, look: [Beat], paint: Paint)?
         func reach(_ options: [Int], _ target: Int) -> Int? {
             var cost = 0
             for o in options { let k = Int(trees[o]!.dist[target * 2]); if k == 0 { return nil }; cost += k }
@@ -558,8 +641,10 @@ extension CoachBoard {
                 guard options.count <= 5 else { continue }
                 for node in singles where !options.contains(node) {
                     if let cost = reach(options, node), cost < (motif?.cost ?? .max) {
-                        motif = (.tridagonChain, cost, options, node, tridagonLook(t) + [Self.tridagonRule, Say("L'un des candidats en plus est donc vrai. Essaie-les tous.")],
-                                 Paint(cells: t.cells, on: refs(t.cells, mask: t.mask), off: refs(t.guards, mask: ~t.mask)))
+                        motif = (.tridagonChain, cost, options, node, tridagonLook(t) + [
+                            Beat(.look, tridagonRule(t), paint: tridagonPaint(t)),
+                            Beat(.look, Say("Au moins un des candidats en plus est donc juste. Essaie-les tous."), paint: Paint(cells: t.guards, off: refs(t.guards, mask: ~t.mask))),
+                        ], tridagonPaint(t))
                     }
                 }
             }
@@ -577,11 +662,13 @@ extension CoachBoard {
                         let options = fins.cells.compactMap { g.find(d, cell: $0) }
                         for x in (places[Int(d)] & covered - cells).cells {
                             guard let node = g.find(d, cell: x), let cost = reach(options, node), cost + 2 * size < (motif?.cost ?? .max) else { continue }
+                            let paint = fishPaint(d, combo, c, cells - fins, fins)
+                            let without = Paint(units: combo, cells: (cells - fins).cells, on: refs(cells - fins, d), otherUnits: c,
+                                                excluded: [CandidateRef(cell: x, digit: d)], faded: refs(fins, d))
                             motif = (.krakenFish, cost + 2 * size, options, node,
-                                     [Say("Ne regarde que le %1$@. Dans %2$@, presque toutes ses places tombent dans %3$@.", .digit(d), .units(combo), .units(c)),
-                                      Say("Seule exception, la nageoire : %1$@.", .cells(fins.cells)),
-                                      Say("Sans la nageoire, le motif est complet et retire le %1$@ de %2$@. Reste à voir ce que donne la nageoire.", .digit(d), .cell(x))],
-                                     Paint(units: combo + c, cells: (cells - fins).cells, otherCells: fins.cells, on: refs(cells - fins, d), off: refs(fins, d)))
+                                     [Beat(.look, finnedLook(d, combo, c), finSay(fins), paint: paint),
+                                      Beat(.look, Say("Si aucune case de la nageoire n'a le %1$@, le motif est complet et %2$@ perd le %1$@. Il reste à vérifier que chaque case de la nageoire donne le même résultat.", .digit(d), .cell(x)), paint: without)],
+                                     paint)
                         }
                     }
                 }
@@ -603,43 +690,68 @@ extension CoachBoard {
         if let motif, motif.tactic == only || (motif.cost < (best?.cost ?? .max) && motif.cost < (clash?.cost ?? .max)) {
             let target = g.nodes[motif.target]
             return forcingStep(motif.tactic, branches: motif.options.map { branch($0, motif.target * 2) }, eliminations: target.candidates, placements: [],
-                               look: motif.look, openings: motif.options.map { Say("Si %1$@ est vrai :", .node(g.nodes[$0])) },
+                               look: motif.look, openings: Self.openings(motif.options.map { g.nodes[$0] }),
                                end: [Say("Toutes les possibilités mènent à la même conclusion : %1$@ est faux.", .node(target))], paint: motif.paint)
         }
         if let clash, only == .contradictionChain || clash.cost < (best?.cost ?? .max) {
             let assumed = g.nodes[clash.start], node = g.nodes[clash.node]
             let yes = branch(clash.start, clash.node * 2 + 1), no = branch(clash.start, clash.node * 2)
             return forcingStep(.contradictionChain, branches: [yes, no], eliminations: assumed.candidates, placements: [],
-                               look: [Say("Essaie %1$@ : on va montrer que c'est impossible.", .node(assumed))],
+                               look: [Beat(.look, Say("Suppose que %1$@ est vrai. Deux suites de conséquences vont se contredire.", .node(assumed)), paint: Paint(cells: assumed.cells.cells, on: assumed.candidates))],
                                openings: [Say("Première conséquence, si %1$@ est vrai :", .node(assumed)), Say("Seconde conséquence, toujours si %1$@ est vrai :", .node(assumed))],
-                               end: [Say("%1$@ serait à la fois vrai et faux : c'est impossible. L'hypothèse de départ est donc fausse.", .node(node))], paint: Paint(cells: assumed.cells.cells, on: assumed.candidates))
+                               end: [Say("%1$@ serait à la fois vrai et faux : c'est impossible. La supposition de départ est donc fausse.", .node(node))], paint: Paint(cells: assumed.cells.cells, otherCells: node.cells.cells, on: assumed.candidates))
         }
         guard let best else { return nil }
         let target = g.nodes[best.target / 2]
         let isTrue = best.target % 2 == 1
         let branches = best.options.map { branch($0, best.target) }
         let options = best.options.map { g.nodes[$0] }
-        let look: Say = if let c = best.start.cell {
+        let paint = Paint(units: best.start.cell == nil ? [best.start.unit] : [], cells: options.map(\.cells.first).uniqued(), on: options.flatMap(\.candidates))
+        // Dès le départ, la case visée est montrée (seconde teinte) et nommée.
+        var aim = paint
+        aim.otherCells = target.cells.cells
+        if isTrue { aim.on += target.candidates } else { aim.excluded = target.candidates }
+        let say: Say = if let c = best.start.cell {
             best.tactic == .deathBlossom
-                ? Say("La case %1$@ est la tige : ses candidats sont %2$@. Chacun d'eux touche un ensemble « presque verrouillé », un pétale.", .cell(c), .digits(Sudoku.digits(cand[c])))
+                ? Say("La case %1$@ est la tige. Ses candidats : %2$@. Pour chacun, il y a un pétale : un groupe de cases avec juste un chiffre de plus que de cases, qui perd ce chiffre si la tige le prend.", .cell(c), .digits(Sudoku.digits(cand[c])))
                 : Say("La case %1$@ contient forcément l'un de ces chiffres : %2$@. Essaie-les tous.", .cell(c), .digits(Sudoku.digits(cand[c])))
         } else {
             Say("Dans %1$@, le %2$@ est forcément dans l'une de ces cases : %3$@. Essaie-les toutes.", .unit(best.start.unit), .digit(best.start.digit), .cells(options.map(\.cells.first)))
         }
+        var look = [Beat(.look, say, paint: paint)]
+        if best.tactic == .deathBlossom {
+            for b in branches {
+                let (cells, digits): ([Int], [UInt8]) = if case .lockedSet(let c, let d) = b[1].reason { (c.cells, d) } else { (b[1].from.cells.cells, [b[1].from.digit, b[1].to.digit].sorted()) }
+                look.append(Beat(.look, Say("Le pétale du %1$@ : %2$@ (%3$@).", .digit(b[0].from.digit), .cells(cells), .digits(digits)),
+                                 paint: Paint(cells: paint.cells, otherCells: cells, on: b[0].from.candidates, off: b[1].from.candidates)))
+            }
+        }
+        look.append(Beat(.look, Self.goal(target, isTrue), paint: aim))
         return forcingStep(best.tactic, branches: branches, eliminations: isTrue ? [] : target.candidates,
                            placements: isTrue ? [Placement(cell: target.cells.first, digit: target.digit)] : [],
-                           look: [look], openings: options.map { Say("Si %1$@ est vrai :", .node($0)) },
+                           look: look, openings: Self.openings(options),
                            end: [isTrue ? Say("Toutes les possibilités mènent à la même conclusion : %1$@ est vrai.", .node(target))
                                         : Say("Toutes les possibilités mènent à la même conclusion : %1$@ est faux.", .node(target))],
-                           paint: Paint(units: best.start.cell == nil ? [best.start.unit] : [], cells: options.map(\.cells.first).uniqued(), on: options.flatMap(\.candidates)))
+                           paint: paint)
+    }
+
+    /// « Si ceci est vrai : ». Après le premier essai, rappeler que l'on repart de la grille de départ.
+    static func openings(_ options: [InferenceNode]) -> [Say] {
+        options.enumerated().map { i, n in
+            i == 0 ? Say("Si %1$@ est vrai :", .node(n)) : Say("Reviens à la grille de départ. Si %1$@ est vrai :", .node(n))
+        }
+    }
+
+    static func goal(_ target: InferenceNode, _ isTrue: Bool) -> Say {
+        isTrue ? Say("Le but : montrer que %1$@ est vrai dans tous les cas.", .node(target)) : Say("Le but : montrer que %1$@ est faux dans tous les cas.", .node(target))
     }
 
     private func forcingStep(_ tactic: Tactic, branches: [[InferenceLink]], eliminations: [CandidateRef], placements: [Placement],
-                             look: [Say], openings: [Say], end: [Say], paint start: Paint) -> CoachStep {
-        var all = [Beat(role: .look, lines: look, paint: start)]
+                             look: [Beat], openings: [Say], end: [Say], paint start: Paint) -> CoachStep {
+        var all = look
         for (i, b) in branches.enumerated() {
             if b.isEmpty { // la conclusion est l'une des possibilités de départ
-                all.append(Beat(role: .why, lines: [openings[i], Say("C'est directement la conclusion.")], paint: start))
+                all.append(Beat(role: .why, lines: [openings[i], Say("Cette possibilité est elle-même la conclusion : rien à démontrer.")], paint: start))
                 continue
             }
             for (k, beat) in beats(for: b).enumerated() {

@@ -54,6 +54,8 @@ enum Route: Hashable {
     case explain(SudokuKit.Grid)
     /// Revoir une partie de l'historique, coup par coup.
     case playback(HistoryEntry)
+    /// Les techniques du Coach, et la fiche de l'une d'elles.
+    case techniques, technique(Tactic)
 }
 
 /// Navigation et lancement des parties.
@@ -134,6 +136,8 @@ struct RootView: View {
                     case .myGrids: MyGridsView()
                     case .explain(let grid): ExplainView(givens: grid)
                     case .playback(let entry): PlaybackView(entry: entry)
+                    case .techniques: TechniquesView()
+                    case .technique(let tactic): TechniqueView(tactic: tactic)
                     }
                 }
         }

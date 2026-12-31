@@ -58,6 +58,14 @@ public struct Paint: Hashable, Sendable {
     public var links: [InferenceLink] = []
     /// Montrer aussi ce que le coup retire ou place.
     public var showsResult = false
+    /// Zones d'arrivée d'un poisson, ou seconde zone du motif (autre teinte que `units`).
+    public var otherUnits: [Int] = []
+    /// Candidats exclus DANS CE TEMPS (un cas, un essai) : pas forcément ce que le coup retire à la fin.
+    public var excluded: [CandidateRef] = []
+    /// Candidats mis de côté pendant ce temps (la nageoire vide, par exemple).
+    public var faded: [CandidateRef] = []
+    /// Cases à relier d'un trait, dans l'ordre. La première est répétée à la fin quand la ligne se referme.
+    public var path: [Int] = []
 
     /// Rien à montrer.
     public static let empty = Paint()
@@ -69,6 +77,9 @@ public struct Beat: Hashable, Sendable {
     public let role: Role
     public let lines: [Say]
     public let paint: Paint
+
+    init(role: Role, lines: [Say], paint: Paint) { self.role = role; self.lines = lines; self.paint = paint }
+    init(_ role: Role, _ lines: Say..., paint: Paint) { self.init(role: role, lines: lines, paint: paint) }
 }
 
 /// Un coup du Coach : ce qu'il change, et l'explication complète en plusieurs temps.
@@ -100,7 +111,8 @@ public struct CoachStep: Sendable {
         appendConclusion([])
     }
 
-    init(_ tactic: Tactic, placements: [Placement], eliminations: [CandidateRef], beats: [Beat], overview: Paint, conclusion: [Say]) {
+    /// Un temps par idée ou par cas, chacun avec son image. `conclusion` : phrases dites juste avant le résultat.
+    init(_ tactic: Tactic, placements: [Placement] = [], eliminations: [CandidateRef] = [], beats: [Beat], overview: Paint, conclusion: [Say] = []) {
         self.tactic = tactic
         self.placements = placements
         self.eliminations = eliminations

@@ -15,6 +15,8 @@ struct GameView: View {
     @State private var showFailure = false
     @State private var codeCopied = false
     @State private var confirmAbandon = false
+    /// Technique d'un indice dont la fiche est ouverte.
+    @State private var openedTechnique: Tactic?
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var timerRunning: Bool { scenePhase == .active && !session.isOver }
@@ -24,6 +26,8 @@ struct GameView: View {
             // Écran de jeu à mise en page fixe : aux tailles d'accessibilité, l'en-tête et les touches débordaient
             // et la grille rétrécissait. Le réglage « Grand écran » agrandit la grille et les touches.
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            // Fiche ouverte depuis l'indice, au-dessus de la partie (hors de la limite de taille du texte).
+            .techniqueSheet($openedTechnique)
     }
 
     private var content: some View {
@@ -263,7 +267,7 @@ struct GameView: View {
                 withAnimation(Motion.animation(.snappy)) { session.advanceHint() }
             } onClose: {
                 withAnimation(Motion.animation(.snappy)) { session.clearHint() }
-            }
+            } onTechnique: { openedTechnique = $0 }
             .transition(Motion.transition(.move(edge: .bottom).combined(with: .opacity), reduced: reduceMotion))
         }
     }
@@ -409,6 +413,8 @@ struct HintBanner: View {
     let stage: Int
     let onNext: () -> Void
     let onClose: () -> Void
+    /// Ouvrir la fiche d'une technique citée par l'indice.
+    let onTechnique: (Tactic) -> Void
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -416,11 +422,12 @@ struct HintBanner: View {
                 .font(.title3)
                 .foregroundStyle(isError ? Palette.error : Palette.flameEnd)
             VStack(alignment: .leading, spacing: 4) {
-                Text(title).font(.subheadline.weight(.bold))
+                if hint.kind == .placement, let t = hint.technique { techniqueButton(t, "hintTechnique") } else { Text(title).font(.subheadline.weight(.bold)) }
                 Text(message).font(.subheadline).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     // VoiceOver : « le bloc en haut à gauche » plutôt que « le bloc 1 » (texte affiché inchangé).
                     .accessibilityLabel(StepText.spoken { message })
+                if hint.kind == .placement, stage < 2, let t = hint.supportingTechnique { techniqueButton(t, "hintSupport") }
                 Button(stage >= 2 ? actionTitle : L("Montrer la case"), action: onNext)
                     .font(.subheadline.weight(.semibold))
                     .frame(minHeight: 44)
@@ -443,6 +450,23 @@ struct HintBanner: View {
         }
         .padding(14)
         .glassEffect(.regular, in: .rect(cornerRadius: 18))
+    }
+
+    /// Le nom d'une technique, qui mène à sa fiche.
+    private func techniqueButton(_ t: Tactic, _ id: String) -> some View {
+        Button { onTechnique(t) } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text(t.name).font(.subheadline.weight(.bold)).multilineTextAlignment(.leading)
+                Image(systemName: "info.circle").font(.footnote.weight(.semibold)).foregroundStyle(Palette.accent)
+            }
+            .frame(minHeight: 44)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .padding(.vertical, -12) // zone de toucher de 44 pt sans agrandir le bandeau
+        .accessibilityLabel(t.name)
+        .accessibilityHint(L("Ouvre la fiche de la technique"))
+        .accessibilityIdentifier(id)
     }
 
     private var isError: Bool { hint.kind == .mistake || hint.kind == .noteMistake }

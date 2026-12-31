@@ -36,15 +36,22 @@ extension CoachBoard {
                     let elim = refs([x, y, z], mask: ~mask) + refs(off.cells, mask: mask)
                     guard !elim.isEmpty else { continue }
                     let r = Sudoku.row(x), c = 9 + Sudoku.col(x), b = 18 + Sudoku.box(x)
-                    var why = [Say("Prends l'un de ces chiffres. S'il n'est ni en %1$@ ni en %2$@, il est dans %3$@ à la fois pour %4$@ et pour %5$@ : c'est donc leur croisement, %6$@.", .cell(y), .cell(z), .unit(b), .unit(r), .unit(c), .cell(x)),
-                               Say("Chacun des trois chiffres occupe ainsi au moins une des trois cases : ils les remplissent toutes, et chacun n'y va qu'une fois.")]
-                    if off.cells.contains(where: { cand[$0] & mask != 0 }) {
-                        why.append(Say("Ailleurs dans %1$@, hors de la croix, un de ces chiffres devrait aller en %2$@ et en %3$@ à la fois : c'est exclu aussi.", .unit(b), .cell(y), .cell(z)))
+                    let spread = refs(off.cells, mask: mask)
+                    let paint = Paint(units: [r, c], cells: [x], otherCells: [y, z], on: refs([x, y, z], mask: mask), otherUnits: [b])
+                    var beats = [
+                        Beat(.look, Say("Regarde la croix formée par %1$@ et %2$@, qui se coupent en %3$@.", .unit(r), .unit(c), .cell(x)), paint: Paint(units: [r, c], cells: [x])),
+                        Beat(.look, Say("Sans compter %1$@, chacun de ces chiffres y a deux places au plus, toujours les mêmes : %3$@ et %4$@. Ces chiffres sont : %2$@.", .unit(b), .digits(t), .cell(y), .cell(z)),
+                             paint: Paint(units: [r, c], otherCells: [y, z], on: refs([y, z], mask: mask), otherUnits: [b])),
+                        Beat(.why, Say("Prends l'un de ces chiffres et suppose qu'il n'est ni en %1$@ ni en %2$@. Alors %4$@ doit le placer dans %3$@, et %5$@ aussi. Comme %3$@ n'en contient qu'un, c'est la même case : le croisement, %6$@.", .cell(y), .cell(z), .unit(b), .unit(r), .unit(c), .cell(x)),
+                             paint: Paint(units: [r, c], cells: [x], on: refs([x], mask: mask), otherUnits: [b], faded: refs([y, z], mask: mask))),
+                        Beat(.why, Say("Chacun des trois chiffres occupe donc au moins une des trois cases. Trois chiffres pour trois cases : chacun en prend exactement une, et tout autre candidat y est impossible."),
+                             paint: Paint(cells: [x], otherCells: [y, z], on: refs([x, y, z], mask: mask), excluded: refs([x, y, z], mask: ~mask))),
+                    ]
+                    if !spread.isEmpty {
+                        beats.append(Beat(.why, Say("Si un de ces chiffres était ailleurs dans %1$@, hors de la ligne et de la colonne, il devrait être en %2$@ et en %3$@ à la fois. Il ne resterait qu'une case pour les deux autres chiffres : impossible.", .unit(b), .cell(y), .cell(z)),
+                                          paint: Paint(cells: [x], otherCells: [y, z], otherUnits: [b], excluded: spread)))
                     }
-                    return CoachStep(.fireworkTriple, eliminations: elim,
-                                     look: [Say("Regarde la croix formée par %1$@ et %2$@, qui se coupent en %3$@.", .unit(r), .unit(c), .cell(x)),
-                                            Say("Hors de %1$@, les chiffres %2$@ n'y ont que deux places possibles : %3$@ et %4$@.", .unit(b), .digits(t), .cell(y), .cell(z))],
-                                     why: why, paint: Paint(units: [r, c], cells: [x], otherCells: [y, z], on: refs([x, y, z], mask: mask)))
+                    return CoachStep(.fireworkTriple, eliminations: elim, beats: beats, overview: paint)
                 }
             } }
         }
@@ -67,14 +74,27 @@ extension CoachBoard {
                     func off(_ x: Int) -> [Int] { (empty & CellSet.units[18 + Sudoku.box(x)] - CellSet.units[Sudoku.row(x)] - CellSet.units[9 + Sudoku.col(x)]).cells }
                     let elim = refs([x1], mask: ~pm) + refs([x2], mask: ~qm) + refs([y, z], mask: ~(pm | qm)) + refs(off(x1), mask: pm) + refs(off(x2), mask: qm)
                     guard !elim.isEmpty else { continue }
-                    return CoachStep(.fireworkQuad, eliminations: elim,
-                                     look: [Say("Les cases %1$@ forment un rectangle sur quatre blocs.", .cells([x1, y, z, x2])),
-                                            Say("Sur la ligne et la colonne de %1$@, les chiffres %2$@ n'ont hors de son bloc que les places %3$@ et %4$@.", .cell(x1), .digits(p), .cell(y), .cell(z)),
-                                            Say("Sur la ligne et la colonne de %1$@, les chiffres %2$@ n'ont hors de son bloc que les places %3$@ et %4$@.", .cell(x2), .digits(q), .cell(y), .cell(z))],
-                                     why: [Say("Un de ces chiffres absent des deux ailes %1$@ et %2$@ va forcément au croisement de sa ligne et de sa colonne.", .cell(y), .cell(z)),
-                                           Say("Quatre chiffres occupent donc chacun au moins une des quatre cases : ils les remplissent toutes, et %1$@ ne garde que %2$@, %3$@ que %4$@.", .cell(x1), .digits(p), .cell(x2), .digits(q)),
-                                           Say("Ailleurs dans le bloc d'un croisement, hors de la croix, son chiffre devrait aller aux deux ailes à la fois : c'est exclu aussi.")],
-                                     paint: Paint(cells: [x1, x2], otherCells: [y, z], on: refs([x1, y, z], mask: pm), off: refs([x2, y, z], mask: qm)))
+                    let square = [x1, y, x2, z, x1]
+                    let paint = Paint(cells: [x1, x2], otherCells: [y, z], on: refs([x1, y, z], mask: pm), off: refs([x2, y, z], mask: qm), path: square)
+                    func arms(_ x: Int) -> [Int] { [Sudoku.row(x), 9 + Sudoku.col(x)] }
+                    let spread = refs(off(x1), mask: pm) + refs(off(x2), mask: qm)
+                    var beats = [
+                        Beat(.look, Say("Les cases %1$@ forment un rectangle sur quatre blocs.", .cells([x1, y, z, x2])), paint: Paint(cells: [x1, x2], otherCells: [y, z], path: square)),
+                        Beat(.look, Say("Premier croisement, %1$@ : sur sa ligne et sa colonne, sans compter son bloc, les chiffres %2$@ ont deux places au plus, %3$@ et %4$@.", .cell(x1), .digits(p), .cell(y), .cell(z)),
+                             paint: Paint(units: arms(x1), cells: [x1], otherCells: [y, z], on: refs([x1, y, z], mask: pm), otherUnits: [18 + Sudoku.box(x1)])),
+                        Beat(.look, Say("Second croisement, %1$@ : sur sa ligne et sa colonne, sans compter son bloc, les chiffres %2$@ ont deux places au plus, %3$@ et %4$@.", .cell(x2), .digits(q), .cell(y), .cell(z)),
+                             paint: Paint(units: arms(x2), cells: [x2], otherCells: [y, z], off: refs([x2, y, z], mask: qm), otherUnits: [18 + Sudoku.box(x2)])),
+                        Beat(.why, Say("Appelle %1$@ et %2$@ les ailes. Prends un de ces chiffres. S'il n'est dans aucune aile, sa ligne et sa colonne le placent toutes les deux dans le bloc de son croisement. C'est la même case : le croisement.", .cell(y), .cell(z)),
+                             paint: Paint(cells: [x1, x2], on: refs([x1], mask: pm), off: refs([x2], mask: qm), otherUnits: [18 + Sudoku.box(x1), 18 + Sudoku.box(x2)], faded: refs([y, z], mask: pm | qm))),
+                        Beat(.why, Say("Chacun des quatre chiffres occupe donc au moins une des quatre cases : ils les remplissent, une case chacun. Chaque croisement ne garde que ses deux chiffres : %1$@ garde %2$@, et %3$@ garde %4$@.", .cell(x1), .digits(p), .cell(x2), .digits(q)),
+                             paint: Paint(cells: [x1, x2], otherCells: [y, z], on: refs([x1, y, z], mask: pm), off: refs([x2, y, z], mask: qm),
+                                          excluded: refs([x1], mask: ~pm) + refs([x2], mask: ~qm) + refs([y, z], mask: ~(pm | qm)))),
+                    ]
+                    if !spread.isEmpty {
+                        beats.append(Beat(.why, Say("Si un chiffre était ailleurs dans le bloc de son croisement, hors de sa ligne et de sa colonne, il devrait prendre les deux ailes. Il ne resterait que deux cases pour les trois autres chiffres : impossible."),
+                                          paint: Paint(cells: [x1, x2], otherCells: [y, z], otherUnits: [18 + Sudoku.box(x1), 18 + Sudoku.box(x2)], excluded: spread)))
+                    }
+                    return CoachStep(.fireworkQuad, eliminations: elim, beats: beats, overview: paint)
                 } }
             }
         }
@@ -107,22 +127,26 @@ extension CoachBoard {
                         let partners = Sudoku.digits(cand[o])
                         let kills = partners.map { flipped ? killer($0, a) : killer(a, $0) }
                         guard kills.allSatisfy({ $0 != nil }) else { continue }
-                        var why: [Say] = []
+                        let tried = CandidateRef(cell: c, digit: a)
+                        var beats = [Beat(.look, Say("Prends les cases %1$@ et %2$@. Mets le %3$@ en %1$@ pour voir, puis essaie chaque candidat de %2$@ avec lui.", .cell(c), .cell(o), .digit(a)),
+                                          paint: Paint(cells: [c, o], on: [tried], off: refs([o], mask: cand[o])))]
+                        // Un temps par paire, avec le groupe qu'elle casse.
                         for (b, k) in zip(partners, kills) {
+                            let pair = [tried, CandidateRef(cell: o, digit: b)]
                             guard let k, k >= 0 else {
-                                why.append(Say("Avec le %1$@ aussi en %2$@ : les deux cases se voient, c'est impossible.", .digit(b), .cell(o)))
+                                beats.append(Beat(.why, Say("Le %1$@ aussi en %2$@ ? Impossible : les deux cases se voient.", .digit(b), .cell(o)), paint: Paint(cells: [c, o], on: [tried], excluded: [pair[1]])))
                                 continue
                             }
-                            let s = sets[k]
-                            why.append(s.cells.count == 1
-                                ? Say("Avec le %1$@ en %2$@ : la case %3$@ perdrait ses deux candidats.", .digit(b), .cell(o), .cell(s.cells.first))
-                                : Say("Avec le %1$@ en %2$@ : les %3$@ cases %4$@ n'auraient plus que %5$@ chiffres.", .digit(b), .cell(o), .number(s.cells.count), .cells(s.cells.cells), .number(s.cells.count - 1)))
+                            let s = sets[k], out = refs(s.cells.cells, mask: Sudoku.bit(a) | Sudoku.bit(b))
+                            beats.append(Beat(.why, s.cells.count == 1
+                                ? Say("Avec le %1$@ en %2$@, la case %3$@ voit les deux chiffres essayés et perd ses deux candidats : impossible.", .digit(b), .cell(o), .cell(s.cells.first))
+                                : Say("Avec le %1$@ en %2$@, les %3$@ cases %4$@ perdent les deux chiffres essayés. Il ne leur reste pas assez de chiffres (%5$@ pour %3$@ cases) : impossible.", .digit(b), .cell(o), .number(s.cells.count), .cells(s.cells.cells), .number(s.cells.count - 1)),
+                                paint: Paint(cells: [c, o], otherCells: s.cells.cells, on: pair, excluded: out)))
                         }
-                        why.append(Say("Aucune possibilité ne reste en %1$@ : le %2$@ n'est donc pas en %3$@.", .cell(o), .digit(a), .cell(c)))
                         let used = kills.compactMap { $0 }.filter { $0 >= 0 }.reduce(CellSet()) { $0 | sets[$1].cells }
-                        return CoachStep(.alignedPair, eliminations: [CandidateRef(cell: c, digit: a)],
-                                         look: [Say("Prends ensemble les cases %1$@ et %2$@, et essaie le %3$@ en %1$@.", .cell(c), .cell(o), .digit(a))],
-                                         why: why, paint: Paint(cells: [c, o], otherCells: used.cells, on: [CandidateRef(cell: c, digit: a)], off: refs([o], mask: cand[o])))
+                        return CoachStep(.alignedPair, eliminations: [tried], beats: beats,
+                                         overview: Paint(cells: [c, o], otherCells: used.cells, on: [tried], off: refs([o], mask: cand[o])),
+                                         conclusion: [Say("Plus aucun candidat n'est possible en %1$@ : le %2$@ ne peut donc pas être en %3$@.", .cell(o), .digit(a), .cell(c))])
                     }
                 }
             }
@@ -151,10 +175,13 @@ extension CoachBoard {
                         let mask = t.reduce(UInt16(0)) { $0 | Sudoku.bit($1) }
                         let odd = cells.filter { cand[$0] & ~mask != 0 }
                         guard cells.allSatisfy({ cand[$0] & mask != 0 }), let (elim, why) = guardians(odd, mask) else { continue }
-                        return CoachStep(.extendedRectangle, eliminations: elim,
-                                         look: [Say("Les six cases %1$@ sont sur deux lignes ou colonnes et trois blocs. Hormis %2$@, elles ne contiennent que les chiffres %3$@.", .cells(cells), .cells(odd), .digits(t))],
-                                         why: [Say("Si toutes ne contenaient que ces trois chiffres, on pourrait échanger les deux rangées sans gêner le reste : la grille aurait deux solutions. Or elle n'en a qu'une.")] + why,
-                                         paint: Paint(cells: cells, on: refs(cells, mask: mask), off: refs(odd, mask: ~mask)))
+                        let paint = Paint(cells: Array(cells[..<3]), otherCells: Array(cells[3...]), on: refs(cells, mask: mask), off: refs(odd, mask: ~mask))
+                        return CoachStep(.extendedRectangle, eliminations: elim, beats: [
+                            Beat(.look, Say("Les six cases %1$@ sont sur %2$@ et dans les trois mêmes blocs. Toutes n'ont que les chiffres %3$@, sauf %4$@ (candidats en plus, en bleu).", .cells(cells), .units([l1, l2].map { turned ? 9 + $0 : $0 }), .digits(t), .cells(odd)), paint: paint),
+                            Beat(.why, Say("Avec ces trois chiffres seulement, chaque rangée les aurait tous les trois. On pourrait échanger les deux rangées de trois cases : chaque ligne, colonne et bloc garderait les mêmes chiffres. La grille aurait deux solutions. Or elle n'en a qu'une."),
+                                 paint: Paint(cells: Array(cells[..<3]), otherCells: Array(cells[3...]), on: refs(cells, mask: mask), faded: refs(odd, mask: ~mask))),
+                            why,
+                        ], overview: paint)
                     }
                 }
             } }
@@ -164,17 +191,19 @@ extension CoachBoard {
 
     /// Un motif impossible sans ses candidats « gardiens » (ceux hors de `mask`) : l'un d'eux au moins est vrai.
     /// Une seule case les porte tous : elle prend l'un d'eux. Un seul chiffre : il est dans l'une de ces cases.
-    private func guardians(_ cells: [Int], _ mask: UInt16) -> ([CandidateRef], [Say])? {
+    private func guardians(_ cells: [Int], _ mask: UInt16) -> ([CandidateRef], Beat)? {
         guard !cells.isEmpty else { return nil }
         if cells.count == 1 {
             let elim = refs(cells, mask: mask)
-            return elim.isEmpty ? nil : (elim, [Say("Seule %1$@ peut éviter cela : elle prend forcément un de ses autres candidats, %2$@.", .cell(cells[0]), .digits(Sudoku.digits(cand[cells[0]] & ~mask)))])
+            return elim.isEmpty ? nil : (elim, Beat(.why, Say("Seule %1$@ a autre chose : elle prend donc un candidat en plus (%2$@), et perd les chiffres du motif.", .cell(cells[0]), .digits(Sudoku.digits(cand[cells[0]] & ~mask))),
+                                                    paint: Paint(cells: cells, off: refs(cells, mask: ~mask), excluded: elim)))
         }
         let extra = union(cells) & ~mask
         guard extra.nonzeroBitCount == 1 else { return nil }
         let d = Sudoku.digits(extra)[0]
         let elim = places[Int(d)] & CellSet(cells).seenByAll
-        return elim.isEmpty ? nil : (refs(elim, d), [Say("Pour l'éviter, le %1$@ est forcément dans l'une de ces cases : %2$@. Une case qui les voit toutes ne peut pas l'avoir.", .digit(d), .cells(cells))])
+        return elim.isEmpty ? nil : (refs(elim, d), Beat(.why, Say("Pour l'éviter, au moins une de ces cases prend le %1$@ : %2$@. Une case qui les voit toutes ne peut donc pas l'avoir.", .digit(d), .cells(cells)),
+                                                         paint: Paint(cells: cells, off: refs(cells, mask: extra), excluded: refs(elim, d))))
     }
 
     // MARK: - Oddagone à deux chiffres
@@ -191,10 +220,15 @@ extension CoachBoard {
                 func extend(_ path: [Int], _ odd: [Int]) {
                     if path.count == length {
                         guard Sudoku.sees(path[length - 1], path[0]), let (elim, why) = guardians(odd.sorted(), mask) else { return }
-                        found = CoachStep(.bivalueOddagon, eliminations: elim,
-                                          look: [Say("Suis la boucle %1$@ : chaque case voit la suivante, la dernière voit la première, et toutes peuvent contenir le %2$@ et le %3$@.", .cells(path), .digit(pair[0]), .digit(pair[1]))],
-                                          why: [Say("Avec ces deux chiffres seulement, il faudrait les alterner d'une case à l'autre. Sur une boucle de %1$@ cases, un nombre impair, on finit toujours avec deux voisines identiques : c'est impossible.", .number(length))] + why,
-                                          paint: Paint(cells: path, on: refs(path, mask: mask), off: refs(odd, mask: ~mask)))
+                        let loop = path + [path[0]]
+                        let paint = Paint(cells: path, on: refs(path, mask: mask), off: refs(odd, mask: ~mask), path: loop)
+                        found = CoachStep(.bivalueOddagon, eliminations: elim, beats: [
+                            Beat(.look, Say("Suis la boucle %1$@. Chaque case voit la suivante, et la dernière voit la première. Le %2$@ et le %3$@ sont possibles dans toutes.", .cells(path), .digit(pair[0]), .digit(pair[1])), paint: paint),
+                            Beat(.why, Say("Avec ces deux chiffres seulement, il faudrait alterner d'une case à la suivante. La boucle a %1$@ cases, un nombre impair : la dernière aurait le même chiffre que la première, alors qu'elles se voient. C'est impossible.", .number(length)),
+                                 paint: Paint(cells: [path[0], path[length - 1]], on: path.enumerated().map { CandidateRef(cell: $1, digit: pair[$0 % 2]) },
+                                              faded: path.enumerated().map { CandidateRef(cell: $1, digit: pair[1 - $0 % 2]) } + refs(odd, mask: ~mask), path: loop)),
+                            why,
+                        ], overview: paint)
                         return
                     }
                     for c in pool where c > path[0] && !path.contains(c) && Sudoku.sees(c, path[path.count - 1]) {
@@ -271,18 +305,39 @@ extension CoachBoard {
         return out
     }
 
-    func tridagonLook(_ t: Tridagon) -> [Say] {
-        [Say("Quatre blocs en rectangle ont chacun trois cases, une par ligne et une par colonne : %1$@.", .cells(t.cells)),
-         Say("Hormis %1$@, ces douze cases ne contiennent que les chiffres %2$@.", .cells(t.guards), .digits(t.digits))]
+    /// Les trois cases de chaque bloc, puis le bloc dont le sens diffère des trois autres.
+    private func tridagonBlocks(_ t: Tridagon) -> (blocks: [[Int]], odd: Int) {
+        let blocks = (0..<4).map { Array(t.cells[($0 * 3)..<($0 * 3 + 3)]) }
+        // Sens d'un bloc : la colonne de ses cases, de haut en bas, avance ou recule.
+        let turns = blocks.map { b in (Sudoku.col(b[1]) - Sudoku.col(b[0]) + 3) % 3 == 1 }
+        let forward = turns.filter { $0 }.count
+        return (blocks, turns.firstIndex(of: forward == 1)!)
     }
 
-    static let tridagonRule = Say("Remplir ces douze cases avec ces trois chiffres seulement est impossible : dans cette disposition, tous les essais finissent avec deux chiffres identiques sur une même ligne ou colonne.")
+    func tridagonPaint(_ t: Tridagon) -> Paint {
+        let (blocks, odd) = tridagonBlocks(t)
+        return Paint(cells: blocks.enumerated().filter { $0.offset != odd }.flatMap(\.element), otherCells: blocks[odd],
+                     on: refs(t.cells, mask: t.mask), off: refs(t.guards, mask: ~t.mask))
+    }
+
+    func tridagonLook(_ t: Tridagon) -> [Beat] {
+        let (b, _) = tridagonBlocks(t)
+        let paint = tridagonPaint(t)
+        return [Beat(.look, Say("Quatre blocs forment un rectangle. Dans chacun, prends trois cases, une par ligne et une par colonne : %1$@ ; %2$@ ; %3$@ ; %4$@.", .cells(b[0]), .cells(b[1]), .cells(b[2]), .cells(b[3])),
+                     paint: Paint(cells: paint.cells, otherCells: paint.otherCells)),
+                Beat(.look, Say("Ces douze cases n'ont que les chiffres %2$@, sauf %1$@ (candidats en plus, en bleu).", .cells(t.guards), .digits(t.digits)), paint: paint)]
+    }
+
+    func tridagonRule(_ t: Tridagon) -> Say {
+        let (blocks, odd) = tridagonBlocks(t)
+        return Say("Avec ces trois chiffres seulement, on ne peut pas remplir les douze cases. Le sens des cases compte : trois blocs les ont dans un sens, et %1$@ dans l'autre. Tous les remplissages donnent alors deux chiffres égaux sur une ligne ou une colonne.", .unit(18 + Sudoku.box(blocks[odd][0])))
+    }
 
     func tridagon() -> CoachStep? {
         for t in tridagons(limit: 4) {
             guard let (elim, why) = guardians(t.guards, t.mask) else { continue }
-            return CoachStep(.tridagon, eliminations: elim, look: tridagonLook(t), why: [Self.tridagonRule] + why,
-                             paint: Paint(cells: t.cells, on: refs(t.cells, mask: t.mask), off: refs(t.guards, mask: ~t.mask)))
+            let paint = tridagonPaint(t)
+            return CoachStep(.tridagon, eliminations: elim, beats: tridagonLook(t) + [Beat(.why, tridagonRule(t), paint: paint), why], overview: paint)
         }
         return nil
     }
@@ -323,7 +378,9 @@ extension CoachBoard {
                                        (0..<3).map { at(l1, far[0] * 3 + $0) }.filter { $0 != targets[0] }]
                         // Pour chaque chiffre : dans quelles cibles il peut aller. `nil` : le motif n'est pas un Exocet.
                         var allowed: [UInt8: [Bool]] = [:]
-                        var valid = true, crossed: [UInt8] = [], mirrored: [UInt8] = []
+                        var valid = true
+                        // Chiffres exclus, cible par cible, avec leur raison (pour l'explication).
+                        var alone: [UInt8] = [], crossed: [(digit: UInt8, target: Int)] = [], mirrored: [(digit: UInt8, target: Int)] = []
                         for d in Sudoku.digits(mask) {
                             let spots = outside.flatMap { l in columns.map { (l, $0) } }.filter { values[at($0.0, $0.1)] == d || has(at($0.0, $0.1), d) }
                             let ls = Array(Set(spots.map(\.0))).sorted(), cs = Array(Set(spots.map(\.1))).sorted()
@@ -333,10 +390,10 @@ extension CoachBoard {
                             let mixed = cs.filter { c in ls.contains { covered([$0], [c]) } || covered([], [c]) || cs.contains { covered([], [c, $0]) } }
                             guard ls.count <= 2 || !mixed.isEmpty else { valid = false; break }
                             // Une seule couverture suffit : il faudrait d dans les deux cibles, impossible.
-                            if ls.count <= 1 || cs.count <= 1 { fits = [false, false] }
+                            if ls.count <= 1 || cs.count <= 1 { fits = [false, false]; alone.append(d) }
                             // Couvert par la colonne d'une cible : si d était dans cette cible, il manquerait une de ses trois places.
-                            for (t, k) in [k1, k2].enumerated() where fits[t] && mixed.contains(k) { fits[t] = false; crossed.append(d) }
-                            for t in 0..<2 where fits[t] && !mirrors[t].contains(where: { values[$0] == d || has($0, d) }) { fits[t] = false; mirrored.append(d) }
+                            for (t, k) in [k1, k2].enumerated() where fits[t] && mixed.contains(k) { fits[t] = false; crossed.append((d, t)) }
+                            for t in 0..<2 where fits[t] && !mirrors[t].contains(where: { values[$0] == d || has($0, d) }) { fits[t] = false; mirrored.append((d, t)) }
                             allowed[d] = fits
                         }
                         guard valid else { continue }
@@ -351,17 +408,39 @@ extension CoachBoard {
                         guard inBase[0] != 0 else { continue }
                         let elim = (0..<2).flatMap { refs([targets[$0]], mask: ~inTarget[$0]) } + (0..<2).flatMap { refs([base[$0]], mask: ~inBase[$0]) }
                         guard !elim.isEmpty else { continue }
-                        var why = [Say("Prends un chiffre vrai de la base. Dans ces trois blocs, il ne peut croiser %1$@ que dans une cible : partout ailleurs, la base ou les compagnes l'excluent.", .units(columns.sorted().map(cross))),
-                                   Say("Il lui faut une place sur chacune des trois, et hors de ces blocs il n'en a que deux au plus. Il occupe donc une des cibles."),
-                                   Say("La base a deux chiffres et il y a deux cibles : elles prennent exactement les deux chiffres de la base, un chacune. Tout autre candidat y est impossible.")]
                         let gone = Sudoku.digits(mask).filter { inBase[0] & Sudoku.bit($0) == 0 && inBase[1] & Sudoku.bit($0) == 0 }
-                        if !crossed.isEmpty { why.append(Say("Si la cible prenait un chiffre dont les autres places dépendent de sa propre rangée (%1$@), il lui manquerait une place : exclu.", .digits(crossed.uniqued()))) }
-                        if !mirrored.isEmpty { why.append(Say("Le chiffre d'une cible doit aussi trouver place à côté de l'autre cible. Ce n'est pas possible ici pour : %1$@.", .digits(mirrored.uniqued()))) }
-                        if !gone.isEmpty { why.append(Say("Un chiffre qui ne peut aller dans aucune cible n'est pas non plus dans la base : %1$@.", .digits(gone))) }
-                        return CoachStep(.exocet, eliminations: elim,
-                                         look: [Say("La base : %1$@, avec les seuls candidats %2$@.", .cells(base), .digits(Sudoku.digits(mask))),
-                                                Say("Les cibles : %1$@ et %2$@, dans les deux blocs voisins. Leurs compagnes %3$@ n'ont aucun de ces chiffres.", .cell(targets[0]), .cell(targets[1]), .cells(mates))],
-                                         why: why, paint: Paint(units: columns.map(cross), cells: base, otherCells: targets, on: refs(base, mask: mask), off: refs(targets, mask: mask)))
+                        let lines = columns.sorted().map(cross)
+                        let paint = Paint(units: lines, cells: base, otherCells: targets, on: refs(base, mask: mask), off: refs(targets, mask: mask))
+                        let beyond = outside.flatMap { l in columns.map { at(l, $0) } }.sorted()
+                        var beats = [
+                            Beat(.look, Say("D'abord la base, deux cases alignées d'un bloc : %1$@. Elles n'ont que ces candidats : %2$@. Deux d'entre eux sont les bons.", .cells(base), .digits(Sudoku.digits(mask))),
+                                 paint: Paint(cells: base, on: refs(base, mask: mask))),
+                            Beat(.look, Say("Puis les cibles, une dans chacun des deux blocs voisins : %1$@ et %2$@. À côté de chaque cible, une case ne doit avoir aucun chiffre de la base, sa compagne : %3$@.", .cell(targets[0]), .cell(targets[1]), .cells(mates)),
+                                 paint: Paint(cells: targets, otherCells: mates, off: refs(targets, mask: mask))),
+                            Beat(.why, Say("Prends un des deux bons chiffres de la base et suis %1$@. Dans les trois blocs alignés, ce chiffre n'y a de place que dans une cible : ailleurs, la base l'exclut ou la compagne ne l'a pas.", .units(lines)),
+                                 paint: Paint(units: lines, cells: base, otherCells: targets, on: refs(base, mask: mask), off: refs(targets, mask: mask))),
+                            Beat(.why, Say("Il doit y figurer trois fois, une par zone. Hors de ces blocs, ses places se rangent dans deux zones : il ne peut y être que deux fois au plus. Il occupe donc au moins une cible."),
+                                 paint: Paint(units: lines, otherCells: targets, on: refs(beyond, mask: mask), off: refs(targets, mask: mask))),
+                            Beat(.why, Say("Les deux bons chiffres de la base occupent chacun au moins une cible, et il y a deux cibles : une chacun. Tout autre candidat y est impossible."),
+                                 paint: Paint(cells: base, otherCells: targets, on: refs(base, mask: mask), off: refs(targets, mask: mask), excluded: refs(targets, mask: ~mask))),
+                        ]
+                        for d in alone {
+                            beats.append(Beat(.why, Say("Hors de ces blocs, ces trois zones ne peuvent recevoir le %1$@ qu'une fois au plus. S'il était dans la base, il lui faudrait les deux cibles, et l'autre chiffre de la base n'en aurait aucune : c'est impossible.", .digit(d)),
+                                              paint: Paint(units: lines, cells: base, otherCells: targets, on: refs(beyond, mask: Sudoku.bit(d)), excluded: refs(base + targets, mask: Sudoku.bit(d)))))
+                        }
+                        for (d, t) in crossed {
+                            beats.append(Beat(.why, Say("Si %2$@ prenait le %1$@, ce chiffre n'aurait plus assez de places hors de ces blocs pour les deux autres zones : %2$@ perd donc le %1$@.", .digit(d), .cell(targets[t])),
+                                              paint: Paint(units: lines, cells: [targets[t]], on: refs(beyond, mask: Sudoku.bit(d)), excluded: [CandidateRef(cell: targets[t], digit: d)])))
+                        }
+                        for (d, t) in mirrored {
+                            beats.append(Beat(.why, Say("Si %2$@ prenait le %1$@, le bloc de %3$@ devrait aussi le placer juste à côté de cette autre cible, en %4$@. Le %1$@ n'y est pas possible : %2$@ le perd donc.", .digit(d), .cell(targets[t]), .cell(targets[1 - t]), .cells(mirrors[t])),
+                                              paint: Paint(cells: [targets[t]], otherCells: mirrors[t] + [targets[1 - t]], excluded: [CandidateRef(cell: targets[t], digit: d)])))
+                        }
+                        if !gone.isEmpty {
+                            beats.append(Beat(.why, Say("Les deux bons chiffres de la base sont dans les cibles. Un chiffre qui n'a plus de cible possible n'est donc pas dans la base : %1$@.", .digits(gone)),
+                                              paint: Paint(cells: base, otherCells: targets, excluded: gone.flatMap { refs(base, mask: Sudoku.bit($0)) })))
+                        }
+                        return CoachStep(.exocet, eliminations: elim, beats: beats, overview: paint)
                     }
                 }
             } } }
@@ -405,19 +484,26 @@ extension CoachBoard {
         }
         guard let best else { return nil }
         let away = Sudoku.allDigits & ~best.home
-        var look = [Say("Prends les %1$@ cases vides au croisement de %2$@ et de %3$@.", .number(best.size), .units(best.rows), .units(best.cols.map { 9 + $0 }))]
+        let rows = best.rows, cols = best.cols.map { 9 + $0 }
+        let paint = Paint(units: rows, cells: best.cells, on: refs(best.cells, mask: best.home), off: refs(best.cells, mask: away), otherUnits: cols)
+        let byRow = Sudoku.digits(best.home & union(best.cells)), byColumn = Sudoku.digits(away & union(best.cells))
+        let families = byColumn.isEmpty ? Say("Ici, une seule famille de chiffres, la verte, comptée ligne par ligne : %1$@.", .digits(byRow))
+            : byRow.isEmpty ? Say("Ici, une seule famille de chiffres, la bleue, comptée colonne par colonne : %1$@.", .digits(byColumn))
+            : Say("Sépare les chiffres en deux familles. La verte se compte ligne par ligne : %1$@. La bleue se compte colonne par colonne : %2$@.", .digits(byRow), .digits(byColumn))
+        var beats = [Beat(.look, Say("Prends %2$@, puis %3$@. Garde les %1$@ cases vides où elles se croisent.", .number(best.size), .units(rows), .units(cols)),
+                          paint: Paint(units: rows, cells: best.cells, otherUnits: cols)),
+                     Beat(.look, families, paint: paint)]
         for r in best.rows {
-            let m = union(best.cells.filter { Sudoku.row($0) == r }) & best.home
-            if m != 0 { look.append(Say("Compte dans %1$@ : %2$@.", .unit(r), .digits(Sudoku.digits(m)))) }
+            let cells = best.cells.filter { Sudoku.row($0) == r }, m = union(cells) & best.home
+            if m != 0 { beats.append(Beat(.look, Say("Dans %1$@, ces cases peuvent recevoir, dans la famille verte : %2$@.", .unit(r), .digits(Sudoku.digits(m))), paint: Paint(units: [r], cells: cells, on: refs(cells, mask: m)))) }
         }
         for c in best.cols {
-            let m = union(best.cells.filter { Sudoku.col($0) == c }) & away
-            if m != 0 { look.append(Say("Compte dans %1$@ : %2$@.", .unit(9 + c), .digits(Sudoku.digits(m)))) }
+            let cells = best.cells.filter { Sudoku.col($0) == c }, m = union(cells) & away
+            if m != 0 { beats.append(Beat(.look, Say("Dans %1$@, ces cases peuvent recevoir, dans la famille bleue : %2$@.", .unit(9 + c), .digits(Sudoku.digits(m))), paint: Paint(units: [9 + c], cells: cells, off: refs(cells, mask: m)))) }
         }
-        return CoachStep(.multiSector, eliminations: best.elim, look: look,
-                         why: [Say("Cela fait %1$@ chiffres comptés, pour %1$@ cases. Chaque case en utilise un, et un même compte ne sert qu'une fois : ils servent donc tous.", .number(best.size)),
-                               Say("Chaque chiffre compté est ainsi placé dans le groupe : il disparaît du reste de sa ligne ou de sa colonne.")],
-                         paint: Paint(cells: best.cells, on: refs(best.cells, mask: best.home), off: refs(best.cells, mask: away)))
+        beats.append(Beat(.why, Say("Additionne : cela fait %1$@ emplacements, pour %1$@ cases. Chaque case en utilise un. Un chiffre ne sert qu'une fois dans sa ligne ou sa colonne, donc aucun emplacement ne sert deux fois : ils servent tous.", .number(best.size)), paint: paint))
+        beats.append(Beat(.why, Say("Chaque chiffre compté est donc pris par une case du groupe, dans la ligne ou la colonne où on l'a compté. Il disparaît du reste de cette ligne ou de cette colonne."), paint: paint))
+        return CoachStep(.multiSector, eliminations: best.elim, beats: beats, overview: paint)
     }
 
     // MARK: - Poisson mutant
@@ -451,15 +537,7 @@ extension CoachBoard {
                 }
                 cover(cells, [], CellSet())
                 guard let hit else { continue }
-                var look = [Say("Ne regarde que le %1$@, dans %2$@ zones sans case commune : %3$@. Ses places tombent dans %2$@ autres zones : %4$@.", .digit(d), .number(n), .units(combo), .units(hit.covers))]
-                var why = [Say("Ces %1$@ zones demandent chacune un %2$@, et chaque zone qui les couvre ne peut en recevoir qu'un. Celles-ci ont donc toutes le leur, et n'en acceptent pas d'autre.", .number(n), .digit(d))]
-                if !hit.fins.isEmpty {
-                    look.append(Say("Seule exception, la nageoire : %1$@.", .cells(hit.fins.cells)))
-                    why.append(Say("Si le %1$@ est plutôt dans la nageoire, il disparaît des cases qu'elle voit. Une case concernée dans les deux cas perd le %1$@ quoi qu'il arrive.", .digit(d)))
-                }
-                let shape = cells - hit.fins
-                return CoachStep(.mutantFish, eliminations: refs(hit.elim, d), look: look, why: why,
-                                 paint: Paint(units: combo + hit.covers, cells: shape.cells, otherCells: hit.fins.cells, on: refs(shape, d), off: refs(hit.fins, d)))
+                return mixedFishStep(.mutantFish, d, combo, hit.covers, cells - hit.fins, hit.fins, hit.elim)
             }
         } }
         return nil
@@ -560,10 +638,15 @@ extension CoachBoard {
         let look = best.unit < 0
             ? Say("La case %1$@ contient forcément l'un de ces chiffres : %2$@. Essaie-les tous.", .cell(best.options[0].cell), .digits(best.options.map(\.digit)))
             : Say("Dans %1$@, le %2$@ est forcément dans l'une de ces cases : %3$@. Essaie-les toutes.", .unit(best.unit), .digit(best.options[0].digit), .cells(best.options.map(\.cell)))
-        var beats = [Beat(role: .look, lines: [look], paint: start)]
         let goal = InferenceNode(best.target.digit, cell: best.target.cell)
-        for (b, trace) in zip(best.branches, best.traces) {
-            var paint = Paint()
+        // La case visée est annoncée, et reste marquée pendant tous les essais.
+        var aim = start
+        aim.otherCells = [best.target.cell]
+        if best.isTrue { aim.on += goal.candidates } else { aim.excluded = goal.candidates }
+        var beats = [Beat(role: .look, lines: [look], paint: start), Beat(.look, Self.goal(goal, best.isTrue), paint: aim)]
+        for (k, (b, trace)) in zip(best.branches, best.traces).enumerated() {
+            var paint = Paint(otherCells: [best.target.cell])
+            let opening = Self.openings(best.options.map { InferenceNode($0.digit, cell: $0.cell) })[k]
             for (i, k) in trace.enumerated() {
                 let m = b.moves[k]
                 paint.on.append(CandidateRef(cell: m.cell, digit: m.digit))
@@ -571,13 +654,13 @@ extension CoachBoard {
                 paint.units = m.unit >= 0 ? [m.unit] : []
                 var lines: [Say]
                 switch m.unit {
-                case -2: lines = [Say("Si %1$@ est vrai :", .node(InferenceNode(m.digit, cell: m.cell)))]
+                case -2: lines = [opening]
                 case -1: lines = [Say("%1$@ prend le %2$@ : c'est son seul candidat restant.", .cell(m.cell), .digit(m.digit))]
                 default: lines = [Say("%1$@ prend le %2$@ : c'est sa seule place dans %3$@.", .cell(m.cell), .digit(m.digit), .unit(m.unit))]
                 }
                 if i == trace.count - 1 {
-                    lines.append(best.isTrue ? Say("Donc %1$@ est vrai.", .node(goal)) : Say("Donc %1$@ est faux.", .node(goal)))
-                    if !best.isTrue { paint.off = goal.candidates }
+                    lines.append(best.isTrue ? Say("Dans cet essai, %1$@ est donc vrai.", .node(goal)) : Say("Dans cet essai, %1$@ est donc faux.", .node(goal)))
+                    if !best.isTrue { paint.excluded = goal.candidates }
                 }
                 beats.append(Beat(role: .why, lines: lines, paint: paint))
             }

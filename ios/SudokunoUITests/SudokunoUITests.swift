@@ -575,6 +575,128 @@ final class SudokunoUITests: XCTestCase {
         XCTAssertTrue(element(app, "explainCurrentBeat").waitForExistence(timeout: 5))
     }
 
+    // MARK: - Fiches de techniques
+
+    /// Ouvre la fiche d'une technique depuis la liste, en la cherchant par son nom.
+    private func openGuide(_ app: XCUIApplication, _ id: String, search: String) {
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        if let old = field.value as? String, !old.isEmpty, old != field.placeholderValue {
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.count))
+        }
+        field.typeText(search)
+        let row = element(app, "technique-\(id)")
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "\(search) doit trouver \(id)")
+        row.tap()
+        XCTAssertTrue(element(app, "techniqueName").waitForExistence(timeout: 5))
+        XCTAssertTrue(element(app, "explainBoard").waitForExistence(timeout: 30), "L'exemple de \(id) doit s'afficher")
+    }
+
+    private func reveal(_ app: XCUIApplication, _ e: XCUIElement) {
+        var n = 0
+        while !e.isHittable, n < 10 { app.swipeUp(velocity: .slow); n += 1 }
+    }
+
+    /// Accueil → Techniques → une fiche, son exemple déroulé jusqu'au bout, puis d'autres techniques.
+    func test15_FichesDeTechniques() {
+        let app = launch()
+        let entry = app.buttons["Techniques"].firstMatch
+        reveal(app, entry)
+        snap("100 Accueil : entrée Techniques")
+        entry.tap()
+        XCTAssertTrue(element(app, "technique-fullHouse").waitForExistence(timeout: 5))
+        snap("101 Techniques : liste")
+        openGuide(app, "xWing", search: "x-wing")
+        XCTAssertEqual(element(app, "techniqueName").label, "X-Wing")
+        let forward = app.buttons["explainBeatForward"].firstMatch
+        XCTAssertTrue(forward.waitForExistence(timeout: 5))
+        reveal(app, forward)
+        var beats = 1
+        while forward.isEnabled, beats < 60 { forward.tap(); beats += 1 }
+        XCTAssertGreaterThanOrEqual(beats, 3)
+        XCTAssertTrue(element(app, "explainCurrentBeat").label.hasPrefix("Donc"), "Le dernier temps est la conclusion")
+        // Changer de technique depuis le dernier temps : le nouvel exemple peut en avoir moins.
+        let next = element(app, "techniqueNext")
+        reveal(app, next)
+        next.tap()
+        XCTAssertTrue(element(app, "techniqueName").waitForExistence(timeout: 5))
+        XCTAssertEqual(element(app, "techniqueName").label, "Swordfish")
+        XCTAssertTrue(element(app, "explainBoard").waitForExistence(timeout: 30))
+        XCTAssertTrue(app.buttons["explainBeatBack"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["explainBeatBack"].firstMatch.isEnabled, "Un nouvel exemple s'ouvre sur son premier temps")
+        // Vue d'ensemble, puis retour au suivi.
+        app.buttons["explainBeatStop"].firstMatch.tap()
+        XCTAssertTrue(element(app, "explainReason").waitForExistence(timeout: 5))
+        let previous = element(app, "techniquePrevious")
+        reveal(app, previous)
+        previous.tap()
+        XCTAssertEqual(element(app, "techniqueName").label, "X-Wing")
+        app.navigationBars.buttons.firstMatch.tap()
+        // Une preuve par l'absurde se déroule aussi. Sans accent ni majuscule : la recherche les ignore.
+        openGuide(app, "forcingChain", search: "preuve par l'absurde")
+        let walk = app.buttons["explainWalk"].firstMatch
+        reveal(app, walk)
+        walk.tap()
+        XCTAssertTrue(element(app, "explainHypothesis").waitForExistence(timeout: 5))
+        app.navigationBars.buttons.firstMatch.tap()
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("zzz")
+        XCTAssertTrue(app.staticTexts["Aucune technique trouvée"].waitForExistence(timeout: 5))
+    }
+
+    /// L'indice nomme la technique : son nom ouvre la fiche sans quitter la partie.
+    func test15b_FicheDepuisLIndice() {
+        let app = launch(prefill: 20)
+        element(app, "level-F").tap()
+        XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
+        element(app, "hintButton").tap()
+        let name = app.buttons["hintTechnique"].firstMatch
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        snap("102 Indice : technique à toucher")
+        let title = name.label
+        name.tap()
+        XCTAssertTrue(element(app, "techniqueName").waitForExistence(timeout: 5))
+        XCTAssertEqual(element(app, "techniqueName").label, title)
+        snap("103 Fiche ouverte depuis l'indice")
+        app.buttons["techniqueClose"].firstMatch.tap()
+        XCTAssertTrue(app.buttons["hintNext"].firstMatch.waitForExistence(timeout: 5), "La partie et son indice sont toujours là")
+    }
+
+    /// Captures à regarder : des fiches de chaque genre, en clair et en sombre (`SUDOKUNO_SHOTS`).
+    func test15c_CapturesDesFiches() {
+        for dark in [false, true] {
+            let app = launch(dark: dark)
+            let entry = app.buttons["Techniques"].firstMatch
+            reveal(app, entry)
+            entry.tap()
+            for (id, search) in [("nakedSingle", "Singleton nu"), ("xWing", "X-Wing"), ("uniqueRectangle1", "type 1"), ("alsXZ", "ALS-XZ"), ("aic", "(AIC)"), ("exocet", "Exocet"),
+                                 ("finnedXWing", "X-Wing à nageoire"), ("simpleColoring", "Coloriage simple"), ("tridagon", "Tridagone"), ("remotePair", "Paires à distance"), ("sashimiXWing", "X-Wing sashimi")] {
+                openGuide(app, id, search: search)
+                let mode = dark ? "sombre" : "clair"
+                snap("F \(id) \(mode) 1 haut")
+                let forward = app.buttons["explainBeatForward"].firstMatch
+                reveal(app, forward)
+                forward.tap()
+                Thread.sleep(forTimeInterval: 0.6)
+                snap("F \(id) \(mode) 2 temps 2")
+                forward.tap()
+                Thread.sleep(forTimeInterval: 0.4)
+                snap("F \(id) \(mode) 3 temps 3")
+                var n = 0
+                while forward.isEnabled, n < 60 { forward.tap(); n += 1 }
+                Thread.sleep(forTimeInterval: 0.4)
+                snap("F \(id) \(mode) 4 fin")
+                app.swipeUp()
+                snap("F \(id) \(mode) 5 bas")
+                app.navigationBars.buttons.firstMatch.tap()
+            }
+            app.terminate()
+        }
+    }
+
     func test12_HistoriqueErreursEtReplay() {
         let app = launch(prefill: 3)
         element(app, "level-F").tap()
@@ -634,7 +756,7 @@ final class SudokunoUITests: XCTestCase {
         var found = false
         while !found && Date() < deadline {
             let reason = element(app, "explainReason")
-            found = reason.exists && reason.label.contains("on raisonne par l'absurde")
+            found = reason.exists && reason.label.contains("raisonne par l'absurde")
             if found { break }
             let key = app.buttons["explainNextKey"].firstMatch
             if key.exists { key.tap() } else { Thread.sleep(forTimeInterval: 0.5) }
@@ -643,6 +765,13 @@ final class SudokunoUITests: XCTestCase {
         snap("99c Explication d'une Légende")
         // Le coach : comment repérer la technique, puis l'hypothèse déroulée sur la grille.
         XCTAssertTrue(element(app, "explainTip").exists)
+        // La fiche s'ouvre par-dessus l'explication, qui garde son étape.
+        let step = element(app, "explainProgress").label
+        element(app, "explainTechnique").tap()
+        XCTAssertTrue(element(app, "techniqueName").waitForExistence(timeout: 5))
+        app.buttons["techniqueClose"].firstMatch.tap()
+        XCTAssertTrue(element(app, "explainTechnique").waitForExistence(timeout: 5))
+        XCTAssertTrue(element(app, "explainProgress").label.hasPrefix(step.components(separatedBy: " sur").first!))
         let walk = app.buttons["explainWalk"].firstMatch
         XCTAssertTrue(walk.waitForExistence(timeout: 5))
         walk.tap()

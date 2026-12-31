@@ -33,7 +33,7 @@ struct CoachTests {
         var out = "\(s.tactic.rawValue)|\(s.isRing ? 1 : 0)|" + s.placements.map { "\($0.cell)=\($0.digit)" }.joined(separator: ",") + "|" + refs(s.eliminations)
         for b in s.beats {
             out += "|\(b.role.rawValue):" + b.lines.map { "\($0.key){\($0.args.map(text).joined(separator: ";"))}" }.joined(separator: "/")
-            out += "#\(b.paint.units)#\(b.paint.cells)#\(b.paint.otherCells)#\(refs(b.paint.on))#\(refs(b.paint.off))#\(b.paint.links.count)".replacingOccurrences(of: " ", with: "")
+            out += "#\(b.paint.otherUnits)#\(refs(b.paint.excluded))#\(refs(b.paint.faded))#\(b.paint.path)#\(b.paint.units)#\(b.paint.cells)#\(b.paint.otherCells)#\(refs(b.paint.on))#\(refs(b.paint.off))#\(b.paint.links.count)".replacingOccurrences(of: " ", with: "")
         }
         return out
     }
@@ -83,7 +83,29 @@ struct CoachTests {
             for (a, b) in zip(chain, chain.dropFirst()) { #expect(a.to == b.from && a.isStrong != b.isStrong) }
             for l in chain { #expect(isValid(l, c), "\(s.tactic) \(l)") }
         }
+        checkPictures(s, c)
         for b in s.beats { for l in b.lines { for i in 0..<9 { #expect(l.key.contains("%\(i + 1)$@") == (i < l.args.count), "\(l.key)") } } }
+    }
+
+    /// L'image de chaque temps montre les cases que ses phrases citent, et ne colorie que de vrais candidats.
+    static func checkPictures(_ s: CoachStep, _ c: [UInt16]) {
+        for b in s.beats {
+            let p = b.paint
+            #expect(!b.lines.isEmpty)
+            for r in p.on + p.off + p.excluded + p.faded { #expect(c[r.cell] & Sudoku.bit(r.digit) != 0, "\(s.tactic) \(r)") }
+            #expect(Set(p.on).isDisjoint(with: p.off) && Set(p.on + p.off).isDisjoint(with: p.excluded) && Set(p.on + p.off + p.excluded).isDisjoint(with: p.faded), "\(s.tactic) \(b.role) : un candidat a deux couleurs")
+            var shown = Set(p.cells + p.otherCells + p.path + (p.on + p.off + p.excluded + p.faded).map(\.cell))
+            if p.showsResult { shown.formUnion(s.eliminations.map(\.cell) + s.placements.map(\.cell)) }
+            for l in b.lines { for a in l.args {
+                switch a {
+                case .cell(let x): #expect(shown.contains(x), "\(s.tactic) : L\(x / 9 + 1)C\(x % 9 + 1) citée mais pas montrée. \(l.key)")
+                case .cells(let x): #expect(shown.isSuperset(of: x), "\(s.tactic) : cases citées mais pas montrées. \(l.key)")
+                case .node(let n): #expect(shown.isSuperset(of: n.cells.cells), "\(s.tactic) \(l.key)")
+                case .unit(let u) where b.role != .conclude: #expect(p.units.contains(u) || p.otherUnits.contains(u) || shown.contains { Sudoku.units[u].contains($0) }, "\(s.tactic) \(l.key)")
+                default: break
+                }
+            } }
+        }
     }
 
     static func isValid(_ l: InferenceLink, _ c: [UInt16]) -> Bool {
@@ -158,6 +180,68 @@ struct CoachTests {
         let e = try #require(Coach.explain(p.puzzle, solution: p.solution, uniqueness: false))
         #expect(e.tactics.allSatisfy { !$0.tactic.needsUniqueness })
         #expect(e.reveals == 0)
+    }
+
+    // MARK: - Fiches
+
+    struct Example: Codable {
+        struct Cell: Codable, Hashable { let cell: Int; let digit: UInt8 }
+        let tactic: String, givens: String, values: String, candidates: [UInt16], eliminations: [Cell], placements: [Cell]
+    }
+
+    /// Chaque technique a sa fiche et son exemple : le moteur y retrouve la technique, et chaque image dit vrai.
+    @Test func everyTacticHasAGuideAndAWorkingExample() throws {
+        for t in Tactic.allCases {
+            let guide = try #require(t.guide, "pas de fiche : \(t)")
+            #expect((2...6).contains(guide.spotting.count), "\(t)")
+            let example = try #require(guide.example, "pas d'exemple : \(t)")
+            let (coached, solution) = try #require(example.step(t), "le moteur ne trouve pas \(t) dans son exemple")
+            let step = try #require(coached.step)
+            #expect(step.tactic == t && step.beats.count >= 2)
+            try Self.check(step, CoachSolver(values: coached.values, candidates: coached.candidates, givens: example.givens), solution)
+        }
+    }
+
+    /// La conclusion trouvée dans l'exemple est celle qui a été vérifiée à part (`tools/coach/exemples*.json`).
+    @Test func examplesKeepTheirConclusion() throws {
+        let folder = Self.corpusURL.deletingLastPathComponent().appending(path: "coach")
+        var list = try JSONDecoder().decode([Example].self, from: Data(contentsOf: folder.appending(path: "exemples.json")))
+        for f in (try? FileManager.default.contentsOfDirectory(at: folder.appending(path: "exemples"), includingPropertiesForKeys: nil)) ?? [] where f.pathExtension == "json" {
+            let one = try JSONDecoder().decode(Example.self, from: Data(contentsOf: f))
+            list.removeAll { $0.tactic == one.tactic }
+            list.append(one)
+        }
+        #expect(list.count >= 75)
+        for e in list {
+            guard let t = Tactic(rawValue: e.tactic) else { continue } // technique pas encore ajoutée au moteur
+            let example = try #require(t.guide?.example), step = try #require(example.step(t)?.step.step)
+            #expect(example.values == Grid(string: e.values)?.cells && example.candidates == e.candidates, "\(t) : relancer tools/coach/fiches.py")
+            #expect(Set(step.eliminations.map { Example.Cell(cell: $0.cell, digit: $0.digit) }) == Set(e.eliminations), "\(t)")
+            #expect(Set(step.placements.map { Example.Cell(cell: $0.cell, digit: $0.digit) }) == Set(e.placements), "\(t)")
+        }
+    }
+
+    /// `COACH_EXAMPLES=1` : cherche un exemple pour chaque technique qui n'en a pas, dans `tools/coach/grilles/<technique>.txt`
+    /// (`grille;usage;source`), au premier moment de la résolution où elle s'applique. Relancer ensuite `tools/coach/fiches.py`.
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["COACH_EXAMPLES"] != nil)) func recordMissingExamples() throws {
+        let folder = Self.corpusURL.deletingLastPathComponent().appending(path: "coach")
+        try FileManager.default.createDirectory(at: folder.appending(path: "exemples"), withIntermediateDirectories: true)
+        for t in Tactic.allCases where t.guide?.example == nil {
+            let seeds = (try? String(contentsOf: folder.appending(path: "grilles/\(t.rawValue).txt"), encoding: .utf8)) ?? ""
+            search: for line in seeds.split(separator: "\n") where !line.hasPrefix("#") {
+                guard let grid = Grid(string: String(line.split(separator: ";")[0])), let solution = Solver.solutions(grid, limit: 2)?.first else { continue }
+                var solver = CoachSolver(grid)
+                while !solver.isSolved, let next = solver.nextStep(solution: solution) {
+                    if !next.tactic.isPlacement, let s = solver.step(using: t, solution: solution) {
+                        let e = Example(tactic: t.rawValue, givens: grid.cells.map(String.init).joined(), values: solver.values.map(String.init).joined(), candidates: solver.candidates,
+                                        eliminations: s.eliminations.map { .init(cell: $0.cell, digit: $0.digit) }, placements: s.placements.map { .init(cell: $0.cell, digit: $0.digit) })
+                        try JSONEncoder().encode(e).write(to: folder.appending(path: "exemples/\(t.rawValue).json"))
+                        break search
+                    }
+                    solver.apply(next)
+                }
+            }
+        }
     }
 
     @Test func easterMonsterHasItsLoop() throws {

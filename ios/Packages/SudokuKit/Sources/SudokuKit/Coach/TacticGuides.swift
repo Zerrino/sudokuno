@@ -1,0 +1,1117 @@
+// Écrit par tools/coach/fiches.py à partir de tools/coach/fiches*.json et exemples*.json : ne pas modifier ici.
+extension TacticGuide {
+    static func written(_ tactic: Tactic) -> TacticGuide? {
+        switch tactic {
+        case .fullHouse:
+            TacticGuide(
+                idea: Say("Quand il ne reste qu'une case vide dans une ligne, une colonne ou un bloc, elle reçoit le seul chiffre qui manque."),
+                whenToLook: Say("Tout le temps. Chaque chiffre posé peut presque remplir sa ligne, sa colonne ou son bloc : regarde-les aussitôt."),
+                spotting: [
+                    Say("Cherche une ligne, une colonne ou un bloc qui n'a plus qu'une case vide."),
+                    Say("Compte de 1 à 9 en pointant les chiffres déjà posés."),
+                    Say("Le chiffre que tu n'as pas trouvé va dans la case vide."),
+                ],
+                why: Say("Une ligne, une colonne ou un bloc contient chaque chiffre de 1 à 9 une seule fois. Huit chiffres y sont déjà : la dernière case prend le neuvième."),
+                trap: Say("Vérifie qu'il n'y a bien qu'une case vide. S'il en reste deux, il manque deux chiffres, et cette règle ne dit pas lequel va où."),
+                example: CoachExample(givens: "004690003067301085008700160009160050000452007050987400000009300020006540900034208",
+                                      values: "004690003067301085008700160009160050000452007050987400000009300020006540900034208",
+                                      candidates: "0j010000004g202200020000000a008000000m8400000a0g00008a6e6c00000004400002554515000000d085001700170000000007137p691h4i230000211165000540210000008100211h0g0000002100"))
+        case .hiddenSingleBox:
+            TacticGuide(
+                idea: Say("Dans un bloc, un chiffre n'a plus qu'une case possible : il y va."),
+                whenToLook: Say("Dès le début de la grille, surtout avec les chiffres déjà posés cinq fois ou plus."),
+                spotting: [
+                    Say("Choisis un chiffre et un bloc où il manque."),
+                    Say("Repère ce chiffre dans les blocs voisins, puis barre du regard les lignes et les colonnes où il est déjà."),
+                    Say("Regarde les cases vides du bloc qui ne sont pas barrées. S'il n'en reste qu'une, le chiffre y va."),
+                ],
+                why: Say("Le bloc doit contenir ce chiffre. Toutes ses cases sont exclues sauf une, il est donc dans celle-là."),
+                trap: Say("La case accepte peut-être encore d'autres chiffres. C'est normal : c'est le chiffre qui n'a qu'une place, pas la case qui n'a qu'un chiffre."),
+                example: CoachExample(givens: "003001008000408732000307004304070620250060007016230809900586070807013000105000900",
+                                      values: "003001008000408732000307004304070620250060007016230809900586070807013000105000900",
+                                      candidates: "3oba00908i000g9g001g9081008g000000001gd2c3008i000h9h0000c000c1008g00000h0000c0c100880d090020000000000o000o00000e020000000f0005001a008000000q1o1g001e00200a0a005814"))
+        case .hiddenSingleLine:
+            TacticGuide(
+                idea: Say("Dans une ligne ou une colonne, un chiffre n'a plus qu'une case possible : il y va."),
+                whenToLook: Say("Quand la recherche bloc par bloc ne donne plus rien, sur les lignes et les colonnes qui ont peu de cases vides."),
+                spotting: [
+                    Say("Choisis une ligne ou une colonne avec deux à cinq cases vides, et liste les chiffres qui manquent."),
+                    Say("Prends un de ces chiffres. Pour chaque case vide d'une ligne, regarde s'il est déjà dans la colonne ou dans le bloc de cette case. Pour une colonne, regarde la ligne et le bloc."),
+                    Say("S'il ne reste qu'une case où il n'est pas exclu, pose-le là."),
+                ],
+                why: Say("La ligne ou la colonne doit contenir ce chiffre. Il est exclu de toutes ses cases vides sauf une, il est donc dans celle-là."),
+                trap: Say("N'oublie pas le bloc. Une case peut sembler libre dans sa colonne alors que son bloc contient déjà le chiffre."),
+                example: CoachExample(givens: "041600800080000931200980650002090000090502316050070200037268005810700420009000760",
+                                      values: "941635872685427931273981654062090507790502316050076209437268195816759423529000768",
+                                      candidates: "00000000000000000000000000000000000000000000000000000005000045000c00480000004800080000000005004845000000480000000000000000000000000000000000000000000005090c000000"))
+        case .nakedSingle:
+            TacticGuide(
+                idea: Say("Une case où huit chiffres sont exclus ne peut contenir que le neuvième."),
+                whenToLook: Say("Quand une case se trouve au croisement d'une ligne, d'une colonne et d'un bloc déjà bien remplis."),
+                spotting: [
+                    Say("Choisis une case vide entourée de beaucoup de chiffres."),
+                    Say("Récite de 1 à 9 et saute chaque chiffre déjà présent dans sa ligne, sa colonne ou son bloc."),
+                    Say("S'il ne reste qu'un chiffre, pose-le. S'il en reste deux ou trois, note-les : ce sont les candidats de la case, les chiffres encore possibles."),
+                ],
+                why: Say("La case ne peut répéter aucun chiffre de sa ligne, de sa colonne ou de son bloc. Il ne reste qu'un chiffre permis, et elle doit en recevoir un."),
+                trap: Say("Compte les trois zones à la fois : la ligne, la colonne et le bloc. Oublier l'une des trois fait croire qu'il reste plusieurs chiffres."),
+                example: CoachExample(givens: "040900005180200000050700000008400003000020780900580040000050020037004800004000000",
+                                      values: "740908005180205007350706008628479513415623789973581642861357924237194856594862371",
+                                      candidates: "000012000500031400000090000c000894000000820009000b8000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"))
+        case .pointing:
+            TacticGuide(
+                idea: Say("Dans un bloc, toutes les places d'un chiffre sont sur une même ligne ou colonne : ce chiffre disparaît du reste de cette ligne ou colonne."),
+                whenToLook: Say("Dès que tu as noté les candidats, c'est-à-dire les chiffres encore possibles dans chaque case. C'est le premier contrôle à faire quand plus rien ne se pose."),
+                spotting: [
+                    Say("Choisis un bloc et un chiffre qui y manque."),
+                    Say("Regarde les cases du bloc où ce chiffre est encore candidat."),
+                    Say("Si elles sont toutes sur la même ligne ou la même colonne, suis cette ligne ou cette colonne hors du bloc."),
+                    Say("Efface ce chiffre des cases que tu y rencontres."),
+                ],
+                why: Say("Le bloc doit contenir ce chiffre, donc l'une de ces cases l'aura. La ligne ou la colonne commune aura alors déjà ce chiffre : il ne peut pas y être une seconde fois, hors du bloc."),
+                trap: Say("On efface hors du bloc, jamais dedans. Et il faut toutes les places du bloc : une seule place hors de l'alignement annule tout."),
+                example: CoachExample(givens: "860200500050603100002050080000800004000092070600000090000060010000000000030401200",
+                                      values: "861240530054683120302150486020816354483592671615734892240060010106020040530471260",
+                                      candidates: "0000000000a00000a0a000000000000000a000a0000000a0000000a000a00000000000000000000000000000000000000000000000000000e084004ga000ck00a00084004ga000ck0000c00000000000c0"))
+        case .claiming:
+            TacticGuide(
+                idea: Say("Sur une ligne ou une colonne, toutes les places d'un chiffre sont dans un même bloc : ce chiffre disparaît des autres cases de ce bloc."),
+                whenToLook: Say("Juste après le pointage. C'est le même contrôle dans l'autre sens : on part de la ligne et on nettoie le bloc."),
+                spotting: [
+                    Say("Choisis une ligne ou une colonne et un chiffre qui y manque."),
+                    Say("Regarde ses cases encore possibles sur cette ligne ou cette colonne."),
+                    Say("Si elles sont toutes dans le même bloc, regarde les autres cases de ce bloc."),
+                    Say("Efface-y ce chiffre."),
+                ],
+                why: Say("La ligne ou la colonne doit contenir ce chiffre, donc l'une de ces cases l'aura. Elle est dans ce bloc : le bloc a son exemplaire, et ses autres cases ne peuvent pas l'avoir."),
+                trap: Say("On efface dans le bloc, hors de la ligne de départ. Beaucoup de joueurs effacent sur la ligne, comme pour le pointage : il n'y a rien à y effacer."),
+                example: CoachExample(givens: "501400908900008002000100500018000009006000250000020084600080000107004000020609000",
+                                      values: "501402908943508012802190540218045009496800250735926184659080420187204090324609870",
+                                      candidates: "003000003400001400000000003000300000003000000024000034000000240000341400000000000525000024000000000000000000000000240025000005000000000k0014001k000000000h0000000h"))
+        case .lockedPair:
+            TacticGuide(
+                idea: Say("Deux cases voisines d'un même bloc et d'une même ligne ou colonne n'ont que les deux mêmes candidats : elles se réservent ces chiffres dans les deux zones."),
+                whenToLook: Say("Quand tu trouves une paire nue, regarde toujours si ses deux cases sont dans le même bloc. Tu peux alors effacer deux fois."),
+                spotting: [
+                    Say("Cherche dans un bloc deux cases alignées qui n'ont que deux candidats, les mêmes."),
+                    Say("Efface ces deux chiffres des autres cases du bloc."),
+                    Say("Efface-les aussi du reste de la ligne ou de la colonne."),
+                ],
+                why: Say("Deux cases doivent se partager deux chiffres : l'une prend l'un, l'autre prend l'autre. Le bloc et la ligne (ou la colonne) ont donc déjà ces deux chiffres, et leurs autres cases ne peuvent pas les avoir."),
+                trap: Say("Ne t'arrête pas au bloc. L'erreur courante est d'oublier la moitié des effacements, sur la ligne ou la colonne."),
+                example: CoachExample(givens: "002000000500019700036007014085600300000030000003004560760900200009170005000000600",
+                                      values: "172468953548319726936007814485601300697030140213704560764900201029176405051040600",
+                                      candidates: "0000000000000000000000000000000000000000000i0i0000000000000000820000a0a20000004i000i00004200000000c0000000c0000000004g0k00440044000000000000440044000042000600e4a0"))
+        case .nakedPair:
+            TacticGuide(
+                idea: Say("Deux cases d'une même ligne, colonne ou bloc n'ont que les deux mêmes candidats : ces deux chiffres sont pour elles, et pour personne d'autre dans cette zone."),
+                whenToLook: Say("Dès que plusieurs cases n'ont plus que deux candidats."),
+                spotting: [
+                    Say("Repère une case qui n'a que deux candidats, par exemple 1 et 8."),
+                    Say("Cherche sa jumelle, avec exactement les deux mêmes candidats, dans sa ligne, sa colonne ou son bloc."),
+                    Say("Efface ces deux chiffres de toutes les autres cases de la zone qu'elles partagent."),
+                ],
+                why: Say("Ces deux cases ne peuvent prendre que ces deux chiffres, et pas le même. Elles les utilisent donc tous les deux, dans un ordre encore inconnu, et aucune autre case de la zone ne peut les avoir."),
+                trap: Say("Une case avec 1, 8 et 5 ne fait pas partie de la paire. Il faut deux cases limitées à ces deux chiffres."),
+                example: CoachExample(givens: "005000040001030650090062030006013000029000360000620500070350020063040700010000400",
+                                      values: "635187040281934657090562030056013000129075360340629500070350026063240705512796483",
+                                      candidates: "000000000000820082000000000000000000280028000000410041600000480000c2a0ca000000480000000048000060000000002141c80048000041810000c00000000041008100000000000000000000"))
+        case .hiddenPair:
+            TacticGuide(
+                idea: Say("Dans une zone, deux chiffres n'ont que les deux mêmes cases possibles : ces cases sont pour eux, et leurs autres candidats s'effacent."),
+                whenToLook: Say("Quand les cases ont encore beaucoup de candidats et que les paires nues ne se voient pas. Une zone est une ligne, une colonne ou un bloc."),
+                spotting: [
+                    Say("Dans une zone, compte les places de chaque chiffre qui manque."),
+                    Say("Garde ceux qui n'ont que deux places."),
+                    Say("Si deux de ces chiffres ont exactement les deux mêmes cases, efface tous les autres candidats de ces deux cases."),
+                ],
+                why: Say("Chacun des deux chiffres doit aller dans une de ces deux cases, et ils ne peuvent pas aller dans la même. Ils les remplissent donc toutes les deux : aucun autre chiffre n'y a de place."),
+                trap: Say("On efface dans les deux cases de la paire, pas autour. C'est l'inverse de la paire nue."),
+                example: CoachExample(givens: "070502000430009700000000009000000902003700680520006070068000100200000000000105000",
+                                      values: "079532010435019720012000539786351942193724685524006371068200150251000000047105200",
+                                      candidates: "500000000000480018000000500000000050500000183860000000000000000000000000000000000000000000000000c0c00000000084000000882400002c00000098286448902484000000d000009044"))
+        case .lockedTriple:
+            TacticGuide(
+                idea: Say("Les trois cases où un bloc croise une ligne ou une colonne se partagent trois chiffres : ces chiffres disparaissent du reste du bloc et du reste de la ligne ou de la colonne."),
+                whenToLook: Say("Quand les trois cases d'un croisement entre un bloc et une ligne sont encore vides et ont peu de candidats."),
+                spotting: [
+                    Say("Regarde trois cases vides alignées dans un même bloc."),
+                    Say("Liste tous leurs candidats ensemble. S'il n'y a que trois chiffres différents, le triplet est là."),
+                    Say("Efface ces trois chiffres des autres cases du bloc, puis du reste de la ligne ou de la colonne."),
+                ],
+                why: Say("Trois cases ne disposent que de trois chiffres, et ne peuvent pas en répéter un. Elles les utilisent donc tous les trois, et les deux zones qui les contiennent ont déjà ces chiffres."),
+                trap: Say("Les trois cases n'ont pas besoin d'avoir chacune les trois chiffres. 1 et 5, 5 et 8, 1 et 8 suffisent : c'est le total qui compte."),
+                example: CoachExample(givens: "000402300034870002200030000010900260600000008042006090000090005700058140003104000",
+                                      values: "000402300034870602200030000010900260690000008042006090461090805729058140003104000",
+                                      candidates: "816g5g001100004ha181000000008h000h00006g5g1g008ha84ha94k006g00482k00002c00002g2i0b2l2o25004k00002k41002g00250000002600240006000000001400000000144g4g00001200a02290"))
+        case .nakedTriple:
+            TacticGuide(
+                idea: Say("Trois cases d'une même zone n'ont que trois chiffres différents à elles trois : ces chiffres disparaissent des autres cases de la zone."),
+                whenToLook: Say("Quand tu ne trouves plus de paires, dans une ligne, une colonne ou un bloc (une zone) qui a au moins quatre cases vides."),
+                spotting: [
+                    Say("Dans une zone, garde les cases qui ont deux ou trois candidats."),
+                    Say("Prends-en trois et liste leurs candidats ensemble, sans répétition."),
+                    Say("Si la liste n'a que trois chiffres, efface-les des autres cases de la zone."),
+                ],
+                why: Say("Trois cases ne disposent que de trois chiffres, et aucune ne répète le chiffre d'une autre. Les trois chiffres sont donc tous utilisés dans ces trois cases."),
+                trap: Say("Tu cherches trois cases identiques et tu n'en vois pas ? C'est normal. Le triplet le plus courant est 6 et 8, 8 et 9, 6 et 9 : aucune case n'a les trois chiffres."),
+                example: CoachExample(givens: "801000000247000006030200000060007940000006800980002650300900120002480000000000000",
+                                      values: "801604200247310506030200400165837942724596800983142657378965124012483700400721300",
+                                      candidates: "008g00002g0000a4840000000000c000c0001g0090002gc000e1c10000000000000000000000000000000005050000000000000000000000000000000000001g000000000000908g008g9000000000504g"))
+        case .hiddenTriple:
+            TacticGuide(
+                idea: Say("Dans une zone, trois chiffres n'ont de place que dans trois cases : ces cases sont pour eux, et leurs autres candidats s'effacent."),
+                whenToLook: Say("Quand une ligne, une colonne ou un bloc (une zone) a beaucoup de cases vides et beaucoup de candidats, là où un triplet nu serait difficile à voir."),
+                spotting: [
+                    Say("Dans une zone, compte les places de chaque chiffre qui manque."),
+                    Say("Garde les chiffres qui n'ont que deux ou trois places."),
+                    Say("Cherche trois de ces chiffres dont toutes les places tiennent dans les trois mêmes cases."),
+                    Say("Efface tous les autres candidats de ces trois cases."),
+                ],
+                why: Say("Chacun des trois chiffres doit aller dans une de ces trois cases, et une case n'en reçoit qu'un. Ils les remplissent donc toutes les trois."),
+                trap: Say("Un des trois chiffres peut n'avoir que deux places. Ne demande pas que les trois soient possibles dans chaque case."),
+                example: CoachExample(givens: "000700000200513000000420098700000263020000040946000000370068000000345001050001030",
+                                      values: "004789000200513070007426098705094263023657049946032007371068000000345701450071030",
+                                      candidates: "1h15000000000l0j0i00c0c00000001800180h05000000000l00000041004100000000004100000000004100000000004100004h4h000000008200008o0i0q50d0c2000000004200000042820000d00012"))
+        case .xWing:
+            TacticGuide(
+                idea: Say("Sur deux lignes, un chiffre n'a de place que dans les deux mêmes colonnes : il disparaît du reste de ces deux colonnes. Cela marche aussi en échangeant lignes et colonnes."),
+                whenToLook: Say("Quand les groupes de cases ne donnent plus rien. Passe les chiffres un par un, en commençant par ceux qui sont posés quatre à six fois."),
+                spotting: [
+                    Say("Choisis un chiffre et cherche une ligne où il n'a que deux places."),
+                    Say("Cherche une autre ligne où il n'a que deux places, dans les deux mêmes colonnes."),
+                    Say("Efface ce chiffre des autres cases de ces deux colonnes."),
+                    Say("Recommence en partant des colonnes et en effaçant sur les lignes."),
+                ],
+                why: Say("Chacune des deux lignes doit recevoir le chiffre, dans l'une de ces deux colonnes. Les deux lignes ne peuvent pas prendre la même colonne : chaque colonne reçoit donc le sien sur une de ces lignes, et ses autres cases ne peuvent pas l'avoir."),
+                trap: Say("Il faut que le chiffre n'ait aucune autre place sur les deux lignes de départ. S'il a d'autres places dans les colonnes, c'est justement ce qu'on efface."),
+                example: CoachExample(givens: "009008005007001000040000080000600042800020090306000000050003160002800500600400000",
+                                      values: "269708015587001020143502080915607042874025090326004050458273169792816534631459278",
+                                      candidates: "000000000c000c0000000000849c009c0014000000009000b0003000000000440044000000000005000014001500000081c000600021000000000000000000000000000000000000000000000000000000"))
+        case .skyscraper:
+            TacticGuide(
+                idea: Say("Deux lignes où un chiffre n'a que deux places, avec une place de chacune dans la même colonne : au moins une des deux autres places a le chiffre."),
+                whenToLook: Say("Quand un X-Wing échoue parce que deux coins ne sont pas alignés. C'est l'un des motifs avancés les plus fréquents."),
+                spotting: [
+                    Say("Choisis un chiffre et deux lignes où il n'a que deux places."),
+                    Say("Vérifie qu'une place de chaque ligne est dans la même colonne : c'est la base."),
+                    Say("Les deux autres places sont les toits."),
+                    Say("Efface le chiffre des cases qui voient les deux toits. Essaie aussi en échangeant lignes et colonnes."),
+                ],
+                why: Say("Les deux places de la base sont dans la même colonne : une au plus a le chiffre. Une des deux lignes au moins a donc le chiffre sur son toit. Une case qui voit les deux toits ne peut pas l'avoir."),
+                trap: Say("Les deux toits peuvent avoir le chiffre en même temps. N'en déduis pas que si l'un l'a, l'autre ne l'a pas."),
+                example: CoachExample(givens: "069000050000070800000659300096005004080706030700480160007901003003020000040000570",
+                                      values: "069000457501074896478659312096005784184796235705480169857941623613527948942060571",
+                                      candidates: "060000430542000000000600060000000000000000000000000000060000030500000000000000000000000000000600000006000000000000000000000000000000000000000000000000440044000000"))
+        case .twoStringKite:
+            TacticGuide(
+                idea: Say("Une ligne et une colonne où un chiffre n'a que deux places, reliées par un même bloc : au moins un des deux bouts libres a le chiffre."),
+                whenToLook: Say("Juste après les gratte-ciel, pour les chiffres qui ont souvent deux places seulement."),
+                spotting: [
+                    Say("Choisis un chiffre, une ligne où il n'a que deux places et une colonne où il n'a que deux places."),
+                    Say("Cherche une place de la ligne et une place de la colonne qui sont dans le même bloc, dans deux cases différentes."),
+                    Say("Regarde les deux autres places : ce sont les bouts des cordes."),
+                    Say("Efface le chiffre de la case située au croisement de ces deux bouts, celle qui les voit tous les deux."),
+                ],
+                why: Say("Les deux places du bloc ne peuvent pas avoir le chiffre toutes les deux. La ligne ou la colonne le met donc à son bout libre, au moins une des deux. La case qui voit les deux bouts ne peut pas l'avoir."),
+                trap: Say("Si la ligne et la colonne partagent la même case dans le bloc, le raisonnement tombe : cette case suffirait aux deux."),
+                example: CoachExample(givens: "004002000002700640380010000800300000510000096000068003000090324041003900000200100",
+                                      values: "004082031102730648380014209800350402513427896420068003008090324241873965935246187",
+                                      candidates: "308g009g00002g0000008g0000008g0000000000301g0000002g000030b00000810021000000000000000000000000a08100002g2h003030000h000h000000000000000000000000000000000000000000"))
+        case .crane:
+            TacticGuide(
+                idea: Say("Deux zones où un chiffre n'a que deux places, avec une place de l'une qui voit une place de l'autre : au moins une des deux places restantes a le chiffre."),
+                whenToLook: Say("Quand il n'y a ni gratte-ciel ni cerf-volant. Souvent l'une des deux zones est un bloc."),
+                spotting: [
+                    Say("Choisis un chiffre et cherche un bloc où il n'a que deux places."),
+                    Say("Cherche une ligne ou une colonne où il n'a que deux places, dont l'une voit une des places du bloc."),
+                    Say("Regarde les deux places qui restent, une par zone."),
+                    Say("Efface le chiffre des cases qui voient ces deux places."),
+                ],
+                why: Say("Les deux places qui se voient ne peuvent pas avoir le chiffre toutes les deux. Une des deux zones au moins l'a donc à son autre place. Une case qui voit les deux places restantes ne peut pas l'avoir."),
+                trap: Say("Chaque zone doit avoir exactement deux places pour ce chiffre. Avec trois places, on ne sait plus où il va quand une place tombe."),
+                example: CoachExample(givens: "400009600020000050307040008004800090005900206000070000600005000070030002009000000",
+                                      values: "458129600126387459397546128064850091005914206910670000600095010571438962009061000",
+                                      candidates: "0000000000000024240000000000000000000000000000000000002200000000062400006044000000000024000000060000064g480o004806220000640028000000000000000000424c002200000k482k"))
+        case .emptyRectangle:
+            TacticGuide(
+                idea: Say("Dans un bloc, les places d'un chiffre forment une croix. Avec une ligne ou une colonne où il n'a que deux places, cela suffit à effacer une case."),
+                whenToLook: Say("Quand un chiffre a trois places ou plus dans un bloc, mais bien rangées. Le nom vient des cases du bloc qui n'ont pas ce chiffre."),
+                spotting: [
+                    Say("Choisis un chiffre et un bloc où toutes ses places sont sur une ligne et une colonne qui se croisent."),
+                    Say("Cherche hors du bloc une ligne ou une colonne où il n'a que deux places, dont l'une est dans le prolongement d'un bras de la croix."),
+                    Say("Suis l'autre bras depuis le bloc, et l'autre place depuis sa case : ils se croisent en une case."),
+                    Say("Efface le chiffre de cette case."),
+                ],
+                why: Say("Dans le bloc, le chiffre est sur l'un des deux bras au moins. S'il est sur le bras aligné avec la case à nettoyer, elle le perd. Sinon il est sur l'autre bras : une des deux places de la ligne extérieure tombe, l'autre prend le chiffre, et la case à nettoyer la voit."),
+                trap: Say("Une seule place du chiffre hors de la croix, dans le bloc, et tout tombe. Vérifie les neuf cases."),
+                example: CoachExample(givens: "300000805060700000050000040700000590000003600096000004800906000003040020070008000",
+                                      values: "320000875468750039057000046730000592080093617096075384842906750613547928070028460",
+                                      candidates: "0000811811890000000000000000030300008100004444820300000000095050090000000i000o0a00000000000300000300000000000000000005000000050000000000000000008g008g050000000005"))
+        case .xyWing:
+            TacticGuide(
+                idea: Say("Une case à deux candidats, le pivot, voit deux autres cases à deux candidats, les ailes : quel que soit le chiffre du pivot, au moins une aile prend le même troisième chiffre."),
+                whenToLook: Say("Quand la grille a beaucoup de cases à deux candidats. C'est souvent la première technique à trois cases que l'on repère."),
+                spotting: [
+                    Say("Prends comme pivot une case à deux candidats, par exemple 3 et 8."),
+                    Say("Cherche une case qu'elle voit avec 3 et un autre chiffre, par exemple 3 et 9."),
+                    Say("Cherche une autre case qu'elle voit avec 8 et ce même chiffre : 8 et 9."),
+                    Say("Efface le 9 des cases qui voient les deux ailes."),
+                ],
+                why: Say("Si le pivot vaut 3, la première aile perd le 3 et vaut 9. S'il vaut 8, la seconde aile perd le 8 et vaut 9. Au moins une aile vaut donc 9, et une case qui voit les deux ailes ne peut pas l'avoir."),
+                trap: Say("Les ailes n'ont pas besoin de se voir, mais le pivot doit voir les deux. On efface le chiffre que le pivot n'a pas."),
+                example: CoachExample(givens: "000703000400800005007000006006028700040000200000056030010007000020100080500090600",
+                                      values: "251763090469812375007549126106028750045071260702056031913687542624135987578294613",
+                                      candidates: "0000000000004800480000000000000000004444000000000000000084008c00000000884400008400000000c000c000880000480000000000000000000000000000000000000000000000000000000000"))
+        case .wWing:
+            TacticGuide(
+                idea: Say("Deux cases éloignées ont les deux mêmes candidats. Si un chiffre les relie, au moins une des deux prend l'autre chiffre."),
+                whenToLook: Say("Quand tu vois deux cases identiques à deux candidats qui ne se voient pas : une paire nue ratée."),
+                spotting: [
+                    Say("Repère deux cases avec les deux mêmes candidats, par exemple 7 et 8."),
+                    Say("Cherche une ligne, une colonne ou un bloc où le 7 n'a que deux places."),
+                    Say("Vérifie que l'une de ces places voit la première case et que l'autre voit la seconde."),
+                    Say("Efface le 8 des cases qui voient les deux cases de départ. Essaie aussi en échangeant les deux chiffres."),
+                ],
+                why: Say("Le 7 va dans l'une des deux places de la zone. La case de départ que cette place voit perd le 7 et prend le 8. Au moins une des deux cases de départ vaut donc 8."),
+                trap: Say("Le chiffre qui relie n'est pas celui que l'on efface. Si le 7 fait le lien, c'est le 8 qui disparaît."),
+                example: CoachExample(givens: "300076000010000078200300001004000590000000030000405102060000000001000040050037209",
+                                      values: "389176425516040378247358961124003590895001034673495182062014053031500040458637219",
+                                      candidates: "000000000000000000000000820082000000000000000000000000000000605000000030000000221200300000000000000000000000a00000c00000600000a00000004282700030000000000000000000"))
+        case .xyzWing:
+            TacticGuide(
+                idea: Say("Un pivot à trois candidats voit deux ailes à deux candidats, faites de ses chiffres : au moins une des trois cases prend le chiffre qu'elles ont toutes."),
+                whenToLook: Say("Quand un XY-Wing échoue parce que la case du milieu a un troisième candidat."),
+                spotting: [
+                    Say("Prends une case à trois candidats, par exemple 2, 3 et 9 : c'est le pivot."),
+                    Say("Cherche deux cases à deux candidats qu'elle voit, par exemple 2 et 9, puis 2 et 3."),
+                    Say("Note le chiffre présent dans les trois cases : ici le 2."),
+                    Say("Efface-le des cases qui voient les trois à la fois."),
+                ],
+                why: Say("Le pivot vaut 9, 3 ou 2. S'il vaut 9 ou 3, l'aile qui a ce chiffre le perd et vaut 2 ; sinon il vaut 2 lui-même. Au moins une des trois cases vaut donc 2."),
+                trap: Say("La case à nettoyer doit voir aussi le pivot, pas seulement les ailes. En pratique, elle est dans le bloc du pivot."),
+                example: CoachExample(givens: "100780000004069005009005070002004061000000000980100500030600900600340700000092003",
+                                      values: "105783400074269105009415070752934861416508000983106500231657900698341752547892613",
+                                      candidates: "0012000000000082904400000000000044004412000000000600500000000000000000000000000022000686a0000000002200000a28000000000000004848000000000000000000000000000000000000"))
+        case .swordfish:
+            TacticGuide(
+                idea: Say("Sur trois lignes, un chiffre n'a de place que dans trois colonnes : il disparaît du reste de ces trois colonnes. Cela marche aussi en échangeant lignes et colonnes."),
+                whenToLook: Say("Quand un X-Wing échoue de peu, pour un chiffre dont les places tombent souvent dans les mêmes colonnes."),
+                spotting: [
+                    Say("Choisis un chiffre et garde les lignes où il a deux ou trois places."),
+                    Say("Prends-en trois et note toutes les colonnes qu'elles utilisent."),
+                    Say("S'il n'y a que trois colonnes en tout, efface le chiffre des autres cases de ces colonnes."),
+                    Say("Refais la recherche en partant des colonnes."),
+                ],
+                why: Say("Il faut placer ce chiffre une fois sur chacune des trois lignes, donc trois fois. Une colonne n'en accepte qu'un, et il n'y a que trois colonnes : chacune reçoit le sien sur une de ces lignes, et ses autres cases ne peuvent pas l'avoir."),
+                trap: Say("Le motif n'a pas besoin de ses neuf cases. Avec deux places par ligne, il n'en a que six : ne l'écarte pas parce qu'il a des trous."),
+                example: CoachExample(givens: "000300680040860029000000000020000490600000001700020000000700000875900030001080540",
+                                      values: "000300680040860029086090010020100496600000271714629853432700968875946132961283547",
+                                      candidates: "0j8ga000212a00000o0h002400000h2400000600000o002224000o0k0044002k60000000008gc40o0k48000000000000000000000000000000000h0h000000000000000000000000000000000000000000"))
+        case .nakedQuad:
+            TacticGuide(
+                idea: Say("Quatre cases d'une même zone n'ont que quatre chiffres différents à elles quatre : ces chiffres disparaissent des autres cases de la zone."),
+                whenToLook: Say("Rarement, et seulement dans une ligne, une colonne ou un bloc (une zone) qui a au moins cinq cases vides. Cherche d'abord les paires et les triplets."),
+                spotting: [
+                    Say("Dans une zone, écarte les cases qui ont plus de quatre candidats."),
+                    Say("Pars d'une case à trois ou quatre candidats et ajoute les cases qui n'apportent presque aucun chiffre nouveau."),
+                    Say("Quand tu as quatre cases pour quatre chiffres en tout, efface ces chiffres du reste de la zone."),
+                ],
+                why: Say("Quatre cases ne disposent que de quatre chiffres, et ne peuvent pas en répéter un. Elles les utilisent donc tous, et le reste de la zone ne peut pas les avoir."),
+                trap: Say("Compte aussi les cases restantes. Avec huit cases vides, quatre cases nues laissent quatre chiffres dans les quatre autres : ce quadruplet caché est parfois plus facile à voir."),
+                example: CoachExample(givens: "000200100000740530000010000000006300006050000050800009701003200690000000038600004",
+                                      values: "003260100000740530000310000000006305306950001050830609741503200690000003038600004",
+                                      candidates: "8o600000008g0088608313820000c0000052co122q0000cgc8d832c823a8092200006a0000620000002a486a0003002800002b00220000000000c00000d05000000i09622b600h000i000000a223a00h00"))
+        case .simpleColoring:
+            TacticGuide(
+                idea: Say("Pour un seul chiffre, colorie en deux couleurs les places qui vont par deux : une couleur est toute juste, l'autre toute fausse."),
+                whenToLook: Say("Quand un chiffre a souvent deux places seulement dans une ligne, une colonne ou un bloc (une zone)."),
+                spotting: [
+                    Say("Choisis un chiffre et une zone où il n'a que deux places. Colorie l'une en vert, l'autre en bleu."),
+                    Say("Depuis une place coloriée, cherche une autre zone où elle fait partie de deux places seulement, et donne l'autre couleur à sa voisine."),
+                    Say("Continue tant que tu peux."),
+                    Say("Efface une place non coloriée qui voit du vert et du bleu. Si deux places de même couleur se voient, efface toute cette couleur."),
+                ],
+                why: Say("Quand un chiffre n'a que deux places dans une zone, exactement une des deux est juste : les couleurs alternent donc entre juste et faux. Une place qui voit les deux couleurs voit forcément une place juste. Deux places justes ne peuvent pas se voir, donc une couleur qui le fait est fausse."),
+                trap: Say("Ne relie jamais deux places d'une zone qui en a trois. Le coloriage n'est sûr que si les deux places sont les seules."),
+                example: CoachExample(givens: "100600070080040200704050000050080407306009000040500000500200301009000700000003802",
+                                      values: "100608074680040200704050000952080407306409000840500000508204391239815746400003852",
+                                      candidates: "00820k0086008g000000000ka5002100058k0082008500039155440000000500110015000021000022000h434g000021000633911784003000003000000000000000000000000000001121a09000000000"))
+        case .remotePair:
+            TacticGuide(
+                idea: Say("Une suite de quatre cases ou plus avec les deux mêmes candidats, chacune voyant la suivante : les deux bouts ont des chiffres différents."),
+                whenToLook: Say("Quand les deux mêmes candidats reviennent dans au moins quatre cases de la grille."),
+                spotting: [
+                    Say("Repère toutes les cases qui ont exactement ces deux candidats."),
+                    Say("Relie-les en suite : chaque case doit voir la suivante."),
+                    Say("Prends deux cases de la suite séparées par un nombre impair de pas, trois au moins."),
+                    Say("Efface les deux chiffres des cases qui voient ces deux bouts."),
+                ],
+                why: Say("Deux cases voisines dans la suite se voient et n'ont que ces deux chiffres : elles alternent. Après un nombre impair de pas, les deux bouts sont différents, donc à eux deux ils ont les deux chiffres."),
+                trap: Say("Compte les pas, pas les cases. Avec un nombre pair de pas, les deux bouts sont égaux et on ne peut rien effacer ainsi."),
+                example: CoachExample(givens: "060000000000000280005602009000010720500000000000938000900146000320500000800000100",
+                                      values: "263890000000350286085672309600415720500267900002938000957146832321589000846723195",
+                                      candidates: "0000000000090o2p2929a1880000090000000900000000000009000084c000000000004400054800000000094d2921000000001o1p09000000000000000000000000000000183828000000000000000000"))
+        case .uniqueRectangle1:
+            TacticGuide(
+                idea: Say("Quatre cases en rectangle, dont trois n'ont que les deux mêmes candidats : la quatrième ne peut avoir aucun de ces deux chiffres."),
+                whenToLook: Say("Quand tu vois trois cases avec la même paire de candidats aux coins d'un rectangle. À n'utiliser que si la grille a une seule solution."),
+                spotting: [
+                    Say("Cherche deux cases identiques à deux candidats sur une même ligne ou une même colonne."),
+                    Say("Cherche une troisième case identique qui forme un angle droit avec elles."),
+                    Say("Regarde le quatrième coin. Le rectangle doit tenir dans deux blocs exactement."),
+                    Say("Si ce coin a aussi ces deux chiffres et d'autres candidats, efface-y les deux chiffres."),
+                ],
+                why: Say("Si le quatrième coin prenait l'un des deux chiffres, le rectangle n'aurait que ces deux chiffres, en diagonale. On pourrait les échanger sans rien changer aux lignes, aux colonnes et aux blocs : la grille aurait deux solutions."),
+                trap: Say("Compte les blocs. Un rectangle posé sur quatre blocs ne prouve rien, car l'échange changerait le contenu des blocs."),
+                example: CoachExample(givens: "801002000000000047040306000000007010103050000590003008006000000000000865000028000",
+                                      values: "871942356630581047045376080468297513123854679597163428086015000010039865050628000",
+                                      candidates: "00000000000000000000008200000082000082000000000083000300000000000000000000000000000000000000000000000000000084000028000022840a22000a280000000000a40088000000218409"))
+        case .uniqueRectangle2:
+            TacticGuide(
+                idea: Say("Deux coins voisins d'un rectangle ont le même candidat en plus : au moins un des deux le prend, et il disparaît des cases qui les voient."),
+                whenToLook: Say("Quand deux coins d'un côté ont la même paire, et que les deux coins d'en face ont cette paire plus un chiffre, le même. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Repère deux cases à deux candidats identiques sur une ligne ou une colonne, par exemple 2 et 8."),
+                    Say("En face, cherche deux cases avec 2, 8 et un même chiffre en plus, par exemple 7."),
+                    Say("Vérifie que les quatre cases tiennent dans deux blocs."),
+                    Say("Efface le 7 des cases qui voient ces deux derniers coins."),
+                ],
+                why: Say("Si aucun des deux coins n'avait le 7, le rectangle n'aurait que 2 et 8, et on pourrait les échanger : deux solutions. L'un des deux coins vaut donc 7, et comme ils se voient, un seul."),
+                trap: Say("On n'efface rien dans le rectangle. Le chiffre en plus disparaît autour, dans les zones que les deux coins partagent."),
+                example: CoachExample(givens: "800200609070900080109005000030000040080107000050060003004810007760000100000020460",
+                                      values: "840270609070940080129685004030590040480137900950460003094816007760354190010729460",
+                                      candidates: "00000k000005000h001k001k0000050i000j000000000000242400120021000042620011000012000000000i1i0000210000426223000i00000000000m06000000420000000000420k004k00000000004g"))
+        case .uniqueRectangle4:
+            TacticGuide(
+                idea: Say("Deux coins voisins d'un rectangle sont les seules places d'un des deux chiffres : l'autre chiffre disparaît de ces deux coins."),
+                whenToLook: Say("Quand deux coins ont des candidats en plus et que les types 1 et 2 ne donnent rien. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Repère un rectangle sur deux blocs, par exemple avec 2 et 7, dont deux coins voisins n'ont que 2 et 7."),
+                    Say("Regarde les deux autres coins et la ligne, la colonne ou le bloc qui les contient tous les deux."),
+                    Say("Si le 7 n'a pas d'autre place dans cette zone, efface le 2 de ces deux coins."),
+                ],
+                why: Say("Dans cette zone, exactement un des deux coins vaut 7. Si l'autre valait 2, le rectangle n'aurait que 2 et 7 et la grille aurait deux solutions : aucun des deux ne vaut donc 2."),
+                trap: Say("On garde le chiffre qui n'a que ces deux places et on efface l'autre. L'inverse est une faute."),
+                example: CoachExample(givens: "004080306000000000507300900000107684000040001900000000050760000000005000010000409",
+                                      values: "004580376003076005567320908005197684678243591941658030050760000000015060716832459",
+                                      candidates: "03820000008100000041c000880000030b000000000000090009000606000000000000000000000000000000000000000000002200224c00820000884303064c4482880000620026000000000000000000"))
+        case .uniqueRectangle5:
+            TacticGuide(
+                idea: Say("Deux coins en diagonale, ou trois coins, ont le même candidat en plus : au moins un d'eux le prend."),
+                whenToLook: Say("Quand un rectangle ressemble au type 2, mais que les coins avec le chiffre en plus ne sont pas côte à côte. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Repère un rectangle sur deux blocs dont les quatre coins ont les deux mêmes chiffres."),
+                    Say("Vérifie qu'il n'y a qu'un seul chiffre en plus dans tout le rectangle, sur deux coins en diagonale ou sur trois coins."),
+                    Say("Cherche les cases qui voient tous ces coins."),
+                    Say("Efface-y le chiffre en plus."),
+                ],
+                why: Say("Si aucun de ces coins n'avait le chiffre en plus, le rectangle n'aurait que deux chiffres et la grille aurait deux solutions. Au moins un coin l'a donc, et une case qui les voit tous ne peut pas l'avoir."),
+                trap: Say("Deux coins en diagonale peuvent avoir tous les deux le chiffre en plus. Ne place rien, efface seulement."),
+                example: CoachExample(givens: "000049003080000010109008260020000801806000020500000000071600090000032006000000700",
+                                      values: "060149583080000010109008260020000801806000025500000600071600090008732106600000700",
+                                      candidates: "2200220000000000000c000s0m323k8800a8000s000k2g00000028ac002c8s9g1s002c00008d008ca1258c0000008d2c42420d0024880e0000004g0o0c0042888o00000000000o00000s0uc8c109000s42"))
+        case .uniqueRectangle6:
+            TacticGuide(
+                idea: Say("Un des deux chiffres du rectangle est forcé sur une diagonale : il disparaît de l'autre, celle des coins qui ont des candidats en plus."),
+                whenToLook: Say("Quand les candidats en plus sont sur deux coins en diagonale. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Repère un rectangle sur deux blocs, par exemple avec 8 et 9, où deux coins en diagonale n'ont que 8 et 9."),
+                    Say("Regarde les deux lignes du rectangle, puis ses deux colonnes."),
+                    Say("Si le 8 n'a pas d'autre place que le rectangle sur les deux lignes, ou sur les deux colonnes, efface-le des deux coins qui ont des candidats en plus."),
+                ],
+                why: Say("Le 8 est alors une fois sur chaque ligne du rectangle et une fois au plus par colonne : il occupe une diagonale entière. S'il était sur les coins aux candidats en plus, les deux autres coins vaudraient 9 et la grille aurait deux solutions. Il est donc sur l'autre diagonale."),
+                trap: Say("Une seule ligne ne suffit pas. Il faut les deux lignes, ou les deux colonnes, sans autre place pour ce chiffre."),
+                example: CoachExample(givens: "004000000005064000903000100400026000310700000670008000800007920000030065000000704",
+                                      values: "024803000085064230963572148450026300310705000670308000841657923297431865536289714",
+                                      candidates: "2100000081001gagb02100008100000000a00000000000000000000000c081000000e0a10000c200880018c0920000820089000o8g83000000000000000000000000000000000000000000000000000000"))
+        case .uniqueRectangle3:
+            TacticGuide(
+                idea: Say("Deux coins voisins d'un rectangle ont des candidats en plus : ensemble ils comptent comme une seule case, qui complète une paire ou un triplet avec leurs voisines."),
+                whenToLook: Say("Quand un rectangle de type 2 échoue parce que les candidats en plus sont différents. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Repère un rectangle sur deux blocs dont deux coins voisins n'ont que deux candidats, les mêmes."),
+                    Say("Liste les candidats en plus des deux autres coins, par exemple 4 et 6."),
+                    Say("Dans une ligne, une colonne ou un bloc qui contient ces deux coins, cherche des cases qui n'ont que ces chiffres, par exemple une case 4 et 6."),
+                    Say("S'il y a une case de moins que de chiffres, efface ces chiffres du reste de cette zone."),
+                ],
+                why: Say("Au moins un des deux coins prend un de ses candidats en plus, sinon la grille aurait deux solutions. Ce coin et les cases trouvées font autant de cases que de chiffres : ces chiffres sont tous pris là, et aucune autre case de la zone ne peut les avoir."),
+                trap: Say("Les deux coins comptent pour une seule case, pas pour deux. Et on n'efface pas les chiffres dans ces deux coins."),
+                example: CoachExample(givens: "034750000010000060000020000008070020020000900000480070001037800800000006200800405",
+                                      values: "034750280012048060080020000008070020020000908000482070001537892800204706270800405",
+                                      candidates: "900000000091000081ag00008400000k00a4bg00301100950l0oad15180094008k1l000d3c003g15110k000o00058g9g0000001g0005181800000000000000008g8k008100000500000084009111000500"))
+        case .hiddenRectangle:
+            TacticGuide(
+                idea: Say("Un seul coin n'a que deux candidats, mais un chiffre est bloqué sur les deux côtés d'en face : l'autre chiffre disparaît du coin opposé."),
+                whenToLook: Say("Quand un rectangle a trop de candidats en plus pour les autres types. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Repère un rectangle sur deux blocs dont les quatre coins ont les deux mêmes chiffres, par exemple 4 et 6, et un coin qui n'a que ces deux-là."),
+                    Say("Va au coin opposé en diagonale. Regarde sa ligne et sa colonne."),
+                    Say("Si le 6 n'a pas d'autre place que le rectangle sur cette ligne et sur cette colonne, efface le 4 de ce coin opposé."),
+                ],
+                why: Say("Si le coin opposé valait 4, le 6 de sa ligne et celui de sa colonne iraient dans les deux coins voisins. Le coin de départ, qui voit ces deux 6, vaudrait 4. Le rectangle n'aurait que 4 et 6, et la grille deux solutions."),
+                trap: Say("Il faut vérifier la ligne et la colonne du coin opposé, pas celles du coin à deux candidats."),
+                example: CoachExample(givens: "080002067570306090000000008001073000000900000002000400000000950190200000008105000",
+                                      values: "389412567574386192216759348001573000800924015052861400020608951195207000008195000",
+                                      candidates: "000000000000000000000000000000000000000000000000000000981800000000424290001424000000300000a00000000000002484280024000c00000000000000000c0050441c181c0000000022220c"))
+        case .avoidableRectangle:
+            TacticGuide(
+                idea: Say("Trois coins d'un rectangle sont remplis par toi avec deux chiffres : le quatrième ne peut pas fermer le motif."),
+                whenToLook: Say("En cours de résolution, en regardant les chiffres que tu as posés, jamais ceux du départ. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Cherche deux coins en diagonale remplis avec le même chiffre, par exemple 7, et un troisième coin rempli avec 8."),
+                    Say("Vérifie qu'aucun de ces trois chiffres n'était donné au départ, et que le rectangle tient dans deux blocs."),
+                    Say("Regarde le quatrième coin, en face du 8."),
+                    Say("Efface-y le 8."),
+                ],
+                why: Say("Avec le 8 au quatrième coin, le rectangle n'aurait que 7 et 8, sans aucun chiffre de départ. On pourrait les échanger partout et respecter quand même la grille donnée : elle aurait deux solutions."),
+                trap: Say("Un seul chiffre de départ parmi les quatre coins et la règle ne vaut plus : ce chiffre empêche l'échange."),
+                example: CoachExample(givens: "010003000800700060000528400000000097703000604950000000005934000060007003000200050",
+                                      values: "510643900800719065090528401001380597703195604950470000075934806069857043000261759",
+                                      candidates: "000022000000006242000e0a000000060000140030000000002400180a000000120000000042000000000042000000520000120505420300000000000003000300000000000300000c4c48000000000000"))
+        case .bugPlusOne:
+            TacticGuide(
+                idea: Say("Toutes les cases vides ont deux candidats, sauf une qui en a trois : cette case prend le chiffre présent une fois de trop."),
+                whenToLook: Say("Tout à la fin d'une grille, quand il ne reste presque que des cases à deux candidats. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Vérifie que toutes les cases vides ont exactement deux candidats, sauf une qui en a trois."),
+                    Say("Pour chacun de ses trois chiffres, compte ses places dans sa ligne, sa colonne et son bloc."),
+                    Say("Le bon est celui qui a trois places dans chacune des trois. Les deux autres en ont deux."),
+                    Say("Pose-le dans cette case."),
+                ],
+                why: Say("Sans ce chiffre dans la case, chaque case vide aurait deux candidats et chaque chiffre deux places dans chaque zone où il manque. Une grille dans cet état a zéro solution, ou au moins deux, jamais une seule. La case prend donc ce chiffre."),
+                trap: Say("Une deuxième case à trois candidats suffit pour que la règle ne s'applique plus. Compte-les toutes, et vérifie que tes candidats sont à jour."),
+                example: CoachExample(givens: "009850070000420030050000001510003049064000000000070000030000000040206008100008000",
+                                      values: "329851674671429835458367921517683249964512080283974006830105000745206008190708000",
+                                      candidates: "0000000000000000000000000000000000000000000000000000000000000000000000000000000000002400240000000000000h0h00000012008800289022000000008400058100000012000c000s1g06"))
+        case .extendedRectangle:
+            TacticGuide(
+                idea: Say("Six cases, sur deux rangées et trois blocs, ne peuvent pas contenir seulement trois chiffres : un candidat en plus est forcément juste."),
+                whenToLook: Say("Quand trois chiffres reviennent ensemble dans deux lignes voisines d'une même rangée de blocs, ou dans deux colonnes voisines. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Choisis deux lignes d'une même rangée de trois blocs, et une colonne dans chacun de ces blocs. Tu as six cases. Fais aussi l'essai avec deux colonnes et trois lignes."),
+                    Say("Vérifie qu'elles sont vides et n'ont que trois chiffres, à part quelques candidats en plus."),
+                    Say("Si une seule case a des candidats en plus, efface-y les trois chiffres."),
+                    Say("Si plusieurs cases ont le même chiffre en plus et rien d'autre, efface-le des cases qui les voient toutes."),
+                ],
+                why: Say("Avec trois chiffres seulement, chaque ligne aurait les trois, dans un certain ordre. On pourrait échanger les deux lignes dans ces six cases sans changer les colonnes ni les blocs : la grille aurait deux solutions. Au moins un candidat en plus est donc juste."),
+                trap: Say("Il n'est pas question ici de deux chiffres ni de quatre coins. Les deux rangées doivent traverser les trois mêmes blocs."),
+                example: CoachExample(givens: "580000100700000008090000430009830002056002000800409001100098000960000000000075040",
+                                      values: "580000106700060008690080430419836002356712984800459361100698003960000810238175649",
+                                      candidates: "000006820a2c00a200000a0f8m00050i8g000000030i002100002g0000000000002g2g0000000000000000000000222200000000000000282o0000002i220000002g060a0c00002g000000000000000000"))
+        case .hiddenQuad:
+            TacticGuide(
+                idea: Say("Dans une zone, quatre chiffres n'ont de place que dans quatre cases : leurs autres candidats s'effacent."),
+                whenToLook: Say("En dernier parmi les groupes d'une même zone (ligne, colonne ou bloc), quand elle est presque vide."),
+                spotting: [
+                    Say("Dans une zone, écris où chaque chiffre qui manque peut aller."),
+                    Say("Cherche quatre chiffres qui évitent tous les mêmes cases."),
+                    Say("Vérifie que leurs places réunies ne font que quatre cases."),
+                    Say("Efface tous les autres candidats de ces quatre cases."),
+                ],
+                why: Say("Chacun des quatre chiffres doit aller dans une de ces quatre cases, et une case n'en reçoit qu'un. Les quatre cases sont donc remplies par ces quatre chiffres."),
+                trap: Say("Vérifie d'abord les autres cases vides de la zone. Si elles forment une paire ou un triplet nu, tu obtiens le même résultat avec moins d'effort."),
+                example: CoachExample(givens: "315000960740000000200000000030005006500900170006030504020500009801097302090102780",
+                                      values: "315000960740000200260000400030005806580900173076030504427583619851697342693142785",
+                                      candidates: "0000006a22480000600000c0441h91000k410000c0642h81000k6181000a2a230000820000000a001218000000810000420041008200000000000000000000000000000000000000000000000000000000"))
+        case .finnedXWing:
+            TacticGuide(
+                idea: Say("Un X-Wing gêné par une ou deux places en trop, toutes dans un même bloc : il efface encore, mais seulement dans ce bloc."),
+                whenToLook: Say("Quand deux lignes font presque un X-Wing. Les places en trop s'appellent la nageoire."),
+                spotting: [
+                    Say("Prends un chiffre et deux lignes où il occupe les deux mêmes colonnes."),
+                    Say("Sur ces lignes, repère ses places hors de ces colonnes. Elles doivent toutes être dans un même bloc : c'est la nageoire."),
+                    Say("Regarde les cases des deux colonnes, hors des deux lignes, qui voient toute la nageoire."),
+                    Say("Efface le chiffre de ces cases seulement. Essaie aussi en échangeant lignes et colonnes."),
+                ],
+                why: Say("Si aucune case de la nageoire n'a le chiffre, le X-Wing est complet et l'efface du reste de ses deux colonnes. Si une case de la nageoire a le chiffre, toutes les cases qui voient cette nageoire le perdent. Une case touchée dans les deux cas le perd donc toujours."),
+                trap: Say("N'efface pas dans toute la colonne comme pour un vrai X-Wing. Seules les cases qui voient aussi la nageoire sont sûres, en pratique une ou deux dans son bloc."),
+                example: CoachExample(givens: "000013090080920000009070600007000000092000064000080320400150002000000000370000058",
+                                      values: "000813290083926041219070683037000010092030064000080320468157932925348176371000458",
+                                      candidates: "3g0o1800000000002g2g00000000002g00000000000o000o0000005g00000a900a4g008g4100002g000h6g00001h0o183g008h0000ag000000000000000000000000000000000000000000129082000000"))
+        case .sashimiXWing:
+            TacticGuide(
+                idea: Say("Un X-Wing dont un coin manque, remplacé par une ou deux places du même bloc que ce coin : il efface quand même dans ce bloc."),
+                whenToLook: Say("Après les X-Wing à nageoire. Cherche une ligne avec deux places, et une autre qui n'en partage qu'une seule colonne."),
+                spotting: [
+                    Say("Prends un chiffre et une ligne où il n'a que deux places : ses colonnes sont celles du motif."),
+                    Say("Cherche une autre ligne qui a une place dans l'une de ces colonnes, et rien dans l'autre."),
+                    Say("Ses places restantes, la nageoire, doivent être dans un même bloc, celui du coin absent."),
+                    Say("Efface le chiffre des autres cases de la colonne du coin absent qui sont dans ce bloc."),
+                ],
+                why: Say("Si le chiffre n'est pas dans la nageoire, la seconde ligne n'a plus qu'une place : le chiffre est alors dans une colonne, la première ligne le met dans l'autre, et les deux colonnes sont servies. S'il est dans la nageoire, il est exclu des cases qu'elle voit. Dans les deux cas, les cases communes le perdent."),
+                trap: Say("Le coin manque, et c'est permis. L'erreur est de chercher les quatre coins et de passer à côté."),
+                example: CoachExample(givens: "000801064004097520000005000100300005708109006030008007090000000600010970001903080",
+                                      values: "000801064314697528800005009100370805708109006030008007093780051680010973071903082",
+                                      candidates: "8i0iag0006002400000000000000000000000012300a0e00250500001a9200001a008800000q00000q00060c0082009i0q1q000389000a000000001218000000000i0q000a0000000o0000001g00180000"))
+        case .jellyfish:
+            TacticGuide(
+                idea: Say("Sur quatre lignes, un chiffre n'a de place que dans quatre colonnes : il disparaît du reste de ces quatre colonnes. Cela marche aussi en échangeant lignes et colonnes."),
+                whenToLook: Say("Très rarement, quand un chiffre manque encore sur au moins cinq lignes. Avant de le chercher, regarde s'il n'y a pas un motif plus petit dans l'autre sens."),
+                spotting: [
+                    Say("Choisis un chiffre et garde les lignes où il a deux à quatre places."),
+                    Say("Cherche quatre lignes dont toutes les places tombent dans quatre colonnes au plus."),
+                    Say("Efface le chiffre des autres cases de ces quatre colonnes."),
+                ],
+                why: Say("Il faut placer le chiffre une fois sur chacune des quatre lignes, donc quatre fois. Une colonne n'en accepte qu'un et il n'y a que quatre colonnes : chacune reçoit le sien sur une de ces lignes."),
+                trap: Say("Compte les colonnes de toutes les lignes choisies, pas seulement des plus vides. Une cinquième colonne, même pour une seule place, casse le motif."),
+                example: CoachExample(givens: "200600508410080200086000000060248057700036000050000000000400000007050001031700049",
+                                      values: "270604508415087200086025000160248057700536000050070000000400005047850021531762849",
+                                      candidates: "00008400810000850000000084000000901484000085000029a10c00008400000084000000824a00000089410a44004a81008118501e508242008185343400900000000084140000000000000000000000"))
+        case .finnedSwordfish:
+            TacticGuide(
+                idea: Say("Un Swordfish gêné par des places en trop, toutes dans un même bloc : il n'efface plus que dans ce bloc."),
+                whenToLook: Say("Quand trois lignes tiennent presque dans trois colonnes pour un chiffre, avec une ou deux places qui dépassent. Ces places sont la nageoire."),
+                spotting: [
+                    Say("Prends un chiffre et trois lignes dont les places tombent dans trois colonnes, sauf quelques-unes."),
+                    Say("Vérifie que les places qui dépassent sont toutes dans un même bloc."),
+                    Say("Dans les trois colonnes, hors des trois lignes, garde les cases qui voient toute la nageoire."),
+                    Say("Efface le chiffre de ces cases. Essaie aussi en échangeant lignes et colonnes."),
+                ],
+                why: Say("Si le chiffre n'est pas dans la nageoire, les trois lignes le placent dans trois colonnes : le Swordfish est complet et efface le reste des colonnes. S'il est dans la nageoire, il est exclu des cases qu'elle voit. Une case touchée dans les deux cas le perd toujours."),
+                trap: Say("Des places en trop dans deux blocs différents ne forment pas cette nageoire : la case à nettoyer doit voir toutes les places en trop, pas seulement une."),
+                example: CoachExample(givens: "030000080020470090000000140000090600000650007003200000740030060000008005652000000",
+                                      values: "030020786820470593000380142200893604080650237063207809748532961300768425652000378",
+                                      candidates: "8p000p81008h0000000000110000110000008ga0bg00009g00000000212g000000000h008900890000090000000p0000000900000h00000000000000000000008181000000000000000000810989000000"))
+        case .sashimiSwordfish:
+            TacticGuide(
+                idea: Say("Un Swordfish à nageoire où l'une des trois lignes n'a plus qu'une place dans les trois colonnes : il efface toujours dans le bloc de la nageoire."),
+                whenToLook: Say("En même temps que le Swordfish à nageoire. Ne rejette pas une ligne parce qu'elle paraît trop vide."),
+                spotting: [
+                    Say("Prends un chiffre et deux lignes qui tiennent dans trois colonnes."),
+                    Say("Ajoute une troisième ligne qui n'a qu'une place dans ces colonnes, et ses autres places groupées dans un seul bloc : c'est la nageoire."),
+                    Say("Cherche dans les trois colonnes, hors des trois lignes, les cases qui voient toute la nageoire."),
+                    Say("Efface le chiffre de ces cases."),
+                ],
+                why: Say("Sans la nageoire, chacune des trois lignes garde au moins une place dans les trois colonnes : le chiffre y va trois fois, une par colonne, et le reste des colonnes le perd. Avec la nageoire, les cases qu'elle voit le perdent. Une case touchée dans les deux cas le perd toujours."),
+                trap: Say("Une ligne de départ qui n'aurait aucune place dans les trois colonnes ne convient pas. Il en faut au moins une, sinon le premier cas est impossible."),
+                example: CoachExample(givens: "980700600703006980006859307400108003037594060001302000009600050008901076670085139",
+                                      values: "980703600703006980006859307400108003037594061001302000009607050008901076670085139",
+                                      candidates: "00000o000300000b0q000j000a0b0000000i030b00000000000b0000900i0030002g82004200000000004200004g90000030002g8848050b00000e004a00420m0q00000e000a000000000a0a0000000000"))
+        case .finnedJellyfish:
+            TacticGuide(
+                idea: Say("Un Jellyfish (quatre lignes, quatre colonnes) avec des places en trop dans un seul bloc : il n'efface plus que dans ce bloc."),
+                whenToLook: Say("En tout dernier parmi les motifs à un seul chiffre. Une chaîne courte donne souvent le même effacement."),
+                spotting: [
+                    Say("Prends un chiffre et quatre lignes dont presque toutes les places tombent dans quatre colonnes."),
+                    Say("Vérifie que les places qui dépassent, la nageoire, sont toutes dans un même bloc."),
+                    Say("Dans les quatre colonnes, hors des quatre lignes, efface le chiffre des cases qui voient toute la nageoire."),
+                ],
+                why: Say("Si le chiffre n'est pas dans la nageoire, les quatre lignes le placent une fois dans chacune des quatre colonnes, et le reste des colonnes le perd. S'il est dans la nageoire, les cases qu'elle voit le perdent. Une case touchée dans les deux cas le perd toujours."),
+                trap: Say("Avec autant de cases, on oublie facilement une place. Relis les quatre lignes en entier avant d'effacer."),
+                example: CoachExample(givens: "980700600700860500046003000820410900160025080004078010070601059000087400000200000",
+                                      values: "980702600700860500046103000820416905160025084004078216070601059000587400000200100",
+                                      candidates: "00000l000o00000c050005070000880088070i0000008g006082600000240000000024000000a48400002400000k8k008400000000000e0042000c004400001481810000000016061s0k4g008c88003060"))
+        case .sashimiJellyfish:
+            TacticGuide(
+                idea: Say("Un Jellyfish à nageoire où l'une des quatre lignes n'a plus qu'une place dans les quatre colonnes : il efface encore dans le bloc de la nageoire."),
+                whenToLook: Say("Presque jamais à la main. Essaie d'abord les chaînes sur ce même chiffre, elles sont plus courtes."),
+                spotting: [
+                    Say("Prends un chiffre et trois lignes qui tiennent dans quatre colonnes."),
+                    Say("Ajoute une quatrième ligne avec une seule place dans ces colonnes, et ses autres places dans un même bloc : la nageoire."),
+                    Say("Efface le chiffre des cases des quatre colonnes, hors des quatre lignes, qui voient toute la nageoire."),
+                ],
+                why: Say("Sans la nageoire, chaque ligne garde une place dans les quatre colonnes : le chiffre y va quatre fois, une par colonne, et le reste des colonnes le perd. Avec la nageoire, les cases qu'elle voit le perdent. Une case touchée dans les deux cas le perd toujours."),
+                trap: Say("La ligne presque vide n'est pas une erreur de recherche. Ce qui compte, c'est que toutes ses autres places soient dans un seul bloc."),
+                example: CoachExample(givens: "019050070005600000006004300430070000002005000007020836060000050003060001204003009",
+                                      values: "019050674045600028026004305430076502602005047007420836060040253073060481204003769",
+                                      candidates: "4400004600420000002400000085a1810000600000e1c100008100000041c1000000810000c000c5c5008100000h8g00000081000000810041e000e00000008g00008i0082000000004g004h4100000000"))
+        case .wxyzWing:
+            TacticGuide(
+                idea: Say("Quatre cases, réparties en deux petits groupes, se partagent quatre chiffres : au moins un des deux groupes contient un certain chiffre."),
+                whenToLook: Say("Après les XY-Wing et XYZ-Wing. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases."),
+                spotting: [
+                    Say("Cherche un groupe de trois cases d'une même zone avec quatre chiffres en tout, et une case à deux candidats. Deux groupes de deux cases avec trois chiffres chacun conviennent aussi."),
+                    Say("Trouve un chiffre commun aux deux groupes dont toutes les places se voient d'un groupe à l'autre : c'est le lien, les deux groupes ne peuvent pas l'avoir tous les deux."),
+                    Say("Trouve un second chiffre commun."),
+                    Say("Efface-le des cases qui voient toutes ses places dans les deux groupes."),
+                ],
+                why: Say("Un groupe qui perd un chiffre garde autant de chiffres que de cases : il les utilise tous. Le chiffre du lien manque à au moins un des deux groupes, qui contient alors forcément le second chiffre. Au moins un groupe l'a donc."),
+                trap: Say("Le lien doit être complet : chaque place du chiffre dans un groupe voit chaque place dans l'autre. Une seule paire qui ne se voit pas casse tout."),
+                example: CoachExample(givens: "005008000000130000000070049002000070001009006980000010100000050306504800070006090",
+                                      values: "765008132249135768813672549602001970401709086987063015120007650396514827570006091",
+                                      candidates: "000000888800000000000000000000000000000000000000000000000k00484o0000000c000k00000i000600000000000a00000a000000004884c00000000c0000000000000000000000484642000c0000"))
+        case .alsXZ:
+            TacticGuide(
+                idea: Say("Deux groupes de cases qui ont chacun un chiffre de trop, reliés par un chiffre qu'ils ne peuvent pas avoir tous les deux : au moins un des groupes contient un autre chiffre commun."),
+                whenToLook: Say("Quand les ailes ne donnent plus rien, dans les zones qui ont beaucoup de cases à deux ou trois candidats. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases."),
+                spotting: [
+                    Say("Repère un ensemble presque verrouillé, par exemple deux cases avec 1, 4 et 7 en tout."),
+                    Say("Cherches-en un second, sans case commune, qui partage au moins deux chiffres avec lui."),
+                    Say("Vérifie que l'un de ces chiffres, le lien, a toutes ses places qui se voient d'un ensemble à l'autre."),
+                    Say("Efface l'autre chiffre commun des cases qui voient toutes ses places dans les deux ensembles."),
+                ],
+                why: Say("Les deux ensembles ne peuvent pas contenir tous les deux le chiffre du lien. Celui qui ne l'a pas garde autant de chiffres que de cases, et les utilise tous : il contient donc l'autre chiffre commun. Au moins un des deux ensembles l'a."),
+                trap: Say("On efface le second chiffre, pas le lien. Et la case à nettoyer doit voir toutes les places de ce chiffre, dans les deux ensembles."),
+                example: CoachExample(givens: "500079000000050060070320500302000000000000930005060000600800020000000084020031007",
+                                      values: "500079203200058769970326508392714856000285931005963472609847025050692084020531697",
+                                      candidates: "005050090000000900000d0d090000000000000009000000000900000000000000000000281838000000000000414100000000000000000500000000050000210025000000050000480048000000000000"))
+        case .sueDeCoq:
+            TacticGuide(
+                idea: Say("Au croisement d'une ligne et d'un bloc, quelques cases et leurs voisines ont exactement autant de chiffres que de cases : tous ces chiffres sont pris là."),
+                whenToLook: Say("Quand deux ou trois cases d'un croisement entre un bloc et une ligne (ou une colonne) ont beaucoup de candidats, au moins deux de plus que de cases."),
+                spotting: [
+                    Say("Prends deux ou trois cases vides au croisement d'un bloc et d'une ligne, et liste leurs candidats."),
+                    Say("Ajoute des cases du reste de la ligne qui utilisent surtout ces chiffres, puis des cases du reste du bloc. Ces deux ajouts ne doivent avoir aucun chiffre commun."),
+                    Say("Compte. S'il y a autant de chiffres que de cases, le motif est là."),
+                    Say("Efface du reste de la ligne tous les chiffres comptés sauf ceux de l'ajout du bloc. Efface du reste du bloc tous les chiffres comptés sauf ceux de l'ajout de la ligne."),
+                ],
+                why: Say("Un même chiffre ne peut pas servir deux fois : il faudrait une fois côté ligne et une fois côté bloc, or les deux ajouts n'ont aucun chiffre commun. N cases ont donc N chiffres différents, et tous sont utilisés. Un chiffre absent de l'ajout du bloc est forcément sur la ligne, et un chiffre absent de l'ajout de la ligne est forcément dans le bloc."),
+                trap: Say("Le compte doit tomber juste. Avec un chiffre de plus que de cases, on ne sait plus lesquels sont pris."),
+                example: CoachExample(givens: "090100500406000090003004100680400050000001009900068000230000000054020073009000025",
+                                      values: "090100500416000090503004100680400050340001009900068000230040010154020073069010425",
+                                      candidates: "600062002432000c3a0000002m6k2i260062002200b0e00000507200002300a4a626002300002i2i2g0050500000222h2m0000260c2b000060fg00bgd00050000000d00090d00000600000640024000000"))
+        case .fireworkTriple:
+            TacticGuide(
+                idea: Say("Trois chiffres n'ont, sur une ligne et une colonne qui se croisent, que les trois mêmes cases utiles : ils les remplissent."),
+                whenToLook: Say("Quand une ligne et une colonne ont beaucoup de places groupées dans le bloc où elles se croisent."),
+                spotting: [
+                    Say("Choisis une case vide, le croisement d'une ligne et d'une colonne."),
+                    Say("Hors du bloc du croisement, cherche les chiffres qui ont au plus une place sur la ligne, et au plus une place sur la colonne."),
+                    Say("Il t'en faut trois, avec la même case sur la ligne et la même case sur la colonne pour les trois."),
+                    Say("Efface tout autre candidat de ces deux cases et du croisement. Efface aussi les trois chiffres du bloc, hors de la ligne et de la colonne."),
+                ],
+                why: Say("Si un de ces chiffres n'est dans aucune des deux cases extérieures, il est dans le bloc à la fois pour la ligne et pour la colonne : il est donc au croisement. Chacun des trois occupe au moins une des trois cases, et une case n'a qu'un chiffre : ils les remplissent, une case chacun. Ailleurs dans le bloc, un de ces chiffres devrait prendre les deux cases extérieures à la fois, ce qui en laisserait une seule pour les deux autres."),
+                trap: Say("La place sur la ligne doit être la même pour les trois chiffres, et celle sur la colonne aussi. Trois chiffres avec chacun sa case ne donnent rien."),
+                example: CoachExample(givens: "041600020309050100000001070050207090000490000000000000000000009006100580070549003",
+                                      values: "741600925329754168000921374050207090000490000900000000000000049496100580070549613",
+                                      candidates: "0000000044440000000000000000000000005g504g00000000000051004c00550048001153556600005k620k3300556e44555k6a0k334j454m447456220000000000002406000022420042000000000000"))
+        case .fireworkQuad:
+            TacticGuide(
+                idea: Say("Quatre cases en rectangle sur quatre blocs, avec deux chiffres bloqués à un croisement et deux autres au croisement opposé : ces quatre chiffres remplissent les quatre cases."),
+                whenToLook: Say("Quand tu trouves deux chiffres en feu d'artifice (deux seulement) à un croisement. Cherche alors deux autres chiffres au coin opposé."),
+                spotting: [
+                    Say("Choisis un croisement et cherche deux chiffres qui, hors de son bloc, ont au plus une place sur la ligne et au plus une sur la colonne. Ce sont les deux ailes, les mêmes pour les deux chiffres."),
+                    Say("Va au quatrième coin du rectangle. Cherche-y deux autres chiffres qui ont les deux mêmes ailes."),
+                    Say("Efface tout autre candidat : chaque croisement ne garde que ses deux chiffres, chaque aile ne garde que les quatre."),
+                    Say("Dans le bloc de chaque croisement, efface aussi ses deux chiffres hors de sa ligne et de sa colonne."),
+                ],
+                why: Say("Un chiffre absent des deux ailes est forcément à son croisement. Les quatre chiffres occupent donc chacun au moins une des quatre cases : ils les remplissent toutes, une chacun. Un chiffre placé ailleurs dans le bloc de son croisement prendrait les deux ailes à la fois, et il ne resterait que deux cases pour trois chiffres."),
+                trap: Say("Les quatre chiffres doivent être différents. Et chaque croisement garde ses deux chiffres à lui, pas les quatre."),
+                example: CoachExample(givens: "002300501010040098708500006076000000850020040904000803007005002000006710000870000",
+                                      values: "002300571010040098708500406076000000850020047924000803007005082080006710000870000",
+                                      candidates: "1898000050c00000001k000k320022060000008400008183000600050000884gcc830i8g000005900084910000000000211g21001g001d1c008985009400000q008k0a840000008o0j1c8h00000b941k8o"))
+        case .alignedPair:
+            TacticGuide(
+                idea: Say("Prends deux cases et essaie toutes leurs paires de chiffres : un chiffre dont toutes les paires sont impossibles disparaît."),
+                whenToLook: Say("Quand deux cases proches sont entourées de cases à deux candidats ou de petits groupes. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases."),
+                spotting: [
+                    Say("Prends deux cases d'une même rangée de blocs, et un chiffre de la première."),
+                    Say("Associe-le tour à tour à chaque candidat de la seconde."),
+                    Say("Pour chaque paire, cherche une case voisine à deux candidats qui les perdrait tous les deux, ou un ensemble presque verrouillé qui perdrait deux chiffres."),
+                    Say("Si toutes les paires échouent, efface le chiffre essayé."),
+                ],
+                why: Say("Un ensemble de N cases avec N + 1 chiffres qui en perd deux n'a plus que N - 1 chiffres : impossible de le remplir. Chaque paire qui provoque cela est donc fausse. Si le chiffre essayé ne va avec aucun candidat de la seconde case, il est faux."),
+                trap: Say("Une seule paire encore possible suffit à sauver le chiffre. Et deux fois le même chiffre n'est interdit que si les deux cases se voient."),
+                example: CoachExample(givens: "003000205000000080702580400000050002801403609500060000005036901040000000608004500",
+                                      values: "083600205050300080702580400000050002821473659507060004275836941049005068608094520",
+                                      candidates: "0900000009a000a000880018000ba32100300091000000810085148c9418810041652100000000000000000000008400830043440500000000000000000000050000230300240000000500210000000024"))
+        case .bivalueOddagon:
+            TacticGuide(
+                idea: Say("Une boucle de cinq ou sept cases ne peut pas se remplir avec deux chiffres seulement : au moins un candidat en plus est juste."),
+                whenToLook: Say("Quand la même paire de candidats revient dans au moins trois cases, et que d'autres cases ont cette paire plus un chiffre. Aucune supposition sur le nombre de solutions."),
+                spotting: [
+                    Say("Repère toutes les cases qui contiennent les deux chiffres, avec ou sans candidat en plus."),
+                    Say("Relie-les en boucle fermée : chaque case voit la suivante, la dernière voit la première."),
+                    Say("Compte les cases. Il en faut un nombre impair, 5 ou 7."),
+                    Say("Si une seule case a des candidats en plus, efface-y les deux chiffres. Si plusieurs ont le même chiffre en plus et rien d'autre, efface-le des cases qui les voient toutes."),
+                ],
+                why: Say("Avec deux chiffres, deux voisines doivent toujours être différentes : on alterne. Sur une boucle impaire, la dernière case a le même chiffre que la première, alors qu'elles se voient. Au moins une case prend donc un candidat en plus."),
+                trap: Say("Une boucle de quatre ou six cases se remplit très bien. Seul un nombre impair est impossible."),
+                example: CoachExample(givens: "005000600000006129700009000104908000000200090502000080000000870073000200006500000",
+                                      values: "925800607348756129761029058134978562687205090592060780459002876873694215216587900",
+                                      candidates: "000000000d05000c000000000000000000000000000c00000c0000000000000000000000000000000d000c000d0000000d000500000d000000050500000000000000000000000000000000000000000c0c"))
+        case .xChain:
+            TacticGuide(
+                idea: Say("Pour un seul chiffre, on enchaîne des zones où il n'a que deux places : au moins un des deux bouts de la chaîne a ce chiffre."),
+                whenToLook: Say("Quand gratte-ciel, cerf-volant et coloriage ne suffisent pas, pour un chiffre qui a beaucoup de zones à deux places. Une zone est une ligne, une colonne ou un bloc."),
+                spotting: [
+                    Say("Choisis un chiffre et une zone où il n'a que deux places. Pars de l'une et suppose qu'elle est fausse : l'autre est juste."),
+                    Say("Cherche une place qui voit cette case juste : elle est fausse. Il faut qu'elle soit dans une zone où le chiffre n'a que deux places."),
+                    Say("Continue ainsi, et termine sur une place juste."),
+                    Say("Efface le chiffre des cases qui voient le départ et l'arrivée."),
+                ],
+                why: Say("Dans une zone à deux places, si l'une est fausse, l'autre est juste. Entre deux cases qui se voient, si l'une est juste, l'autre est fausse. En suivant ces pas, si le départ est faux, l'arrivée est juste : au moins un des deux bouts a le chiffre."),
+                trap: Say("La chaîne commence et finit par une zone à deux places. Si le dernier pas est « ces deux cases se voient », elle ne prouve rien."),
+                example: CoachExample(givens: "040026080000501462600300000000005007006709300000200610058400006009000020407000001",
+                                      values: "040926083003571462602300009000005297006709340000230610058400006009050024407000001",
+                                      candidates: "2h000h000000210000c0c0000000000000000021000048482h2g004444091119000000000j030000410000004ga0a00o00004800004g030000008126a02400051500510024600000001600509006cg0k00"))
+        case .groupedXChain:
+            TacticGuide(
+                idea: Say("Une chaîne sur un seul chiffre où deux ou trois cases alignées d'un même bloc comptent comme une seule place."),
+                whenToLook: Say("Quand une X-Chain s'arrête sur une ligne ou un bloc où le chiffre a trois places, dont deux côte à côte."),
+                spotting: [
+                    Say("Choisis un chiffre. Dans une ligne, une colonne ou un bloc où il a trois places ou plus, cherche à les ranger en deux paquets."),
+                    Say("Un paquet est une case, ou deux ou trois cases alignées dans un même bloc."),
+                    Say("Suis la chaîne comme d'habitude : si un paquet n'a pas le chiffre, l'autre paquet l'a."),
+                    Say("Efface le chiffre des cases qui voient toutes les cases des deux bouts."),
+                ],
+                why: Say("Si le chiffre n'est dans aucune case d'un paquet, il est dans l'autre, puisque les deux paquets couvrent toutes ses places dans la zone. Un paquet qui a le chiffre l'exclut des cases qui voient tout le paquet. La chaîne garantit donc qu'au moins un des deux bouts a le chiffre."),
+                trap: Say("Une case n'est touchée par un paquet que si elle voit toutes ses cases. Une seule ne suffit pas."),
+                example: CoachExample(givens: "980700600700000080006050007400000003007500060000002000009600050008900070000005100",
+                                      values: "980700600703006980006859307400108003007594060000302000009607050008900076670085139",
+                                      candidates: "00000p000705000b0q000j000a0b0000000h030b00000000000b0000900i0030002g82004707000000004200434h900h0030002g8948070f00000f004a00420n0v00000f050a000000000a0a0000000000"))
+        case .xyChain:
+            TacticGuide(
+                idea: Say("Une suite de cases à deux candidats, chacune reliée à la suivante par un chiffre commun : au moins un des deux bouts prend le même chiffre."),
+                whenToLook: Say("Quand la grille a beaucoup de cases à deux candidats mais pas d'XY-Wing utile."),
+                spotting: [
+                    Say("Pars d'une case à deux candidats, par exemple 6 et 7. Suppose qu'elle n'a pas le 7 : elle vaut 6."),
+                    Say("Va vers une case à deux candidats qu'elle voit et qui contient ce 6 : elle perd le 6 et prend son autre chiffre."),
+                    Say("Continue de case en case, jusqu'à une case qui vaut 7."),
+                    Say("Efface le 7 des cases qui voient la première et la dernière case."),
+                ],
+                why: Say("Chaque case n'a que deux candidats : si elle perd l'un, elle prend l'autre. Si la première n'est pas 7, les conséquences s'enchaînent et la dernière est 7. Au moins une des deux vaut donc 7."),
+                trap: Say("Le chiffre d'arrivée doit être celui que tu as refusé au départ. Finir sur un autre chiffre ne permet pas cet effacement."),
+                example: CoachExample(givens: "000070800120000039007000400000020000006008007040001000000009000008140026600003540",
+                                      values: "560074812124800739007012465000020094006438057045091083400009378308140926600083541",
+                                      candidates: "000084840000000000000000001g1g000000c044008400000000006044053g003g110000828100000000030000220000300000120000000h031i1g00000000002g0000002g00000000a082220000000000"))
+        case .medusa:
+            TacticGuide(
+                idea: Say("Le coloriage à deux couleurs, étendu à plusieurs chiffres : on colorie des candidats, pas des cases."),
+                whenToLook: Say("Quand le coloriage d'un seul chiffre s'arrête sur une case à deux candidats, qui permet de passer à l'autre chiffre."),
+                spotting: [
+                    Say("Choisis un candidat et colorie-le en vert."),
+                    Say("S'il n'a qu'une autre place dans une ligne, une colonne ou un bloc, colorie cette place en bleu. Si sa case n'a que deux candidats, colorie l'autre candidat en bleu."),
+                    Say("Continue de proche en proche, en alternant vert et bleu."),
+                    Say("Efface un candidat non colorié qui rencontre les deux couleurs. Si une couleur se contredit, efface-la partout."),
+                ],
+                why: Say("Entre deux candidats coloriés de proche en proche, exactement un est juste : une couleur est donc toute juste et l'autre toute fausse. Un candidat gêné par le vert et par le bleu est faux dans les deux cas. Une couleur qui met deux fois le même chiffre dans une zone, ou deux chiffres dans une case, ou qui vide une case, est fausse."),
+                trap: Say("Une même case peut porter les deux couleurs, sur deux chiffres différents. C'est normal, et ses autres candidats sont alors à effacer."),
+                example: CoachExample(givens: "003407000090008000000051020000106072002000003040900180000010050600009007028703000",
+                                      values: "203497000090008000000051020000106072002800003040900180000010050600589207528703000",
+                                      candidates: "005h000000005g115h29003p1612002s1d1p687038140000fc0088c44k8g000c008o0000a1310000280o9o980024003g00260i00001gac24a812000a540058000509000000000c00000000001800989989"))
+        case .aic:
+            TacticGuide(
+                idea: Say("Une chaîne de « si celui-ci est faux, celui-là est juste », qui passe librement d'un chiffre à l'autre : au moins un de ses deux bouts est juste."),
+                whenToLook: Say("Quand les motifs courts sont épuisés. C'est la méthode générale : ailes, gratte-ciel et X-Chain en sont des cas particuliers. AIC veut dire chaîne d'inférences alternées."),
+                spotting: [
+                    Say("Suppose qu'un candidat est faux. Cherche ce que cela rend juste : l'autre place du chiffre dans une zone à deux places, ou l'autre candidat d'une case à deux candidats."),
+                    Say("Cherche ce que ce candidat juste rend faux : les autres candidats de sa case, ou le même chiffre dans une case qu'il voit."),
+                    Say("Alterne ces deux pas et finis sur un candidat juste."),
+                    Say("Efface tout candidat qui serait impossible avec l'un et avec l'autre bout."),
+                ],
+                why: Say("Chaque pas est une conséquence certaine. Si le départ est faux, l'arrivée est juste : au moins un des deux bouts est donc juste. Un candidat exclu par chacun des deux bouts est faux dans tous les cas."),
+                trap: Say("Les deux bouts peuvent être justes ensemble. La chaîne dit « au moins un », pas « un seul », sauf si elle se referme en boucle."),
+                example: CoachExample(givens: "007060000000040250640000000000096010700300000000172409030000708850003000006000000",
+                                      values: "007061043000047256640030071000096017700304002060172409030600708850703004076400005",
+                                      candidates: "8ic200ci0000c0000005c1c5c000000000000000cici004gc000000a424c4g00000k0000008181004g001g50000k004k0000000044000b000b000h8g0082000000820003001190008100000042c0050600"))
+        case .groupedAIC:
+            TacticGuide(
+                idea: Say("Une chaîne d'inférences où un maillon peut être un paquet de deux ou trois cases alignées dans un bloc."),
+                whenToLook: Say("Quand une chaîne normale bloque parce qu'un chiffre a trois places dans une zone (ligne, colonne ou bloc), dont deux côte à côte dans un bloc."),
+                spotting: [
+                    Say("Commence une chaîne comme d'habitude : ce candidat est faux, donc celui-ci est juste."),
+                    Say("Quand un chiffre a trois places ou plus dans une zone, regarde si elles forment deux paquets, chacun aligné dans un seul bloc."),
+                    Say("Si un paquet est exclu, l'autre a le chiffre. S'il a le chiffre, toute case qui voit le paquet entier le perd."),
+                    Say("Efface ce que les deux bouts de la chaîne excluent tous les deux."),
+                ],
+                why: Say("« Le chiffre est dans ce paquet » est une affirmation juste ou fausse, comme pour une seule case. Les deux pas de la chaîne restent donc des conséquences certaines, et au moins un des deux bouts est juste."),
+                trap: Say("Un paquet n'exclut une case que si elle voit toutes les cases du paquet. Vérifie-le à chaque pas."),
+                example: CoachExample(givens: "980700600750060000006000000405080900030004020000500004070002001008050700000007030",
+                                      values: "980700603753060000106000000405083900030004020000500304070002001008050700000007030",
+                                      candidates: "00000a000a0h000h000000008a00410b89c2000a0084864g4a6ge00013000300000031305000a191a1004h005g5292230023900041001k0088500c004od8000699000d00900018121i1b8bd889004q00dg"))
+        case .alsXYWing:
+            TacticGuide(
+                idea: Say("Trois groupes de cases qui ont chacun un chiffre de trop, reliés l'un à l'autre : au moins un des deux groupes des bouts contient un certain chiffre."),
+                whenToLook: Say("Quand un ALS-XZ échoue parce que les deux ensembles ne se touchent pas : un troisième peut faire le pont. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases."),
+                spotting: [
+                    Say("Choisis un ensemble du milieu. Une case à deux candidats en est déjà un."),
+                    Say("Trouve un premier ensemble relié à lui par un chiffre dont toutes les places se voient d'un ensemble à l'autre."),
+                    Say("Trouve un second ensemble relié au milieu de la même façon, par un autre chiffre."),
+                    Say("Cherche un chiffre commun aux deux ensembles des bouts, et efface-le des cases qui voient toutes ses places dans ces deux ensembles."),
+                ],
+                why: Say("Un ensemble qui perd un chiffre contient tous les autres. Si le premier n'a pas le chiffre cherché, il a son lien ; le milieu perd ce lien et garde l'autre ; le second ensemble perd celui-là et contient le chiffre cherché. Au moins un des deux bouts l'a donc."),
+                trap: Say("Les deux liens doivent être deux chiffres différents. Avec le même chiffre des deux côtés, le milieu ne transmet rien."),
+                example: CoachExample(givens: "800091003002000000000060205050030078010970000700402000064000050100004800000009000",
+                                      values: "805291003602040000001060205259136478410970000706402000064000050100004800500009004",
+                                      candidates: "00280000000030180000a4006k006ka1c1a184ac0060006400c80000000000000000000000004400004g1k1612004400004g008l8581840000644364a500230086243k0i000094b0004264340300351700"))
+        case .alsChain:
+            TacticGuide(
+                idea: Say("Une suite de quatre groupes ou plus qui ont chacun un chiffre de trop : si le premier n'a pas un chiffre, le dernier l'a."),
+                whenToLook: Say("Quand trois ensembles ne suffisent pas à relier deux endroits. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases."),
+                spotting: [
+                    Say("Pars d'un ensemble et choisis le chiffre à effacer ailleurs, par exemple 3. Suppose que l'ensemble ne l'a pas : il a donc tous ses autres chiffres."),
+                    Say("Prends un de ces chiffres. Cherche un ensemble voisin dont toutes les places de ce chiffre sont exclues par le premier."),
+                    Say("Cet ensemble perd un chiffre, donc il a tous les autres. Recommence depuis lui."),
+                    Say("Arrête-toi quand un ensemble contient forcément le 3, puis efface le 3 des cases qui voient toutes ses places aux deux bouts."),
+                ],
+                why: Say("Un ensemble qui perd un chiffre garde autant de chiffres que de cases, il les utilise donc tous. L'effet passe d'ensemble en ensemble : si le premier n'a pas le chiffre, le dernier l'a. Au moins un des deux l'a."),
+                trap: Say("D'un ensemble au suivant, on doit entrer par un chiffre et sortir par un autre. Note ces deux chiffres pour chaque ensemble."),
+                example: CoachExample(givens: "000049003080000010109008260020000801806000020500000000071600090000032006000000700",
+                                      values: "060149583080000010109008260020000801806000025500000600071600090008732106600000700",
+                                      candidates: "2200220000000000000c000s0m323k8800a8000s000k2g00000028a4002c8s9g1k002c00008d008c21258c000000812c42420d0024880e0000004g0o0c0042888o00000000000o00000s0mc8c109000s42"))
+        case .alsAIC:
+            TacticGuide(
+                idea: Say("Une chaîne d'inférences qui traverse un groupe de cases avec un chiffre de trop, comme si c'était un seul maillon."),
+                whenToLook: Say("Quand une chaîne arrive sur une case à trois candidats et s'arrête : ses voisines peuvent former avec elle un groupe qui la prolonge. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases."),
+                spotting: [
+                    Say("Suis une chaîne : ce candidat est faux, donc celui-ci est juste, donc celui-là est faux."),
+                    Say("Quand elle rend faux un chiffre partout dans un ensemble presque verrouillé, cet ensemble contient tous ses autres chiffres."),
+                    Say("Repars avec un de ces chiffres : il est exclu des cases qui voient toutes ses places dans l'ensemble."),
+                    Say("Efface ce que les deux bouts de la chaîne excluent tous les deux."),
+                ],
+                why: Say("N cases avec N + 1 chiffres qui en perdent un utilisent forcément les N autres. C'est une conséquence certaine, comme « il ne reste que cette place ». La chaîne prouve donc toujours qu'au moins un de ses deux bouts est juste."),
+                trap: Say("Le chiffre qui entre doit être exclu de toutes les cases de l'ensemble où il est possible. S'il y garde une place, l'ensemble ne dit plus rien."),
+                example: CoachExample(givens: "800000269000000000020030050500860010600000597030000000084070005709450800000002000",
+                                      values: "803000269000200000020030050590860010608320597030000000284070035709453820300082000",
+                                      candidates: "002h002h092p000000893p1h00815g2d6844880011b000502900490000220000280c000e000900000009000000090022ag89ao18485a000000910091910000001100000000000011001h1h910000b92819"))
+        case .rectangleAIC:
+            TacticGuide(
+                idea: Say("Une chaîne qui passe par un rectangle de quatre cases : il ne peut pas contenir seulement deux chiffres, donc si un candidat en plus est faux, l'autre est juste."),
+                whenToLook: Say("Quand un rectangle à deux chiffres a exactement deux chiffres en plus et qu'aucun type de rectangle unique ne marche. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Repère un rectangle sur deux lignes, deux colonnes et deux blocs, dont les quatre cases ont les deux mêmes chiffres, par exemple 4 et 5."),
+                    Say("Vérifie qu'il n'y a que deux chiffres en plus dans tout le rectangle, par exemple 1 et 7."),
+                    Say("Suis une chaîne qui rend le 1 faux partout dans le rectangle : alors le 7 est juste dans une de ses cases."),
+                    Say("Efface ce que le départ et l'arrivée excluent tous les deux."),
+                ],
+                why: Say("Avec 4 et 5 seulement, on pourrait échanger ces deux chiffres et la grille aurait deux solutions. Au moins un des chiffres en plus est donc juste. La chaîne en déduit qu'au moins un de ses deux bouts est juste."),
+                trap: Say("Avec trois chiffres en plus, le 1 faux ne rend pas le 7 juste. Il en faut exactement deux."),
+                example: CoachExample(givens: "000060071700002004003817500004080050020600708800029003007036005062108000930200000",
+                                      values: "000460071700092004003817500004080050320600708800029003007936005062108000930200000",
+                                      candidates: "0ic0cg00000k860000000h110k00005454001a880000000000929211a00024000592009200008g000o0p008100002g112g00001919000949000000004a42000o0000002o008c8ca000004g002o0o115930"))
+        case .frankenSwordfish:
+            TacticGuide(
+                idea: Say("Un X-Wing ou un Swordfish où un bloc remplace une des lignes ou des colonnes."),
+                whenToLook: Say("Quand un chiffre a peu de places dans un bloc et qu'un poisson classique échoue à cause de lui. Un poisson, c'est autant de zones de départ que de zones d'arrivée, pour un seul chiffre."),
+                spotting: [
+                    Say("Choisis un chiffre et deux ou trois zones de départ, des lignes et des blocs, sans place commune entre elles. Fais aussi l'essai avec des colonnes et des blocs."),
+                    Say("Cherche autant de zones d'arrivée, des colonnes et des blocs, qui contiennent toutes ces places."),
+                    Say("Si quelques places dépassent, elles forment la nageoire."),
+                    Say("Efface le chiffre des autres cases des zones d'arrivée. Avec une nageoire, garde seulement les cases qui voient toutes ses places."),
+                ],
+                why: Say("Chaque zone de départ doit recevoir le chiffre, et sans place commune cela fait autant d'exemplaires que de zones. Chaque zone d'arrivée n'en accepte qu'un : si la nageoire est vide, chacune a le sien et le reste le perd. Si le chiffre est dans la nageoire, les cases qui la voient toute le perdent aussi."),
+                trap: Say("Deux zones de départ ne doivent partager aucune place du chiffre. Sinon un seul exemplaire pourrait servir aux deux et le compte est faux."),
+                example: CoachExample(givens: "740058900908607500065940700087005000609800000450090000806000400000000003000080601",
+                                      values: "740058900908607500065940700087405000609870000450090000806000400000000003000080601",
+                                      candidates: "000007070000001712000700000300000f0a070000000007004742070000001400079290000700000007070o0o00000707001647607200a7002n078700aiai0ja30b2j119a42ei000ma60e2m008e00ai00"))
+        case .mutantFish:
+            TacticGuide(
+                idea: Say("Un poisson où lignes, colonnes et blocs se mélangent librement : autant de zones de départ que de zones d'arrivée, pour un seul chiffre."),
+                whenToLook: Say("Après le poisson Franken, sur une grille extrême, quand on peut trier les places d'un chiffre. Une chaîne donne parfois la même chose plus vite."),
+                spotting: [
+                    Say("Choisis un chiffre. Cherche deux ou trois zones où il a peu de places et qui n'en partagent aucune : une ligne et une colonne conviennent ensemble."),
+                    Say("Barre leurs places avec le même nombre d'autres zones, de n'importe quel genre."),
+                    Say("Une ou deux places peuvent dépasser : c'est la nageoire."),
+                    Say("Efface le chiffre des autres cases des zones qui barrent. Avec une nageoire, seulement si elles voient toutes ses places."),
+                ],
+                why: Say("Les zones de départ, sans place commune, demandent chacune un exemplaire différent. Les zones d'arrivée, en même nombre, n'en acceptent qu'un chacune : sans nageoire elles sont toutes servies, et leurs autres cases perdent le chiffre. Si le chiffre est dans la nageoire, les cases qui la voient toute le perdent."),
+                trap: Say("Si une ligne et une colonne de départ se croisent sur une place du chiffre, le motif est faux. Leur croisement doit être rempli ou sans ce candidat."),
+                example: CoachExample(givens: "000000001000002030004015000000034600047008010603107800078000106300080074406701380",
+                                      values: "000000001000002030004015008000034607047008013603107840078000106300080074406701380",
+                                      candidates: "6i448idcb894ao120061518g58380028008ga21600940000a012004jcj8j8i0000008g008i00009i9i008i0000008i00008i000000828i00008u0q84008g00008j8j9i00900i0000008i00008i0000008i"))
+        case .tridagon:
+            TacticGuide(
+                idea: Say("Douze cases dans quatre blocs ne peuvent pas se remplir avec trois chiffres seulement : au moins un candidat en plus est juste."),
+                whenToLook: Say("Sur une grille extrême, quand les trois mêmes chiffres manquent dans quatre blocs placés en rectangle."),
+                spotting: [
+                    Say("Repère quatre blocs en rectangle, et dans chacun trois cases vides : une par ligne et une par colonne, avec les trois mêmes chiffres."),
+                    Say("Vérifie le sens. Dans chaque bloc, note la colonne de la case de haut en bas. 1-2-3, 2-3-1 et 3-1-2 sont un sens, 1-3-2, 2-1-3 et 3-2-1 l'autre. Il faut trois blocs dans un sens et un dans l'autre."),
+                    Say("Repère les cases qui ont un candidat en plus."),
+                    Say("S'il n'y en a qu'une, efface-y les trois chiffres. Si elles ont toutes le même candidat en plus, efface-le des cases qui les voient toutes."),
+                ],
+                why: Say("On a essayé tous les remplissages : avec trois blocs dans un sens et un dans l'autre, trois chiffres donnent toujours deux chiffres égaux sur une même ligne ou colonne. Au moins un candidat en plus est donc juste. Cela ne suppose pas que la solution soit unique."),
+                trap: Say("Avec deux blocs dans chaque sens, ou quatre dans le même, les douze cases se remplissent très bien. Vérifie le sens avant d'effacer."),
+                example: CoachExample(givens: "000000001000002430004015060000034600047008010603127840078040106300080074406701380",
+                                      values: "000400001000002430004015060000034607047008013603127840078040106310080074406701380",
+                                      candidates: "eg568i00b094ai8i00ah1g8hd0b0000000cga20600c40000a200c2cj428j8g0000008i008i00009g9g008i0000008g0000000000008g8i00008m0084008i0000008i9i00908g0000008i00008g00000082"))
+        case .skLoop:
+            TacticGuide(
+                idea: Say("Huit petits groupes de cases forment un anneau autour d'un rectangle et se partagent juste assez de chiffres : tous ces chiffres sont pris là."),
+                whenToLook: Say("Sur une grille extrême, quand quatre chiffres posés sont aux coins d'un rectangle sur quatre blocs, et que leurs voisines ont trois ou quatre candidats."),
+                spotting: [
+                    Say("Prends quatre cases en rectangle sur quatre blocs. Dans chaque bloc, regarde les deux voisines du coin sur sa ligne et les deux sur sa colonne : cela fait huit groupes en anneau."),
+                    Say("Deux groupes qui se suivent sont sur la même ligne, la même colonne ou dans le même bloc. Note les chiffres que chacun partage avec le suivant : chaque candidat d'un groupe doit servir d'un côté ou de l'autre."),
+                    Say("Additionne ces chiffres sur les huit passages, en recomptant un chiffre à chaque passage où il sert."),
+                    Say("Si le total égale le nombre de cases vides de l'anneau, efface les chiffres de chaque passage du reste de sa ligne, de sa colonne ou de son bloc."),
+                ],
+                why: Say("Dans un passage, les cases sont dans la même zone : chaque chiffre y sert une fois au plus. Le total est donc le plus grand nombre de cases que l'on peut remplir, et il est égal au nombre de cases vides. Chaque chiffre sert donc dans chacun de ses passages, et il est exclu du reste de la zone."),
+                trap: Say("Le total compte des emplacements, pas des chiffres différents : le même chiffre peut être compté dans deux passages. Un seul de trop et rien n'est prouvé."),
+                example: CoachExample(givens: "005000000670500000890000705008700500000004030000030002009640800080915040004002001",
+                                      values: "005000000670500000890400705008700500000054030000030002009640850080915240004002001",
+                                      candidates: "0d0d004772f595d3d000000700c2c50d43cc0000070012150013008f0c00009291009198a31331430000910060ap1o314100d19960000303000000240000242400340000000000302g1g0044600094b000"))
+        case .exocet:
+            TacticGuide(
+                idea: Say("Deux cases d'un bloc, la base, et deux cases dans les blocs voisins, les cibles : les cibles prennent exactement les deux chiffres de la base."),
+                whenToLook: Say("Sur une grille qui résiste à tout, quand deux cases alignées d'un bloc n'ont que trois ou quatre candidats en tout."),
+                spotting: [
+                    Say("La base : deux cases vides d'un bloc, sur la même rangée (ligne ou colonne), avec trois ou quatre candidats en tout."),
+                    Say("Les cibles : une case dans chacun des deux autres blocs de la bande (les trois blocs alignés que la rangée traverse), sur les deux autres rangées, une par rangée. À côté de chaque cible, dans sa file (la direction qui coupe la rangée), la case de l'autre rangée est sa compagne : elle ne doit avoir aucun chiffre de la base."),
+                    Say("Prends trois files : celles des deux cibles et celle de la troisième case de la base. Hors de la bande, les places de chaque chiffre de la base y tiennent dans deux rangées, ou dans une rangée et une file."),
+                    Say("Si tout est vérifié, efface des cibles les chiffres absents de la base."),
+                ],
+                why: Say("Un chiffre juste de la base doit apparaître dans chacune des trois files. Hors de la bande il ne peut y être que deux fois au plus, et dans la bande les cibles sont sa seule place : il occupe donc au moins une cible. Les deux chiffres de la base occupent ainsi les deux cibles, une chacun."),
+                trap: Say("Oublier les compagnes est l'erreur classique. Si l'une d'elles peut avoir un chiffre de la base, il peut éviter les cibles et tout s'effondre."),
+                example: CoachExample(givens: "980700600000095040000000009600300000030082000002070300400000010060200700001000005",
+                                      values: "980703600000095040000000009608300000030082000002070380400000010060200700001000405",
+                                      candidates: "00000o000b00000i03072334510000430024270h3s5912584h240000a900000h898g222321008g1900000hbg180h8p009p009000001900a0241g1k608200564k008k000909008444622200c014e0001400"))
+        case .multiSector:
+            TacticGuide(
+                idea: Say("On prend des cases au croisement de quelques lignes et colonnes, et on compte les chiffres qu'elles peuvent recevoir : s'il y en a juste assez, ils sont tous pris là."),
+                whenToLook: Say("Sur une grille extrême, quand des lignes et des colonnes ont beaucoup de cases vides et que certains chiffres sont posés ensemble dans les mêmes rangées."),
+                spotting: [
+                    Say("Choisis quelques lignes et quelques colonnes, et garde les cases vides de leurs croisements."),
+                    Say("Sépare les neuf chiffres en deux familles. Compte les chiffres de la première dans chaque ligne, et ceux de la seconde dans chaque colonne, parmi les candidats de ces cases."),
+                    Say("Additionne tous ces comptes."),
+                    Say("Si le total égale le nombre de cases, efface chaque chiffre compté du reste de la ligne ou de la colonne où il a été compté."),
+                ],
+                why: Say("Dans une ligne ou une colonne, un chiffre sert une fois au plus. Chaque case prend un chiffre, donc un des comptes : N cases demandent N comptes différents. S'il n'y en a que N, ils servent tous, et chaque chiffre compté est pris par une case du groupe."),
+                trap: Say("Un chiffre appartient à une seule famille. Le compter à la fois par ligne et par colonne fausse le total."),
+                example: CoachExample(givens: "987600000650000700000080000400000030006900800000020001005800900060010054000003020",
+                                      values: "987600000650000780000080000400000030006900800000020001005800900060010354000003028",
+                                      candidates: "000000000k0r0b090m00000f0f8c8b000086070f0f2v00ar1r999m00a3c32h3g501i009i0n2700000s0p00282i6ka4c42c007g1ob800070f0000181a0031306200c22200a200000021a9892obo00110000"))
+        case .deathBlossom:
+            TacticGuide(
+                idea: Say("Une case, la tige, dont chaque candidat fait réagir un groupe voisin, un pétale : tous les pétales excluent le même candidat."),
+                whenToLook: Say("Quand une case à deux, trois ou quatre candidats est entourée de cases à peu de candidats. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases."),
+                spotting: [
+                    Say("Choisis la tige, une case à peu de candidats."),
+                    Say("Pour chacun de ses candidats, cherche un ensemble presque verrouillé dont toutes les places de ce chiffre voient la tige : c'est son pétale. Une case à deux candidats peut en être un."),
+                    Say("Cherche un autre chiffre présent dans tous les pétales."),
+                    Say("Efface-le des cases qui voient toutes ses places dans tous les pétales."),
+                ],
+                why: Say("La tige prend l'un de ses candidats. Le pétale de ce candidat perd alors ce chiffre et contient tous ses autres chiffres, dont le chiffre commun. Au moins un pétale contient donc ce chiffre, et une case qui voit toutes ses places dans tous les pétales ne peut pas l'avoir."),
+                trap: Say("Il faut un pétale pour chaque candidat de la tige. S'il en manque un, ce candidat peut être le bon et rien n'est prouvé."),
+                example: CoachExample(givens: "980700600750060000006000000405080900030004020000500004070002001008050700000007030",
+                                      values: "980700600750060000106000000405080900030004020000500004070002001008050700000007030",
+                                      candidates: "00000e000a0l000h0m0000068b00414b89c6000a008e8e4g4ueoe20013000300050031345000a191a1004h005g5292230027900541001k0088548c004odo001699000d00900018121i1b8bd889004q00dg"))
+        case .krakenFish:
+            TacticGuide(
+                idea: Say("Un poisson gêné par une nageoire trop loin pour conclure : une chaîne partie de la nageoire arrive au même effacement."),
+                whenToLook: Say("Quand un X-Wing ou un Swordfish à nageoire effacerait une case intéressante, mais que cette case ne voit pas la nageoire."),
+                spotting: [
+                    Say("Prends un chiffre et deux ou trois lignes dont presque toutes les places tombent dans autant de colonnes, ou l'inverse. Les places en trop sont la nageoire : ici elles peuvent être dans plusieurs blocs."),
+                    Say("Choisis une case que le motif complet effacerait."),
+                    Say("Suppose le chiffre dans une place de la nageoire et suis les conséquences jusqu'à cette case."),
+                    Say("Si chaque place de la nageoire l'exclut aussi, efface le chiffre de cette case."),
+                ],
+                why: Say("Si aucune place de la nageoire n'a le chiffre, le poisson est complet et exclut la case. Si l'une l'a, la chaîne partie d'elle exclut la case. Tous les cas sont couverts : la case perd le chiffre."),
+                trap: Say("Il faut une chaîne pour chaque place de la nageoire. Une place oubliée et la preuve ne tient plus."),
+                example: CoachExample(givens: "508300000020000001040065000000000007390000060000610803400090000005100908930000700",
+                                      values: "508321009023000001149065302816000007390000160050610803480090006005100908930006700",
+                                      candidates: "003000000000182800300000e868e81g6g000000006000000060000000008o0s8e0q8a0000002a6a6o6a00000o22002a0000aa008a000000212i00240i0l00323000002c2e000e000000034q4o00000h0o"))
+        case .tridagonChain:
+            TacticGuide(
+                idea: Say("Un tridagone a plusieurs candidats en plus : au moins un est juste, et tous mènent au même effacement."),
+                whenToLook: Say("Quand tu as trouvé un tridagone mais que ses candidats en plus sont différents, ou trop loin l'un de l'autre."),
+                spotting: [
+                    Say("Repère le tridagone : quatre blocs en rectangle, trois cases par bloc avec les trois mêmes chiffres, trois blocs dans un sens et un dans l'autre."),
+                    Say("Liste tous les candidats en plus de ces douze cases. Cinq au plus, pour rester lisible."),
+                    Say("Suppose chacun d'eux juste, l'un après l'autre, et suis ses conséquences."),
+                    Say("Efface un candidat que toutes ces suites excluent."),
+                ],
+                why: Say("Les trois chiffres seuls ne peuvent pas remplir les douze cases : au moins un candidat en plus est juste. Si chacun d'eux exclut le même candidat, celui-ci est faux, quel que soit le bon."),
+                trap: Say("N'oublie aucun candidat en plus, même dans une case qui en a deux. Un seul cas non essayé et la conclusion n'est plus sûre."),
+                example: CoachExample(givens: "740058900908607500065940730087005000609800000450090006806000400090000003000080601",
+                                      values: "740058962908607514065940738087065009609800000450090006806000400090006003000080601",
+                                      candidates: "0000050500000000000006000006000000000300000000030000000700000f0000070a0000070000270f072q2g0000072700074760000027000m278600ai2g0j000b2r2300426i000m260e0u008e00ai00"))
+        case .cellForcingChain:
+            TacticGuide(
+                idea: Say("On essaie tous les candidats d'une case : s'ils mènent tous à la même conclusion, elle est sûre."),
+                whenToLook: Say("Quand aucun motif ne se voit plus. Choisis une case à deux ou trois candidats, bien reliée au reste."),
+                spotting: [
+                    Say("Choisis une case et note ses candidats."),
+                    Say("Suppose le premier juste. Suis une chaîne de conséquences certaines et note ce qui devient juste ou faux."),
+                    Say("Recommence avec chacun des autres candidats, à partir de la même grille de départ."),
+                    Say("Garde seulement ce qui apparaît dans toutes les suites."),
+                ],
+                why: Say("La case prend forcément l'un de ses candidats. Si chacun d'eux entraîne la même conclusion, elle est vraie, même sans savoir lequel est le bon."),
+                trap: Say("Efface tes suppositions entre deux essais. Mélanger les conséquences de deux candidats donne des erreurs."),
+                example: CoachExample(givens: "100000002090400050006000700050903000000070000000850040700000600030009080002000001",
+                                      values: "100000002090400050506000700050903000000074000000850040700000600030009080002000001",
+                                      candidates: "0028482kc45g8c9400060024001122410050004a0007c44300858c4a0069000300433130c413c4130000ck03ck9632a10000118600a40041co0l4c4i00868s18000h2313000a002oc858003k4c7g8ka400"))
+        case .unitForcingChain:
+            TacticGuide(
+                idea: Say("On essaie toutes les places d'un chiffre dans une ligne, une colonne ou un bloc : si elles mènent toutes à la même conclusion, elle est sûre."),
+                whenToLook: Say("Après les essais par case, avec un chiffre qui n'a que deux ou trois places dans une zone (ligne, colonne ou bloc)."),
+                spotting: [
+                    Say("Choisis un chiffre et une zone où il a peu de places."),
+                    Say("Suppose-le dans la première place et suis les conséquences certaines."),
+                    Say("Recommence pour chaque autre place de la même zone."),
+                    Say("Garde la conclusion que toutes les places donnent. Une place peut être elle-même la conclusion."),
+                ],
+                why: Say("Le chiffre va forcément dans l'une de ces places. Si chacune entraîne la même conclusion, elle est vraie, où que soit le chiffre."),
+                trap: Say("Relis la zone entière avant de commencer. Une place oubliée, et la preuve est incomplète."),
+                example: CoachExample(givens: "980760500700400600000008070600500900030000000002000001400070096000600005000004700",
+                                      values: "980760500700400600000008070640500900030006050002007061400070096070600005000004700",
+                                      candidates: "00000c000007000f0e00030l008n8m0047c60n1g1t878n000d008e0000610047070046664100e1c3cb004a006a4g8g00c4cc004c000000034h45000m4700000600c500c7864b49004n9g90c7cn00004744"))
+        case .contradictionChain:
+            TacticGuide(
+                idea: Say("On suppose un candidat juste, et on trouve qu'un même autre candidat devrait être à la fois juste et faux : la supposition est fausse."),
+                whenToLook: Say("Quand un candidat semble avoir beaucoup de conséquences. C'est une chaîne d'inférences vue autrement : cherche d'abord les chaînes habituelles."),
+                spotting: [
+                    Say("Choisis un candidat et suppose-le juste."),
+                    Say("Suis une première suite de conséquences certaines."),
+                    Say("Repars de la même supposition et suis une seconde suite, dans une autre direction."),
+                    Say("Si l'une dit qu'un candidat est juste et l'autre qu'il est faux, efface le candidat supposé."),
+                ],
+                why: Say("Chaque pas est une conséquence certaine de la même supposition. Un candidat ne peut pas être juste et faux : la supposition est donc impossible."),
+                trap: Say("Les deux suites doivent partir du même candidat supposé juste. Et c'est lui que l'on efface, pas celui où elles se rencontrent."),
+                example: CoachExample(givens: "072000049400000000051020003216000000007502004004000307000309000000050000000210580",
+                                      values: "072035149400070258051020763216743895387592614594060327005389470008050930000210586",
+                                      candidates: "500000500000000000001484910011000000c00000c80048000000000000000000000000000000000000000000000000410041000000111200000000000003210a00180038000003a00c84000028000000"))
+        case .forcingChain:
+            TacticGuide(
+                idea: Say("On suppose un candidat juste et on pose tout ce qui en découle : si la grille devient impossible, il est faux."),
+                whenToLook: Say("En dernier recours, au crayon ou sur une copie, avec un candidat d'une case très contrainte."),
+                spotting: [
+                    Say("Choisis un candidat dans une case à deux candidats si possible, et pose-le pour voir."),
+                    Say("Ne pose ensuite que des chiffres obligés : une case à un seul candidat, ou un chiffre à une seule place."),
+                    Say("Arrête-toi si une case n'a plus de candidat, ou si un chiffre n'a plus de place dans une ligne, une colonne ou un bloc."),
+                    Say("Efface alors le candidat de départ, et retire tout ce que tu as posé pour voir."),
+                ],
+                why: Say("Tous les chiffres posés sont obligés dès que le candidat supposé est juste. Comme ils mènent à une grille impossible, il est faux."),
+                trap: Say("Si tu n'arrives à aucune impossibilité, tu n'as rien prouvé. Le candidat n'est pas juste pour autant."),
+                example: CoachExample(givens: "740058900908607500065940700087005009609800000450090000806000400000000003000080601",
+                                      values: "740058900908607500065940700087005009609870000450090000806000400000000003000080601",
+                                      candidates: "000007070000001712000700000700000f0a0700000000070047420700000f1400071a0000070000000f070q0q00000707001747727200a7002n078700ai2i0ja30b2j119b42ei000ma60e2u008e00ai00"))
+        case .cellForcingNet:
+            TacticGuide(
+                idea: Say("On essaie tous les candidats d'une case en posant à chaque fois tous les chiffres obligés : ce qui revient à chaque essai est sûr."),
+                whenToLook: Say("Quand une seule chaîne ne suffit plus, parce qu'une conséquence a besoin de plusieurs autres à la fois. C'est là qu'une chaîne devient un filet."),
+                spotting: [
+                    Say("Choisis une case à deux ou trois candidats."),
+                    Say("Sur une copie, pose le premier, puis tous les chiffres obligés : dernier candidat d'une case ou dernière place d'un chiffre."),
+                    Say("Repars de la grille de départ et fais de même pour chaque autre candidat."),
+                    Say("Compare les copies : un chiffre posé partout au même endroit est sûr, un candidat effacé partout est faux."),
+                ],
+                why: Say("La case prend l'un de ses candidats, donc l'une des copies ne contient que des conséquences vraies. Ce qui est commun à toutes les copies est vrai dans tous les cas."),
+                trap: Say("Si une copie devient impossible, ne la compare pas aux autres : son candidat de départ est faux, et tu peux l'effacer tout de suite."),
+                example: CoachExample(givens: "980702600750040000003009070500003080030200000000510006070005090000400000000020001",
+                                      values: "984732615750040000003059070500003080030200000000510006070005090000400000000020001",
+                                      candidates: "000000000000000000000012510051c606c61313005000004a004a001b3390b0002b002a5100f1007078ap0oa8428ae2000068a60e000a00535550004e004e5693dj00e0716m1i665c90dgc400706s1o00"))
+        case .regionForcingNet:
+            TacticGuide(
+                idea: Say("On essaie toutes les places d'un chiffre dans une zone en posant à chaque fois tous les chiffres obligés : ce qui revient à chaque essai est sûr."),
+                whenToLook: Say("Quand aucune case n'a peu de candidats, mais qu'un chiffre a deux à quatre places dans une ligne, une colonne ou un bloc (une zone)."),
+                spotting: [
+                    Say("Choisis un chiffre et une zone, et note toutes ses places."),
+                    Say("Sur une copie, pose le chiffre à la première place, puis tous les chiffres obligés qui suivent."),
+                    Say("Refais une copie pour chaque autre place."),
+                    Say("Garde les effacements et les chiffres communs à toutes les copies."),
+                ],
+                why: Say("Le chiffre est forcément à l'une de ces places, donc l'une des copies ne contient que des conséquences vraies. Ce que toutes les copies ont en commun est vrai, quelle que soit la bonne place."),
+                trap: Say("Compare les copies à la fin, pas en cours de route. Une case peut perdre le même candidat pour des raisons différentes dans chaque copie : cela compte quand même."),
+                example: CoachExample(givens: "980700600500600040007000083700900200059000000000010000400096020090070400005400006",
+                                      values: "980700602500600040007100083700900200059000000000010000400096020090070400005400006",
+                                      candidates: "00000d000s0s000h000007070042c6a100a1121a00000q8i8g0000001d4d005s4s001l4p470000065e6e453569561e1a4k006uckbkeo0025444k00006l006h5700124m004n000l4h472700004647e5a400"))
+        case .forcingNet:
+            TacticGuide(
+                idea: Say("Une preuve par l'absurde qui en contient d'autres : pour avancer sous une supposition, on démontre qu'une seconde supposition est impossible."),
+                whenToLook: Say("Tout à la fin, sur les grilles les plus dures, quand poser les chiffres obligés ne mène à aucune impossibilité."),
+                spotting: [
+                    Say("Suppose un candidat juste et pose tous les chiffres obligés."),
+                    Say("Quand plus rien n'avance, suppose un second candidat, en plus du premier."),
+                    Say("Si ce second candidat rend la grille impossible, efface-le et retire ses conséquences, mais garde la première supposition."),
+                    Say("Continue jusqu'à une impossibilité sans second candidat : le premier est alors faux."),
+                ],
+                why: Say("Chaque preuve intérieure montre qu'un second candidat est faux si le premier est juste. Avec ces effacements et les chiffres obligés, la première supposition mène à une grille impossible : elle est fausse."),
+                trap: Say("Ce que tu effaces dans une preuve intérieure n'est faux que sous la première supposition. Quand elle tombe, remets ces candidats."),
+                example: CoachExample(givens: "980700600007000095000090000400300060020001003003080500010002000006030800000400050",
+                                      values: "980700600007000095000090000450300060020001003003080500010002000006030800000400050",
+                                      candidates: "00000r000r0k000f0b171c00531b5c0f00001n1c0r1j001s2f6d6b0000c10022a0a300c37000c09g3o00a8680031b000920098002bab6k00codg3g00ac2cb82ia8008h00ag002bab66a4c20031f0a700b3"))
+        default: nil
+        }
+    }
+}

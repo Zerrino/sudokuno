@@ -99,8 +99,8 @@ struct HomeView: View {
                 ShortcutButton(title: L("Historique"), symbol: "clock.arrow.circlepath") { router.path.append(.history) }
             }
             GridRow {
+                ShortcutButton(title: L("Techniques"), symbol: "graduationcap.fill") { router.path.append(.techniques) }
                 ShortcutButton(title: L("Statistiques"), symbol: "chart.bar.fill") { router.path.append(.stats) }
-                    .gridCellColumns(2)
             }
         }
     }
@@ -337,7 +337,8 @@ struct ShortcutButton: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 8) {
-                Image(systemName: symbol).font(.title3)
+                // Même hauteur pour tous les symboles : les boutons d'une rangée restent alignés.
+                Image(systemName: symbol).font(.title3).frame(minHeight: 28)
                 Text(title).font(.subheadline.weight(.semibold))
             }
             .frame(maxWidth: .infinity)

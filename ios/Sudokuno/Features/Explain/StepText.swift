@@ -60,7 +60,7 @@ enum StepText {
         /// Dernière ligne d'un bloc : la contradiction ou la conclusion.
         let isConclusion: Bool
         /// Nombre de conséquences principales appliquées quand on en est à cette ligne
-        /// (pour montrer la grille à ce moment de l'hypothèse). `nil` : ligne d'une preuve imbriquée.
+        /// (pour montrer la grille à ce moment de la supposition). `nil` : ligne d'une preuve imbriquée.
         let reached: Int?
     }
 
@@ -98,7 +98,7 @@ enum StepText {
             }
         }
         walk(proof, 0)
-        add(0, L("L'hypothèse est donc fausse : %1$@ ne contient pas le %2$@.", cell(proof.assumption.cell), "\(proof.assumption.digit)"), conclusion: true)
+        add(0, L("La supposition est donc fausse : %1$@ ne contient pas le %2$@.", cell(proof.assumption.cell), "\(proof.assumption.digit)"), conclusion: true)
         return lines
     }
 }
