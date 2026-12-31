@@ -194,7 +194,7 @@ private val boxes = 18 until 27
 private const val BOX_BITS = 0x1FF shl 18
 
 /** Toutes les façons de choisir `n` unités de couverture, avec les cases couvertes. Tableaux plats : parcourus des millions de fois. */
-private class Covers(units: List<Int>, n: Int) {
+internal class Covers(units: List<Int>, n: Int) {
     private val combos = combinations(units, n)
     val size = combos.size
     /** Un bit par unité. */
@@ -622,8 +622,8 @@ internal fun CoachBoard.skLoopStep(): CoachStep? {
         paint = Paint(cells = s.focus, otherCells = s.pivots, on = on, off = off))
 }
 
-internal fun CoachBoard.proofStep(solution: Grid): CoachStep? {
-    val s = originalSolver().forcingStep(solution) ?: return null
+internal fun CoachBoard.proofStep(solution: Grid, nested: Boolean): CoachStep? {
+    val s = originalSolver().forcingStep(solution, nested) ?: return null
     val proof = s.proof ?: return null
     val a = proof.assumption
     return CoachStep(if (proof.isNested) Tactic.FORCING_NET else Tactic.FORCING_CHAIN, eliminations = s.eliminations,

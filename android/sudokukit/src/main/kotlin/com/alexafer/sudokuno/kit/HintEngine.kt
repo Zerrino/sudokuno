@@ -1,12 +1,15 @@
 package com.alexafer.sudokuno.kit
 
+import com.alexafer.sudokuno.kit.coach.CoachSolver
+import com.alexafer.sudokuno.kit.coach.Tactic
+
 /** Un indice en 3 étapes : 1. zone et technique ; 2. case et motif ; 3. coup appliqué. */
 data class Hint(
     val kind: Kind,
     val cell: Int,
     val digit: Int,
-    val technique: Technique?,
-    val supportingTechnique: Technique?,
+    val technique: Tactic?,
+    val supportingTechnique: Tactic?,
     val region: List<Int>,
     val focus: List<Int>,
 ) {
@@ -19,14 +22,15 @@ data class Hint(
 
 object HintEngine {
     /** Indice calculé sur l'état ACTUEL de la grille du joueur (sans ses notes). */
-    fun hint(values: IntArray, solution: Grid): Hint? = hint(values, IntArray(81), solution)
+    fun hint(values: IntArray, solution: Grid, uniqueness: Boolean = true): Hint? = hint(values, IntArray(81), solution, uniqueness)
 
     /**
      * Indice calculé sur l'état ACTUEL de la grille du joueur et de ses notes (`notes[i]` = masque `Sudoku.bit(d)` des
      * chiffres notés dans la case i). Priorité : chiffre faux, puis note fausse (première case vide, dans l'ordre 0…80,
      * dont les notes ne sont pas vides et n'ont pas le chiffre de la solution), puis placement, puis révélation.
+     * Le placement vient du moteur du Coach (`uniqueness` : techniques qui supposent une solution unique).
      */
-    fun hint(values: IntArray, notes: IntArray, solution: Grid): Hint? {
+    fun hint(values: IntArray, notes: IntArray, solution: Grid, uniqueness: Boolean = true): Hint? {
         val wrong = (0 until 81).firstOrNull { values[it] != 0 && values[it] != solution[it] }
         if (wrong != null) {
             return Hint(Hint.Kind.MISTAKE, wrong, solution[wrong], null, null,
@@ -39,16 +43,17 @@ object HintEngine {
                 Sudoku.units[18 + Sudoku.box(noted)].toList(), listOf(noted))
         }
 
-        val solver = LogicalSolver(Grid(values))
-        var supporting: Technique? = null
+        val solver = CoachSolver(values, null, uniqueness)
+        var supporting: Tactic? = null
         while (true) {
             val step = solver.nextStep() ?: break
             val p = step.placements.firstOrNull()
             if (p != null) {
-                val region = step.unit?.let { Sudoku.units[it].toList() } ?: Sudoku.units[18 + Sudoku.box(p.cell)].toList()
-                return Hint(Hint.Kind.PLACEMENT, p.cell, p.digit, step.technique, supporting, region, step.focus)
+                // Une seule unité en jeu : c'est elle qu'on montre. Sinon, le bloc de la case.
+                val region = Sudoku.units[step.overview.units.singleOrNull() ?: (18 + Sudoku.box(p.cell))].toList()
+                return Hint(Hint.Kind.PLACEMENT, p.cell, p.digit, step.tactic, supporting, region, step.overview.cells)
             }
-            supporting = if (supporting == null || step.technique > supporting) step.technique else supporting
+            supporting = if (supporting == null || step.tactic > supporting) step.tactic else supporting
             solver.apply(step)
         }
         val cell = solver.mostConstrainedCell()

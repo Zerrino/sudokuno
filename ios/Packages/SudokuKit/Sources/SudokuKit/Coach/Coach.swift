@@ -38,7 +38,7 @@ public enum Coach {
                 counts[step.tactic, default: 0] += 1
                 solver.apply(step)
             } else {
-                let cell = (0..<81).filter { solver.values[$0] == 0 }.min { solver.candidates[$0].nonzeroBitCount < solver.candidates[$1].nonzeroBitCount }!
+                let cell = solver.mostConstrainedCell()
                 next = CoachedStep(values: solver.values, candidates: solver.candidates, step: nil, reveal: Placement(cell: cell, digit: solution[cell]))
                 reveals += 1
                 solver.place(cell, solution[cell])

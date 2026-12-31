@@ -481,7 +481,7 @@ class GameSession(
             return
         }
         if (hintsRemaining <= 0 && !freeHintAvailable) return
-        val h = HintEngine.hint(values.toIntArray(), notes.toIntArray(), puzzle.solution) ?: return
+        val h = HintEngine.hint(values.toIntArray(), notes.toIntArray(), puzzle.solution, settings.uniqueness) ?: return
         if (!hintIsFree(h)) {
             if (hintsRemaining <= 0) return
             hintsUsed++

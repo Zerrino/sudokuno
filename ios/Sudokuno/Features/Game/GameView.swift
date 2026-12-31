@@ -484,8 +484,8 @@ struct HintBanner: View {
 
     private var detail: String {
         switch hint.technique {
-        case .nakedSingle: L("Dans cette case, un seul chiffre est encore possible. Lequel ?")
-        case .hiddenSingle: L("Dans %@, un des chiffres manquants ne peut aller que dans cette case. Lequel ?", regionName)
+        case .nakedSingle, .fullHouse: L("Dans cette case, un seul chiffre est encore possible. Lequel ?")
+        case .hiddenSingleBox, .hiddenSingleLine: L("Dans %@, un des chiffres manquants ne peut aller que dans cette case. Lequel ?", regionName)
         default: L("Cette case n'a plus qu'une possibilité.")
         }
     }

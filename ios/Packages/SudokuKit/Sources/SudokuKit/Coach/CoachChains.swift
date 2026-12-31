@@ -540,11 +540,54 @@ extension CoachBoard {
                     guard ok, cost < (best?.cost ?? .max) || only == .deathBlossom else { continue }
                     var tactic: Tactic = s.cell != nil ? .cellForcingChain : .unitForcingChain
                     if s.cell != nil, state % 2 == 0, cost == s.options.count * 4, isBlossom(0, s.options, state) { tactic = .deathBlossom }
-                    guard only == nil || only == tactic, cost < (best?.cost ?? .max) else { continue }
+                    guard only == nil || only == tactic, only != .krakenFish, only != .tridagonChain, cost < (best?.cost ?? .max) else { continue }
                     best = (tactic, cost, s.options, state, (s.cell, s.unit, s.digit))
                 }
             }
         }
+        // Motifs « l'un de ces candidats est vrai » : nageoires d'un poisson, gardiens d'un tridagone.
+        var motif: (tactic: Tactic, cost: Int, options: [Int], target: Int, look: [Say], paint: Paint)?
+        func reach(_ options: [Int], _ target: Int) -> Int? {
+            var cost = 0
+            for o in options { let k = Int(trees[o]!.dist[target * 2]); if k == 0 { return nil }; cost += k }
+            return cost
+        }
+        if only == nil || only == .tridagonChain {
+            for t in tridagons(limit: 4) {
+                let options = refs(t.guards, mask: ~t.mask).compactMap { g.find($0.digit, cell: $0.cell) }
+                guard options.count <= 5 else { continue }
+                for node in singles where !options.contains(node) {
+                    if let cost = reach(options, node), cost < (motif?.cost ?? .max) {
+                        motif = (.tridagonChain, cost, options, node, tridagonLook(t) + [Self.tridagonRule, Say("L'un des candidats en plus est donc vrai. Essaie-les tous.")],
+                                 Paint(cells: t.cells, on: refs(t.cells, mask: t.mask), off: refs(t.guards, mask: ~t.mask)))
+                    }
+                }
+            }
+        }
+        if only == nil || only == .krakenFish {
+            for size in 2...3 { for d in UInt8(1)...9 { for (base, cover) in [(0..<9, 9..<18), (9..<18, 0..<9)] {
+                let lines = base.filter { (2...(size + 2)).contains(inUnit($0, d).count) }, columns = cover.filter { !inUnit($0, d).isEmpty }
+                guard lines.count >= size, columns.count > size else { continue }
+                let covers = combinations(columns, size).map { c in (c, c.reduce(CellSet()) { $0 | CellSet.units[$1] }) }
+                for combo in combinations(lines, size) {
+                    let cells = combo.reduce(CellSet()) { $0 | inUnit($1, d) }
+                    for (c, covered) in covers {
+                        let fins = cells - covered
+                        guard (1...3).contains(fins.count) else { continue }
+                        let options = fins.cells.compactMap { g.find(d, cell: $0) }
+                        for x in (places[Int(d)] & covered - cells).cells {
+                            guard let node = g.find(d, cell: x), let cost = reach(options, node), cost + 2 * size < (motif?.cost ?? .max) else { continue }
+                            motif = (.krakenFish, cost + 2 * size, options, node,
+                                     [Say("Ne regarde que le %1$@. Dans %2$@, presque toutes ses places tombent dans %3$@.", .digit(d), .units(combo), .units(c)),
+                                      Say("Seule exception, la nageoire : %1$@.", .cells(fins.cells)),
+                                      Say("Sans la nageoire, le motif est complet et retire le %1$@ de %2$@. Reste à voir ce que donne la nageoire.", .digit(d), .cell(x))],
+                                     Paint(units: combo + c, cells: (cells - fins).cells, otherCells: fins.cells, on: refs(cells - fins, d), off: refs(fins, d)))
+                        }
+                    }
+                }
+            } } }
+        }
+
         // Une seule hypothèse, deux conclusions contraires.
         var clash: (cost: Int, start: Int, node: Int)?
         if only == nil || only == .contradictionChain {
@@ -557,6 +600,12 @@ extension CoachBoard {
             }
         }
 
+        if let motif, motif.tactic == only || (motif.cost < (best?.cost ?? .max) && motif.cost < (clash?.cost ?? .max)) {
+            let target = g.nodes[motif.target]
+            return forcingStep(motif.tactic, branches: motif.options.map { branch($0, motif.target * 2) }, eliminations: target.candidates, placements: [],
+                               look: motif.look, openings: motif.options.map { Say("Si %1$@ est vrai :", .node(g.nodes[$0])) },
+                               end: [Say("Toutes les possibilités mènent à la même conclusion : %1$@ est faux.", .node(target))], paint: motif.paint)
+        }
         if let clash, only == .contradictionChain || clash.cost < (best?.cost ?? .max) {
             let assumed = g.nodes[clash.start], node = g.nodes[clash.node]
             let yes = branch(clash.start, clash.node * 2 + 1), no = branch(clash.start, clash.node * 2)

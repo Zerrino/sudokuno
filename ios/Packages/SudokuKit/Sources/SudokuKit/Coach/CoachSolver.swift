@@ -33,6 +33,11 @@ public struct CoachSolver: Sendable {
 
     public var isSolved: Bool { !values.contains(0) }
 
+    /// Première case vide ayant le moins de candidats : celle qu'on révèle quand la logique est à court.
+    public func mostConstrainedCell() -> Int {
+        (0..<81).filter { values[$0] == 0 }.min { candidates[$0].nonzeroBitCount < candidates[$1].nonzeroBitCount }!
+    }
+
     public mutating func apply(_ step: CoachStep) {
         for p in step.placements { place(p.cell, p.digit) }
         for e in step.eliminations { candidates[e.cell] &= ~Sudoku.bit(e.digit) }
@@ -53,8 +58,7 @@ public struct CoachSolver: Sendable {
         for stage in CoachBoard.stages where stage.first <= limit {
             if let step = stage.find(board, nil), step.tactic <= limit { return step }
         }
-        if let solution, limit >= .forcingChain { return board.proofStep(solution: solution) }
-        return nil
+        return board.lastResort(upTo: limit, solution: solution)
     }
 
     /// Un coup de cette technique précise, si la grille en contient un (exercices, campagne).
@@ -64,8 +68,13 @@ public struct CoachSolver: Sendable {
         for stage in CoachBoard.stages where stage.tactics.contains(tactic) {
             if let step = stage.find(board, tactic), step.tactic == tactic { return step }
         }
-        if tactic >= .forcingChain, let solution, let s = board.proofStep(solution: solution), s.tactic == tactic { return s }
-        return nil
+        switch tactic {
+        case .cellForcingNet, .regionForcingNet: return board.forcingNet(tactic)
+        case .forcingChain, .forcingNet:
+            guard let solution, let s = board.proofStep(solution: solution, nested: tactic == .forcingNet), s.tactic == tactic else { return nil }
+            return s
+        default: return nil
+        }
     }
 }
 
@@ -99,6 +108,14 @@ struct CoachBoard {
     }
 
     var isBroken: Bool { empty.cells.contains { cand[$0] == 0 } }
+
+    /// Quand aucun motif ni aucune chaîne ne suffit, du plus lisible au plus long.
+    func lastResort(upTo limit: Tactic, solution: Grid?) -> CoachStep? {
+        if limit >= .forcingChain, let solution, let s = proofStep(solution: solution, nested: false) { return s }
+        if limit >= .cellForcingNet, let s = forcingNet(nil), s.tactic <= limit { return s }
+        if limit >= .forcingNet, let solution { return proofStep(solution: solution, nested: true) }
+        return nil
+    }
 
     /// Une étape de recherche : les techniques qu'elle peut trouver, de la plus simple à la plus difficile.
     /// Avec `only`, elle ne rend que cette technique-là.
@@ -145,6 +162,7 @@ struct CoachBoard {
                         .uniqueRectangle3, .hiddenRectangle]) { b, only in b.uniqueRectangle(only) },
         Stage(tactics: [.avoidableRectangle]) { b, _ in b.avoidableRectangle() },
         Stage(tactics: [.bugPlusOne]) { b, _ in b.bugPlusOne() },
+        Stage(tactics: [.extendedRectangle]) { b, _ in b.extendedRectangle() },
         Stage(tactics: [.hiddenQuad]) { b, _ in b.hiddenSubset(4, .hiddenQuad) },
         Stage(tactics: [.finnedXWing]) { b, _ in b.finnedFish(2, sashimi: false) },
         Stage(tactics: [.sashimiXWing]) { b, _ in b.finnedFish(2, sashimi: true) },
@@ -156,6 +174,10 @@ struct CoachBoard {
         Stage(tactics: [.wxyzWing]) { b, _ in b.alsXZ(totals: [4], .wxyzWing) },
         Stage(tactics: [.alsXZ]) { b, _ in b.alsXZ(totals: [3, 5], .alsXZ) },
         Stage(tactics: [.sueDeCoq]) { b, _ in b.sueDeCoq() },
+        Stage(tactics: [.fireworkTriple]) { b, _ in b.fireworkTriple() },
+        Stage(tactics: [.fireworkQuad]) { b, _ in b.fireworkQuad() },
+        Stage(tactics: [.alignedPair]) { b, _ in b.alignedPairExclusion() },
+        Stage(tactics: [.bivalueOddagon]) { b, _ in b.bivalueOddagon() },
         Stage(tactics: [.xChain]) { b, _ in b.chain(.digit, only: .xChain) },
         Stage(tactics: [.groupedXChain]) { b, _ in b.chain(.groupedDigit, only: .groupedXChain) },
         Stage(tactics: [.xyChain]) { b, _ in b.chain(.bivalue, only: .xyChain) },
@@ -173,7 +195,11 @@ struct CoachBoard {
             b.uniqueness ? b.chain(.everything(rectangles: true), only: .rectangleAIC) : nil
         },
         Stage(tactics: [.frankenSwordfish]) { b, _ in b.frankenFish() },
+        Stage(tactics: [.mutantFish]) { b, _ in b.mutantFish() },
+        Stage(tactics: [.tridagon]) { b, _ in b.tridagon() },
         Stage(tactics: [.skLoop]) { b, _ in b.skLoopStep() },
-        Stage(tactics: [.deathBlossom, .cellForcingChain, .unitForcingChain, .contradictionChain]) { b, only in b.forcing(only) },
+        Stage(tactics: [.exocet]) { b, _ in b.exocet() },
+        Stage(tactics: [.multiSector]) { b, _ in b.multiSectorLockedSet() },
+        Stage(tactics: [.deathBlossom, .krakenFish, .tridagonChain, .cellForcingChain, .unitForcingChain, .contradictionChain]) { b, only in b.forcing(only) },
     ]
 }

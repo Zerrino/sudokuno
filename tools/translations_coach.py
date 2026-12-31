@@ -716,4 +716,264 @@ COACH = {
     "Verwijder de %1$@ uit %2$@.",
     "Retira-se o %1$@ de %2$@.",
     "从 %2$@ 中删除 %1$@。"),
+
+# --- Grilles extrêmes : noms de techniques ---
+"Rectangle unique étendu": ("Extended Unique Rectangle", "Uitgebreide unieke rechthoek", "Retângulo único alargado", "扩展唯一矩形"),
+"Feu d'artifice triple": ("Triple Firework", "Drievoudig vuurwerk", "Fogo de artifício triplo", "烟花三数组"),
+"Feu d'artifice quadruple": ("Quadruple Firework", "Viervoudig vuurwerk", "Fogo de artifício quádruplo", "烟花四数组"),
+"Exclusion par paire": ("Aligned Pair Exclusion", "Paaruitsluiting", "Exclusão por par", "数对排除"),
+"Oddagone à deux chiffres": ("Bivalue Oddagon", "Oddagon met twee cijfers", "Oddágono de dois números", "双值奇数环"),
+"Poisson mutant": ("Mutant Fish", "Mutant-vis", "Peixe mutante", "Mutant 鱼"),
+"Poisson Kraken": ("Kraken Fish", "Kraken-vis", "Peixe Kraken", "Kraken 鱼"),
+"Tridagone": ("Tridagon", "Tridagon", "Tridágono", "三值死锁"),
+"Chaîne par tridagone": ("Tridagon Chain", "Ketting via tridagon", "Cadeia por tridágono", "三值死锁链"),
+"Ensemble multi-secteurs (MSLS)": ("Multi-Sector Locked Set (MSLS)", "Multisectorgroep (MSLS)", "Conjunto multissetorial (MSLS)", "多扇区数组（MSLS）"),
+"Filet forcé par une case": ("Cell Forcing Net", "Geforceerd net vanuit een vakje", "Rede forçada por uma casa", "单元格强制网"),
+"Filet forcé par une zone": ("Region Forcing Net", "Geforceerd net vanuit een zone", "Rede forçada por uma zona", "区域强制网"),
+
+# --- Grilles extrêmes : comment le repérer ---
+"Choisis une ligne et une colonne qui se coupent. Hors du bloc du croisement, cherche des chiffres qui n'y ont chacun qu'une place, toujours les deux mêmes. Avec trois chiffres dans ce cas, le motif est complet.": (
+    "Pick a row and a column that cross. Outside the box where they cross, look for numbers that have only one place in the row and one in the column, always the same two cells. With three numbers like this, the pattern is complete.",
+    "Kies een rij en een kolom die elkaar kruisen. Zoek buiten het blok van het kruispunt cijfers die maar één plaats in de rij en één in de kolom hebben, steeds dezelfde twee vakjes. Met drie van zulke cijfers is het patroon volledig.",
+    "Escolhe uma linha e uma coluna que se cruzam. Fora do bloco do cruzamento, procura números que só tenham um lugar na linha e um na coluna, sempre as mesmas duas casas. Com três números assim, o padrão está completo.",
+    "选相交的一行和一列。在交叉格所在的宫以外，找出在这一行和这一列上各只有一个位置的数字，而且总是同样的两格。有三个这样的数字，模式就完整了。"),
+"Prends deux cases entourées de petits groupes presque verrouillés. Pour un chiffre de la première, essaie chaque chiffre de la seconde : si toutes les paires cassent un groupe, ce chiffre tombe.": (
+    "Take two cells surrounded by small almost locked groups. For a number in the first, try each number in the second: if every pair breaks a group, that number goes.",
+    "Neem twee vakjes met kleine, bijna vergrendelde groepjes eromheen. Probeer bij een cijfer van het eerste elk cijfer van het tweede: breekt elk paar een groepje, dan valt dat cijfer af.",
+    "Toma duas casas rodeadas de pequenos grupos quase bloqueados. Para um número da primeira, experimenta cada número da segunda: se todos os pares quebrarem um grupo, esse número cai.",
+    "取两个周围有小型待定数组的格子。对第一格的某个数字，逐个试第二格的数字：如果每一对都会破坏某个数组，这个数字就可以删除。"),
+"Quand les deux mêmes candidats reviennent dans beaucoup de cases, cherche une boucle de cinq ou sept cases qui se voient de proche en proche. Repère ensuite celles qui ont un candidat en plus.": (
+    "When the same two candidates keep coming back in many cells, look for a loop of five or seven cells where each one sees the next. Then spot the ones that have an extra candidate.",
+    "Komen dezelfde twee kandidaten in veel vakjes terug, zoek dan een lus van vijf of zeven vakjes waarin elk vakje het volgende ziet. Kijk daarna welke een extra kandidaat hebben.",
+    "Quando os mesmos dois candidatos aparecem em muitas casas, procura um anel de cinco ou sete casas em que cada uma veja a seguinte. Identifica depois as que têm um candidato a mais.",
+    "当同样的两个候选数出现在许多格子里时，找一个由五格或七格组成、每一格都看到下一格的环。然后找出其中有多余候选数的格子。"),
+"Repère trois chiffres absents de quatre blocs en rectangle. Si les trois mêmes candidats y remplissent trois cases par bloc, une par ligne et par colonne, regarde les rares cases qui ont autre chose.": (
+    "Spot three numbers missing from four boxes that form a rectangle. If these same three candidates fill three cells in each box, one per row and per column, look at the few cells that have something else.",
+    "Zoek drie cijfers die ontbreken in vier blokken die een rechthoek vormen. Vullen diezelfde drie kandidaten in elk blok drie vakjes, één per rij en per kolom, kijk dan naar de paar vakjes waar nog iets anders in kan.",
+    "Identifica três números ausentes de quatro blocos em retângulo. Se esses mesmos três candidatos preencherem três casas em cada bloco, uma por linha e por coluna, olha para as poucas casas que têm outra coisa.",
+    "在构成矩形的四个宫里，找出三个都还没填的数字。如果这三个候选数在每个宫里占满三格，每行每列各一格，就看看少数还有其他候选数的格子。"),
+"Sur une grille extrême, cherche dans un bloc deux cases alignées qui n'ont que trois ou quatre candidats en tout. Regarde ensuite dans les deux blocs voisins si ces chiffres n'ont qu'une case possible par colonne.": (
+    "On an extreme puzzle, look in a box for two cells in line that have only three or four candidates in total. Then check in the two neighbouring boxes whether these numbers have only one possible cell per column.",
+    "Zoek bij een extreme puzzel in een blok twee vakjes op één lijn met samen maar drie of vier kandidaten. Kijk dan in de twee aangrenzende blokken of die cijfers per kolom maar één mogelijk vakje hebben.",
+    "Numa grelha extrema, procura num bloco duas casas alinhadas que só tenham três ou quatro candidatos no total. Vê depois, nos dois blocos vizinhos, se esses números só têm uma casa possível por coluna.",
+    "遇到极难的题目，在一个宫里找排成一线、合起来只有三四个候选数的两格。然后看相邻的两个宫里，这些数字在每一列是否只有一个可能的格子。"),
+"Sépare les chiffres en deux groupes. Prends quelques lignes et colonnes, puis compte un groupe par ligne et l'autre par colonne. S'il y a autant de chiffres comptés que de cases vides, le motif est là.": (
+    "Split the numbers into two groups. Take a few rows and columns, then count one group by row and the other by column. If there are as many counted numbers as empty cells, the pattern is there.",
+    "Verdeel de cijfers in twee groepen. Neem een paar rijen en kolommen en tel dan de ene groep per rij en de andere per kolom. Zijn er evenveel getelde cijfers als lege vakjes, dan heb je het patroon.",
+    "Separa os números em dois grupos. Toma algumas linhas e colunas, depois conta um grupo por linha e o outro por coluna. Se houver tantos números contados como casas vazias, o padrão está lá.",
+    "把数字分成两组。取几行几列，一组按行计数，另一组按列计数。如果计入的数字和空格一样多，模式就成立。"),
+
+# --- Feux d'artifice ---
+"Regarde la croix formée par %1$@ et %2$@, qui se coupent en %3$@.": (
+    "Look at the cross formed by %1$@ and %2$@, which meet at %3$@.",
+    "Kijk naar het kruis van %1$@ en %2$@, die elkaar snijden in %3$@.",
+    "Olha para a cruz que %1$@ e %2$@ formam: cruzam-se em %3$@.",
+    "看%1$@和%2$@构成的十字，它们相交于 %3$@。"),
+"Hors de %1$@, les chiffres %2$@ n'y ont que deux places possibles : %3$@ et %4$@.": (
+    "Outside %1$@, the numbers %2$@ have only two possible places there: %3$@ and %4$@.",
+    "Buiten %1$@ hebben de cijfers %2$@ daar maar twee mogelijke plaatsen: %3$@ en %4$@.",
+    "Sem contar %1$@, os números %2$@ só têm aí dois lugares possíveis: %3$@ e %4$@.",
+    "除%1$@以外，数字 %2$@ 在十字上只有两个可能的位置：%3$@ 和 %4$@。"),
+"Prends l'un de ces chiffres. S'il n'est ni en %1$@ ni en %2$@, il est dans %3$@ à la fois pour %4$@ et pour %5$@ : c'est donc leur croisement, %6$@.": (
+    "Take one of these numbers. If it is in neither %1$@ nor %2$@, it is in %3$@ for both %4$@ and %5$@: so it is where they cross, %6$@.",
+    "Neem een van deze cijfers. Staat het niet in %1$@ en ook niet in %2$@, dan staat het in %3$@, zowel voor %4$@ als voor %5$@: dus op hun kruispunt, %6$@.",
+    "Toma um destes números. Se não estiver em %1$@ nem em %2$@, então %3$@ contém-no, tanto para %4$@ como para %5$@: está portanto no cruzamento das duas, %6$@.",
+    "取其中一个数字。如果它既不在 %1$@，也不在 %2$@，那么对%4$@和%5$@来说，它都在%3$@里：也就是在两者的交叉格 %6$@。"),
+"Chacun des trois chiffres occupe ainsi au moins une des trois cases : ils les remplissent toutes, et chacun n'y va qu'une fois.": (
+    "So each of the three numbers takes at least one of the three cells: they fill them all, and each goes there only once.",
+    "Zo bezet elk van de drie cijfers minstens een van de drie vakjes: ze vullen ze allemaal, en elk cijfer staat er maar één keer.",
+    "Assim, cada um dos três números ocupa pelo menos uma das três casas: preenchem-nas todas, e cada um só vai para lá uma vez.",
+    "这样，三个数字各自至少占据三格中的一格：它们会填满这三格，而且每个数字只出现一次。"),
+"Ailleurs dans %1$@, hors de la croix, un de ces chiffres devrait aller en %2$@ et en %3$@ à la fois : c'est exclu aussi.": (
+    "If one of these numbers were elsewhere in %1$@, outside the cross, it would have to go in both %2$@ and %3$@: that is ruled out too.",
+    "Stond een van deze cijfers elders in %1$@, buiten het kruis, dan moest het in %2$@ en in %3$@ tegelijk staan: ook dat is uitgesloten.",
+    "Olha para %1$@: noutra casa, fora da cruz, um destes números teria de ir para %2$@ e para %3$@ ao mesmo tempo. Também fica excluído.",
+    "如果其中一个数字在%1$@的其他格子里、不在十字上，它就得同时填在 %2$@ 和 %3$@：这也要排除。"),
+"Les cases %1$@ forment un rectangle sur quatre blocs.": (
+    "Cells %1$@ form a rectangle across four boxes.",
+    "De vakjes %1$@ vormen een rechthoek over vier blokken.",
+    "As casas %1$@ formam um retângulo sobre quatro blocos.",
+    "格子 %1$@ 在四个宫上构成一个矩形。"),
+"Sur la ligne et la colonne de %1$@, les chiffres %2$@ n'ont hors de son bloc que les places %3$@ et %4$@.": (
+    "In the row and column of %1$@, the only places for the numbers %2$@ outside its box are %3$@ and %4$@.",
+    "In de rij en de kolom van %1$@ hebben de cijfers %2$@ buiten zijn blok alleen de plaatsen %3$@ en %4$@.",
+    "Na linha e na coluna de %1$@, os números %2$@ só têm, fora do seu bloco, os lugares %3$@ e %4$@.",
+    "在 %1$@ 所在的行和列上，数字 %2$@ 在它的宫以外只有 %3$@ 和 %4$@ 这两个位置。"),
+"Un de ces chiffres absent des deux ailes %1$@ et %2$@ va forcément au croisement de sa ligne et de sa colonne.": (
+    "If one of these numbers is in neither of the two wings %1$@ and %2$@, it must go where its row and its column cross.",
+    "Staat een van deze cijfers in geen van beide vleugels %1$@ en %2$@, dan staat het zeker op het kruispunt van zijn rij en zijn kolom.",
+    "Se um destes números não estiver em nenhuma das duas asas %1$@ e %2$@, vai forçosamente para o cruzamento da sua linha com a sua coluna.",
+    "如果其中一个数字不在 %1$@ 和 %2$@ 这两个翼格里，它必定在它的行与列的交叉格。"),
+"Quatre chiffres occupent donc chacun au moins une des quatre cases : ils les remplissent toutes, et %1$@ ne garde que %2$@, %3$@ que %4$@.": (
+    "So four numbers each take at least one of the four cells: they fill them all, and %1$@ keeps only %2$@, while %3$@ keeps only %4$@.",
+    "Vier cijfers bezetten dus elk minstens een van de vier vakjes: ze vullen ze allemaal, en %1$@ houdt alleen %2$@ over, %3$@ alleen %4$@.",
+    "Quatro números ocupam portanto, cada um, pelo menos uma das quatro casas: preenchem-nas todas, e %1$@ só mantém %2$@, e %3$@ só %4$@.",
+    "因此四个数字各自至少占据四格中的一格：它们会填满这四格，%1$@ 只保留 %2$@，%3$@ 只保留 %4$@。"),
+"Ailleurs dans le bloc d'un croisement, hors de la croix, son chiffre devrait aller aux deux ailes à la fois : c'est exclu aussi.": (
+    "If a number of one crossing cell were elsewhere in that cell's box, outside the cross, it would have to go in both wings at once: that is ruled out too.",
+    "Stond een cijfer van een kruispunt elders in het blok van dat kruispunt, buiten het kruis, dan moest het in beide vleugels tegelijk staan: ook dat is uitgesloten.",
+    "Noutra casa do bloco de um cruzamento, fora da cruz, um número desse cruzamento teria de ir para as duas asas ao mesmo tempo: também fica excluído.",
+    "如果某个交叉格的数字在该宫的其他格子里、不在十字上，它就得同时填在两个翼格：这也要排除。"),
+
+# --- Exclusion par paire ---
+"Prends ensemble les cases %1$@ et %2$@, et essaie le %3$@ en %1$@.": (
+    "Take cells %1$@ and %2$@ together, and try %3$@ in %1$@.",
+    "Neem de vakjes %1$@ en %2$@ samen en probeer de %3$@ in %1$@.",
+    "Toma em conjunto as casas %1$@ e %2$@, e experimenta o %3$@ em %1$@.",
+    "把格子 %1$@ 和 %2$@ 放在一起看，试着在 %1$@ 填 %3$@。"),
+"Avec le %1$@ aussi en %2$@ : les deux cases se voient, c'est impossible.": (
+    "With %1$@ in %2$@ too: the two cells see each other, so that is impossible.",
+    "Met de %1$@ ook in %2$@: de twee vakjes zien elkaar, dat is onmogelijk.",
+    "Com o %1$@ também em %2$@: as duas casas veem-se, é impossível.",
+    "如果 %2$@ 也是 %1$@：两格互相看到，不可能。"),
+"Avec le %1$@ en %2$@ : la case %3$@ perdrait ses deux candidats.": (
+    "With %1$@ in %2$@: cell %3$@ would lose both its candidates.",
+    "Met de %1$@ in %2$@: vakje %3$@ zou zijn twee kandidaten verliezen.",
+    "Com o %1$@ em %2$@: a casa %3$@ perderia os seus dois candidatos.",
+    "如果 %2$@ 是 %1$@：格子 %3$@ 就会失去它的两个候选数。"),
+"Avec le %1$@ en %2$@ : les %3$@ cases %4$@ n'auraient plus que %5$@ chiffres.": (
+    "With %1$@ in %2$@: the %3$@ cells %4$@ would have too few numbers left: %5$@.",
+    "Met de %1$@ in %2$@: de %3$@ vakjes %4$@ zouden te weinig cijfers overhouden: %5$@.",
+    "Com o %1$@ em %2$@: as %3$@ casas %4$@ ficariam com números a menos: só %5$@.",
+    "如果 %2$@ 是 %1$@：%3$@ 个格子 %4$@ 就只剩 %5$@ 个数字。"),
+"Aucune possibilité ne reste en %1$@ : le %2$@ n'est donc pas en %3$@.": (
+    "No possibility is left in %1$@: so %2$@ is not in %3$@.",
+    "In %1$@ blijft geen enkele mogelijkheid over: de %2$@ staat dus niet in %3$@.",
+    "Não resta nenhuma possibilidade em %1$@: o %2$@ não está portanto em %3$@.",
+    "%1$@ 没有任何可能了：所以 %3$@ 不是 %2$@。"),
+
+# --- Rectangle étendu, oddagone, tridagone ---
+"Les six cases %1$@ sont sur deux lignes ou colonnes et trois blocs. Hormis %2$@, elles ne contiennent que les chiffres %3$@.": (
+    "The six cells %1$@ lie in two rows or columns and three boxes. Apart from %2$@, they hold only the numbers %3$@.",
+    "De zes vakjes %1$@ liggen in twee rijen of kolommen en drie blokken. Afgezien van %2$@ bevatten ze alleen de cijfers %3$@.",
+    "As seis casas %1$@ ficam em duas linhas ou colunas e três blocos. Exceto %2$@, só contêm os números %3$@.",
+    "六个格子 %1$@ 位于两行（或两列）、三个宫中。除 %2$@ 以外，它们只含数字 %3$@。"),
+"Si toutes ne contenaient que ces trois chiffres, on pourrait échanger les deux rangées sans gêner le reste : la grille aurait deux solutions. Or elle n'en a qu'une.": (
+    "If they all held only these three numbers, the two rows or columns could be swapped in these cells without disturbing the rest: the puzzle would have two solutions. But it has only one.",
+    "Als ze allemaal alleen deze drie cijfers bevatten, kon je de twee rijen of kolommen in deze vakjes verwisselen zonder de rest te storen: de puzzel zou twee oplossingen hebben. Maar hij heeft er maar één.",
+    "Se todas só contivessem estes três números, seria possível trocar as duas linhas ou colunas nestas casas sem perturbar o resto: a grelha teria duas soluções. Ora, só tem uma.",
+    "如果它们全都只含这三个数字，就可以在这些格子中对调这两行（或两列），而不影响其他格子：题目就会有两个解。但它只有一个解。"),
+"Seule %1$@ peut éviter cela : elle prend forcément un de ses autres candidats, %2$@.": (
+    "Only %1$@ can prevent this: it must take one of its other candidates: %2$@.",
+    "Alleen %1$@ kan dit voorkomen: dat vakje krijgt zeker een van zijn andere kandidaten: %2$@.",
+    "Só %1$@ pode evitar isto: fica forçosamente com um dos seus outros candidatos: %2$@.",
+    "只有 %1$@ 能避免这种情况：它必须填它的其他候选数之一：%2$@。"),
+"Pour l'éviter, le %1$@ est forcément dans l'une de ces cases : %2$@. Une case qui les voit toutes ne peut pas l'avoir.": (
+    "To avoid this, %1$@ must be in at least one of these cells: %2$@. A cell that sees them all can't have it.",
+    "Om dit te voorkomen staat de %1$@ zeker in minstens een van deze vakjes: %2$@. Een vakje dat ze allemaal ziet, kan hem niet hebben.",
+    "Para o evitar, o %1$@ está forçosamente em pelo menos uma destas casas: %2$@. Uma casa que as vê todas não o pode ter.",
+    "要避免这种情况，这些格子中必有至少一格是 %1$@：%2$@。能看到所有这些格子的格子不可能是它。"),
+"Suis la boucle %1$@ : chaque case voit la suivante, la dernière voit la première, et toutes peuvent contenir le %2$@ et le %3$@.": (
+    "Follow the loop %1$@: each cell sees the next, the last sees the first, and %2$@ and %3$@ are possible in all of them.",
+    "Volg de lus %1$@: elk vakje ziet het volgende, het laatste ziet het eerste, en de %2$@ en de %3$@ zijn in elk ervan mogelijk.",
+    "Segue o anel %1$@: cada casa vê a seguinte, a última vê a primeira, e o %2$@ e o %3$@ são possíveis em todas.",
+    "沿着环 %1$@ 走：每一格都看到下一格，最后一格看到第一格，而且 %2$@ 和 %3$@ 在每一格中都有可能。"),
+"Avec ces deux chiffres seulement, il faudrait les alterner d'une case à l'autre. Sur une boucle de %1$@ cases, un nombre impair, on finit toujours avec deux voisines identiques : c'est impossible.": (
+    "With only these two numbers, they would have to alternate from one cell to the next. In a loop of %1$@ cells, an odd number, you always end up with two identical neighbours: that is impossible.",
+    "Met alleen deze twee cijfers zouden ze elkaar van vakje tot vakje moeten afwisselen. In een lus van %1$@ vakjes, een oneven aantal, krijg je altijd twee gelijke buren: dat is onmogelijk.",
+    "Só com estes dois números, seria preciso alterná-los de uma casa para a outra. Num anel de %1$@ casas, um número ímpar, acaba-se sempre com duas vizinhas iguais: é impossível.",
+    "如果只有这两个数字，它们就得逐格交替。环上有 %1$@ 格，是奇数，最后总会有相邻两格相同：这不可能。"),
+"Quatre blocs en rectangle ont chacun trois cases, une par ligne et une par colonne : %1$@.": (
+    "Four boxes that form a rectangle have three cells each, one per row and one per column: %1$@.",
+    "Vier blokken die een rechthoek vormen, hebben elk drie vakjes, één per rij en één per kolom: %1$@.",
+    "Quatro blocos em retângulo têm três casas cada um, uma por linha e uma por coluna: %1$@.",
+    "在构成矩形的四个宫里，各取三格，每行一格、每列一格：%1$@。"),
+"Hormis %1$@, ces douze cases ne contiennent que les chiffres %2$@.": (
+    "Apart from %1$@, these twelve cells hold only the numbers %2$@.",
+    "Afgezien van %1$@ bevatten deze twaalf vakjes alleen de cijfers %2$@.",
+    "Exceto %1$@, estas doze casas só contêm os números %2$@.",
+    "除 %1$@ 以外，这十二格只含数字 %2$@。"),
+"Remplir ces douze cases avec ces trois chiffres seulement est impossible : dans cette disposition, tous les essais finissent avec deux chiffres identiques sur une même ligne ou colonne.": (
+    "Filling these twelve cells with only these three numbers is impossible: in this layout, every attempt ends with the same number twice in a row or column.",
+    "Deze twaalf vakjes met alleen deze drie cijfers vullen is onmogelijk: in deze opstelling eindigt elke poging met twee gelijke cijfers in dezelfde rij of kolom.",
+    "Preencher estas doze casas só com estes três números é impossível: nesta disposição, todas as tentativas acabam com dois números iguais na mesma linha ou coluna.",
+    "只用这三个数字填满这十二格是不可能的：在这种布局下，无论怎么试，最后总有同一行或同一列出现两个相同的数字。"),
+"L'un des candidats en plus est donc vrai. Essaie-les tous.": (
+    "So at least one of the extra candidates is true. Try them all.",
+    "Minstens een van de extra kandidaten is dus waar. Probeer ze allemaal.",
+    "Pelo menos um dos candidatos a mais é portanto verdadeiro. Experimenta-os todos.",
+    "因此多出的候选数中至少有一个为真。逐个试一遍。"),
+
+# --- Exocet ---
+"La base : %1$@, avec les seuls candidats %2$@.": (
+    "The base: %1$@, with only the candidates %2$@.",
+    "De basis: %1$@, met alleen de kandidaten %2$@.",
+    "A base: %1$@, apenas com os candidatos %2$@.",
+    "基格：%1$@，只有候选数 %2$@。"),
+"Les cibles : %1$@ et %2$@, dans les deux blocs voisins. Leurs compagnes %3$@ n'ont aucun de ces chiffres.": (
+    "The targets: %1$@ and %2$@, in the two neighbouring boxes. Their companion cells %3$@ have none of these numbers.",
+    "De doelvakjes: %1$@ en %2$@, in de twee aangrenzende blokken. Hun partnervakjes %3$@ hebben geen van deze cijfers.",
+    "Os alvos: %1$@ e %2$@, nos dois blocos vizinhos. As suas casas companheiras %3$@ não têm nenhum destes números.",
+    "目标格：%1$@ 和 %2$@，在相邻的两个宫里。它们的伴随格 %3$@ 不含这些数字中的任何一个。"),
+"Prends un chiffre vrai de la base. Dans ces trois blocs, il ne peut croiser %1$@ que dans une cible : partout ailleurs, la base ou les compagnes l'excluent.": (
+    "Take a number that is true in the base. In these three boxes, it can only meet %1$@ in a target: everywhere else, the base or the companion cells rule it out.",
+    "Neem een cijfer dat in de basis waar is. In deze drie blokken kan het %1$@ alleen in een doelvakje kruisen: overal elders sluiten de basis of de partnervakjes het uit.",
+    "Toma um número verdadeiro da base. Nestes três blocos, só pode cruzar %1$@ num alvo: em todo o resto, a base ou as casas companheiras excluem-no.",
+    "取基格中一个为真的数字。在这三个宫里，它在%1$@上只能填在目标格：其他地方都被基格或伴随格排除。"),
+"Il lui faut une place sur chacune des trois, et hors de ces blocs il n'en a que deux au plus. Il occupe donc une des cibles.": (
+    "It needs a place in each of these three rows or columns, and outside these boxes it has two at most. So it takes at least one of the targets.",
+    "Het heeft in elk van deze drie rijen of kolommen een plaats nodig, en buiten deze blokken heeft het er hooguit twee. Het bezet dus minstens een van de doelvakjes.",
+    "Precisa de um lugar em cada uma destas três linhas ou colunas, e fora destes blocos só tem dois, no máximo. Ocupa portanto pelo menos um dos alvos.",
+    "它在这三列（或三行）上各需要一个位置，而在这些宫以外最多只有两个。因此它至少占据一个目标格。"),
+"La base a deux chiffres et il y a deux cibles : elles prennent exactement les deux chiffres de la base, un chacune. Tout autre candidat y est impossible.": (
+    "The base has two numbers and there are two targets: they take exactly the two numbers of the base, one each. Any other candidate is impossible there.",
+    "De basis heeft twee cijfers en er zijn twee doelvakjes: die krijgen precies de twee cijfers van de basis, elk één. Elke andere kandidaat is daar onmogelijk.",
+    "A base tem dois números e há dois alvos: ficam exatamente com os dois números da base, um cada. Qualquer outro candidato é impossível neles.",
+    "基格有两个数字，目标格也有两个：它们恰好填入基格的那两个数字，各一个。其中任何其他候选数都不可能。"),
+"Si la cible prenait un chiffre dont les autres places dépendent de sa propre rangée (%1$@), il lui manquerait une place : exclu.": (
+    "If a target took a number whose other places depend on that target's own row or column (%1$@), that number would be one place short: ruled out.",
+    "Kreeg een doelvakje een cijfer waarvan de andere plaatsen van de eigen rij of kolom van dat doelvakje afhangen (%1$@), dan kwam dat cijfer een plaats tekort: uitgesloten.",
+    "Se um alvo ficasse com um número cujos outros lugares dependem da própria linha ou coluna desse alvo (%1$@), faltaria um lugar a esse número: excluído.",
+    "如果某个目标格填入的数字，其余位置要依靠该目标格自己所在的行或列（%1$@），这个数字就会少一个位置：排除。"),
+"Le chiffre d'une cible doit aussi trouver place à côté de l'autre cible. Ce n'est pas possible ici pour : %1$@.": (
+    "The number in one target must also find a place next to the other target. For at least one of the targets, that is not possible here with: %1$@.",
+    "Het cijfer van het ene doelvakje moet ook een plaats vinden naast het andere. Voor minstens een van de doelvakjes kan dat hier niet met: %1$@.",
+    "O número de um alvo tem também de encontrar lugar ao lado do outro alvo. Para pelo menos um dos alvos, isso não é possível aqui com: %1$@.",
+    "一个目标格的数字，在另一个目标格旁边也必须有位置。至少对其中一个目标格来说，以下数字在这里做不到：%1$@。"),
+"Un chiffre qui ne peut aller dans aucune cible n'est pas non plus dans la base : %1$@.": (
+    "A number that can't go in either target isn't in the base either: %1$@.",
+    "Een cijfer dat in geen van beide doelvakjes kan, staat ook niet in de basis: %1$@.",
+    "Um número que não pode ir para nenhum dos alvos também não está na base: %1$@.",
+    "两个目标格都不能填的数字，也不在基格中：%1$@。"),
+
+# --- Ensemble multi-secteurs ---
+"Prends les %1$@ cases vides au croisement de %2$@ et de %3$@.": (
+    "Take the %1$@ empty cells where %2$@ cross %3$@.",
+    "Neem de %1$@ lege vakjes waar %2$@ en %3$@ elkaar kruisen.",
+    "Toma as %1$@ casas vazias onde %2$@ cruzam %3$@.",
+    "取%2$@与%3$@相交处的 %1$@ 个空格。"),
+"Compte dans %1$@ : %2$@.": (
+    "Count in %1$@: %2$@.",
+    "Tel in %1$@: %2$@.",
+    "Olha para %1$@ e conta: %2$@.",
+    "在%1$@中计入：%2$@。"),
+"Cela fait %1$@ chiffres comptés, pour %1$@ cases. Chaque case en utilise un, et un même compte ne sert qu'une fois : ils servent donc tous.": (
+    "That makes %1$@ counted numbers for %1$@ cells. Each cell uses one, and each counted number can be used only once: so they are all used.",
+    "Dat zijn %1$@ getelde cijfers voor %1$@ vakjes. Elk vakje gebruikt er één, en elk geteld cijfer dient maar één keer: ze worden dus allemaal gebruikt.",
+    "São %1$@ números contados para %1$@ casas. Cada casa usa um, e cada número contado só serve uma vez: são portanto todos usados.",
+    "这样共计入 %1$@ 个数字，对应 %1$@ 个格子。每格用掉一个，而每个计入的数字只能用一次：所以它们全都会用上。"),
+"Chaque chiffre compté est ainsi placé dans le groupe : il disparaît du reste de sa ligne ou de sa colonne.": (
+    "So each counted number is placed inside the group: it disappears from the rest of the row or column it was counted in.",
+    "Elk geteld cijfer staat zo binnen de groep: het verdwijnt uit de rest van de rij of kolom waarin het geteld is.",
+    "Cada número contado fica assim colocado dentro do grupo: desaparece do resto da linha ou coluna em que foi contado.",
+    "这样，每个计入的数字都填在这组格子里：它从计入它的那一行或那一列的其余格子中消失。"),
+
+# --- Poisson Kraken, filets forcés ---
+"Sans la nageoire, le motif est complet et retire le %1$@ de %2$@. Reste à voir ce que donne la nageoire.": (
+    "Without the fin, the pattern is complete and removes %1$@ from %2$@. It remains to be seen what the fin gives.",
+    "Zonder de vin is het patroon volledig en verwijdert het de %1$@ uit %2$@. Nu nog kijken wat de vin oplevert.",
+    "Sem a barbatana, o padrão está completo e retira o %1$@ de %2$@. Falta ver o que dá a barbatana.",
+    "没有鳍时，模式完整，会把 %1$@ 从 %2$@ 中删除。接下来看鳍会带来什么结果。"),
+"%1$@ prend le %2$@ : c'est son seul candidat restant.": (
+    "%1$@ takes %2$@: it is its only candidate left.",
+    "%1$@ krijgt de %2$@: dat is de enige kandidaat die overblijft.",
+    "%1$@ fica com o %2$@: é o seu único candidato restante.",
+    "%1$@ 是 %2$@：这是它仅剩的候选数。"),
+"%1$@ prend le %2$@ : c'est sa seule place dans %3$@.": (
+    "%1$@ takes %2$@: it is the only place for it in %3$@.",
+    "%1$@ krijgt de %2$@: dat is zijn enige plaats in %3$@.",
+    "%1$@ fica com o %2$@: %3$@ não tem outro lugar para ele.",
+    "%1$@ 是 %2$@：这是它在%3$@中唯一的位置。"),
+"Donc %1$@ est vrai.": ("So %1$@ is true.", "Dus %1$@ is waar.", "Logo, %1$@ é verdadeiro.", "所以 %1$@ 为真。"),
+"Donc %1$@ est faux.": ("So %1$@ is false.", "Dus %1$@ is onwaar.", "Logo, %1$@ é falso.", "所以 %1$@ 为假。"),
 }

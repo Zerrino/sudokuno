@@ -63,12 +63,17 @@ class CoachTest {
     /** Durées de recherche, en nanosecondes, avec la technique trouvée. */
     private val times = ArrayList<Pair<Long, String>>()
 
+    /** Techniques rencontrées dans le corpus. */
+    private val seen = HashSet<Tactic>()
+
     private fun solveSignature(grid: Grid): String {
         val f = Fnv()
         var last = System.nanoTime()
         val e = Coach.explain(grid, solution(grid)) {
             times.add(System.nanoTime() - last to "${it.tactic?.id}")
-            f.add(text(it.step!!))
+            val step = it.step!!
+            f.add(text(step))
+            seen.add(step.tactic)
             last = System.nanoTime()
             true
         }!!
@@ -89,8 +94,9 @@ class CoachTest {
             if (step.placements.isEmpty()) {
                 states++
                 for (t in Tactic.entries) {
-                    if (t >= Tactic.FORCING_CHAIN) continue
+                    if (t == Tactic.FORCING_CHAIN || t == Tactic.FORCING_NET) continue
                     val s = solver.step(t) ?: continue
+                    seen.add(t)
                     found++
                     f.add(text(s))
                     check(s, solver, solution)
@@ -180,6 +186,7 @@ class CoachTest {
         val slowest = times.sortedByDescending { it.first }.take(5).joinToString { "${it.second} ${it.first / 1_000_000} ms" }
         println("Coach : ${lines.size} grilles, ${times.size} coups ; résolutions ${solving / 1_000_000} ms, techniques isolées ${toolbox / 1_000_000} ms ; plus lents : $slowest")
         assertTrue("${wrong.size} grille(s) différente(s) de Swift :\n" + wrong.joinToString("\n"), wrong.isEmpty())
+        assertEquals("chaque technique doit apparaître dans le corpus", emptyList<Tactic>(), Tactic.entries - seen)
     }
 
     /** Grilles générées : résolues, chaque coup vérifié, et sans jamais recourir à l'absurde. */

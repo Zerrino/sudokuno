@@ -11,6 +11,7 @@ import com.alexafer.sudokuno.kit.coach.Say.Arg.Digits
 import com.alexafer.sudokuno.kit.coach.Say.Arg.Node
 import com.alexafer.sudokuno.kit.coach.Say.Arg.Zone
 import com.alexafer.sudokuno.kit.coach.Say.Arg.Zones
+import com.alexafer.sudokuno.kit.combinations
 import com.alexafer.sudokuno.kit.popcount
 
 /** Taille maximale d'un ensemble presque verrouillé : au-delà, personne ne le repère. */
@@ -624,6 +625,9 @@ private class Tree(val dist: IntArray, val parent: IntArray)
 /** Un départ (au moins deux possibilités) : les candidats d'une case, ou les places d'un chiffre dans une unité (`cell` = -1). */
 private class Start(val options: IntArray, val cell: Int, val unit: Int, val digit: Int)
 
+/** Un motif « l'un de ces candidats est vrai » dont toutes les possibilités (`options`) excluent `target`. */
+private class Motif(val tactic: Tactic, val cost: Int, val options: IntArray, val target: Int, val look: List<Say>, val paint: Paint)
+
 /**
  * Toutes les possibilités d'une case (ou d'un chiffre dans une unité) mènent à la même conclusion.
  * Ou bien une seule possibilité mène à deux conclusions contraires : elle est fausse.
@@ -659,7 +663,8 @@ internal fun CoachBoard.forcing(only: Tactic?): CoachStep? {
     var bestTactic = Tactic.CELL_FORCING_CHAIN
     var bestTarget = 0
     var bestCost = Int.MAX_VALUE
-    for (s in starts) for (state in 0 until singles * 2) {
+    val motifOnly = only == Tactic.KRAKEN_FISH || only == Tactic.TRIDAGON_CHAIN
+    if (!motifOnly) for (s in starts) for (state in 0 until singles * 2) {
         if (state % 2 == 0 && state / 2 in s.options) continue
         var cost = 0
         var reached = true
@@ -677,6 +682,31 @@ internal fun CoachBoard.forcing(only: Tactic?): CoachStep? {
         bestTarget = state
         bestCost = cost
     }
+    // Motifs « l'un de ces candidats est vrai » : nageoires d'un poisson, gardiens d'un tridagone.
+    var motif: Motif? = null
+    /** Longueur totale des chemins qui excluent `target`, ou `Int.MAX_VALUE` si une possibilité ne l'exclut pas. */
+    fun reach(options: IntArray, target: Int): Int {
+        var cost = 0
+        for (o in options) { val k = trees[o].dist[target * 2]; if (k == 0) return Int.MAX_VALUE; cost += k }
+        return cost
+    }
+    if (only == null || only == Tactic.TRIDAGON_CHAIN) {
+        for (t in tridagons(limit = 4)) {
+            val extra = refs(t.guards, t.mask.inv())
+            if (extra.size > 5) continue
+            val options = IntArray(extra.size) { g.find(extra[it].digit, extra[it].cell) }
+            for (node in 0 until singles) {
+                if (node in options) continue
+                val cost = reach(options, node)
+                if (cost >= (motif?.cost ?: Int.MAX_VALUE)) continue
+                motif = Motif(Tactic.TRIDAGON_CHAIN, cost, options, node,
+                    tridagonLook(t) + listOf(tridagonRule, Say("L'un des candidats en plus est donc vrai. Essaie-les tous.")),
+                    Paint(cells = t.cells, on = refs(t.cells, t.mask), off = refs(t.guards, t.mask.inv())))
+            }
+        }
+    }
+    if (only == null || only == Tactic.KRAKEN_FISH) krakenFish(g, motif, ::reach)?.let { motif = it }
+
     // Une seule hypothèse, deux conclusions contraires.
     var clashCost = Int.MAX_VALUE
     var clashStart = -1
@@ -692,11 +722,18 @@ internal fun CoachBoard.forcing(only: Tactic?): CoachStep? {
         }
     }
 
+    val m = motif
+    if (m != null && (m.tactic == only || (m.cost < bestCost && m.cost < clashCost))) {
+        val target = g.nodes[m.target]
+        return forcingStep(m.tactic, m.options.map { branch(it, m.target * 2) }, eliminations = target.candidates, placements = emptyList(),
+            look = m.look, openings = m.options.map { Say("Si %1\$@ est vrai :", Node(g.nodes[it])) },
+            end = Say("Toutes les possibilités mènent à la même conclusion : %1\$@ est faux.", Node(target)), start = m.paint)
+    }
     if (clashStart >= 0 && (only == Tactic.CONTRADICTION_CHAIN || clashCost < bestCost)) {
         val assumed = g.nodes[clashStart]
         return forcingStep(Tactic.CONTRADICTION_CHAIN, listOf(branch(clashStart, clashNode * 2 + 1), branch(clashStart, clashNode * 2)),
             eliminations = assumed.candidates, placements = emptyList(),
-            look = Say("Essaie %1\$@ : on va montrer que c'est impossible.", Node(assumed)),
+            look = listOf(Say("Essaie %1\$@ : on va montrer que c'est impossible.", Node(assumed))),
             openings = listOf(Say("Première conséquence, si %1\$@ est vrai :", Node(assumed)), Say("Seconde conséquence, toujours si %1\$@ est vrai :", Node(assumed))),
             end = Say("%1\$@ serait à la fois vrai et faux : c'est impossible. L'hypothèse de départ est donc fausse.", Node(g.nodes[clashNode])),
             start = Paint(cells = assumed.cells.cells, on = assumed.candidates))
@@ -714,10 +751,55 @@ internal fun CoachBoard.forcing(only: Tactic?): CoachStep? {
     return forcingStep(bestTactic, best.options.map { branch(it, bestTarget) },
         eliminations = if (isTrue) emptyList() else target.candidates,
         placements = if (isTrue) listOf(Placement(target.cells.first, target.digit)) else emptyList(),
-        look = look, openings = options.map { Say("Si %1\$@ est vrai :", Node(it)) },
+        look = listOf(look), openings = options.map { Say("Si %1\$@ est vrai :", Node(it)) },
         end = if (isTrue) Say("Toutes les possibilités mènent à la même conclusion : %1\$@ est vrai.", Node(target))
         else Say("Toutes les possibilités mènent à la même conclusion : %1\$@ est faux.", Node(target)),
         start = Paint(units = if (best.cell < 0) listOf(best.unit) else emptyList(), cells = cells.distinct(), on = options.flatMap { it.candidates }))
+}
+
+/**
+ * Poisson Kraken : sans ses nageoires, le motif retire un candidat ; chaque nageoire, si elle est vraie, le retire aussi.
+ * Rend le meilleur motif s'il coûte moins que `known`, sinon `null`.
+ */
+private inline fun CoachBoard.krakenFish(g: InferenceGraph, known: Motif?, reach: (IntArray, Int) -> Int): Motif? {
+    var bestCost = known?.cost ?: Int.MAX_VALUE
+    var best: Motif? = null
+    for (size in 2..3) for (d in 1..9) for (turn in 0..1) {
+        val lines = (9 * turn until 9 * turn + 9).filter { inUnit(it, d).count in 2..size + 2 }
+        val columns = (9 - 9 * turn until 18 - 9 * turn).filter { !inUnit(it, d).isEmpty }
+        if (lines.size < size || columns.size <= size) continue
+        val covers = Covers(columns, size)
+        for (combo in combinations(lines, size)) {
+            val cells = combo.fold(CellSet.EMPTY) { acc, u -> acc or inUnit(u, d) }
+            for (k in 0 until covers.size) {
+                val finLo = cells.lo and covers.lo[k].inv()
+                val finHi = cells.hi and covers.hi[k].inv()
+                if (java.lang.Long.bitCount(finLo) + java.lang.Long.bitCount(finHi) !in 1..3) continue
+                val outLo = places[d].lo and covers.lo[k] and cells.lo.inv()
+                val outHi = places[d].hi and covers.hi[k] and cells.hi.inv()
+                if (outLo or outHi == 0L) continue
+                val fins = CellSet(finLo, finHi)
+                val spots = fins.cells
+                val options = IntArray(spots.size) { g.find(d, spots[it]) }
+                for (x in CellSet(outLo, outHi).cells) {
+                    val node = g.find(d, x)
+                    val paths = reach(options, node)
+                    if (paths == Int.MAX_VALUE || paths + 2 * size >= bestCost) continue
+                    bestCost = paths + 2 * size
+                    val cover = covers.units(k)
+                    val shape = cells - fins
+                    best = Motif(Tactic.KRAKEN_FISH, bestCost, options, node,
+                        listOf(
+                            Say("Ne regarde que le %1\$@. Dans %2\$@, presque toutes ses places tombent dans %3\$@.", Digit(d), Zones(combo), Zones(cover)),
+                            Say("Seule exception, la nageoire : %1\$@.", Cells(spots)),
+                            Say("Sans la nageoire, le motif est complet et retire le %1\$@ de %2\$@. Reste à voir ce que donne la nageoire.", Digit(d), Cell(x)),
+                        ),
+                        Paint(units = combo + cover, cells = shape.cells, otherCells = spots, on = refs(shape, d), off = refs(fins, d)))
+                }
+            }
+        }
+    }
+    return best
 }
 
 /** Tout ce qui découle du candidat `a` supposé vrai. `queue` : tableau de travail, au moins deux fois le nombre de nœuds. */
@@ -751,9 +833,9 @@ private fun consequences(g: InferenceGraph, a: Int, queue: IntArray): Tree {
 
 private fun forcingStep(
     tactic: Tactic, branches: List<List<InferenceLink>>, eliminations: List<CandidateRef>, placements: List<Placement>,
-    look: Say, openings: List<Say>, end: Say, start: Paint,
+    look: List<Say>, openings: List<Say>, end: Say, start: Paint,
 ): CoachStep {
-    val all = arrayListOf(Beat(Beat.Role.LOOK, listOf(look), start))
+    val all = arrayListOf(Beat(Beat.Role.LOOK, look, start))
     branches.forEachIndexed { i, b ->
         if (b.isEmpty()) { // la conclusion est l'une des possibilités de départ
             all.add(Beat(Beat.Role.WHY, listOf(openings[i], Say("C'est directement la conclusion.")), start))

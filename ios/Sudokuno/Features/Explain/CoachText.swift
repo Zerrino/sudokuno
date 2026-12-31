@@ -75,7 +75,7 @@ enum CoachText {
             L("Raisonne par chiffre plutôt que par case : dans une unité, cherche deux chiffres (ou trois) qui n'ont que les mêmes cases possibles. Ces cases cachent souvent d'autres candidats, qu'on peut alors effacer.")
         case .xWing, .swordfish, .jellyfish:
             L("Ne regarde qu'un seul chiffre à la fois. Cherche des lignes où il n'a que deux places (ou trois), et vérifie si ces places tombent dans les mêmes colonnes. Pense aussi à inverser lignes et colonnes.")
-        case .finnedXWing, .sashimiXWing, .finnedSwordfish, .sashimiSwordfish, .finnedJellyfish, .sashimiJellyfish, .frankenSwordfish:
+        case .finnedXWing, .sashimiXWing, .finnedSwordfish, .sashimiSwordfish, .finnedJellyfish, .sashimiJellyfish, .frankenSwordfish, .mutantFish, .krakenFish:
             L("Cherche un X-Wing ou un Swordfish raté de peu : une ou deux places en trop, toutes dans le même bloc. Regarde alors les cases de ce bloc que le motif complet aurait nettoyées.")
         case .skyscraper, .twoStringKite, .crane, .emptyRectangle:
             L("Ne regarde qu'un chiffre. Repère deux zones où il n'a que deux places, puis cherche une place de l'une qui voit une place de l'autre. Les deux places restantes font alors le travail.")
@@ -89,7 +89,7 @@ enum CoachText {
             L("Choisis un chiffre qui a souvent deux places seulement dans une zone, et colorie-les en alternant. Quand tu ne peux plus avancer, cherche une couleur qui se contredit, ou un candidat qui voit les deux.")
         case .remotePair:
             L("Quand quatre cases ou plus ont les deux mêmes candidats, essaie de passer de l'une à l'autre. Après un nombre impair de pas, les deux bouts sont forcément différents.")
-        case .uniqueRectangle1, .uniqueRectangle2, .uniqueRectangle3, .uniqueRectangle4, .uniqueRectangle5, .uniqueRectangle6, .hiddenRectangle, .avoidableRectangle:
+        case .uniqueRectangle1, .uniqueRectangle2, .uniqueRectangle3, .uniqueRectangle4, .uniqueRectangle5, .uniqueRectangle6, .hiddenRectangle, .avoidableRectangle, .extendedRectangle:
             L("Repère deux cases à deux candidats identiques sur une même ligne ou colonne, puis cherche les mêmes chiffres en face, dans un seul autre bloc. Si le rectangle se ferme, une de ses cases doit casser le motif.")
         case .bugPlusOne:
             L("En fin de grille, quand presque toutes les cases ont deux candidats, cherche la seule qui en a trois. Le bon chiffre est celui qui a trois places dans sa ligne, sa colonne et son bloc.")
@@ -99,7 +99,19 @@ enum CoachText {
             L("Pars d'un « soit l'un, soit l'autre » : un chiffre qui n'a que deux places dans une unité, ou une case à deux candidats. Suis ces liens de proche en proche, en alternant. Quand les deux bouts visent un même candidat, il tombe.")
         case .skLoop:
             L("Sur une grille qui résiste à tout, cherche quatre chiffres déjà posés qui forment un rectangle sur quatre blocs. Regarde les deux voisines de chacun sur sa ligne et sur sa colonne, à l'intérieur de son bloc : si ces seize cases se partagent peu de chiffres, compte-les.")
-        case .cellForcingChain, .unitForcingChain:
+        case .fireworkTriple, .fireworkQuad:
+            L("Choisis une ligne et une colonne qui se coupent. Hors du bloc du croisement, cherche des chiffres qui n'y ont chacun qu'une place, toujours les deux mêmes. Avec trois chiffres dans ce cas, le motif est complet.")
+        case .alignedPair:
+            L("Prends deux cases entourées de petits groupes presque verrouillés. Pour un chiffre de la première, essaie chaque chiffre de la seconde : si toutes les paires cassent un groupe, ce chiffre tombe.")
+        case .bivalueOddagon:
+            L("Quand les deux mêmes candidats reviennent dans beaucoup de cases, cherche une boucle de cinq ou sept cases qui se voient de proche en proche. Repère ensuite celles qui ont un candidat en plus.")
+        case .tridagon, .tridagonChain:
+            L("Repère trois chiffres absents de quatre blocs en rectangle. Si les trois mêmes candidats y remplissent trois cases par bloc, une par ligne et par colonne, regarde les rares cases qui ont autre chose.")
+        case .exocet:
+            L("Sur une grille extrême, cherche dans un bloc deux cases alignées qui n'ont que trois ou quatre candidats en tout. Regarde ensuite dans les deux blocs voisins si ces chiffres n'ont qu'une case possible par colonne.")
+        case .multiSector:
+            L("Sépare les chiffres en deux groupes. Prends quelques lignes et colonnes, puis compte un groupe par ligne et l'autre par colonne. S'il y a autant de chiffres comptés que de cases vides, le motif est là.")
+        case .cellForcingChain, .unitForcingChain, .cellForcingNet, .regionForcingNet:
             L("Prends une case à deux ou trois candidats, ou un chiffre qui a peu de places dans une zone. Suis les conséquences de chaque possibilité : si elles se rejoignent, la conclusion est sûre.")
         case .contradictionChain, .forcingChain, .forcingNet:
             L("C'est l'outil de dernier recours des experts, quand aucun motif ne se voit. Choisis un candidat dans une case très contrainte et déroule ses conséquences obligatoires, au crayon. Si tu arrives à une impossibilité, le candidat de départ est faux.")
@@ -154,6 +166,19 @@ extension Tactic {
         case .hiddenRectangle: L("Rectangle caché")
         case .avoidableRectangle: L("Rectangle évitable")
         case .bugPlusOne: "BUG+1"
+        case .extendedRectangle: L("Rectangle unique étendu")
+        case .fireworkTriple: L("Feu d'artifice triple")
+        case .fireworkQuad: L("Feu d'artifice quadruple")
+        case .alignedPair: L("Exclusion par paire")
+        case .bivalueOddagon: L("Oddagone à deux chiffres")
+        case .mutantFish: L("Poisson mutant")
+        case .krakenFish: L("Poisson Kraken")
+        case .tridagon: L("Tridagone")
+        case .tridagonChain: L("Chaîne par tridagone")
+        case .exocet: "Exocet"
+        case .multiSector: L("Ensemble multi-secteurs (MSLS)")
+        case .cellForcingNet: L("Filet forcé par une case")
+        case .regionForcingNet: L("Filet forcé par une zone")
         case .alsXZ: "ALS-XZ"
         case .alsXYWing: "ALS-XY-Wing"
         case .alsChain: L("Chaîne d'ALS")

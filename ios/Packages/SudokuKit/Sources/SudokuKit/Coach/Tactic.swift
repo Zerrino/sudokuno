@@ -14,20 +14,21 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     case xyWing, wWing, xyzWing, swordfish, nakedQuad, simpleColoring, remotePair
     // Unicité
     case uniqueRectangle1, uniqueRectangle2, uniqueRectangle4, uniqueRectangle5, uniqueRectangle6
-    case uniqueRectangle3, hiddenRectangle, avoidableRectangle, bugPlusOne
+    case uniqueRectangle3, hiddenRectangle, avoidableRectangle, bugPlusOne, extendedRectangle
     // Poissons à nageoire, quadruplets
     case hiddenQuad, finnedXWing, sashimiXWing, jellyfish, finnedSwordfish, sashimiSwordfish
     case finnedJellyfish, sashimiJellyfish
     // Ensembles presque verrouillés et chaînes
-    case wxyzWing, alsXZ, sueDeCoq
+    case wxyzWing, alsXZ, sueDeCoq, fireworkTriple, fireworkQuad, alignedPair, bivalueOddagon
     case xChain, groupedXChain, xyChain, medusa, aic, groupedAIC
     case alsXYWing, alsChain, alsAIC, rectangleAIC
-    case frankenSwordfish, skLoop
+    case frankenSwordfish, mutantFish, tridagon, skLoop, exocet, multiSector
     // Dernier recours
-    case deathBlossom, cellForcingChain, unitForcingChain, contradictionChain, forcingChain, forcingNet
+    case deathBlossom, krakenFish, tridagonChain, cellForcingChain, unitForcingChain, contradictionChain, forcingChain
+    case cellForcingNet, regionForcingNet, forcingNet
 
     public enum Family: String, CaseIterable, Sendable {
-        case singles, intersections, subsets, fish, singleDigit, wings, coloring, uniqueness, lockedSets, chains, lastResort
+        case singles, intersections, subsets, fish, singleDigit, wings, coloring, uniqueness, lockedSets, chains, exotic, lastResort
     }
 
     private static let order: [Tactic: Int] = Dictionary(uniqueKeysWithValues: allCases.enumerated().map { ($1, $0) })
@@ -40,15 +41,16 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
         case .pointing, .claiming: .intersections
         case .lockedPair, .nakedPair, .hiddenPair, .lockedTriple, .nakedTriple, .hiddenTriple, .nakedQuad, .hiddenQuad: .subsets
         case .xWing, .swordfish, .jellyfish, .finnedXWing, .sashimiXWing, .finnedSwordfish, .sashimiSwordfish,
-             .finnedJellyfish, .sashimiJellyfish, .frankenSwordfish: .fish
+             .finnedJellyfish, .sashimiJellyfish, .frankenSwordfish, .mutantFish, .krakenFish: .fish
         case .skyscraper, .twoStringKite, .crane, .emptyRectangle: .singleDigit
         case .xyWing, .wWing, .xyzWing, .wxyzWing: .wings
         case .simpleColoring, .medusa: .coloring
         case .uniqueRectangle1, .uniqueRectangle2, .uniqueRectangle3, .uniqueRectangle4, .uniqueRectangle5, .uniqueRectangle6,
-             .hiddenRectangle, .avoidableRectangle, .bugPlusOne: .uniqueness
-        case .alsXZ, .sueDeCoq, .alsXYWing, .alsChain, .deathBlossom, .skLoop: .lockedSets
+             .hiddenRectangle, .avoidableRectangle, .bugPlusOne, .extendedRectangle: .uniqueness
+        case .alsXZ, .sueDeCoq, .alsXYWing, .alsChain, .deathBlossom, .alignedPair: .lockedSets
         case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC: .chains
-        case .cellForcingChain, .unitForcingChain, .contradictionChain, .forcingChain, .forcingNet: .lastResort
+        case .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .tridagonChain, .skLoop, .exocet, .multiSector: .exotic
+        case .cellForcingChain, .unitForcingChain, .contradictionChain, .forcingChain, .cellForcingNet, .regionForcingNet, .forcingNet: .lastResort
         }
     }
 
@@ -63,7 +65,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
         case ...(.nakedSingle): .facile
         case ...(.hiddenPair): .moyen
         case ...(.xWing): .difficile
-        case ...(.bugPlusOne): .expert
+        case ...(.extendedRectangle): .expert
         case ...(.groupedAIC): .diabolique
         default: .legende
         }

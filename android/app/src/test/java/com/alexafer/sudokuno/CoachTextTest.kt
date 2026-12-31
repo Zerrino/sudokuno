@@ -2,11 +2,15 @@ package com.alexafer.sudokuno
 
 import androidx.compose.ui.geometry.Offset
 import com.alexafer.sudokuno.i18n.AppLanguage
+import com.alexafer.sudokuno.kit.Grid
 import com.alexafer.sudokuno.kit.PuzzleCode
 import com.alexafer.sudokuno.kit.PuzzleFactory
+import com.alexafer.sudokuno.kit.Solver
 import com.alexafer.sudokuno.kit.Sudoku
 import com.alexafer.sudokuno.kit.coach.CellSet
 import com.alexafer.sudokuno.kit.coach.Coach
+import com.alexafer.sudokuno.kit.coach.CoachSolver
+import com.alexafer.sudokuno.kit.coach.CoachStep
 import com.alexafer.sudokuno.kit.coach.CoachedStep
 import com.alexafer.sudokuno.kit.coach.InferenceNode
 import com.alexafer.sudokuno.kit.coach.Say
@@ -46,14 +50,27 @@ class CoachTextTest {
         }
     }
 
-    /** Aucun code de format ne reste à l'écran, dans aucune langue, sur une grille courte et sur une Diabolique. */
+    /** Sur une grille extrême, un exemple de chaque technique qui y apparaît, essayée seule à chaque étape. */
+    private fun toolbox(): List<CoachStep> {
+        val grid = Grid.parse(".....6......18...66..23..1.2....8..3..9....7..3....5..3....1..2.7..4.9....5....4.")!!
+        val solution = Solver.solutions(grid, limit = 2)!!.single()
+        val solver = CoachSolver(grid)
+        val out = LinkedHashMap<Tactic, CoachStep>()
+        while (!solver.isSolved) {
+            for (t in Tactic.entries) if (t !in out && t != Tactic.FORCING_NET) solver.step(t, solution)?.let { out[t] = it }
+            solver.apply(solver.nextStep(solution = solution)!!)
+        }
+        assertTrue("${out.keys}", out.keys.count { it.family == Tactic.Family.EXOTIC } >= 2)
+        return out.values.toList()
+    }
+
+    /** Aucun code de format ne reste à l'écran, dans aucune langue : une grille courte, une Diabolique, une extrême. */
     @Test fun everySentenceIsFilledIn() {
         val leftover = Regex("%|\\$[@s]")
-        for (code in listOf("SKN1-M-75TD-C9X3-P8DR-4C", "SKN1-D-0000-0003-NQK8-NN")) {
-            val steps = explain(code)
+        for (steps in listOf(explain("SKN1-M-75TD-C9X3-P8DR-4C"), explain("SKN1-D-0000-0003-NQK8-NN")).map { s -> s.mapNotNull { it.step } } + listOf(toolbox())) {
             for (language in AppLanguage.entries - AppLanguage.SYSTEM) {
                 TestSupport.loadTranslations(language)
-                for (step in steps.mapNotNull { it.step }) {
+                for (step in steps) {
                     assertTrue(CoachText.title(step).isNotEmpty())
                     for (beat in step.beats) for (text in listOf(CoachText.text(beat), CoachText.spoken(beat)))
                         assertTrue(text, text.isNotEmpty() && !leftover.containsMatchIn(text))

@@ -28,6 +28,9 @@ class CoachSolver(values: IntArray, candidates: IntArray, val givens: Grid?, val
 
     val isSolved: Boolean get() = values.none { it == 0 }
 
+    /** Première case vide ayant le moins de candidats : celle qu'on révèle quand la logique est à court. */
+    fun mostConstrainedCell(): Int = (0 until 81).filter { values[it] == 0 }.minBy { popcount(candidates[it]) }
+
     fun apply(step: CoachStep) {
         for (p in step.placements) place(p.cell, p.digit)
         for (e in step.eliminations) candidates[e.cell] = candidates[e.cell] and Sudoku.bit(e.digit).inv()
@@ -43,7 +46,7 @@ class CoachSolver(values: IntArray, candidates: IntArray, val givens: Grid?, val
     /**
      * Le coup le plus simple. `limit` : ne pas chercher au-delà de cette technique.
      * `solution` sert seulement à ne pas essayer des hypothèses justes dans les preuves par l'absurde ; sans elle,
-     * ces preuves (les deux dernières techniques) ne sont pas cherchées.
+     * ces preuves (FORCING_CHAIN et FORCING_NET) ne sont pas cherchées.
      */
     fun nextStep(limit: Tactic = Tactic.FORCING_NET, solution: Grid? = null): CoachStep? {
         val board = CoachBoard(this)
@@ -53,8 +56,7 @@ class CoachSolver(values: IntArray, candidates: IntArray, val givens: Grid?, val
             val step = stage.find(board, null)
             if (step != null && step.tactic <= limit) return step
         }
-        if (solution != null && limit >= Tactic.FORCING_CHAIN) return board.proofStep(solution)
-        return null
+        return board.lastResort(limit, solution)
     }
 
     /** Un coup de cette technique précise, si la grille en contient un (exercices, campagne). */
@@ -66,8 +68,12 @@ class CoachSolver(values: IntArray, candidates: IntArray, val givens: Grid?, val
             val step = stage.find(board, tactic)
             if (step != null && step.tactic == tactic) return step
         }
-        if (tactic >= Tactic.FORCING_CHAIN && solution != null) return board.proofStep(solution)?.takeIf { it.tactic == tactic }
-        return null
+        return when (tactic) {
+            Tactic.CELL_FORCING_NET, Tactic.REGION_FORCING_NET -> board.forcingNet(tactic)
+            Tactic.FORCING_CHAIN, Tactic.FORCING_NET ->
+                if (solution == null) null else board.proofStep(solution, nested = tactic == Tactic.FORCING_NET)?.takeIf { it.tactic == tactic }
+            else -> null
+        }
     }
 }
 
@@ -102,6 +108,14 @@ internal class CoachBoard(s: CoachSolver) {
     }
 
     val isBroken: Boolean get() = empty.cells.any { cand[it] == 0 }
+
+    /** Quand aucun motif ni aucune chaîne ne suffit, du plus lisible au plus long. */
+    fun lastResort(limit: Tactic, solution: Grid?): CoachStep? {
+        if (limit >= Tactic.FORCING_CHAIN && solution != null) proofStep(solution, nested = false)?.let { return it }
+        if (limit >= Tactic.CELL_FORCING_NET) forcingNet(null)?.let { if (it.tactic <= limit) return it }
+        if (limit >= Tactic.FORCING_NET && solution != null) return proofStep(solution, nested = true)
+        return null
+    }
 
     // Calculés au premier besoin, puis réutilisés par les étapes suivantes de la même recherche.
     private val graphs = arrayOfNulls<InferenceGraph>(InferenceGraph.Kind.entries.size)
@@ -161,6 +175,7 @@ internal class CoachBoard(s: CoachSolver) {
             ) { b, only -> b.uniqueRectangle(only) },
             Stage(Tactic.AVOIDABLE_RECTANGLE) { b, _ -> b.avoidableRectangle() },
             Stage(Tactic.BUG_PLUS_ONE) { b, _ -> b.bugPlusOne() },
+            Stage(Tactic.EXTENDED_RECTANGLE) { b, _ -> b.extendedRectangle() },
             Stage(Tactic.HIDDEN_QUAD) { b, _ -> b.hiddenSubset(4, Tactic.HIDDEN_QUAD) },
             Stage(Tactic.FINNED_X_WING) { b, _ -> b.finnedFish(2, sashimi = false) },
             Stage(Tactic.SASHIMI_X_WING) { b, _ -> b.finnedFish(2, sashimi = true) },
@@ -172,6 +187,10 @@ internal class CoachBoard(s: CoachSolver) {
             Stage(Tactic.WXYZ_WING) { b, _ -> b.alsXZ(4..4 step 1, Tactic.WXYZ_WING) },
             Stage(Tactic.ALS_XZ) { b, _ -> b.alsXZ(3..5 step 2, Tactic.ALS_XZ) },
             Stage(Tactic.SUE_DE_COQ) { b, _ -> b.sueDeCoq() },
+            Stage(Tactic.FIREWORK_TRIPLE) { b, _ -> b.fireworkTriple() },
+            Stage(Tactic.FIREWORK_QUAD) { b, _ -> b.fireworkQuad() },
+            Stage(Tactic.ALIGNED_PAIR) { b, _ -> b.alignedPairExclusion() },
+            Stage(Tactic.BIVALUE_ODDAGON) { b, _ -> b.bivalueOddagon() },
             Stage(Tactic.X_CHAIN) { b, _ -> b.chain(InferenceGraph.Kind.DIGIT, Tactic.X_CHAIN) },
             Stage(Tactic.GROUPED_X_CHAIN) { b, _ -> b.chain(InferenceGraph.Kind.GROUPED_DIGIT, Tactic.GROUPED_X_CHAIN) },
             Stage(Tactic.XY_CHAIN) { b, _ -> b.chain(InferenceGraph.Kind.BIVALUE, Tactic.XY_CHAIN) },
@@ -189,10 +208,15 @@ internal class CoachBoard(s: CoachSolver) {
                 if (b.uniqueness) b.chain(InferenceGraph.Kind.EVERYTHING_AND_RECTANGLES, Tactic.RECTANGLE_AIC) else null
             },
             Stage(Tactic.FRANKEN_SWORDFISH) { b, _ -> b.frankenFish() },
+            Stage(Tactic.MUTANT_FISH) { b, _ -> b.mutantFish() },
+            Stage(Tactic.TRIDAGON) { b, _ -> b.tridagon() },
             Stage(Tactic.SK_LOOP) { b, _ -> b.skLoopStep() },
-            Stage(Tactic.DEATH_BLOSSOM, Tactic.CELL_FORCING_CHAIN, Tactic.UNIT_FORCING_CHAIN, Tactic.CONTRADICTION_CHAIN) { b, only ->
-                b.forcing(only)
-            },
+            Stage(Tactic.EXOCET) { b, _ -> b.exocet() },
+            Stage(Tactic.MULTI_SECTOR) { b, _ -> b.multiSectorLockedSet() },
+            Stage(
+                Tactic.DEATH_BLOSSOM, Tactic.KRAKEN_FISH, Tactic.TRIDAGON_CHAIN, Tactic.CELL_FORCING_CHAIN,
+                Tactic.UNIT_FORCING_CHAIN, Tactic.CONTRADICTION_CHAIN,
+            ) { b, only -> b.forcing(only) },
         )
     }
 }

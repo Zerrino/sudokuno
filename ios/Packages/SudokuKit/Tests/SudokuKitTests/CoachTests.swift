@@ -44,24 +44,24 @@ struct CoachTests {
         var hex: String { let s = String(h, radix: 16); return String(repeating: "0", count: 16 - s.count) + s }
     }
 
-    static func solveSignature(_ grid: Grid) throws -> String {
+    static func solveSignature(_ grid: Grid, _ seen: inout Set<Tactic>) throws -> String {
         let solution = try #require(Solver.solutions(grid, limit: 2)?.first)
         let e = try #require(Coach.explain(grid, solution: solution))
         #expect(e.reveals == 0)
         var f = FNV()
-        for s in e.steps { f.add(text(try #require(s.step))) }
+        for s in e.steps { let step = try #require(s.step); seen.insert(step.tactic); f.add(text(step)) }
         return "\(e.steps.count)-\(f.hex)"
     }
 
     /// Chaque technique, une par une, sur les deux premiers états où les singletons ne suffisent plus.
-    static func toolboxSignature(_ grid: Grid) throws -> String {
+    static func toolboxSignature(_ grid: Grid, _ seen: inout Set<Tactic>) throws -> String {
         let solution = try #require(Solver.solutions(grid, limit: 2)?.first)
         var solver = CoachSolver(grid), f = FNV(), states = 0, found = 0
         while states < 2, !solver.isSolved, let step = solver.nextStep(solution: solution) {
             if step.placements.isEmpty {
                 states += 1
-                for t in Tactic.allCases where t < .forcingChain {
-                    if let s = solver.step(using: t) { found += 1; f.add(text(s)); try check(s, solver, solution) }
+                for t in Tactic.allCases where t != .forcingChain && t != .forcingNet {
+                    if let s = solver.step(using: t) { seen.insert(t); found += 1; f.add(text(s)); try check(s, solver, solution) }
                 }
             }
             solver.apply(step)
@@ -119,14 +119,18 @@ struct CoachTests {
         lines = Array(lines.suffix(6)) // sans optimisation, le corpus entier prend sept minutes
         #endif
         let record = ProcessInfo.processInfo.environment["COACH_RECORD"] != nil
-        var out: [String] = []
+        var out: [String] = [], seen = Set<Tactic>()
         for line in lines {
             let parts = line.split(separator: " ").map(String.init)
             let grid = try #require(Grid(string: parts[0]))
-            let now = [try Self.solveSignature(grid), try Self.toolboxSignature(grid)]
+            let now = [try Self.solveSignature(grid, &seen), try Self.toolboxSignature(grid, &seen)]
             if !record { #expect(Array(parts.dropFirst()) == now, "\(parts[0])") }
             out.append(([parts[0]] + now).joined(separator: " "))
         }
+        #if !DEBUG
+        let missing = Tactic.allCases.filter { !seen.contains($0) }.map(\.rawValue).joined(separator: ", ")
+        #expect(missing == "", "chaque technique doit apparaître dans le corpus")
+        #endif
         if record {
             let head = "# Corpus commun du Coach (iOS, Android) : grille, résolution, techniques isolées. Voir CoachTests.swift.\n"
             try (head + out.joined(separator: "\n") + "\n").write(to: Self.corpusURL, atomically: true, encoding: .utf8)

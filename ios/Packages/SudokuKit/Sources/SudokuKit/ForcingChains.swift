@@ -249,7 +249,8 @@ extension LogicalSolver {
     /// Meilleure preuve par l'absurde disponible : la plus courte avec des singletons seuls, sinon la première
     /// qui demande des suppositions imbriquées. `falseCandidates` limite la recherche aux candidats réellement faux
     /// (un candidat vrai ne mène jamais à une contradiction : inutile de l'essayer).
-    public func forcingStep(solution: Grid) -> LogicStep? {
+    /// `nested` : autoriser les suppositions imbriquées quand les singletons seuls ne suffisent pas.
+    public func forcingStep(solution: Grid, nested: Bool = true) -> LogicStep? {
         var targets: [CandidateRef] = []
         for c in 0..<81 where values[c] == 0 {
             for d in Sudoku.digits(candidates[c]) where d != solution[c] { targets.append(CandidateRef(cell: c, digit: d)) }
@@ -259,7 +260,7 @@ extension LogicalSolver {
             guard let p = ForcingSearch.refute(t, values: values, candidates: candidates, nested: false) else { continue }
             if best == nil || p.size < best!.size { best = p }
         }
-        if best == nil {
+        if best == nil && nested {
             // Suppositions imbriquées : bien plus coûteuses. On essaie d'abord les cases les plus contraintes,
             // et on s'arrête à la première preuve assez courte (ou après quelques preuves, en gardant la plus courte).
             let ordered = targets.sorted {

@@ -412,7 +412,8 @@ final class GameSession: Identifiable {
             if hintStage >= 3 { applyHint(hint) }
             return
         }
-        guard hintsRemaining > 0 || freeHintAvailable, let hint = HintEngine.hint(values: values, notes: notes, solution: puzzle.solution) else { return }
+        guard hintsRemaining > 0 || freeHintAvailable, let hint = HintEngine.hint(values: values, notes: notes, solution: puzzle.solution,
+                                                                                      uniqueness: SettingKey.bool(SettingKey.uniqueness)) else { return }
         if !hintIsFree(hint) {
             guard hintsRemaining > 0 else { return }
             hintsUsed += 1

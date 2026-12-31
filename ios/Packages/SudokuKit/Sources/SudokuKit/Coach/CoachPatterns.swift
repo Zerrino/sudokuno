@@ -522,9 +522,9 @@ extension CoachBoard {
                          paint: Paint(cells: s.focus, otherCells: s.pivots, on: on, off: off))
     }
 
-    func proofStep(solution: Grid) -> CoachStep? {
+    func proofStep(solution: Grid, nested: Bool) -> CoachStep? {
         let old = LogicalSolver(values: values, candidates: cand)
-        guard let s = old.forcingStep(solution: solution), let proof = s.proof else { return nil }
+        guard let s = old.forcingStep(solution: solution, nested: nested), let proof = s.proof else { return nil }
         let a = proof.assumption
         var step = CoachStep(proof.isNested ? .forcingNet : .forcingChain, eliminations: s.eliminations,
                              look: [Say("Aucun motif ne suffit ici : on raisonne par l'absurde. Suppose que %1$@ contienne le %2$@.", .cell(a.cell), .digit(a.digit))],

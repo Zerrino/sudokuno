@@ -114,6 +114,7 @@ import com.alexafer.sudokuno.kit.Hint
 import com.alexafer.sudokuno.kit.Grid
 import com.alexafer.sudokuno.kit.Sudoku
 import com.alexafer.sudokuno.kit.Technique
+import com.alexafer.sudokuno.kit.coach.Tactic
 import com.alexafer.sudokuno.model.AppModel
 import com.alexafer.sudokuno.model.CompletionSummary
 import com.alexafer.sudokuno.model.GameMode
@@ -638,8 +639,8 @@ private fun HintBanner(hint: Hint, stage: Int, onNext: () -> Unit, onClose: () -
             else L("Dans ce bloc, une case a perdu le bon chiffre de ses notes.")
         Hint.Kind.REVELATION -> if (stage >= 2) L("Cette case est la plus contrainte de la grille.") else L("Aucune technique classique ne s'applique ici. Regarde ce bloc.")
         Hint.Kind.PLACEMENT -> if (stage >= 2) when (hint.technique) {
-            Technique.NAKED_SINGLE -> L("Dans cette case, un seul chiffre est encore possible. Lequel ?")
-            Technique.HIDDEN_SINGLE -> L("Dans %@, un des chiffres manquants ne peut aller que dans cette case. Lequel ?", region)
+            Tactic.NAKED_SINGLE, Tactic.FULL_HOUSE -> L("Dans cette case, un seul chiffre est encore possible. Lequel ?")
+            Tactic.HIDDEN_SINGLE_BOX, Tactic.HIDDEN_SINGLE_LINE -> L("Dans %@, un des chiffres manquants ne peut aller que dans cette case. Lequel ?", region)
             else -> L("Cette case n'a plus qu'une possibilité.")
         } else L("Regarde %@.", region) + (hint.supportingTechnique?.let { " " + L("Pense d'abord à éliminer des candidats (%@).", it.displayName) } ?: "")
     }

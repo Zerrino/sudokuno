@@ -3,7 +3,6 @@ package com.alexafer.sudokuno.kit.coach
 import com.alexafer.sudokuno.kit.CandidateRef
 import com.alexafer.sudokuno.kit.Grid
 import com.alexafer.sudokuno.kit.Placement
-import com.alexafer.sudokuno.kit.popcount
 
 /** Une étape du Coach : l'état de la grille AVANT le coup, puis le coup et son explication (Coach.swift). */
 class CoachedStep(
@@ -47,7 +46,7 @@ object Coach {
                 counts[step.tactic.ordinal]++
                 solver.apply(step)
             } else {
-                val cell = (0 until 81).filter { solver.values[it] == 0 }.minBy { popcount(solver.candidates[it]) }
+                val cell = solver.mostConstrainedCell()
                 next = CoachedStep(solver.values.copyOf(), solver.candidates.copyOf(), null, Placement(cell, solution[cell]))
                 reveals++
                 solver.place(cell, solution[cell])

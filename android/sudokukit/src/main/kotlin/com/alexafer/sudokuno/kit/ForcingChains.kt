@@ -254,8 +254,9 @@ private const val NESTED_PROOFS_COMPARED = 12
  * Meilleure preuve par l'absurde disponible : la plus courte avec des singletons seuls, sinon la première
  * qui demande des suppositions imbriquées. Seuls les candidats réellement faux sont essayés
  * (un candidat vrai ne mène jamais à une contradiction).
+ * `nested` : autoriser les suppositions imbriquées quand les singletons seuls ne suffisent pas.
  */
-fun LogicalSolver.forcingStep(solution: Grid): LogicStep? {
+fun LogicalSolver.forcingStep(solution: Grid, nested: Boolean = true): LogicStep? {
     val targets = ArrayList<CandidateRef>()
     for (c in 0 until 81) if (values[c] == 0) {
         for (d in Sudoku.digits(candidates[c])) if (d != solution[c]) targets.add(CandidateRef(c, d))
@@ -265,7 +266,7 @@ fun LogicalSolver.forcingStep(solution: Grid): LogicStep? {
         val p = ForcingSearch.refute(t, values, candidates, nested = false) ?: continue
         if (best == null || p.size < best.size) best = p
     }
-    if (best == null) {
+    if (best == null && nested) {
         val ordered = targets.sortedWith(compareBy({ popcount(candidates[it.cell]) }, { it.cell }, { it.digit }))
         var found = 0
         for (t in ordered) {

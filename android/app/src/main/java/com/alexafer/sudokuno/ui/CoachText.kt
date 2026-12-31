@@ -76,7 +76,7 @@ object CoachText {
         Tactic.X_WING, Tactic.SWORDFISH, Tactic.JELLYFISH ->
             L("Ne regarde qu'un seul chiffre à la fois. Cherche des lignes où il n'a que deux places (ou trois), et vérifie si ces places tombent dans les mêmes colonnes. Pense aussi à inverser lignes et colonnes.")
         Tactic.FINNED_X_WING, Tactic.SASHIMI_X_WING, Tactic.FINNED_SWORDFISH, Tactic.SASHIMI_SWORDFISH,
-        Tactic.FINNED_JELLYFISH, Tactic.SASHIMI_JELLYFISH, Tactic.FRANKEN_SWORDFISH ->
+        Tactic.FINNED_JELLYFISH, Tactic.SASHIMI_JELLYFISH, Tactic.FRANKEN_SWORDFISH, Tactic.MUTANT_FISH, Tactic.KRAKEN_FISH ->
             L("Cherche un X-Wing ou un Swordfish raté de peu : une ou deux places en trop, toutes dans le même bloc. Regarde alors les cases de ce bloc que le motif complet aurait nettoyées.")
         Tactic.SKYSCRAPER, Tactic.TWO_STRING_KITE, Tactic.CRANE, Tactic.EMPTY_RECTANGLE ->
             L("Ne regarde qu'un chiffre. Repère deux zones où il n'a que deux places, puis cherche une place de l'une qui voit une place de l'autre. Les deux places restantes font alors le travail.")
@@ -91,7 +91,8 @@ object CoachText {
         Tactic.REMOTE_PAIR ->
             L("Quand quatre cases ou plus ont les deux mêmes candidats, essaie de passer de l'une à l'autre. Après un nombre impair de pas, les deux bouts sont forcément différents.")
         Tactic.UNIQUE_RECTANGLE_1, Tactic.UNIQUE_RECTANGLE_2, Tactic.UNIQUE_RECTANGLE_3, Tactic.UNIQUE_RECTANGLE_4,
-        Tactic.UNIQUE_RECTANGLE_5, Tactic.UNIQUE_RECTANGLE_6, Tactic.HIDDEN_RECTANGLE, Tactic.AVOIDABLE_RECTANGLE ->
+        Tactic.UNIQUE_RECTANGLE_5, Tactic.UNIQUE_RECTANGLE_6, Tactic.HIDDEN_RECTANGLE, Tactic.AVOIDABLE_RECTANGLE,
+        Tactic.EXTENDED_RECTANGLE ->
             L("Repère deux cases à deux candidats identiques sur une même ligne ou colonne, puis cherche les mêmes chiffres en face, dans un seul autre bloc. Si le rectangle se ferme, une de ses cases doit casser le motif.")
         Tactic.BUG_PLUS_ONE ->
             L("En fin de grille, quand presque toutes les cases ont deux candidats, cherche la seule qui en a trois. Le bon chiffre est celui qui a trois places dans sa ligne, sa colonne et son bloc.")
@@ -102,7 +103,19 @@ object CoachText {
             L("Pars d'un « soit l'un, soit l'autre » : un chiffre qui n'a que deux places dans une unité, ou une case à deux candidats. Suis ces liens de proche en proche, en alternant. Quand les deux bouts visent un même candidat, il tombe.")
         Tactic.SK_LOOP ->
             L("Sur une grille qui résiste à tout, cherche quatre chiffres déjà posés qui forment un rectangle sur quatre blocs. Regarde les deux voisines de chacun sur sa ligne et sur sa colonne, à l'intérieur de son bloc : si ces seize cases se partagent peu de chiffres, compte-les.")
-        Tactic.CELL_FORCING_CHAIN, Tactic.UNIT_FORCING_CHAIN ->
+        Tactic.FIREWORK_TRIPLE, Tactic.FIREWORK_QUAD ->
+            L("Choisis une ligne et une colonne qui se coupent. Hors du bloc du croisement, cherche des chiffres qui n'y ont chacun qu'une place, toujours les deux mêmes. Avec trois chiffres dans ce cas, le motif est complet.")
+        Tactic.ALIGNED_PAIR ->
+            L("Prends deux cases entourées de petits groupes presque verrouillés. Pour un chiffre de la première, essaie chaque chiffre de la seconde : si toutes les paires cassent un groupe, ce chiffre tombe.")
+        Tactic.BIVALUE_ODDAGON ->
+            L("Quand les deux mêmes candidats reviennent dans beaucoup de cases, cherche une boucle de cinq ou sept cases qui se voient de proche en proche. Repère ensuite celles qui ont un candidat en plus.")
+        Tactic.TRIDAGON, Tactic.TRIDAGON_CHAIN ->
+            L("Repère trois chiffres absents de quatre blocs en rectangle. Si les trois mêmes candidats y remplissent trois cases par bloc, une par ligne et par colonne, regarde les rares cases qui ont autre chose.")
+        Tactic.EXOCET ->
+            L("Sur une grille extrême, cherche dans un bloc deux cases alignées qui n'ont que trois ou quatre candidats en tout. Regarde ensuite dans les deux blocs voisins si ces chiffres n'ont qu'une case possible par colonne.")
+        Tactic.MULTI_SECTOR ->
+            L("Sépare les chiffres en deux groupes. Prends quelques lignes et colonnes, puis compte un groupe par ligne et l'autre par colonne. S'il y a autant de chiffres comptés que de cases vides, le motif est là.")
+        Tactic.CELL_FORCING_CHAIN, Tactic.UNIT_FORCING_CHAIN, Tactic.CELL_FORCING_NET, Tactic.REGION_FORCING_NET ->
             L("Prends une case à deux ou trois candidats, ou un chiffre qui a peu de places dans une zone. Suis les conséquences de chaque possibilité : si elles se rejoignent, la conclusion est sûre.")
         Tactic.CONTRADICTION_CHAIN, Tactic.FORCING_CHAIN, Tactic.FORCING_NET ->
             L("C'est l'outil de dernier recours des experts, quand aucun motif ne se voit. Choisis un candidat dans une case très contrainte et déroule ses conséquences obligatoires, au crayon. Si tu arrives à une impossibilité, le candidat de départ est faux.")
@@ -155,6 +168,19 @@ val Tactic.displayName: String
         Tactic.HIDDEN_RECTANGLE -> L("Rectangle caché")
         Tactic.AVOIDABLE_RECTANGLE -> L("Rectangle évitable")
         Tactic.BUG_PLUS_ONE -> "BUG+1"
+        Tactic.EXTENDED_RECTANGLE -> L("Rectangle unique étendu")
+        Tactic.FIREWORK_TRIPLE -> L("Feu d'artifice triple")
+        Tactic.FIREWORK_QUAD -> L("Feu d'artifice quadruple")
+        Tactic.ALIGNED_PAIR -> L("Exclusion par paire")
+        Tactic.BIVALUE_ODDAGON -> L("Oddagone à deux chiffres")
+        Tactic.MUTANT_FISH -> L("Poisson mutant")
+        Tactic.KRAKEN_FISH -> L("Poisson Kraken")
+        Tactic.TRIDAGON -> L("Tridagone")
+        Tactic.TRIDAGON_CHAIN -> L("Chaîne par tridagone")
+        Tactic.EXOCET -> "Exocet"
+        Tactic.MULTI_SECTOR -> L("Ensemble multi-secteurs (MSLS)")
+        Tactic.CELL_FORCING_NET -> L("Filet forcé par une case")
+        Tactic.REGION_FORCING_NET -> L("Filet forcé par une zone")
         Tactic.ALS_XZ -> "ALS-XZ"
         Tactic.ALS_XY_WING -> "ALS-XY-Wing"
         Tactic.ALS_CHAIN -> L("Chaîne d'ALS")

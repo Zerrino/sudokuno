@@ -16,9 +16,9 @@ public struct Hint: Hashable, Sendable {
     public let cell: Int
     public let digit: UInt8
     /// Technique qui permet de placer le chiffre.
-    public let technique: Technique?
+    public let technique: Tactic?
     /// Technique d'élimination la plus difficile utilisée avant (ex. une paire), s'il y en a une.
-    public let supportingTechnique: Technique?
+    public let supportingTechnique: Tactic?
     public let region: [Int]
     public let focus: [Int]
 }
@@ -27,15 +27,16 @@ public enum HintEngine {
 
     /// Calcule un indice à partir de l'état ACTUEL de la grille du joueur, sans tenir compte de ses notes
     /// (équivaut à `hint(values:notes:solution:)` avec des notes vides).
-    public static func hint(values: [UInt8], solution: Grid) -> Hint? {
-        hint(values: values, notes: [UInt16](repeating: 0, count: 81), solution: solution)
+    public static func hint(values: [UInt8], solution: Grid, uniqueness: Bool = true) -> Hint? {
+        hint(values: values, notes: [UInt16](repeating: 0, count: 81), solution: solution, uniqueness: uniqueness)
     }
 
     /// Calcule un indice à partir de l'état ACTUEL de la grille et des notes du joueur.
     /// `notes[i]` : masque des chiffres notés dans la case i (`Sudoku.bit(d)` = `1 << (d - 1)`, chiffre 1 = bit 0).
     /// Priorité : 1) chiffre faux posé ; 2) première case vide (0…80) dont les notes, non vides, n'ont pas le chiffre
     /// de la solution ; 3) placement logique ; 4) révélation.
-    public static func hint(values: [UInt8], notes: [UInt16], solution: Grid) -> Hint? {
+    /// Le placement vient du moteur du Coach (`uniqueness` : techniques qui supposent une solution unique).
+    public static func hint(values: [UInt8], notes: [UInt16], solution: Grid, uniqueness: Bool = true) -> Hint? {
         if let wrong = (0..<81).first(where: { values[$0] != 0 && values[$0] != solution[$0] }) {
             return Hint(kind: .mistake, cell: wrong, digit: solution[wrong], technique: nil, supportingTechnique: nil,
                         region: Sudoku.units[18 + Sudoku.box(wrong)], focus: [wrong])
@@ -49,15 +50,17 @@ public enum HintEngine {
                         region: Sudoku.units[18 + Sudoku.box(bad)], focus: [bad])
         }
 
-        var solver = LogicalSolver(Grid(cells: values))
-        var supporting: Technique?
+        var solver = CoachSolver(values: values, givens: nil, uniqueness: uniqueness)
+        var supporting: Tactic?
         while let step = solver.nextStep() {
             if let p = step.placements.first {
-                let region = step.unit.map { Sudoku.units[$0] } ?? Sudoku.units[18 + Sudoku.box(p.cell)]
-                return Hint(kind: .placement, cell: p.cell, digit: p.digit, technique: step.technique,
-                            supportingTechnique: supporting, region: region, focus: step.focus)
+                // Une seule unité en jeu : c'est elle qu'on montre. Sinon, le bloc de la case.
+                let units = step.overview.units
+                let region = Sudoku.units[units.count == 1 ? units[0] : 18 + Sudoku.box(p.cell)]
+                return Hint(kind: .placement, cell: p.cell, digit: p.digit, technique: step.tactic,
+                            supportingTechnique: supporting, region: region, focus: step.overview.cells)
             }
-            supporting = max(supporting ?? step.technique, step.technique)
+            supporting = max(supporting ?? step.tactic, step.tactic)
             solver.apply(step)
         }
 
