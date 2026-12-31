@@ -1,0 +1,13 @@
+{
+  "idee": "On ajoute des zones entières, on en retire autant, et on efface ce qui est commun. Les cases qui restent d'un côté et de l'autre contiennent les mêmes chiffres.",
+  "quand": "Surtout pour s'exercer : dans une grille classique, un poisson ou une chaîne donne déjà le même retrait. Le cas connu est l'anneau de Phistomefel : les 16 cases qui entourent le bloc central ont les mêmes chiffres que les 16 cases des quatre coins.",
+  "reperer": [
+    "Choisis deux lignes de deux bandes différentes et deux colonnes, elles aussi de deux bandes différentes. Pour l'anneau connu : lignes 3 et 7, colonnes 3 et 7.",
+    "Ajoute ces quatre zones. Leurs quatre croisements comptent double.",
+    "Retire les quatre blocs où elles se croisent. Il reste 16 cases d'un côté, et 16 cases des blocs de l'autre.",
+    "Cherche un chiffre dont tu connais le nombre exact dans l'un des deux groupes.",
+    "Si l'autre groupe a déjà ce nombre, efface le chiffre de ses autres cases."
+  ],
+  "pourquoi": "Une zone contient chaque chiffre une fois. Quatre zones ajoutées et quatre zones retirées : le total est de zéro pour chaque chiffre. Ce qui reste d'un côté équilibre donc ce qui reste de l'autre.",
+  "piege": "Compte aussi les croisements : ils sont dans deux zones et dans un seul bloc, donc ils restent dans l'anneau. Et un nombre n'est exact que si le chiffre n'est plus possible ailleurs dans le groupe."
+}

@@ -1,0 +1,13 @@
+{
+  "idee": "Trois lignes voisines et leurs trois blocs forment une bande. Les chiffres y descendent ou y montent d'un bloc à l'autre, et on sait combien font l'un et l'autre.",
+  "quand": "Quand une bande a déjà plusieurs chiffres posés et que ses lignes et ses blocs, pris un par un, ne donnent plus rien. Elle est rare et demande de la patience.",
+  "reperer": [
+    "Prends trois lignes voisines, ou trois colonnes, et leurs trois blocs.",
+    "Pour chaque chiffre, note ses parcours possibles. Il avance si, d'un bloc au suivant, il passe à la rangée suivante. Il recule s'il passe à la précédente. Après la dernière rangée, on revient à la première.",
+    "Appelle N le nombre de chiffres qui avancent depuis une rangée du premier bloc. Il est le même pour les trois rangées. Chaque parcours qui avance prend N chiffres, chaque parcours qui recule en prend 3 - N.",
+    "Suppose un chiffre à une place, puis essaie N = 0, 1, 2 et 3.",
+    "Si chaque valeur donne un parcours trop plein ou impossible à remplir, efface le chiffre de cette place."
+  ],
+  "pourquoi": "Dans le bloc du milieu, chaque rangée reçoit trois chiffres : ceux qui avancent depuis une rangée et ceux qui reculent depuis une autre. Si la première en fait avancer un, la seconde en fait reculer deux, donc avancer un aussi. Le nombre est bien le même partout.",
+  "piege": "Un chiffre n'est obligé de suivre un parcours que si tous ses autres parcours sont barrés. Pour en barrer un, il suffit d'un bloc où il n'a plus de place sur la bonne rangée."
+}

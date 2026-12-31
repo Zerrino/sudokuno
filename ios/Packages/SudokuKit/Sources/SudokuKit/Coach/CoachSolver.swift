@@ -203,6 +203,7 @@ struct CoachBoard {
         Stage(tactics: [.rotatingPattern]) { b, _ in b.rotatingPattern() },
         Stage(tactics: [.qiuPattern]) { b, _ in b.qiuPattern() },
         Stage(tactics: [.alignedPair]) { b, _ in b.alignedPairExclusion() },
+        Stage(tactics: [.braidAnalysis]) { b, _ in b.braidAnalysis() },
         Stage(tactics: [.bivalueOddagon]) { b, _ in b.bivalueOddagon() },
         Stage(tactics: [.xChain]) { b, _ in b.chain(.digit, only: .xChain) },
         Stage(tactics: [.groupedXChain]) { b, _ in b.chain(.groupedDigit, only: .groupedXChain) },
@@ -219,6 +220,7 @@ struct CoachBoard {
         Stage(tactics: [.subsetCount]) { b, _ in b.subsetCount(size: 7) },
         Stage(tactics: [.fatRing]) { b, _ in b.fatRing(size: 8) },
         Stage(tactics: [.alsXYWing]) { b, _ in b.chain(.lockedSets, maxNodes: 6, only: .alsXYWing) },
+        Stage(tactics: [.alignedTriple]) { b, _ in b.alignedTriple() },
         Stage(tactics: [.aic]) { b, _ in b.chain(.basic, only: .aic) },
         Stage(tactics: [.groupedAIC]) { b, _ in b.chain(.grouped, only: .groupedAIC) },
         Stage(tactics: [.alsChain]) { b, _ in b.chain(.lockedSets, only: .alsChain) },
@@ -238,7 +240,11 @@ struct CoachBoard {
         Stage(tactics: [.skLoop]) { b, _ in b.skLoopStep() },
         Stage(tactics: [.exocet, .alignedExocet, .singleTargetExocet, .seniorExocet, .doubleExocet]) { b, only in b.exocets(only) },
         Stage(tactics: [.multiSector]) { b, _ in b.multiSectorLockedSet() },
+        // Un seul chiffre à la fois : un poisson ou un gabarit le retire déjà. Elle ne sort que si on la demande (fiche, exercices).
+        Stage(tactics: [.setEquivalence]) { b, only in only == nil ? nil : b.setEquivalence() },
         Stage(tactics: [.fourDigitPattern]) { b, _ in b.impossiblePattern(4) },
+        // Jamais la plus courte : elle ne sort que si on la demande (fiche, exercices). Voir tools/coach/lots/Fleur.md.
+        Stage(tactics: [.blossomLoop]) { b, only in only == nil ? nil : b.blossomLoop(only) },
         Stage(tactics: [.deathBlossom, .krakenFish, .krakenJellyfish, .tridagonChain, .cellForcingChain, .unitForcingChain, .contradictionChain]) { b, only in b.forcing(only) },
     ]
 }

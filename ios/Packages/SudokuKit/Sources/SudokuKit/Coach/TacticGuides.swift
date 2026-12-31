@@ -1129,6 +1129,22 @@ extension TacticGuide {
                 example: CoachExample(givens: "003000205000000080702580400000050002801403609500060000005036901040000000608004500",
                                       values: "083600205050300080702580400000050002821473659507060004275836941049005068608094520",
                                       candidates: "0900000009a000a000880018000ba32100300091000000810085148c9418810041652100000000000000000000008400830043440500000000000000000000050000230300240000000500210000000024"))
+        case .braidAnalysis:
+            TacticGuide(
+                idea: Say("Trois lignes voisines et leurs trois blocs forment une bande. Les chiffres y descendent ou y montent d'un bloc à l'autre, et on sait combien font l'un et l'autre."),
+                whenToLook: Say("Quand une bande a déjà plusieurs chiffres posés et que ses lignes et ses blocs, pris un par un, ne donnent plus rien. Elle est rare et demande de la patience."),
+                spotting: [
+                    Say("Prends trois lignes voisines, ou trois colonnes, et leurs trois blocs."),
+                    Say("Pour chaque chiffre, note ses parcours possibles. Il avance si, d'un bloc au suivant, il passe à la rangée suivante. Il recule s'il passe à la précédente. Après la dernière rangée, on revient à la première."),
+                    Say("Appelle N le nombre de chiffres qui avancent depuis une rangée du premier bloc. Il est le même pour les trois rangées. Chaque parcours qui avance prend N chiffres, chaque parcours qui recule en prend 3 - N."),
+                    Say("Suppose un chiffre à une place, puis essaie N = 0, 1, 2 et 3."),
+                    Say("Si chaque valeur donne un parcours trop plein ou impossible à remplir, efface le chiffre de cette place."),
+                ],
+                why: Say("Dans le bloc du milieu, chaque rangée reçoit trois chiffres : ceux qui avancent depuis une rangée et ceux qui reculent depuis une autre. Si la première en fait avancer un, la seconde en fait reculer deux, donc avancer un aussi. Le nombre est bien le même partout."),
+                trap: Say("Un chiffre n'est obligé de suivre un parcours que si tous ses autres parcours sont barrés. Pour en barrer un, il suffit d'un bloc où il n'a plus de place sur la bonne rangée."),
+                example: CoachExample(givens: "070009030200300008000070120060001300008000706300000000003700850000090000001803040",
+                                      values: "870219630219300078036078129060901380108032796390687010903700851080190263601803947",
+                                      candidates: "00000o00000000000o000000001o1o0o00000o00000o00000000002g002q000o0000000q000o000o000000000000000q0000000o000q000a00001a180000002o002o00000o000000000i00000i00000000"))
         case .bivalueOddagon:
             TacticGuide(
                 idea: Say("Une boucle de cinq ou sept cases ne peut pas se remplir avec deux chiffres seulement : au moins un candidat en plus est juste."),
@@ -1310,6 +1326,22 @@ extension TacticGuide {
                 example: CoachExample(givens: "800091003002000000000060205050030078010970000700402000064000050100004800000009000",
                                       values: "805291003602040000001060205259136478410970000706402000064000050100004800500009004",
                                       candidates: "00280000000030180000a4006k006ka1c1a184ac0060006400c80000000000000000000000004400004g1k1612004400004g008l8581840000644364a500230086243k0i000094b0004264340300351700"))
+        case .alignedTriple:
+            TacticGuide(
+                idea: Say("Mets un chiffre dans une case et essaie tous les candidats de deux cases proches. Si aucun couple ne marche, le chiffre est faux."),
+                whenToLook: Say("Quand l'exclusion par paire échoue de peu : une seconde case garde un ou deux candidats. Cherche une troisième case dans la même bande, entourée de petits groupes de cases."),
+                spotting: [
+                    Say("Choisis trois cases dans trois lignes voisines, ou dans trois colonnes voisines, et un candidat de la première."),
+                    Say("Barre dans les deux autres ce que ce candidat interdit à lui seul."),
+                    Say("Essaie ensemble les candidats qui restent, un couple après l'autre."),
+                    Say("Pour chaque couple, cherche des cases d'une même zone qui n'auraient plus assez de chiffres pour se remplir."),
+                    Say("Si tous les couples échouent, efface le candidat de départ."),
+                ],
+                why: Say("La solution met un chiffre dans chacune des trois cases. Si le candidat de départ était juste, au moins un couple marcherait. Aucun ne marche : il est donc faux."),
+                trap: Say("Un groupe ne perd un chiffre que si la case qui le prend voit toutes ses places dans le groupe. Une seule place non vue, et le groupe garde ce chiffre."),
+                example: CoachExample(givens: "070030008250800009900002000000000020000501000010049800500003400084000102061000000",
+                                      values: "176934258253810049948052010490300021832501004610249800529103400084095102061420000",
+                                      candidates: "00000000000000000000000000003030000000000030000034003400002g0070703g0000000000003000b0b00000002g00000000242k000000007000007030240000300000003400240000000060ake42k"))
         case .alsWWing:
             TacticGuide(
                 idea: Say("Un W-Wing où une des deux cases jumelles, ou les deux, est un groupe de cases avec juste un chiffre de trop. Au moins un des deux groupes contient le chiffre cherché."),
@@ -1588,6 +1620,22 @@ extension TacticGuide {
                 example: CoachExample(givens: "987600000650000700000080000400000030006900800000020001005800900060010054000003020",
                                       values: "987600000650000780000080000400000030006900800000020001005800900060010354000003028",
                                       candidates: "000000000k0r0b090m00000f0f8c8b000086070f0f2v00ar1r999m00a3c32h3g501i009i0n2700000s0p00282i6ka4c42c007g1ob800070f0000181a0031306200c22200a200000021a9892obo00110000"))
+        case .setEquivalence:
+            TacticGuide(
+                idea: Say("On ajoute des zones entières, on en retire autant, et on efface ce qui est commun. Les cases qui restent d'un côté et de l'autre contiennent les mêmes chiffres."),
+                whenToLook: Say("Surtout pour s'exercer : dans une grille classique, un poisson ou une chaîne donne déjà le même retrait. Le cas connu est l'anneau de Phistomefel : les 16 cases qui entourent le bloc central ont les mêmes chiffres que les 16 cases des quatre coins."),
+                spotting: [
+                    Say("Choisis deux lignes de deux bandes différentes et deux colonnes, elles aussi de deux bandes différentes. Pour l'anneau connu : lignes 3 et 7, colonnes 3 et 7."),
+                    Say("Ajoute ces quatre zones. Leurs quatre croisements comptent double."),
+                    Say("Retire les quatre blocs où elles se croisent. Il reste 16 cases d'un côté, et 16 cases des blocs de l'autre."),
+                    Say("Cherche un chiffre dont tu connais le nombre exact dans l'un des deux groupes."),
+                    Say("Si l'autre groupe a déjà ce nombre, efface le chiffre de ses autres cases."),
+                ],
+                why: Say("Une zone contient chaque chiffre une fois. Quatre zones ajoutées et quatre zones retirées : le total est de zéro pour chaque chiffre. Ce qui reste d'un côté équilibre donc ce qui reste de l'autre."),
+                trap: Say("Compte aussi les croisements : ils sont dans deux zones et dans un seul bloc, donc ils restent dans l'anneau. Et un nombre n'est exact que si le chiffre n'est plus possible ailleurs dans le groupe."),
+                example: CoachExample(givens: "054600090000090040000023700600100000000000970409070020000030000020008000003907050",
+                                      values: "754681293230795048000423705672159384315842976489376521500234000020508430043907052",
+                                      candidates: "000000000000000000000011000000110000c190510000000011000000000000000000000000000000000000000000000000000000000090710000005111a08100310011000000a0410000001100510000"))
         case .fourDigitPattern:
             TacticGuide(
                 idea: Say("Le même raisonnement que le motif à trois chiffres, avec quatre : un groupe de cases que quatre chiffres ne suffisent pas à remplir. Au moins un candidat en plus est vrai."),
@@ -1604,6 +1652,22 @@ extension TacticGuide {
                 example: CoachExample(givens: "980760500704050680000004000800070900030000020000100000500000000096500800078090050",
                                       values: "980760500704050680065004000840070900030040020050100000500007000096500800078090050",
                                       candidates: "000007000007000d0f000300860087000087060000c2470027a5a700000316001i00151l1100a090004g21004g1200a00006d02c3c780003054e45000e90900e0000000707002d2f0f00001e0016070007"))
+        case .blossomLoop:
+            TacticGuide(
+                idea: Say("Plusieurs branches partent d'une même case, ou d'un même chiffre dans une même zone (ligne, colonne ou bloc), et se referment ensemble sur une autre case ou une autre zone."),
+                whenToLook: Say("Presque jamais nécessaire : une chaîne plus courte donne d'habitude un des mêmes retraits. À travailler comme exercice, quand tu sais déjà lire une boucle et une chaîne forcée. Son intérêt est de retirer plusieurs candidats d'un coup."),
+                spotting: [
+                    Say("Choisis une case à trois ou quatre candidats, ou un chiffre qui a trois ou quatre places dans une zone. Ce sont les départs : l'un d'eux est vrai."),
+                    Say("Suppose chaque départ vrai, l'un après l'autre, et suis la chaîne : ce qui devient faux, puis ce qui devient vrai."),
+                    Say("Arrête chaque branche sur une arrivée vraie. Toutes les arrivées doivent être dans une même case, ou être des places différentes d'un même chiffre dans une même zone."),
+                    Say("Vérifie qu'il y a une branche par départ, et que deux arrivées ne sont jamais les mêmes."),
+                    Say("Entre deux étapes qui se suivent sur une branche, efface tout candidat que chacune des deux exclut. Fais de même avec l'ensemble des arrivées."),
+                ],
+                why: Say("L'un des départs est vrai : sa branche se lit à l'endroit et son arrivée est vraie. Les autres arrivées sont alors fausses, et leurs branches se lisent à l'envers. Dans tous les cas, entre deux étapes qui se suivent, exactement une est vraie."),
+                trap: Say("Si deux branches ont la même arrivée, ou deux arrivées qui peuvent être vraies ensemble, la boucle n'est pas fermée : on ne peut plus rien effacer le long des branches."),
+                example: CoachExample(givens: "000200000006080951003000040200004060904078000010500000000006405000000690000925008",
+                                      values: "040200000726483951003000040200004069904678000610592004000006405000040690460925008",
+                                      candidates: "4h00ch001ha16464340000000000000000004hcg00211ha1620032006k6g0505006l0000000k000000000n070600006000000064640045e4e36505000027004l6k6j650021000026000021000000252500"))
         case .deathBlossom:
             TacticGuide(
                 idea: Say("Une case, la tige, dont chaque candidat fait réagir un groupe voisin, un pétale : tous les pétales excluent le même candidat."),

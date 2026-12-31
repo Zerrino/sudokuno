@@ -1,0 +1,13 @@
+{
+  "idee": "Plusieurs branches partent d'une même case, ou d'un même chiffre dans une même zone (ligne, colonne ou bloc), et se referment ensemble sur une autre case ou une autre zone.",
+  "quand": "Presque jamais nécessaire : une chaîne plus courte donne d'habitude un des mêmes retraits. À travailler comme exercice, quand tu sais déjà lire une boucle et une chaîne forcée. Son intérêt est de retirer plusieurs candidats d'un coup.",
+  "reperer": [
+    "Choisis une case à trois ou quatre candidats, ou un chiffre qui a trois ou quatre places dans une zone. Ce sont les départs : l'un d'eux est vrai.",
+    "Suppose chaque départ vrai, l'un après l'autre, et suis la chaîne : ce qui devient faux, puis ce qui devient vrai.",
+    "Arrête chaque branche sur une arrivée vraie. Toutes les arrivées doivent être dans une même case, ou être des places différentes d'un même chiffre dans une même zone.",
+    "Vérifie qu'il y a une branche par départ, et que deux arrivées ne sont jamais les mêmes.",
+    "Entre deux étapes qui se suivent sur une branche, efface tout candidat que chacune des deux exclut. Fais de même avec l'ensemble des arrivées."
+  ],
+  "pourquoi": "L'un des départs est vrai : sa branche se lit à l'endroit et son arrivée est vraie. Les autres arrivées sont alors fausses, et leurs branches se lisent à l'envers. Dans tous les cas, entre deux étapes qui se suivent, exactement une est vraie.",
+  "piege": "Si deux branches ont la même arrivée, ou deux arrivées qui peuvent être vraies ensemble, la boucle n'est pas fermée : on ne peut plus rien effacer le long des branches."
+}

@@ -1,0 +1,13 @@
+{
+  "idee": "Mets un chiffre dans une case et essaie tous les candidats de deux cases proches. Si aucun couple ne marche, le chiffre est faux.",
+  "quand": "Quand l'exclusion par paire échoue de peu : une seconde case garde un ou deux candidats. Cherche une troisième case dans la même bande, entourée de petits groupes de cases.",
+  "reperer": [
+    "Choisis trois cases dans trois lignes voisines, ou dans trois colonnes voisines, et un candidat de la première.",
+    "Barre dans les deux autres ce que ce candidat interdit à lui seul.",
+    "Essaie ensemble les candidats qui restent, un couple après l'autre.",
+    "Pour chaque couple, cherche des cases d'une même zone qui n'auraient plus assez de chiffres pour se remplir.",
+    "Si tous les couples échouent, efface le candidat de départ."
+  ],
+  "pourquoi": "La solution met un chiffre dans chacune des trois cases. Si le candidat de départ était juste, au moins un couple marcherait. Aucun ne marche : il est donc faux.",
+  "piege": "Un groupe ne perd un chiffre que si la case qui le prend voit toutes ses places dans le groupe. Une seule place non vue, et le groupe garde ce chiffre."
+}

@@ -180,6 +180,10 @@ extension Tactic {
         case .uniqueMatrix: L("Matrice unique")
         case .rotatingPattern: L("Matrice moins une case")
         case .qiuPattern: L("Motif de Qiu")
+        case .braidAnalysis: L("Analyse des tresses")
+        case .alignedTriple: L("Exclusion par trois")
+        case .setEquivalence: L("Égalité d'ensembles")
+        case .blossomLoop: L("Boucle à fleur")
         case .exocet: "Exocet"
         case .alignedExocet: L("Exocet à cibles alignées")
         case .singleTargetExocet: L("Exocet à une cible")

@@ -25,13 +25,13 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     case hiddenQuad, finnedXWing, sashimiXWing, jellyfish, finnedSwordfish, sashimiSwordfish
     case finnedJellyfish, sashimiJellyfish
     // Ensembles presque verrouillés et chaînes
-    case wxyzWing, alsXZ, sueDeCoq, disjointSubset, subsetCount, fatRing, fireworkTriple, fireworkQuad, borescoper, uniqueMatrix, rotatingPattern, qiuPattern, alignedPair, bivalueOddagon
+    case wxyzWing, alsXZ, sueDeCoq, disjointSubset, subsetCount, fatRing, fireworkTriple, fireworkQuad, borescoper, uniqueMatrix, rotatingPattern, qiuPattern, alignedPair, braidAnalysis, bivalueOddagon
     case xChain, groupedXChain, xyChain, medusa, mWing, sWing, hWing, lWing, aic, groupedAIC
-    case alsXYWing, alsWWing, alsChain, alsAIC, rectangleAIC
+    case alsXYWing, alignedTriple, alsWWing, alsChain, alsAIC, rectangleAIC
     case frankenSwordfish, mutantFish, frankenJellyfish, mutantJellyfish, digitTemplates, tridagon, threeDigitPattern, skLoop, exocet
-    case alignedExocet, singleTargetExocet, seniorExocet, doubleExocet, multiSector, fourDigitPattern
+    case alignedExocet, singleTargetExocet, seniorExocet, doubleExocet, multiSector, setEquivalence, fourDigitPattern
     // Dernier recours
-    case deathBlossom, krakenFish, krakenJellyfish, tridagonChain, cellForcingChain, unitForcingChain, contradictionChain, forcingChain
+    case blossomLoop, deathBlossom, krakenFish, krakenJellyfish, tridagonChain, cellForcingChain, unitForcingChain, contradictionChain, forcingChain
     case cellForcingNet, regionForcingNet, forcingNet
 
     public enum Family: String, CaseIterable, Sendable {
@@ -58,9 +58,9 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
              .uniqueLoop, .bugPlusN, .bugLite,
              .clueCover, .gurthSymmetry, .antiGurth, .reverseBugLite, .reverseBug,
              .borescoper, .uniqueMatrix, .rotatingPattern, .qiuPattern: .uniqueness
-        case .alsXZ, .sueDeCoq, .disjointSubset, .subsetCount, .fatRing, .alsXYWing, .alsWWing, .alsChain, .deathBlossom, .alignedPair: .lockedSets
-        case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC: .chains
-        case .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .threeDigitPattern, .fourDigitPattern, .tridagonChain, .skLoop, .exocet,
+        case .alsXZ, .sueDeCoq, .disjointSubset, .subsetCount, .fatRing, .alsXYWing, .alsWWing, .alsChain, .deathBlossom, .alignedPair, .alignedTriple: .lockedSets
+        case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC, .blossomLoop: .chains
+        case .braidAnalysis, .setEquivalence, .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .threeDigitPattern, .fourDigitPattern, .tridagonChain, .skLoop, .exocet,
              .alignedExocet, .singleTargetExocet, .seniorExocet, .doubleExocet, .multiSector: .exotic
         case .cellForcingChain, .unitForcingChain, .contradictionChain, .forcingChain, .cellForcingNet, .regionForcingNet, .forcingNet: .lastResort
         }
