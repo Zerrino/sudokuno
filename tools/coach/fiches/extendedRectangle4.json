@@ -1,0 +1,12 @@
+{
+  "idee": "Six cases sur deux rangées, trois chiffres. Deux cases ont des candidats en plus, et un des trois chiffres n'a que ces deux places dans leur zone : elles perdent les deux autres.",
+  "quand": "Quand deux cases seulement cassent un rectangle étendu et qu'elles se voient. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Repère deux lignes d'une même rangée de trois blocs, et une colonne dans chaque bloc : six cases vides. Fais aussi l'essai avec deux colonnes et trois lignes.",
+    "Vérifie que quatre cases n'ont que trois chiffres, par exemple 1, 3 et 4, et que les deux autres ont des candidats en plus.",
+    "Dans une zone commune à ces deux cases, cherche un des trois chiffres, par exemple le 1, qui n'a pas d'autre place.",
+    "Efface le 3 et le 4 de ces deux cases."
+  ],
+  "pourquoi": "Une des deux cases vaut 1. Si l'autre prenait 3 ou 4, les six cases n'auraient que 1, 3 et 4. On pourrait échanger les deux rangées de trois cases, et la grille aurait deux solutions.",
+  "piege": "Garde les candidats en plus et le 1 : seuls les deux autres chiffres du motif s'effacent."
+}

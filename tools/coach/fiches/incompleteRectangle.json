@@ -1,0 +1,12 @@
+{
+  "idee": "Quatre cases en rectangle sur deux blocs, deux chiffres, et un candidat déjà effacé quelque part : le rectangle interdit marche quand même.",
+  "quand": "Quand tu as presque un rectangle unique, mais qu'un des deux chiffres manque dans un ou deux coins. À n'utiliser que si la grille a une seule solution.",
+  "reperer": [
+    "Cherche quatre cases vides aux coins d'un rectangle qui tient dans deux blocs exactement.",
+    "Choisis deux chiffres, par exemple 4 et 7. Chaque coin doit encore avoir le 4 ou le 7.",
+    "Vérifie que le rectangle peut encore se remplir avec 4 et 7 seulement : le 4 sur une diagonale, le 7 sur l'autre.",
+    "Applique alors les règles des rectangles uniques. Par exemple, si un seul coin a d'autres candidats, efface-y le 4 et le 7."
+  ],
+  "pourquoi": "Si les quatre coins ne recevaient que 4 et 7, on pourrait les échanger sans changer les chiffres d'une ligne, d'une colonne ou d'un bloc. La grille aurait deux solutions. L'échange doit respecter les règles du sudoku, pas les candidats que tu as effacés.",
+  "piege": "Un coin qui n'a plus ni le 4 ni le 7 casse le motif : il ne prouve plus rien."
+}

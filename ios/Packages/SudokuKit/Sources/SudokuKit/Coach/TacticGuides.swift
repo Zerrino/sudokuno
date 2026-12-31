@@ -499,6 +499,96 @@ extension TacticGuide {
                 example: CoachExample(givens: "580000100700000008090000430009830002056002000800409001100098000960000000000075040",
                                       values: "580000106700060008690080430419836002356712984800459361100698003960000810238175649",
                                       candidates: "000006820a2c00a200000a0f8m00050i8g000000030i002100002g0000000000002g2g0000000000000000000000222200000000000000282o0000002i220000002g060a0c00002g000000000000000000"))
+        case .incompleteRectangle:
+            TacticGuide(
+                idea: Say("Quatre cases en rectangle sur deux blocs, deux chiffres, et un candidat déjà effacé quelque part : le rectangle interdit marche quand même."),
+                whenToLook: Say("Quand tu as presque un rectangle unique, mais qu'un des deux chiffres manque dans un ou deux coins. À n'utiliser que si la grille a une seule solution."),
+                spotting: [
+                    Say("Cherche quatre cases vides aux coins d'un rectangle qui tient dans deux blocs exactement."),
+                    Say("Choisis deux chiffres, par exemple 4 et 7. Chaque coin doit encore avoir le 4 ou le 7."),
+                    Say("Vérifie que le rectangle peut encore se remplir avec 4 et 7 seulement : le 4 sur une diagonale, le 7 sur l'autre."),
+                    Say("Applique alors les règles des rectangles uniques. Par exemple, si un seul coin a d'autres candidats, efface-y le 4 et le 7."),
+                ],
+                why: Say("Si les quatre coins ne recevaient que 4 et 7, on pourrait les échanger sans changer les chiffres d'une ligne, d'une colonne ou d'un bloc. La grille aurait deux solutions. L'échange doit respecter les règles du sudoku, pas les candidats que tu as effacés."),
+                trap: Say("Un coin qui n'a plus ni le 4 ni le 7 casse le motif : il ne prouve plus rien."),
+                example: CoachExample(givens: "000000901800070000000000000430500000000080570010000600000309000500000020000100000",
+                                      values: "000030901801970430309010000438567219900481573715293600100309000593740120000100390",
+                                      candidates: "123q3a50000q005g00001i0000000i00001i001q0050000q605g7i000000000000000000001212000000000000000000000000004848007a3a000i00605o7o000000000050000050127a3a000i5000006o"))
+        case .avoidableRectangle2:
+            TacticGuide(
+                idea: Say("Un ou deux coins d'un rectangle sont remplis par toi. Les coins vides ont tous le même candidat en plus : au moins un d'eux le prend."),
+                whenToLook: Say("En cours de résolution, avec des chiffres que tu as posés, jamais ceux du départ. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Cherche deux cases que tu as remplies, par exemple un 3 et un 7 sur la même ligne, dans deux colonnes."),
+                    Say("Trouve une autre ligne où ces deux colonnes ont des cases vides, avec le 7 possible sous le 3 et le 3 possible sous le 7. Le rectangle doit tenir dans deux blocs."),
+                    Say("Vérifie que chacune des deux cases vides a un seul candidat en plus, le même, par exemple 9."),
+                    Say("Efface le 9 des cases qui voient ces deux cases à la fois."),
+                ],
+                why: Say("Sans le 9, les quatre coins n'auraient que 3 et 7, tous posés par toi. On pourrait les échanger en gardant la grille de départ : elle aurait deux solutions. Au moins une des deux cases vaut donc 9."),
+                trap: Say("Vérifie que les coins remplis ne sont pas des chiffres de départ. Un seul chiffre de départ empêche l'échange."),
+                example: CoachExample(givens: "000000031096000702500000000000000800709400000000032900000008005032050010001009087",
+                                      values: "000000531096000742500000698000000800709400103000032900900128365832050419651349287",
+                                      candidates: "0a6a68b2b0380000000500004g410l000000002b2c22212d0000000f1b0sbgb13h002i1800520000501g000i0009594o7g0000002g18002828000000000000000000300030000000000000000000000000"))
+        case .avoidableRectangle3:
+            TacticGuide(
+                idea: Say("Deux coins d'un rectangle sont remplis par toi. Les candidats en plus des deux coins vides forment un ensemble avec d'autres cases de la même zone."),
+                whenToLook: Say("Quand un rectangle évitable a plusieurs chiffres en plus au lieu d'un seul. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Trouve un rectangle sur deux blocs avec deux coins voisins remplis par toi, par exemple 3 et 7, et deux coins vides qui attendent 7 et 3."),
+                    Say("Note les candidats en plus des deux coins vides, par exemple 5 et 9."),
+                    Say("Dans la ligne, la colonne ou le bloc des deux coins vides, cherche une case qui n'a que 5 et 9. Deux cases qui n'ont que 5, 9 et un troisième chiffre conviennent aussi."),
+                    Say("Efface ces chiffres des autres cases de cette zone."),
+                ],
+                why: Say("Au moins un des deux coins vides prend le 5 ou le 9, sinon on pourrait échanger le 3 et le 7. Avec la case 5-9, cela fait deux cases pour deux chiffres : ils sont tous les deux pris là."),
+                trap: Say("N'efface rien dans les deux coins vides : on ne sait pas lequel prend le 5 ou le 9."),
+                example: CoachExample(givens: "000000930002700005700000800000003000040090006008001374005087190000900000060000000",
+                                      values: "000020937002700465700000821000473089347090016008061374405687190070900650060000740",
+                                      candidates: "1h4h194h005o00000081c5000005c0000000008k9c0k0s9o0000001j0j110000000i00000000004i004g0i00008i8i000i0000000000000600000000000006430005000d0a000046c300850l0l0i000046"))
+        case .extendedRectangle4:
+            TacticGuide(
+                idea: Say("Six cases sur deux rangées, trois chiffres. Deux cases ont des candidats en plus, et un des trois chiffres n'a que ces deux places dans leur zone : elles perdent les deux autres."),
+                whenToLook: Say("Quand deux cases seulement cassent un rectangle étendu et qu'elles se voient. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Repère deux lignes d'une même rangée de trois blocs, et une colonne dans chaque bloc : six cases vides. Fais aussi l'essai avec deux colonnes et trois lignes."),
+                    Say("Vérifie que quatre cases n'ont que trois chiffres, par exemple 1, 3 et 4, et que les deux autres ont des candidats en plus."),
+                    Say("Dans une zone commune à ces deux cases, cherche un des trois chiffres, par exemple le 1, qui n'a pas d'autre place."),
+                    Say("Efface le 3 et le 4 de ces deux cases."),
+                ],
+                why: Say("Une des deux cases vaut 1. Si l'autre prenait 3 ou 4, les six cases n'auraient que 1, 3 et 4. On pourrait échanger les deux rangées de trois cases, et la grille aurait deux solutions."),
+                trap: Say("Garde les candidats en plus et le 1 : seuls les deux autres chiffres du motif s'effacent."),
+                example: CoachExample(givens: "000070140300800000050000009620300000000040700000000000000200095701000000000000000",
+                                      values: "000070140374891500150000079627309401000140700410700900840217095701000204000000017",
+                                      candidates: "82d0d21g001m00004400000000000000121200005218161e440000000000004g00004g008gc4ck00005i005m5600004k005i5i005m560000140000001400000094009g5k5k0044000i940i98545c540000"))
+        case .extendedRectangle3:
+            TacticGuide(
+                idea: Say("Six cases sur deux rangées, trois chiffres. Les candidats en plus forment un ensemble avec d'autres cases de la même zone."),
+                whenToLook: Say("Quand les cases qui cassent un rectangle étendu sont dans une même zone, avec au moins deux chiffres en plus. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Repère six cases vides sur deux lignes et trois blocs, ou sur deux colonnes et trois blocs, avec trois chiffres et quelques candidats en plus."),
+                    Say("Vérifie que toutes les cases avec des candidats en plus sont dans une même ligne, colonne ou bloc."),
+                    Say("Note ces chiffres en plus, par exemple 5 et 8, puis cherche dans cette zone une case qui n'a que 5 et 8. Deux cases et trois chiffres conviennent aussi."),
+                    Say("Efface ces chiffres des autres cases de la zone."),
+                ],
+                why: Say("Au moins une case du motif prend le 5 ou le 8, sinon on pourrait échanger les deux rangées et la grille aurait deux solutions. Avec la case 5-8, cela fait deux cases pour deux chiffres : ils sont tous les deux pris là."),
+                trap: Say("N'efface pas ces chiffres dans les cases qui ont les candidats en plus : l'une d'elles en a besoin."),
+                example: CoachExample(givens: "030040060840000095000205000004308500300000009008901400000703000780000023060050040",
+                                      values: "530049060840607095000205004004308500300504009058901430420703050785406023063052040",
+                                      candidates: "00002341000063006300000300050007000091a1b100450065610093a10000320000213300213100320073610012000000320000003200008100c100d10051000000008100810000810000410000e10061"))
+        case .largeRectangle:
+            TacticGuide(
+                idea: Say("Un rectangle étendu plus long : huit cases avec quatre chiffres, ou dix cases avec cinq chiffres. Un candidat en plus est forcément juste."),
+                whenToLook: Say("Quand deux lignes ou deux colonnes voisines ont encore beaucoup de cases vides avec les mêmes chiffres. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Prends deux lignes d'une même rangée de trois blocs, et quatre colonnes où les deux cases sont vides. Fais aussi l'essai avec cinq colonnes, ou avec deux colonnes et quatre ou cinq lignes."),
+                    Say("Compte les chiffres : quatre chiffres pour huit cases, cinq pour dix, à part quelques candidats en plus."),
+                    Say("Si une seule case a des candidats en plus, efface-y les chiffres du motif."),
+                    Say("Sinon, applique les règles du rectangle étendu : même chiffre en plus, chiffre enfermé dans deux cases, ou ensemble dans une zone."),
+                ],
+                why: Say("Avec quatre chiffres seulement, chaque rangée de quatre cases les aurait tous. On pourrait échanger les deux rangées, case contre case, sans changer les chiffres d'une ligne, d'une colonne ou d'un bloc : la grille aurait deux solutions."),
+                trap: Say("Compte autant de chiffres que de colonnes. Avec un chiffre de plus dans plusieurs cases, il s'agit d'un candidat en plus, pas d'un chiffre du motif."),
+                example: CoachExample(givens: "000000000400700800050208600900103400070006930036400000020004700093080010000009008",
+                                      values: "000900040400700800350248601980103400174806930036490180020014700093080014041009008",
+                                      candidates: "42116200140h0m002k00118200140h008i8k0000a000000000a00000000i002i00003g3g000000000i0000000i0i000000002200002i5g004g1k0000009g943g00001g00220i00003g00001k22000m1i00"))
         case .hiddenQuad:
             TacticGuide(
                 idea: Say("Dans une zone, quatre chiffres n'ont de place que dans quatre cases : leurs autres candidats s'effacent."),

@@ -34,7 +34,7 @@ struct HintNoteTests {
             values[h.cell] = h.digit
             count += 1
         }
-        #expect("\(count)-\(f.hex)" == "56-fa3445eb62b076cb")
+        #expect("\(count)-\(f.hex)" == "56-51a506e18357e3cc")
     }
 
     @Test func erasedCorrectNoteIsReported() throws {

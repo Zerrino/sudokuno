@@ -1,0 +1,12 @@
+{
+  "idee": "Un ou deux coins d'un rectangle sont remplis par toi. Les coins vides ont tous le même candidat en plus : au moins un d'eux le prend.",
+  "quand": "En cours de résolution, avec des chiffres que tu as posés, jamais ceux du départ. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Cherche deux cases que tu as remplies, par exemple un 3 et un 7 sur la même ligne, dans deux colonnes.",
+    "Trouve une autre ligne où ces deux colonnes ont des cases vides, avec le 7 possible sous le 3 et le 3 possible sous le 7. Le rectangle doit tenir dans deux blocs.",
+    "Vérifie que chacune des deux cases vides a un seul candidat en plus, le même, par exemple 9.",
+    "Efface le 9 des cases qui voient ces deux cases à la fois."
+  ],
+  "pourquoi": "Sans le 9, les quatre coins n'auraient que 3 et 7, tous posés par toi. On pourrait les échanger en gardant la grille de départ : elle aurait deux solutions. Au moins une des deux cases vaut donc 9.",
+  "piege": "Vérifie que les coins remplis ne sont pas des chiffres de départ. Un seul chiffre de départ empêche l'échange."
+}

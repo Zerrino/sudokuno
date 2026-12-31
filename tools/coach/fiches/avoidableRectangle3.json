@@ -1,0 +1,12 @@
+{
+  "idee": "Deux coins d'un rectangle sont remplis par toi. Les candidats en plus des deux coins vides forment un ensemble avec d'autres cases de la même zone.",
+  "quand": "Quand un rectangle évitable a plusieurs chiffres en plus au lieu d'un seul. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Trouve un rectangle sur deux blocs avec deux coins voisins remplis par toi, par exemple 3 et 7, et deux coins vides qui attendent 7 et 3.",
+    "Note les candidats en plus des deux coins vides, par exemple 5 et 9.",
+    "Dans la ligne, la colonne ou le bloc des deux coins vides, cherche une case qui n'a que 5 et 9. Deux cases qui n'ont que 5, 9 et un troisième chiffre conviennent aussi.",
+    "Efface ces chiffres des autres cases de cette zone."
+  ],
+  "pourquoi": "Au moins un des deux coins vides prend le 5 ou le 9, sinon on pourrait échanger le 3 et le 7. Avec la case 5-9, cela fait deux cases pour deux chiffres : ils sont tous les deux pris là.",
+  "piege": "N'efface rien dans les deux coins vides : on ne sait pas lequel prend le 5 ou le 9."
+}

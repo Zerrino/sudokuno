@@ -132,6 +132,12 @@ extension Tactic {
         case .avoidableRectangle: L("Rectangle évitable")
         case .bugPlusOne: "BUG+1"
         case .extendedRectangle: L("Rectangle unique étendu")
+        case .incompleteRectangle: L("Rectangle incomplet")
+        case .avoidableRectangle2: L("Rectangle évitable, type %@", "2")
+        case .avoidableRectangle3: L("Rectangle évitable, type %@", "3")
+        case .extendedRectangle4: L("Rectangle unique étendu, type %@", "4")
+        case .extendedRectangle3: L("Rectangle unique étendu, type %@", "3")
+        case .largeRectangle: L("Grand rectangle étendu")
         case .fireworkTriple: L("Feu d'artifice triple")
         case .fireworkQuad: L("Feu d'artifice quadruple")
         case .alignedPair: L("Exclusion par paire")

@@ -15,6 +15,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     // Unicité
     case uniqueRectangle1, uniqueRectangle2, uniqueRectangle4, uniqueRectangle5, uniqueRectangle6
     case uniqueRectangle3, hiddenRectangle, avoidableRectangle, bugPlusOne, extendedRectangle
+    case incompleteRectangle, avoidableRectangle2, avoidableRectangle3, extendedRectangle4, extendedRectangle3, largeRectangle
     // Poissons à nageoire, quadruplets
     case hiddenQuad, finnedXWing, sashimiXWing, jellyfish, finnedSwordfish, sashimiSwordfish
     case finnedJellyfish, sashimiJellyfish
@@ -46,7 +47,8 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
         case .xyWing, .wWing, .xyzWing, .wxyzWing: .wings
         case .simpleColoring, .medusa: .coloring
         case .uniqueRectangle1, .uniqueRectangle2, .uniqueRectangle3, .uniqueRectangle4, .uniqueRectangle5, .uniqueRectangle6,
-             .hiddenRectangle, .avoidableRectangle, .bugPlusOne, .extendedRectangle: .uniqueness
+             .hiddenRectangle, .avoidableRectangle, .bugPlusOne, .extendedRectangle,
+             .incompleteRectangle, .avoidableRectangle2, .avoidableRectangle3, .extendedRectangle4, .extendedRectangle3, .largeRectangle: .uniqueness
         case .alsXZ, .sueDeCoq, .alsXYWing, .alsChain, .deathBlossom, .alignedPair: .lockedSets
         case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC: .chains
         case .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .tridagonChain, .skLoop, .exocet, .multiSector: .exotic
@@ -65,7 +67,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
         case ...(.nakedSingle): .facile
         case ...(.hiddenPair): .moyen
         case ...(.xWing): .difficile
-        case ...(.extendedRectangle): .expert
+        case ...(.largeRectangle): .expert
         case ...(.groupedAIC): .diabolique
         default: .legende
         }

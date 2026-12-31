@@ -1,0 +1,12 @@
+{
+  "idee": "Six cases sur deux rangées, trois chiffres. Les candidats en plus forment un ensemble avec d'autres cases de la même zone.",
+  "quand": "Quand les cases qui cassent un rectangle étendu sont dans une même zone, avec au moins deux chiffres en plus. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Repère six cases vides sur deux lignes et trois blocs, ou sur deux colonnes et trois blocs, avec trois chiffres et quelques candidats en plus.",
+    "Vérifie que toutes les cases avec des candidats en plus sont dans une même ligne, colonne ou bloc.",
+    "Note ces chiffres en plus, par exemple 5 et 8, puis cherche dans cette zone une case qui n'a que 5 et 8. Deux cases et trois chiffres conviennent aussi.",
+    "Efface ces chiffres des autres cases de la zone."
+  ],
+  "pourquoi": "Au moins une case du motif prend le 5 ou le 8, sinon on pourrait échanger les deux rangées et la grille aurait deux solutions. Avec la case 5-8, cela fait deux cases pour deux chiffres : ils sont tous les deux pris là.",
+  "piege": "N'efface pas ces chiffres dans les cases qui ont les candidats en plus : l'une d'elles en a besoin."
+}

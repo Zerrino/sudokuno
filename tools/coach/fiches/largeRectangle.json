@@ -1,0 +1,12 @@
+{
+  "idee": "Un rectangle étendu plus long : huit cases avec quatre chiffres, ou dix cases avec cinq chiffres. Un candidat en plus est forcément juste.",
+  "quand": "Quand deux lignes ou deux colonnes voisines ont encore beaucoup de cases vides avec les mêmes chiffres. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Prends deux lignes d'une même rangée de trois blocs, et quatre colonnes où les deux cases sont vides. Fais aussi l'essai avec cinq colonnes, ou avec deux colonnes et quatre ou cinq lignes.",
+    "Compte les chiffres : quatre chiffres pour huit cases, cinq pour dix, à part quelques candidats en plus.",
+    "Si une seule case a des candidats en plus, efface-y les chiffres du motif.",
+    "Sinon, applique les règles du rectangle étendu : même chiffre en plus, chiffre enfermé dans deux cases, ou ensemble dans une zone."
+  ],
+  "pourquoi": "Avec quatre chiffres seulement, chaque rangée de quatre cases les aurait tous. On pourrait échanger les deux rangées, case contre case, sans changer les chiffres d'une ligne, d'une colonne ou d'un bloc : la grille aurait deux solutions.",
+  "piege": "Compte autant de chiffres que de colonnes. Avec un chiffre de plus dans plusieurs cases, il s'agit d'un candidat en plus, pas d'un chiffre du motif."
+}
