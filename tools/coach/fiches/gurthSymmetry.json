@@ -1,0 +1,13 @@
+{
+  "idee": "Quand les chiffres de départ sont symétriques, la solution l'est aussi. Une case qui ne bouge pas dans cette symétrie ne peut contenir qu'un chiffre qui va avec lui-même.",
+  "quand": "Dès le début, quand le dessin des cases de départ est symétrique. C'est très rare : souvent, seules les places se répondent, pas les chiffres. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Regarde les cases de départ. Se répondent-elles par un demi-tour, de part et d'autre d'une diagonale, ou par un quart de tour ?",
+    "Prends un chiffre, par exemple 6, et regarde où arrivent tous ses exemplaires. Il faut toujours le même chiffre en face, par exemple 4 : ce sont des partenaires.",
+    "Recommence avec chaque chiffre. Un seul contre-exemple suffit à tout arrêter. Certains chiffres vont avec eux-mêmes : un pour un demi-tour ou un quart de tour, trois pour une diagonale.",
+    "Va aux cases qui ne bougent pas : le centre de la grille, ou les neuf cases de la diagonale. Garde seulement les chiffres qui vont avec eux-mêmes.",
+    "Ensuite, chaque chiffre que tu poses donne aussi son partenaire dans la case qui lui répond."
+  ],
+  "pourquoi": "Fais tourner ou plie la grille remplie, puis remplace chaque chiffre par son partenaire. Elle reste juste, et ses chiffres de départ sont les mêmes : c'est encore la solution. Une case qui n'a pas bougé contient donc un chiffre égal à son partenaire.",
+  "piege": "Ne regarde que les chiffres de départ, pas ceux que tu as posés. Et si deux chiffres manquent au départ, tu ne peux pas savoir qui va avec qui : ne conclus rien."
+}

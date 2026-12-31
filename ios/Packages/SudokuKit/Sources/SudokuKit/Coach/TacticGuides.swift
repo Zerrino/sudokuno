@@ -719,6 +719,100 @@ extension TacticGuide {
                 example: CoachExample(givens: "200040905000005000001908300060200008000009500000300017009000700010004020050000006",
                                       values: "206143905000725601501968302060200498000409563000306217009600754610504829050890136",
                                       candidates: "006000000000006000cccc4c00000000480000280000000000280025002k002h21000000616262006100000000c8c84o004g0000000044460000050300000000002400240000000028002a000022000000"))
+        case .clueCover:
+            TacticGuide(
+                idea: Say("Quand trois lignes qui traversent les mêmes blocs n'ont que deux chiffres de départ, deux autres cases sont déjà connues."),
+                whenToLook: Say("Au tout début, quand trois lignes ou trois colonnes sont presque vides. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Cherche trois lignes qui traversent les mêmes trois blocs et n'ont que deux chiffres de départ, par exemple 1 et 2. Trois colonnes conviennent aussi."),
+                    Say("Vérifie que ces deux chiffres sont différents, sur deux lignes et dans deux blocs différents."),
+                    Say("Prends la troisième ligne, celle qui n'a aucun chiffre de départ."),
+                    Say("Dans la colonne du 1, cette ligne contient le 2. Dans la colonne du 2, elle contient le 1."),
+                ],
+                why: Say("On peut presque toujours changer l'ordre des chiffres dans les colonnes de ces trois lignes sans toucher aux deux chiffres de départ : la grille aurait deux solutions. Un ordinateur a essayé tous les remplissages. Les seuls où c'est impossible ont ces deux chiffres à ces places."),
+                trap: Say("Compte seulement les chiffres de départ, pas ceux que tu as posés. Avec trois chiffres de départ, la règle ne dit plus rien."),
+                example: CoachExample(givens: "000000000000000002000001000001030040005607300030020008002060500650008904900400007",
+                                      values: "000000000000000002000001000001030040005607300030020008002060500650008904900400007",
+                                      candidates: "6vfbfcemeo9u79fl9l6tf9fcekeo9s79fl006ufafcemeo0078fk9k62f200cg008g32009g4aca0000c9000083812800b88h008o31bh006d6900a50084004505000024272100000700004144000h0m535700"))
+        case .gurthSymmetry:
+            TacticGuide(
+                idea: Say("Quand les chiffres de départ sont symétriques, la solution l'est aussi. Une case qui ne bouge pas dans cette symétrie ne peut contenir qu'un chiffre qui va avec lui-même."),
+                whenToLook: Say("Dès le début, quand le dessin des cases de départ est symétrique. C'est très rare : souvent, seules les places se répondent, pas les chiffres. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Regarde les cases de départ. Se répondent-elles par un demi-tour, de part et d'autre d'une diagonale, ou par un quart de tour ?"),
+                    Say("Prends un chiffre, par exemple 6, et regarde où arrivent tous ses exemplaires. Il faut toujours le même chiffre en face, par exemple 4 : ce sont des partenaires."),
+                    Say("Recommence avec chaque chiffre. Un seul contre-exemple suffit à tout arrêter. Certains chiffres vont avec eux-mêmes : un pour un demi-tour ou un quart de tour, trois pour une diagonale."),
+                    Say("Va aux cases qui ne bougent pas : le centre de la grille, ou les neuf cases de la diagonale. Garde seulement les chiffres qui vont avec eux-mêmes."),
+                    Say("Ensuite, chaque chiffre que tu poses donne aussi son partenaire dans la case qui lui répond."),
+                ],
+                why: Say("Fais tourner ou plie la grille remplie, puis remplace chaque chiffre par son partenaire. Elle reste juste, et ses chiffres de départ sont les mêmes : c'est encore la solution. Une case qui n'a pas bougé contient donc un chiffre égal à son partenaire."),
+                trap: Say("Ne regarde que les chiffres de départ, pas ceux que tu as posés. Et si deux chiffres manquent au départ, tu ne peux pas savoir qui va avec qui : ne conclus rien."),
+                example: CoachExample(givens: "000001002003000040050060700000800070007003800900050001006080200040600007200009060",
+                                      values: "000001002003000040050060700000800070007003800900050001006080200040600007200009060",
+                                      candidates: "78f0c8asac009kck0071f300aia26i9h00dg4900cb8e004a00c5c41t170r008b1a9s009s1p13008b8b00008i9o00564a2a003a1c06002la5002t002o008l8s4l00ch00070i8lcl0000654h2t2d000t004s"))
+        case .antiGurth:
+            TacticGuide(
+                idea: Say("Les chiffres de départ sont symétriques, sauf une case vide. Si le chiffre qui la compléterait mène à une symétrie impossible, ce chiffre est faux."),
+                whenToLook: Say("Au début, quand toutes les cases de départ se répondent sauf une seule. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Cherche une symétrie des cases de départ, par demi-tour, par quart de tour ou de part et d'autre d'une diagonale. Une seule case de départ doit rester sans réponse."),
+                    Say("Trouve la case vide qui lui répond, et le chiffre qui y compléterait la symétrie : le partenaire de celui d'en face."),
+                    Say("Compte les chiffres qui iraient alors avec eux-mêmes. Il en faut exactement un pour un demi-tour ou un quart de tour, et exactement trois pour une diagonale."),
+                    Say("Si le compte n'est pas bon, efface ce chiffre de la case vide."),
+                    Say("Si le compte est bon, cherche deux cases qui se répondent et se contredisent : l'une contient un 5, et le partenaire du 5 est impossible dans l'autre. Tu peux alors effacer aussi."),
+                ],
+                why: Say("Avec ce chiffre, les départs seraient symétriques, donc la solution aussi. Mais une grille remplie n'a cette symétrie qu'avec le bon nombre de chiffres qui vont avec eux-mêmes, et sans aucune paire de cases qui se contredit."),
+                trap: Say("Une symétrie presque complète ne prouve rien toute seule. Il faut une raison précise qui la rende impossible, sinon le chiffre est peut-être juste."),
+                example: CoachExample(givens: "510640000009503040030000000001000030020000004307100056000701090080020300100300005",
+                                      values: "510640003009503040030000500001000030020030004307100056003701090080020300100300005",
+                                      candidates: "0000420000e2e262007230000061007300637a005ac2e1e20073e3d89o00cafgfqe200e2d0005gc000fge1610000880000c0cac200001a1o00005g005a0042b8001o88009o00312100b81a00d0d87a7200"))
+        case .reverseBugLite:
+            TacticGuide(
+                idea: Say("Deux lignes voisines d'un même groupe de trois blocs ne peuvent pas avoir les mêmes chiffres posés dans les mêmes colonnes : on pourrait échanger tout le reste."),
+                whenToLook: Say("Quand deux lignes, ou deux colonnes, qui traversent les mêmes trois blocs ont presque les mêmes chiffres posés. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Compare deux lignes qui traversent les mêmes trois blocs. Deux colonnes conviennent aussi."),
+                    Say("Prends tous leurs chiffres de départ. Ajoute des chiffres déjà posés pour que chaque case prise ait une case prise en face."),
+                    Say("Cherche s'il manque une seule case pour que les deux lignes aient, dans ces cases, exactement les mêmes chiffres."),
+                    Say("Efface de cette case le chiffre qui compléterait l'ensemble."),
+                ],
+                why: Say("Sinon, il resterait les mêmes chiffres à placer dans les deux lignes, et dans les mêmes colonnes. On pourrait échanger chaque case restante avec celle d'en face : lignes, colonnes et blocs garderaient les mêmes chiffres. La grille aurait deux solutions."),
+                trap: Say("Les deux lignes doivent traverser les mêmes blocs, et aucun de leurs chiffres de départ ne doit rester en dehors. Un chiffre de départ ne peut pas être échangé."),
+                example: CoachExample(givens: "000709004000000005300140900001003000000000080900500372000074020810600000400390000",
+                                      values: "000709204000200005300145960001903546000407189900510372500874621817652493400391050",
+                                      candidates: "111g5g005400000500318888005450600500002242000000000060226000004200000000121k1k001200000000005818000050000000008484000000000000000000000000000000001212000000600060"))
+        case .reverseBug:
+            TacticGuide(
+                idea: Say("On regarde seulement deux chiffres déjà posés. Si un de plus formait avec eux un groupe fermé, on pourrait échanger tous les autres : ce chiffre est donc faux."),
+                whenToLook: Say("Quand deux chiffres ont peu d'exemplaires au départ, et que leurs exemplaires posés vont presque deux par deux. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Choisis deux chiffres, par exemple 3 et 8, et entoure tous leurs exemplaires de départ."),
+                    Say("Pour chaque ligne, colonne et bloc qui a l'un sans l'autre, cherche où serait l'autre. Prends-le s'il est déjà posé."),
+                    Say("Il doit manquer une seule case pour que chaque ligne, colonne et bloc touché ait un 3 et un 8."),
+                    Say("Efface de cette case le chiffre qui fermerait le groupe."),
+                    Say("S'il manque deux ou trois cases, elles ne sont pas toutes justes. Si elles ont le même candidat en plus, efface-le des cases qui les voient toutes."),
+                ],
+                why: Say("Si le groupe était fermé, les autres 3 et 8 de la solution le seraient aussi : un de chaque par ligne, colonne ou bloc, ou aucun. Aucun n'étant un chiffre de départ, on pourrait les échanger, et la grille aurait deux solutions."),
+                trap: Say("Tous les 3 et tous les 8 de départ doivent être dans le groupe. Un seul oublié ne pourrait pas être échangé, et la conclusion tomberait."),
+                example: CoachExample(givens: "000893050030400009600000000100000002000008530300205040000004020706010400002000005",
+                                      values: "000893050030400009600000000100000002000108530300205040003004020706012400002000005",
+                                      candidates: "0a2b290000003300394i006h003i3173710000erep2g2i2167616d00foeob43cb0f0f0008abaa800380000003000f0e0003000f10071cgch00bg7g00f1007100cg008k000000c044c8c900b474b0f5f100"))
+        case .brokenWing:
+            TacticGuide(
+                idea: Say("Avec un seul chiffre, une boucle de 5 ou 7 cases ne peut pas alterner juste, faux, juste, faux jusqu'au bout. Il y a donc forcément une autre place du chiffre qui casse la boucle : un gardien."),
+                whenToLook: Say("Quand un chiffre a plusieurs zones avec deux places seulement, et que tu tournes presque en rond en les suivant. Le nom anglais est Broken Wing."),
+                spotting: [
+                    Say("Choisis un chiffre. Marque les lignes, les colonnes et les blocs où il n'a que deux ou trois places."),
+                    Say("Passe d'une place à l'autre par ces zones, sans reprendre deux fois la même, jusqu'à revenir à la première case."),
+                    Say("Compte les cases de la boucle. Il en faut un nombre impair : 5, ou 7."),
+                    Say("Dans les zones que tu as suivies, note toutes les autres places du chiffre : ce sont les gardiens."),
+                    Say("Un seul gardien : il contient le chiffre. Plusieurs gardiens : efface le chiffre des cases qui les voient tous."),
+                ],
+                why: Say("Sans gardien, chaque zone n'aurait que les deux cases du pas : l'une a le chiffre, l'autre non. Il faudrait alterner, et c'est impossible avec un nombre impair de cases. Au moins un gardien contient donc le chiffre, et une case qui les voit tous ne peut pas l'avoir."),
+                trap: Say("Au moins un gardien est juste, mais il peut y en avoir plusieurs. Quand tu en as deux, ne place rien : efface seulement dans les cases qui voient les deux. Et n'oublie aucun gardien, dans aucune des zones suivies."),
+                example: CoachExample(givens: "051900060030070500000003084070000090000006300000200006002500600008030000300004008",
+                                      values: "451928763836471529000653184674315892000846300083297406042589630068032940300064208",
+                                      candidates: "000000000000000000000000000000000000a282a00000000000000000000000000000008j838g000000002h2h0h0000000000000h002100000000000000212h000021000000002h0081ag210000002h00"))
         case .hiddenQuad:
             TacticGuide(
                 idea: Say("Dans une zone, quatre chiffres n'ont de place que dans quatre cases : leurs autres candidats s'effacent."),
@@ -1243,6 +1337,22 @@ extension TacticGuide {
                 example: CoachExample(givens: "000000001000002030004015000000034600047008010603107800078000106300080074406701380",
                                       values: "000000001000002030004015008000034607047008013603107840078000106300080074406701380",
                                       candidates: "6i448idcb894ao120061518g58380028008ga21600940000a012004jcj8j8i0000008g008i00009i9i008i0000008i00008i000000828i00008u0q84008g00008j8j9i00900i0000008i00008i0000008i"))
+        case .digitTemplates:
+            TacticGuide(
+                idea: Say("Un gabarit est une façon complète de placer un chiffre dans la grille : une case par ligne, par colonne et par bloc. Une place qui n'est dans aucun gabarit est fausse. Une place qui est dans tous est juste."),
+                whenToLook: Say("Tard, quand aucun autre motif à un chiffre ne donne rien. C'est une vue d'ensemble : le Coach compte tous les gabarits, ce que personne ne fait à la main."),
+                spotting: [
+                    Say("Choisis un chiffre qui a peu de places, et ne regarde que lui."),
+                    Say("Prends une place qui te semble gênante et suppose que le chiffre y est."),
+                    Say("Barre toutes les places qu'elle voit. Dès qu'une zone n'a plus qu'une place, mets-y le chiffre et recommence."),
+                    Say("Si une zone n'a plus aucune place, ta supposition est fausse : efface le chiffre de cette case."),
+                    Say("Si chaque zone garde plusieurs places, prends-en une et essaie toutes ses places. La supposition n'est fausse que si elles échouent toutes."),
+                ],
+                why: Say("Dans la solution, les neuf cases d'un même chiffre forment un gabarit. Une place hors de tous les gabarits ne peut donc pas être la bonne. C'est tout ce qu'un chiffre seul peut apprendre : X-Wing, coloriage et X-Chain en sont des cas plus faciles à voir."),
+                trap: Say("Arriver sans blocage au bout d'une supposition ne prouve rien : la place reste seulement possible. Seule une zone sans aucune place permet d'effacer."),
+                example: CoachExample(givens: "000002300040000005009350046086000000290000500050060004000090080008400021400001000",
+                                      values: "070042308040018075809357046086574002294183567750269804000796483968435721437821659",
+                                      candidates: "1h000h9000000081001400069000008200000003000000000300000500000000008185000000000000000000000000050000000005000h030j000000000000000000000000000000000000000000000000"))
         case .tridagon:
             TacticGuide(
                 idea: Say("Douze cases dans quatre blocs ne peuvent pas se remplir avec trois chiffres seulement : au moins un candidat en plus est juste."),

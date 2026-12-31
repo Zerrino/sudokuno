@@ -1,0 +1,12 @@
+{
+  "idee": "Quand trois lignes qui traversent les mêmes blocs n'ont que deux chiffres de départ, deux autres cases sont déjà connues.",
+  "quand": "Au tout début, quand trois lignes ou trois colonnes sont presque vides. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Cherche trois lignes qui traversent les mêmes trois blocs et n'ont que deux chiffres de départ, par exemple 1 et 2. Trois colonnes conviennent aussi.",
+    "Vérifie que ces deux chiffres sont différents, sur deux lignes et dans deux blocs différents.",
+    "Prends la troisième ligne, celle qui n'a aucun chiffre de départ.",
+    "Dans la colonne du 1, cette ligne contient le 2. Dans la colonne du 2, elle contient le 1."
+  ],
+  "pourquoi": "On peut presque toujours changer l'ordre des chiffres dans les colonnes de ces trois lignes sans toucher aux deux chiffres de départ : la grille aurait deux solutions. Un ordinateur a essayé tous les remplissages. Les seuls où c'est impossible ont ces deux chiffres à ces places.",
+  "piege": "Compte seulement les chiffres de départ, pas ceux que tu as posés. Avec trois chiffres de départ, la règle ne dit plus rien."
+}

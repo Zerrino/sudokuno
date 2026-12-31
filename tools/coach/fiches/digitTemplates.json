@@ -1,0 +1,13 @@
+{
+  "idee": "Un gabarit est une façon complète de placer un chiffre dans la grille : une case par ligne, par colonne et par bloc. Une place qui n'est dans aucun gabarit est fausse. Une place qui est dans tous est juste.",
+  "quand": "Tard, quand aucun autre motif à un chiffre ne donne rien. C'est une vue d'ensemble : le Coach compte tous les gabarits, ce que personne ne fait à la main.",
+  "reperer": [
+    "Choisis un chiffre qui a peu de places, et ne regarde que lui.",
+    "Prends une place qui te semble gênante et suppose que le chiffre y est.",
+    "Barre toutes les places qu'elle voit. Dès qu'une zone n'a plus qu'une place, mets-y le chiffre et recommence.",
+    "Si une zone n'a plus aucune place, ta supposition est fausse : efface le chiffre de cette case.",
+    "Si chaque zone garde plusieurs places, prends-en une et essaie toutes ses places. La supposition n'est fausse que si elles échouent toutes."
+  ],
+  "pourquoi": "Dans la solution, les neuf cases d'un même chiffre forment un gabarit. Une place hors de tous les gabarits ne peut donc pas être la bonne. C'est tout ce qu'un chiffre seul peut apprendre : X-Wing, coloriage et X-Chain en sont des cas plus faciles à voir.",
+  "piege": "Arriver sans blocage au bout d'une supposition ne prouve rien : la place reste seulement possible. Seule une zone sans aucune place permet d'effacer."
+}

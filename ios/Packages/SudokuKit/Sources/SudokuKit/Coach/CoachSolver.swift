@@ -6,7 +6,7 @@
 public struct CoachSolver: Sendable {
     public private(set) var values: [UInt8]
     public private(set) var candidates: [UInt16]
-    /// Chiffres de départ (nécessaires au seul rectangle évitable). `nil` : inconnus.
+    /// Chiffres de départ, pour les techniques qui en dépendent (rectangles évitables, symétries, BUG inversés). `nil` : inconnus.
     public let givens: Grid?
     /// Autoriser les techniques qui supposent une solution unique. À n'activer que sur une grille vérifiée.
     public let uniqueness: Bool
@@ -144,6 +144,10 @@ struct CoachBoard {
         Stage(tactics: [.hiddenTriple]) { b, _ in b.hiddenSubset(3, .hiddenTriple) },
         Stage(tactics: [.almostLockedPair]) { b, _ in b.almostLocked(2) },
         Stage(tactics: [.almostLockedTriple]) { b, _ in b.almostLocked(3) },
+        // Elles se voient sur les chiffres de départ, avant toute recherche fine : on les regarde dès que les bases ne suffisent plus.
+        Stage(tactics: [.clueCover]) { b, _ in b.clueCover() },
+        Stage(tactics: [.gurthSymmetry]) { b, _ in b.gurthSymmetry() },
+        Stage(tactics: [.antiGurth]) { b, _ in b.antiGurth() },
         Stage(tactics: [.xWing]) { b, _ in b.fish(2) },
         Stage(tactics: [.skyscraper, .twoStringKite, .crane]) { b, only in
             // Trois motifs cousins, trouvés par la même recherche : on garde le plus simple des trois.
@@ -175,6 +179,9 @@ struct CoachBoard {
         Stage(tactics: [.uniqueLoop]) { b, _ in b.uniqueLoop() },
         Stage(tactics: [.bugPlusN]) { b, _ in b.bugPlusN() },
         Stage(tactics: [.bugLite]) { b, _ in b.bugLite() },
+        Stage(tactics: [.reverseBugLite]) { b, _ in b.reverseBugLite() },
+        Stage(tactics: [.reverseBug]) { b, _ in b.reverseBug() },
+        Stage(tactics: [.brokenWing]) { b, _ in b.brokenWing() },
         Stage(tactics: [.hiddenQuad]) { b, _ in b.hiddenSubset(4, .hiddenQuad) },
         Stage(tactics: [.finnedXWing]) { b, _ in b.finnedFish(2, sashimi: false) },
         Stage(tactics: [.sashimiXWing]) { b, _ in b.finnedFish(2, sashimi: true) },
@@ -219,6 +226,7 @@ struct CoachBoard {
         },
         Stage(tactics: [.frankenSwordfish]) { b, _ in b.frankenFish() },
         Stage(tactics: [.mutantFish]) { b, _ in b.mutantFish() },
+        Stage(tactics: [.digitTemplates]) { b, _ in b.digitTemplates() },
         Stage(tactics: [.tridagon]) { b, _ in b.tridagon() },
         Stage(tactics: [.skLoop]) { b, _ in b.skLoopStep() },
         Stage(tactics: [.exocet, .alignedExocet, .singleTargetExocet, .seniorExocet, .doubleExocet]) { b, only in b.exocets(only) },

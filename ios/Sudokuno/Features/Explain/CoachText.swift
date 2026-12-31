@@ -15,7 +15,9 @@ enum CoachText {
         case 4: L(s.key, a[0], a[1], a[2], a[3])
         case 5: L(s.key, a[0], a[1], a[2], a[3], a[4])
         case 6: L(s.key, a[0], a[1], a[2], a[3], a[4], a[5])
-        default: L(s.key, a[0], a[1], a[2], a[3], a[4], a[5], a[6])
+        case 7: L(s.key, a[0], a[1], a[2], a[3], a[4], a[5], a[6])
+        case 8: L(s.key, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7])
+        default: L(s.key, a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8])
         }
         return line.prefix(1).uppercased() + line.dropFirst()
     }
@@ -162,6 +164,13 @@ extension Tactic {
         case .disjointSubset: L("Ensemble réparti")
         case .subsetCount: L("Comptage de sous-ensemble")
         case .fatRing: L("Grand anneau (Fat Ring)")
+        case .clueCover: L("Deux indices dans une bande")
+        case .gurthSymmetry: L("Symétrie de Gurth")
+        case .antiGurth: L("Symétrie impossible")
+        case .reverseBugLite: L("BUG inversé léger")
+        case .reverseBug: L("BUG inversé")
+        case .brokenWing: L("Aile brisée")
+        case .digitTemplates: L("Gabarits à un chiffre")
         case .exocet: "Exocet"
         case .alignedExocet: L("Exocet à cibles alignées")
         case .singleTargetExocet: L("Exocet à une cible")

@@ -1,0 +1,13 @@
+{
+  "idee": "Les chiffres de départ sont symétriques, sauf une case vide. Si le chiffre qui la compléterait mène à une symétrie impossible, ce chiffre est faux.",
+  "quand": "Au début, quand toutes les cases de départ se répondent sauf une seule. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Cherche une symétrie des cases de départ, par demi-tour, par quart de tour ou de part et d'autre d'une diagonale. Une seule case de départ doit rester sans réponse.",
+    "Trouve la case vide qui lui répond, et le chiffre qui y compléterait la symétrie : le partenaire de celui d'en face.",
+    "Compte les chiffres qui iraient alors avec eux-mêmes. Il en faut exactement un pour un demi-tour ou un quart de tour, et exactement trois pour une diagonale.",
+    "Si le compte n'est pas bon, efface ce chiffre de la case vide.",
+    "Si le compte est bon, cherche deux cases qui se répondent et se contredisent : l'une contient un 5, et le partenaire du 5 est impossible dans l'autre. Tu peux alors effacer aussi."
+  ],
+  "pourquoi": "Avec ce chiffre, les départs seraient symétriques, donc la solution aussi. Mais une grille remplie n'a cette symétrie qu'avec le bon nombre de chiffres qui vont avec eux-mêmes, et sans aucune paire de cases qui se contredit.",
+  "piege": "Une symétrie presque complète ne prouve rien toute seule. Il faut une raison précise qui la rende impossible, sinon le chiffre est peut-être juste."
+}

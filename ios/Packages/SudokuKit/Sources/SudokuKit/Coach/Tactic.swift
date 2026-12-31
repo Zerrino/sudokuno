@@ -18,6 +18,9 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     case uniqueRectangle3, hiddenRectangle, avoidableRectangle, bugPlusOne, extendedRectangle
     case incompleteRectangle, avoidableRectangle2, avoidableRectangle3, extendedRectangle4, extendedRectangle3, largeRectangle
     case uniqueLoop, bugPlusN, bugLite
+    case clueCover, gurthSymmetry, antiGurth, reverseBugLite, reverseBug
+    // Gardiens d'une boucle impaire
+    case brokenWing
     // Poissons à nageoire, quadruplets
     case hiddenQuad, finnedXWing, sashimiXWing, jellyfish, finnedSwordfish, sashimiSwordfish
     case finnedJellyfish, sashimiJellyfish
@@ -25,7 +28,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     case wxyzWing, alsXZ, sueDeCoq, disjointSubset, subsetCount, fatRing, fireworkTriple, fireworkQuad, alignedPair, bivalueOddagon
     case xChain, groupedXChain, xyChain, medusa, mWing, sWing, hWing, lWing, aic, groupedAIC
     case alsXYWing, alsWWing, alsChain, alsAIC, rectangleAIC
-    case frankenSwordfish, mutantFish, tridagon, skLoop, exocet
+    case frankenSwordfish, mutantFish, digitTemplates, tridagon, skLoop, exocet
     case alignedExocet, singleTargetExocet, seniorExocet, doubleExocet, multiSector
     // Dernier recours
     case deathBlossom, krakenFish, tridagonChain, cellForcingChain, unitForcingChain, contradictionChain, forcingChain
@@ -46,13 +49,14 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
         case .lockedPair, .nakedPair, .hiddenPair, .lockedTriple, .nakedTriple, .hiddenTriple, .nakedQuad, .hiddenQuad: .subsets
         case .xWing, .swordfish, .jellyfish, .finnedXWing, .sashimiXWing, .finnedSwordfish, .sashimiSwordfish,
              .finnedJellyfish, .sashimiJellyfish, .frankenSwordfish, .mutantFish, .krakenFish: .fish
-        case .skyscraper, .twoStringKite, .crane, .emptyRectangle: .singleDigit
+        case .skyscraper, .twoStringKite, .crane, .emptyRectangle, .brokenWing, .digitTemplates: .singleDigit
         case .xyWing, .wWing, .chuteRemotePair, .erip, .xyzWing, .xyzRing, .wxyzWing, .mWing, .sWing, .hWing, .lWing: .wings
         case .simpleColoring, .medusa: .coloring
         case .uniqueRectangle1, .uniqueRectangle2, .uniqueRectangle3, .uniqueRectangle4, .uniqueRectangle5, .uniqueRectangle6,
              .hiddenRectangle, .avoidableRectangle, .bugPlusOne, .extendedRectangle,
              .incompleteRectangle, .avoidableRectangle2, .avoidableRectangle3, .extendedRectangle4, .extendedRectangle3, .largeRectangle,
-             .uniqueLoop, .bugPlusN, .bugLite: .uniqueness
+             .uniqueLoop, .bugPlusN, .bugLite,
+             .clueCover, .gurthSymmetry, .antiGurth, .reverseBugLite, .reverseBug: .uniqueness
         case .alsXZ, .sueDeCoq, .disjointSubset, .subsetCount, .fatRing, .alsXYWing, .alsWWing, .alsChain, .deathBlossom, .alignedPair: .lockedSets
         case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC: .chains
         case .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .tridagonChain, .skLoop, .exocet,
@@ -72,7 +76,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
         case ...(.nakedSingle): .facile
         case ...(.hiddenPair): .moyen
         case ...(.xWing): .difficile
-        case ...(.bugLite): .expert
+        case ...(.brokenWing): .expert
         case ...(.groupedAIC): .diabolique
         default: .legende
         }

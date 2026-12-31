@@ -1,0 +1,13 @@
+{
+  "idee": "On regarde seulement deux chiffres déjà posés. Si un de plus formait avec eux un groupe fermé, on pourrait échanger tous les autres : ce chiffre est donc faux.",
+  "quand": "Quand deux chiffres ont peu d'exemplaires au départ, et que leurs exemplaires posés vont presque deux par deux. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Choisis deux chiffres, par exemple 3 et 8, et entoure tous leurs exemplaires de départ.",
+    "Pour chaque ligne, colonne et bloc qui a l'un sans l'autre, cherche où serait l'autre. Prends-le s'il est déjà posé.",
+    "Il doit manquer une seule case pour que chaque ligne, colonne et bloc touché ait un 3 et un 8.",
+    "Efface de cette case le chiffre qui fermerait le groupe.",
+    "S'il manque deux ou trois cases, elles ne sont pas toutes justes. Si elles ont le même candidat en plus, efface-le des cases qui les voient toutes."
+  ],
+  "pourquoi": "Si le groupe était fermé, les autres 3 et 8 de la solution le seraient aussi : un de chaque par ligne, colonne ou bloc, ou aucun. Aucun n'étant un chiffre de départ, on pourrait les échanger, et la grille aurait deux solutions.",
+  "piege": "Tous les 3 et tous les 8 de départ doivent être dans le groupe. Un seul oublié ne pourrait pas être échangé, et la conclusion tomberait."
+}

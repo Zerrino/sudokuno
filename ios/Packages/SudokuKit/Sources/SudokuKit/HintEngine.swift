@@ -27,8 +27,8 @@ public enum HintEngine {
 
     /// Calcule un indice à partir de l'état ACTUEL de la grille du joueur, sans tenir compte de ses notes
     /// (équivaut à `hint(values:notes:solution:)` avec des notes vides).
-    public static func hint(values: [UInt8], solution: Grid, uniqueness: Bool = true) -> Hint? {
-        hint(values: values, notes: [UInt16](repeating: 0, count: 81), solution: solution, uniqueness: uniqueness)
+    public static func hint(values: [UInt8], givens: Grid? = nil, solution: Grid, uniqueness: Bool = true) -> Hint? {
+        hint(values: values, notes: [UInt16](repeating: 0, count: 81), givens: givens, solution: solution, uniqueness: uniqueness)
     }
 
     /// Calcule un indice à partir de l'état ACTUEL de la grille et des notes du joueur.
@@ -36,7 +36,8 @@ public enum HintEngine {
     /// Priorité : 1) chiffre faux posé ; 2) première case vide (0…80) dont les notes, non vides, n'ont pas le chiffre
     /// de la solution ; 3) placement logique ; 4) révélation.
     /// Le placement vient du moteur du Coach (`uniqueness` : techniques qui supposent une solution unique).
-    public static func hint(values: [UInt8], notes: [UInt16], solution: Grid, uniqueness: Bool = true) -> Hint? {
+    /// `givens` : chiffres de départ. Sans eux, les techniques qui en dépendent (symétries, rectangles évitables…) ne sortent pas.
+    public static func hint(values: [UInt8], notes: [UInt16], givens: Grid? = nil, solution: Grid, uniqueness: Bool = true) -> Hint? {
         if let wrong = (0..<81).first(where: { values[$0] != 0 && values[$0] != solution[$0] }) {
             return Hint(kind: .mistake, cell: wrong, digit: solution[wrong], technique: nil, supportingTechnique: nil,
                         region: Sudoku.units[18 + Sudoku.box(wrong)], focus: [wrong])
@@ -50,7 +51,7 @@ public enum HintEngine {
                         region: Sudoku.units[18 + Sudoku.box(bad)], focus: [bad])
         }
 
-        var solver = CoachSolver(values: values, givens: nil, uniqueness: uniqueness)
+        var solver = CoachSolver(values: values, givens: givens, uniqueness: uniqueness)
         var supporting: Tactic?
         while let step = solver.nextStep() {
             if let p = step.placements.first {

@@ -37,6 +37,24 @@ struct HintNoteTests {
         #expect("\(count)-\(f.hex)" == "56-51a506e18357e3cc")
     }
 
+    /// Une technique qui part des chiffres de départ ne sort que si l'indice les reçoit.
+    @Test func hintsUseTheGivens() throws {
+        let grid = try #require(Grid(string: "51.64......95.3.4..3.........1....3..2......43.71...56...7.1.9..8..2.3..1..3....5"))
+        let solution = try #require(Solver.solutions(grid, limit: 2)?.first)
+        func tactics(_ givens: Grid?) -> [Tactic] {
+            var values = grid.cells, out: [Tactic] = []
+            while let h = HintEngine.hint(values: values, givens: givens, solution: solution) {
+                #expect(solution[h.cell] == h.digit)
+                out += [h.technique, h.supportingTechnique].compactMap { $0 }
+                values[h.cell] = h.digit
+            }
+            return out
+        }
+        let startOnly: Set<Tactic> = [.clueCover, .gurthSymmetry, .antiGurth, .reverseBug, .reverseBugLite]
+        #expect(tactics(grid).contains(where: startOnly.contains))
+        #expect(!tactics(nil).contains(where: startOnly.contains))
+    }
+
     @Test func erasedCorrectNoteIsReported() throws {
         let p = try auditPuzzle()
         var notes = [UInt16](repeating: 0, count: 81)

@@ -1,0 +1,12 @@
+{
+  "idee": "Deux lignes voisines d'un même groupe de trois blocs ne peuvent pas avoir les mêmes chiffres posés dans les mêmes colonnes : on pourrait échanger tout le reste.",
+  "quand": "Quand deux lignes, ou deux colonnes, qui traversent les mêmes trois blocs ont presque les mêmes chiffres posés. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Compare deux lignes qui traversent les mêmes trois blocs. Deux colonnes conviennent aussi.",
+    "Prends tous leurs chiffres de départ. Ajoute des chiffres déjà posés pour que chaque case prise ait une case prise en face.",
+    "Cherche s'il manque une seule case pour que les deux lignes aient, dans ces cases, exactement les mêmes chiffres.",
+    "Efface de cette case le chiffre qui compléterait l'ensemble."
+  ],
+  "pourquoi": "Sinon, il resterait les mêmes chiffres à placer dans les deux lignes, et dans les mêmes colonnes. On pourrait échanger chaque case restante avec celle d'en face : lignes, colonnes et blocs garderaient les mêmes chiffres. La grille aurait deux solutions.",
+  "piege": "Les deux lignes doivent traverser les mêmes blocs, et aucun de leurs chiffres de départ ne doit rester en dehors. Un chiffre de départ ne peut pas être échangé."
+}

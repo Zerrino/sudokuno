@@ -1,0 +1,13 @@
+{
+  "idee": "Avec un seul chiffre, une boucle de 5 ou 7 cases ne peut pas alterner juste, faux, juste, faux jusqu'au bout. Il y a donc forcément une autre place du chiffre qui casse la boucle : un gardien.",
+  "quand": "Quand un chiffre a plusieurs zones avec deux places seulement, et que tu tournes presque en rond en les suivant. Le nom anglais est Broken Wing.",
+  "reperer": [
+    "Choisis un chiffre. Marque les lignes, les colonnes et les blocs où il n'a que deux ou trois places.",
+    "Passe d'une place à l'autre par ces zones, sans reprendre deux fois la même, jusqu'à revenir à la première case.",
+    "Compte les cases de la boucle. Il en faut un nombre impair : 5, ou 7.",
+    "Dans les zones que tu as suivies, note toutes les autres places du chiffre : ce sont les gardiens.",
+    "Un seul gardien : il contient le chiffre. Plusieurs gardiens : efface le chiffre des cases qui les voient tous."
+  ],
+  "pourquoi": "Sans gardien, chaque zone n'aurait que les deux cases du pas : l'une a le chiffre, l'autre non. Il faudrait alterner, et c'est impossible avec un nombre impair de cases. Au moins un gardien contient donc le chiffre, et une case qui les voit tous ne peut pas l'avoir.",
+  "piege": "Au moins un gardien est juste, mais il peut y en avoir plusieurs. Quand tu en as deux, ne place rien : efface seulement dans les cases qui voient les deux. Et n'oublie aucun gardien, dans aucune des zones suivies."
+}
