@@ -1,6 +1,6 @@
 # Coach : contrat d'ajout d'une technique
 
-Version 1, 31/12/2026. Chaque technique est un lot autonome, confié à un agent, puis réutilisé tel quel par
+Version 2, 31/12/2026. Chaque technique est un lot autonome, confié à un agent, puis réutilisé tel quel par
 l'explication, les indices, les fiches, le générateur, les niveaux et la campagne. Lire aussi « Moteur du Coach » dans
 `ios/CLAUDE.md`.
 
@@ -16,9 +16,14 @@ Pour une technique `xxx` (sa valeur brute dans `Tactic`), dans un lot `Lot` :
 | `tools/coach/fiches/xxx.json` | sa fiche en français |
 | `tools/coach/lots/Lot.md` | la note de passation |
 
-Un lot n'écrit QUE ces fichiers. Les fichiers partagés sont modifiés par le superviseur seul : `Tactic.swift`,
-`CoachSolver.swift` (`stages`), `CoachText.swift`, `coach-corpus.txt`, traductions, `CLAUDE.md`. Avant l'envoi des lots, il
-y crée les cas de `Tactic`, les étapes et des fonctions vides. S'il manque quelque chose, le lot le demande dans sa note.
+Un lot n'écrit QUE ces fichiers dans le dépôt. Il travaille dans une copie du paquet (`rsync`, sans `.build`), où il ajoute
+lui-même ses cas à `Tactic`, ses étapes à `CoachBoard.stages` et tout ce qu'il faut pour compiler. Sa note donne, prêtes à
+recopier, les lignes exactes pour les fichiers partagés : `Tactic.swift` (cas, famille, niveau), `CoachSolver.swift`
+(étape et place), `CoachText.swift` (nom affiché). Le superviseur seul les reporte dans le dépôt, relit, réenregistre
+`coach-corpus.txt`, lance les traductions et le portage Kotlin.
+
+Une technique qui repose sur un motif impossible sauf « gardiens » utilise `guardianResult` (`Coach/Guardians.swift`), déjà
+démontré et testé. Elle ne réécrit pas ces règles.
 
 ## Recherche
 

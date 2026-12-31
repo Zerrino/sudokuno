@@ -1,0 +1,886 @@
+{
+ "fullHouse": {
+  "idee": "Quand il ne reste qu'une case vide dans une ligne, une colonne ou un bloc, elle reçoit le seul chiffre qui manque.",
+  "quand": "Tout le temps. Chaque chiffre posé peut presque remplir sa ligne, sa colonne ou son bloc : regarde-les aussitôt.",
+  "reperer": [
+   "Cherche une ligne, une colonne ou un bloc qui n'a plus qu'une case vide.",
+   "Compte de 1 à 9 en pointant les chiffres déjà posés.",
+   "Le chiffre que tu n'as pas trouvé va dans la case vide."
+  ],
+  "pourquoi": "Une ligne, une colonne ou un bloc contient chaque chiffre de 1 à 9 une seule fois. Huit chiffres y sont déjà : la dernière case prend le neuvième.",
+  "piege": "Vérifie qu'il n'y a bien qu'une case vide. S'il en reste deux, il manque deux chiffres, et cette règle ne dit pas lequel va où."
+ },
+ "hiddenSingleBox": {
+  "idee": "Dans un bloc, un chiffre n'a plus qu'une case possible : il y va.",
+  "quand": "Dès le début de la grille, surtout avec les chiffres déjà posés cinq fois ou plus.",
+  "reperer": [
+   "Choisis un chiffre et un bloc où il manque.",
+   "Repère ce chiffre dans les blocs voisins, puis barre du regard les lignes et les colonnes où il est déjà.",
+   "Regarde les cases vides du bloc qui ne sont pas barrées. S'il n'en reste qu'une, le chiffre y va."
+  ],
+  "pourquoi": "Le bloc doit contenir ce chiffre. Toutes ses cases sont exclues sauf une, il est donc dans celle-là.",
+  "piege": "La case accepte peut-être encore d'autres chiffres. C'est normal : c'est le chiffre qui n'a qu'une place, pas la case qui n'a qu'un chiffre."
+ },
+ "hiddenSingleLine": {
+  "idee": "Dans une ligne ou une colonne, un chiffre n'a plus qu'une case possible : il y va.",
+  "quand": "Quand la recherche bloc par bloc ne donne plus rien, sur les lignes et les colonnes qui ont peu de cases vides.",
+  "reperer": [
+   "Choisis une ligne ou une colonne avec deux à cinq cases vides, et liste les chiffres qui manquent.",
+   "Prends un de ces chiffres. Pour chaque case vide d'une ligne, regarde s'il est déjà dans la colonne ou dans le bloc de cette case. Pour une colonne, regarde la ligne et le bloc.",
+   "S'il ne reste qu'une case où il n'est pas exclu, pose-le là."
+  ],
+  "pourquoi": "La ligne ou la colonne doit contenir ce chiffre. Il est exclu de toutes ses cases vides sauf une, il est donc dans celle-là.",
+  "piege": "N'oublie pas le bloc. Une case peut sembler libre dans sa colonne alors que son bloc contient déjà le chiffre."
+ },
+ "nakedSingle": {
+  "idee": "Une case où huit chiffres sont exclus ne peut contenir que le neuvième.",
+  "quand": "Quand une case se trouve au croisement d'une ligne, d'une colonne et d'un bloc déjà bien remplis.",
+  "reperer": [
+   "Choisis une case vide entourée de beaucoup de chiffres.",
+   "Récite de 1 à 9 et saute chaque chiffre déjà présent dans sa ligne, sa colonne ou son bloc.",
+   "S'il ne reste qu'un chiffre, pose-le. S'il en reste deux ou trois, note-les : ce sont les candidats de la case, les chiffres encore possibles."
+  ],
+  "pourquoi": "La case ne peut répéter aucun chiffre de sa ligne, de sa colonne ou de son bloc. Il ne reste qu'un chiffre permis, et elle doit en recevoir un.",
+  "piege": "Compte les trois zones à la fois : la ligne, la colonne et le bloc. Oublier l'une des trois fait croire qu'il reste plusieurs chiffres."
+ },
+ "pointing": {
+  "idee": "Dans un bloc, toutes les places d'un chiffre sont sur une même ligne ou colonne : ce chiffre disparaît du reste de cette ligne ou colonne.",
+  "quand": "Dès que tu as noté les candidats, c'est-à-dire les chiffres encore possibles dans chaque case. C'est le premier contrôle à faire quand plus rien ne se pose.",
+  "reperer": [
+   "Choisis un bloc et un chiffre qui y manque.",
+   "Regarde les cases du bloc où ce chiffre est encore candidat.",
+   "Si elles sont toutes sur la même ligne ou la même colonne, suis cette ligne ou cette colonne hors du bloc.",
+   "Efface ce chiffre des cases que tu y rencontres."
+  ],
+  "pourquoi": "Le bloc doit contenir ce chiffre, donc l'une de ces cases l'aura. La ligne ou la colonne commune aura alors déjà ce chiffre : il ne peut pas y être une seconde fois, hors du bloc.",
+  "piege": "On efface hors du bloc, jamais dedans. Et il faut toutes les places du bloc : une seule place hors de l'alignement annule tout."
+ },
+ "claiming": {
+  "idee": "Sur une ligne ou une colonne, toutes les places d'un chiffre sont dans un même bloc : ce chiffre disparaît des autres cases de ce bloc.",
+  "quand": "Juste après le pointage. C'est le même contrôle dans l'autre sens : on part de la ligne et on nettoie le bloc.",
+  "reperer": [
+   "Choisis une ligne ou une colonne et un chiffre qui y manque.",
+   "Regarde ses cases encore possibles sur cette ligne ou cette colonne.",
+   "Si elles sont toutes dans le même bloc, regarde les autres cases de ce bloc.",
+   "Efface-y ce chiffre."
+  ],
+  "pourquoi": "La ligne ou la colonne doit contenir ce chiffre, donc l'une de ces cases l'aura. Elle est dans ce bloc : le bloc a son exemplaire, et ses autres cases ne peuvent pas l'avoir.",
+  "piege": "On efface dans le bloc, hors de la ligne de départ. Beaucoup de joueurs effacent sur la ligne, comme pour le pointage : il n'y a rien à y effacer."
+ },
+ "lockedPair": {
+  "idee": "Deux cases voisines d'un même bloc et d'une même ligne ou colonne n'ont que les deux mêmes candidats : elles se réservent ces chiffres dans les deux zones.",
+  "quand": "Quand tu trouves une paire nue, regarde toujours si ses deux cases sont dans le même bloc. Tu peux alors effacer deux fois.",
+  "reperer": [
+   "Cherche dans un bloc deux cases alignées qui n'ont que deux candidats, les mêmes.",
+   "Efface ces deux chiffres des autres cases du bloc.",
+   "Efface-les aussi du reste de la ligne ou de la colonne."
+  ],
+  "pourquoi": "Deux cases doivent se partager deux chiffres : l'une prend l'un, l'autre prend l'autre. Le bloc et la ligne (ou la colonne) ont donc déjà ces deux chiffres, et leurs autres cases ne peuvent pas les avoir.",
+  "piege": "Ne t'arrête pas au bloc. L'erreur courante est d'oublier la moitié des effacements, sur la ligne ou la colonne."
+ },
+ "nakedPair": {
+  "idee": "Deux cases d'une même ligne, colonne ou bloc n'ont que les deux mêmes candidats : ces deux chiffres sont pour elles, et pour personne d'autre dans cette zone.",
+  "quand": "Dès que plusieurs cases n'ont plus que deux candidats.",
+  "reperer": [
+   "Repère une case qui n'a que deux candidats, par exemple 1 et 8.",
+   "Cherche sa jumelle, avec exactement les deux mêmes candidats, dans sa ligne, sa colonne ou son bloc.",
+   "Efface ces deux chiffres de toutes les autres cases de la zone qu'elles partagent."
+  ],
+  "pourquoi": "Ces deux cases ne peuvent prendre que ces deux chiffres, et pas le même. Elles les utilisent donc tous les deux, dans un ordre encore inconnu, et aucune autre case de la zone ne peut les avoir.",
+  "piege": "Une case avec 1, 8 et 5 ne fait pas partie de la paire. Il faut deux cases limitées à ces deux chiffres."
+ },
+ "hiddenPair": {
+  "idee": "Dans une zone, deux chiffres n'ont que les deux mêmes cases possibles : ces cases sont pour eux, et leurs autres candidats s'effacent.",
+  "quand": "Quand les cases ont encore beaucoup de candidats et que les paires nues ne se voient pas. Une zone est une ligne, une colonne ou un bloc.",
+  "reperer": [
+   "Dans une zone, compte les places de chaque chiffre qui manque.",
+   "Garde ceux qui n'ont que deux places.",
+   "Si deux de ces chiffres ont exactement les deux mêmes cases, efface tous les autres candidats de ces deux cases."
+  ],
+  "pourquoi": "Chacun des deux chiffres doit aller dans une de ces deux cases, et ils ne peuvent pas aller dans la même. Ils les remplissent donc toutes les deux : aucun autre chiffre n'y a de place.",
+  "piege": "On efface dans les deux cases de la paire, pas autour. C'est l'inverse de la paire nue."
+ },
+ "lockedTriple": {
+  "idee": "Les trois cases où un bloc croise une ligne ou une colonne se partagent trois chiffres : ces chiffres disparaissent du reste du bloc et du reste de la ligne ou de la colonne.",
+  "quand": "Quand les trois cases d'un croisement entre un bloc et une ligne sont encore vides et ont peu de candidats.",
+  "reperer": [
+   "Regarde trois cases vides alignées dans un même bloc.",
+   "Liste tous leurs candidats ensemble. S'il n'y a que trois chiffres différents, le triplet est là.",
+   "Efface ces trois chiffres des autres cases du bloc, puis du reste de la ligne ou de la colonne."
+  ],
+  "pourquoi": "Trois cases ne disposent que de trois chiffres, et ne peuvent pas en répéter un. Elles les utilisent donc tous les trois, et les deux zones qui les contiennent ont déjà ces chiffres.",
+  "piege": "Les trois cases n'ont pas besoin d'avoir chacune les trois chiffres. 1 et 5, 5 et 8, 1 et 8 suffisent : c'est le total qui compte."
+ },
+ "nakedTriple": {
+  "idee": "Trois cases d'une même zone n'ont que trois chiffres différents à elles trois : ces chiffres disparaissent des autres cases de la zone.",
+  "quand": "Quand tu ne trouves plus de paires, dans une ligne, une colonne ou un bloc (une zone) qui a au moins quatre cases vides.",
+  "reperer": [
+   "Dans une zone, garde les cases qui ont deux ou trois candidats.",
+   "Prends-en trois et liste leurs candidats ensemble, sans répétition.",
+   "Si la liste n'a que trois chiffres, efface-les des autres cases de la zone."
+  ],
+  "pourquoi": "Trois cases ne disposent que de trois chiffres, et aucune ne répète le chiffre d'une autre. Les trois chiffres sont donc tous utilisés dans ces trois cases.",
+  "piege": "Tu cherches trois cases identiques et tu n'en vois pas ? C'est normal. Le triplet le plus courant est 6 et 8, 8 et 9, 6 et 9 : aucune case n'a les trois chiffres."
+ },
+ "hiddenTriple": {
+  "idee": "Dans une zone, trois chiffres n'ont de place que dans trois cases : ces cases sont pour eux, et leurs autres candidats s'effacent.",
+  "quand": "Quand une ligne, une colonne ou un bloc (une zone) a beaucoup de cases vides et beaucoup de candidats, là où un triplet nu serait difficile à voir.",
+  "reperer": [
+   "Dans une zone, compte les places de chaque chiffre qui manque.",
+   "Garde les chiffres qui n'ont que deux ou trois places.",
+   "Cherche trois de ces chiffres dont toutes les places tiennent dans les trois mêmes cases.",
+   "Efface tous les autres candidats de ces trois cases."
+  ],
+  "pourquoi": "Chacun des trois chiffres doit aller dans une de ces trois cases, et une case n'en reçoit qu'un. Ils les remplissent donc toutes les trois.",
+  "piege": "Un des trois chiffres peut n'avoir que deux places. Ne demande pas que les trois soient possibles dans chaque case."
+ },
+ "xWing": {
+  "idee": "Sur deux lignes, un chiffre n'a de place que dans les deux mêmes colonnes : il disparaît du reste de ces deux colonnes. Cela marche aussi en échangeant lignes et colonnes.",
+  "quand": "Quand les groupes de cases ne donnent plus rien. Passe les chiffres un par un, en commençant par ceux qui sont posés quatre à six fois.",
+  "reperer": [
+   "Choisis un chiffre et cherche une ligne où il n'a que deux places.",
+   "Cherche une autre ligne où il n'a que deux places, dans les deux mêmes colonnes.",
+   "Efface ce chiffre des autres cases de ces deux colonnes.",
+   "Recommence en partant des colonnes et en effaçant sur les lignes."
+  ],
+  "pourquoi": "Chacune des deux lignes doit recevoir le chiffre, dans l'une de ces deux colonnes. Les deux lignes ne peuvent pas prendre la même colonne : chaque colonne reçoit donc le sien sur une de ces lignes, et ses autres cases ne peuvent pas l'avoir.",
+  "piege": "Il faut que le chiffre n'ait aucune autre place sur les deux lignes de départ. S'il a d'autres places dans les colonnes, c'est justement ce qu'on efface."
+ },
+ "skyscraper": {
+  "idee": "Deux lignes où un chiffre n'a que deux places, avec une place de chacune dans la même colonne : au moins une des deux autres places a le chiffre.",
+  "quand": "Quand un X-Wing échoue parce que deux coins ne sont pas alignés. C'est l'un des motifs avancés les plus fréquents.",
+  "reperer": [
+   "Choisis un chiffre et deux lignes où il n'a que deux places.",
+   "Vérifie qu'une place de chaque ligne est dans la même colonne : c'est la base.",
+   "Les deux autres places sont les toits.",
+   "Efface le chiffre des cases qui voient les deux toits. Essaie aussi en échangeant lignes et colonnes."
+  ],
+  "pourquoi": "Les deux places de la base sont dans la même colonne : une au plus a le chiffre. Une des deux lignes au moins a donc le chiffre sur son toit. Une case qui voit les deux toits ne peut pas l'avoir.",
+  "piege": "Les deux toits peuvent avoir le chiffre en même temps. N'en déduis pas que si l'un l'a, l'autre ne l'a pas."
+ },
+ "twoStringKite": {
+  "idee": "Une ligne et une colonne où un chiffre n'a que deux places, reliées par un même bloc : au moins un des deux bouts libres a le chiffre.",
+  "quand": "Juste après les gratte-ciel, pour les chiffres qui ont souvent deux places seulement.",
+  "reperer": [
+   "Choisis un chiffre, une ligne où il n'a que deux places et une colonne où il n'a que deux places.",
+   "Cherche une place de la ligne et une place de la colonne qui sont dans le même bloc, dans deux cases différentes.",
+   "Regarde les deux autres places : ce sont les bouts des cordes.",
+   "Efface le chiffre de la case située au croisement de ces deux bouts, celle qui les voit tous les deux."
+  ],
+  "pourquoi": "Les deux places du bloc ne peuvent pas avoir le chiffre toutes les deux. La ligne ou la colonne le met donc à son bout libre, au moins une des deux. La case qui voit les deux bouts ne peut pas l'avoir.",
+  "piege": "Si la ligne et la colonne partagent la même case dans le bloc, le raisonnement tombe : cette case suffirait aux deux."
+ },
+ "crane": {
+  "idee": "Deux zones où un chiffre n'a que deux places, avec une place de l'une qui voit une place de l'autre : au moins une des deux places restantes a le chiffre.",
+  "quand": "Quand il n'y a ni gratte-ciel ni cerf-volant. Souvent l'une des deux zones est un bloc.",
+  "reperer": [
+   "Choisis un chiffre et cherche un bloc où il n'a que deux places.",
+   "Cherche une ligne ou une colonne où il n'a que deux places, dont l'une voit une des places du bloc.",
+   "Regarde les deux places qui restent, une par zone.",
+   "Efface le chiffre des cases qui voient ces deux places."
+  ],
+  "pourquoi": "Les deux places qui se voient ne peuvent pas avoir le chiffre toutes les deux. Une des deux zones au moins l'a donc à son autre place. Une case qui voit les deux places restantes ne peut pas l'avoir.",
+  "piege": "Chaque zone doit avoir exactement deux places pour ce chiffre. Avec trois places, on ne sait plus où il va quand une place tombe."
+ },
+ "emptyRectangle": {
+  "idee": "Dans un bloc, les places d'un chiffre forment une croix. Avec une ligne ou une colonne où il n'a que deux places, cela suffit à effacer une case.",
+  "quand": "Quand un chiffre a trois places ou plus dans un bloc, mais bien rangées. Le nom vient des cases du bloc qui n'ont pas ce chiffre.",
+  "reperer": [
+   "Choisis un chiffre et un bloc où toutes ses places sont sur une ligne et une colonne qui se croisent.",
+   "Cherche hors du bloc une ligne ou une colonne où il n'a que deux places, dont l'une est dans le prolongement d'un bras de la croix.",
+   "Suis l'autre bras depuis le bloc, et l'autre place depuis sa case : ils se croisent en une case.",
+   "Efface le chiffre de cette case."
+  ],
+  "pourquoi": "Dans le bloc, le chiffre est sur l'un des deux bras au moins. S'il est sur le bras aligné avec la case à nettoyer, elle le perd. Sinon il est sur l'autre bras : une des deux places de la ligne extérieure tombe, l'autre prend le chiffre, et la case à nettoyer la voit.",
+  "piege": "Une seule place du chiffre hors de la croix, dans le bloc, et tout tombe. Vérifie les neuf cases."
+ },
+ "xyWing": {
+  "idee": "Une case à deux candidats, le pivot, voit deux autres cases à deux candidats, les ailes : quel que soit le chiffre du pivot, au moins une aile prend le même troisième chiffre.",
+  "quand": "Quand la grille a beaucoup de cases à deux candidats. C'est souvent la première technique à trois cases que l'on repère.",
+  "reperer": [
+   "Prends comme pivot une case à deux candidats, par exemple 3 et 8.",
+   "Cherche une case qu'elle voit avec 3 et un autre chiffre, par exemple 3 et 9.",
+   "Cherche une autre case qu'elle voit avec 8 et ce même chiffre : 8 et 9.",
+   "Efface le 9 des cases qui voient les deux ailes."
+  ],
+  "pourquoi": "Si le pivot vaut 3, la première aile perd le 3 et vaut 9. S'il vaut 8, la seconde aile perd le 8 et vaut 9. Au moins une aile vaut donc 9, et une case qui voit les deux ailes ne peut pas l'avoir.",
+  "piege": "Les ailes n'ont pas besoin de se voir, mais le pivot doit voir les deux. On efface le chiffre que le pivot n'a pas."
+ },
+ "wWing": {
+  "idee": "Deux cases éloignées ont les deux mêmes candidats. Si un chiffre les relie, au moins une des deux prend l'autre chiffre.",
+  "quand": "Quand tu vois deux cases identiques à deux candidats qui ne se voient pas : une paire nue ratée.",
+  "reperer": [
+   "Repère deux cases avec les deux mêmes candidats, par exemple 7 et 8.",
+   "Cherche une ligne, une colonne ou un bloc où le 7 n'a que deux places.",
+   "Vérifie que l'une de ces places voit la première case et que l'autre voit la seconde.",
+   "Efface le 8 des cases qui voient les deux cases de départ. Essaie aussi en échangeant les deux chiffres."
+  ],
+  "pourquoi": "Le 7 va dans l'une des deux places de la zone. La case de départ que cette place voit perd le 7 et prend le 8. Au moins une des deux cases de départ vaut donc 8.",
+  "piege": "Le chiffre qui relie n'est pas celui que l'on efface. Si le 7 fait le lien, c'est le 8 qui disparaît."
+ },
+ "xyzWing": {
+  "idee": "Un pivot à trois candidats voit deux ailes à deux candidats, faites de ses chiffres : au moins une des trois cases prend le chiffre qu'elles ont toutes.",
+  "quand": "Quand un XY-Wing échoue parce que la case du milieu a un troisième candidat.",
+  "reperer": [
+   "Prends une case à trois candidats, par exemple 2, 3 et 9 : c'est le pivot.",
+   "Cherche deux cases à deux candidats qu'elle voit, par exemple 2 et 9, puis 2 et 3.",
+   "Note le chiffre présent dans les trois cases : ici le 2.",
+   "Efface-le des cases qui voient les trois à la fois."
+  ],
+  "pourquoi": "Le pivot vaut 9, 3 ou 2. S'il vaut 9 ou 3, l'aile qui a ce chiffre le perd et vaut 2 ; sinon il vaut 2 lui-même. Au moins une des trois cases vaut donc 2.",
+  "piege": "La case à nettoyer doit voir aussi le pivot, pas seulement les ailes. En pratique, elle est dans le bloc du pivot."
+ },
+ "swordfish": {
+  "idee": "Sur trois lignes, un chiffre n'a de place que dans trois colonnes : il disparaît du reste de ces trois colonnes. Cela marche aussi en échangeant lignes et colonnes.",
+  "quand": "Quand un X-Wing échoue de peu, pour un chiffre dont les places tombent souvent dans les mêmes colonnes.",
+  "reperer": [
+   "Choisis un chiffre et garde les lignes où il a deux ou trois places.",
+   "Prends-en trois et note toutes les colonnes qu'elles utilisent.",
+   "S'il n'y a que trois colonnes en tout, efface le chiffre des autres cases de ces colonnes.",
+   "Refais la recherche en partant des colonnes."
+  ],
+  "pourquoi": "Il faut placer ce chiffre une fois sur chacune des trois lignes, donc trois fois. Une colonne n'en accepte qu'un, et il n'y a que trois colonnes : chacune reçoit le sien sur une de ces lignes, et ses autres cases ne peuvent pas l'avoir.",
+  "piege": "Le motif n'a pas besoin de ses neuf cases. Avec deux places par ligne, il n'en a que six : ne l'écarte pas parce qu'il a des trous."
+ },
+ "nakedQuad": {
+  "idee": "Quatre cases d'une même zone n'ont que quatre chiffres différents à elles quatre : ces chiffres disparaissent des autres cases de la zone.",
+  "quand": "Rarement, et seulement dans une ligne, une colonne ou un bloc (une zone) qui a au moins cinq cases vides. Cherche d'abord les paires et les triplets.",
+  "reperer": [
+   "Dans une zone, écarte les cases qui ont plus de quatre candidats.",
+   "Pars d'une case à trois ou quatre candidats et ajoute les cases qui n'apportent presque aucun chiffre nouveau.",
+   "Quand tu as quatre cases pour quatre chiffres en tout, efface ces chiffres du reste de la zone."
+  ],
+  "pourquoi": "Quatre cases ne disposent que de quatre chiffres, et ne peuvent pas en répéter un. Elles les utilisent donc tous, et le reste de la zone ne peut pas les avoir.",
+  "piege": "Compte aussi les cases restantes. Avec huit cases vides, quatre cases nues laissent quatre chiffres dans les quatre autres : ce quadruplet caché est parfois plus facile à voir."
+ },
+ "simpleColoring": {
+  "idee": "Pour un seul chiffre, colorie en deux couleurs les places qui vont par deux : une couleur est toute juste, l'autre toute fausse.",
+  "quand": "Quand un chiffre a souvent deux places seulement dans une ligne, une colonne ou un bloc (une zone).",
+  "reperer": [
+   "Choisis un chiffre et une zone où il n'a que deux places. Colorie l'une en vert, l'autre en bleu.",
+   "Depuis une place coloriée, cherche une autre zone où elle fait partie de deux places seulement, et donne l'autre couleur à sa voisine.",
+   "Continue tant que tu peux.",
+   "Efface une place non coloriée qui voit du vert et du bleu. Si deux places de même couleur se voient, efface toute cette couleur."
+  ],
+  "pourquoi": "Quand un chiffre n'a que deux places dans une zone, exactement une des deux est juste : les couleurs alternent donc entre juste et faux. Une place qui voit les deux couleurs voit forcément une place juste. Deux places justes ne peuvent pas se voir, donc une couleur qui le fait est fausse.",
+  "piege": "Ne relie jamais deux places d'une zone qui en a trois. Le coloriage n'est sûr que si les deux places sont les seules."
+ },
+ "remotePair": {
+  "idee": "Une suite de quatre cases ou plus avec les deux mêmes candidats, chacune voyant la suivante : les deux bouts ont des chiffres différents.",
+  "quand": "Quand les deux mêmes candidats reviennent dans au moins quatre cases de la grille.",
+  "reperer": [
+   "Repère toutes les cases qui ont exactement ces deux candidats.",
+   "Relie-les en suite : chaque case doit voir la suivante.",
+   "Prends deux cases de la suite séparées par un nombre impair de pas, trois au moins.",
+   "Efface les deux chiffres des cases qui voient ces deux bouts."
+  ],
+  "pourquoi": "Deux cases voisines dans la suite se voient et n'ont que ces deux chiffres : elles alternent. Après un nombre impair de pas, les deux bouts sont différents, donc à eux deux ils ont les deux chiffres.",
+  "piege": "Compte les pas, pas les cases. Avec un nombre pair de pas, les deux bouts sont égaux et on ne peut rien effacer ainsi."
+ },
+ "uniqueRectangle1": {
+  "idee": "Quatre cases en rectangle, dont trois n'ont que les deux mêmes candidats : la quatrième ne peut avoir aucun de ces deux chiffres.",
+  "quand": "Quand tu vois trois cases avec la même paire de candidats aux coins d'un rectangle. À n'utiliser que si la grille a une seule solution.",
+  "reperer": [
+   "Cherche deux cases identiques à deux candidats sur une même ligne ou une même colonne.",
+   "Cherche une troisième case identique qui forme un angle droit avec elles.",
+   "Regarde le quatrième coin. Le rectangle doit tenir dans deux blocs exactement.",
+   "Si ce coin a aussi ces deux chiffres et d'autres candidats, efface-y les deux chiffres."
+  ],
+  "pourquoi": "Si le quatrième coin prenait l'un des deux chiffres, le rectangle n'aurait que ces deux chiffres, en diagonale. On pourrait les échanger sans rien changer aux lignes, aux colonnes et aux blocs : la grille aurait deux solutions.",
+  "piege": "Compte les blocs. Un rectangle posé sur quatre blocs ne prouve rien, car l'échange changerait le contenu des blocs."
+ },
+ "uniqueRectangle2": {
+  "idee": "Deux coins voisins d'un rectangle ont le même candidat en plus : au moins un des deux le prend, et il disparaît des cases qui les voient.",
+  "quand": "Quand deux coins d'un côté ont la même paire, et que les deux coins d'en face ont cette paire plus un chiffre, le même. Seulement si la grille a une seule solution.",
+  "reperer": [
+   "Repère deux cases à deux candidats identiques sur une ligne ou une colonne, par exemple 2 et 8.",
+   "En face, cherche deux cases avec 2, 8 et un même chiffre en plus, par exemple 7.",
+   "Vérifie que les quatre cases tiennent dans deux blocs.",
+   "Efface le 7 des cases qui voient ces deux derniers coins."
+  ],
+  "pourquoi": "Si aucun des deux coins n'avait le 7, le rectangle n'aurait que 2 et 8, et on pourrait les échanger : deux solutions. L'un des deux coins vaut donc 7, et comme ils se voient, un seul.",
+  "piege": "On n'efface rien dans le rectangle. Le chiffre en plus disparaît autour, dans les zones que les deux coins partagent."
+ },
+ "uniqueRectangle4": {
+  "idee": "Deux coins voisins d'un rectangle sont les seules places d'un des deux chiffres : l'autre chiffre disparaît de ces deux coins.",
+  "quand": "Quand deux coins ont des candidats en plus et que les types 1 et 2 ne donnent rien. Seulement si la grille a une seule solution.",
+  "reperer": [
+   "Repère un rectangle sur deux blocs, par exemple avec 2 et 7, dont deux coins voisins n'ont que 2 et 7.",
+   "Regarde les deux autres coins et la ligne, la colonne ou le bloc qui les contient tous les deux.",
+   "Si le 7 n'a pas d'autre place dans cette zone, efface le 2 de ces deux coins."
+  ],
+  "pourquoi": "Dans cette zone, exactement un des deux coins vaut 7. Si l'autre valait 2, le rectangle n'aurait que 2 et 7 et la grille aurait deux solutions : aucun des deux ne vaut donc 2.",
+  "piege": "On garde le chiffre qui n'a que ces deux places et on efface l'autre. L'inverse est une faute."
+ },
+ "uniqueRectangle5": {
+  "idee": "Deux coins en diagonale, ou trois coins, ont le même candidat en plus : au moins un d'eux le prend.",
+  "quand": "Quand un rectangle ressemble au type 2, mais que les coins avec le chiffre en plus ne sont pas côte à côte. Seulement si la grille a une seule solution.",
+  "reperer": [
+   "Repère un rectangle sur deux blocs dont les quatre coins ont les deux mêmes chiffres.",
+   "Vérifie qu'il n'y a qu'un seul chiffre en plus dans tout le rectangle, sur deux coins en diagonale ou sur trois coins.",
+   "Cherche les cases qui voient tous ces coins.",
+   "Efface-y le chiffre en plus."
+  ],
+  "pourquoi": "Si aucun de ces coins n'avait le chiffre en plus, le rectangle n'aurait que deux chiffres et la grille aurait deux solutions. Au moins un coin l'a donc, et une case qui les voit tous ne peut pas l'avoir.",
+  "piege": "Deux coins en diagonale peuvent avoir tous les deux le chiffre en plus. Ne place rien, efface seulement."
+ },
+ "uniqueRectangle6": {
+  "idee": "Un des deux chiffres du rectangle est forcé sur une diagonale : il disparaît de l'autre, celle des coins qui ont des candidats en plus.",
+  "quand": "Quand les candidats en plus sont sur deux coins en diagonale. Seulement si la grille a une seule solution.",
+  "reperer": [
+   "Repère un rectangle sur deux blocs, par exemple avec 8 et 9, où deux coins en diagonale n'ont que 8 et 9.",
+   "Regarde les deux lignes du rectangle, puis ses deux colonnes.",
+   "Si le 8 n'a pas d'autre place que le rectangle sur les deux lignes, ou sur les deux colonnes, efface-le des deux coins qui ont des candidats en plus."
+  ],
+  "pourquoi": "Le 8 est alors une fois sur chaque ligne du rectangle et une fois au plus par colonne : il occupe une diagonale entière. S'il était sur les coins aux candidats en plus, les deux autres coins vaudraient 9 et la grille aurait deux solutions. Il est donc sur l'autre diagonale.",
+  "piege": "Une seule ligne ne suffit pas. Il faut les deux lignes, ou les deux colonnes, sans autre place pour ce chiffre."
+ },
+ "uniqueRectangle3": {
+  "idee": "Deux coins voisins d'un rectangle ont des candidats en plus : ensemble ils comptent comme une seule case, qui complète une paire ou un triplet avec leurs voisines.",
+  "quand": "Quand un rectangle de type 2 échoue parce que les candidats en plus sont différents. Seulement si la grille a une seule solution.",
+  "reperer": [
+   "Repère un rectangle sur deux blocs dont deux coins voisins n'ont que deux candidats, les mêmes.",
+   "Liste les candidats en plus des deux autres coins, par exemple 4 et 6.",
+   "Dans une ligne, une colonne ou un bloc qui contient ces deux coins, cherche des cases qui n'ont que ces chiffres, par exemple une case 4 et 6.",
+   "S'il y a une case de moins que de chiffres, efface ces chiffres du reste de cette zone."
+  ],
+  "pourquoi": "Au moins un des deux coins prend un de ses candidats en plus, sinon la grille aurait deux solutions. Ce coin et les cases trouvées font autant de cases que de chiffres : ces chiffres sont tous pris là, et aucune autre case de la zone ne peut les avoir.",
+  "piege": "Les deux coins comptent pour une seule case, pas pour deux. Et on n'efface pas les chiffres dans ces deux coins."
+ },
+ "hiddenRectangle": {
+  "idee": "Un seul coin n'a que deux candidats, mais un chiffre est bloqué sur les deux côtés d'en face : l'autre chiffre disparaît du coin opposé.",
+  "quand": "Quand un rectangle a trop de candidats en plus pour les autres types. Seulement si la grille a une seule solution.",
+  "reperer": [
+   "Repère un rectangle sur deux blocs dont les quatre coins ont les deux mêmes chiffres, par exemple 4 et 6, et un coin qui n'a que ces deux-là.",
+   "Va au coin opposé en diagonale. Regarde sa ligne et sa colonne.",
+   "Si le 6 n'a pas d'autre place que le rectangle sur cette ligne et sur cette colonne, efface le 4 de ce coin opposé."
+  ],
+  "pourquoi": "Si le coin opposé valait 4, le 6 de sa ligne et celui de sa colonne iraient dans les deux coins voisins. Le coin de départ, qui voit ces deux 6, vaudrait 4. Le rectangle n'aurait que 4 et 6, et la grille deux solutions.",
+  "piege": "Il faut vérifier la ligne et la colonne du coin opposé, pas celles du coin à deux candidats."
+ },
+ "avoidableRectangle": {
+  "idee": "Trois coins d'un rectangle sont remplis par toi avec deux chiffres : le quatrième ne peut pas fermer le motif.",
+  "quand": "En cours de résolution, en regardant les chiffres que tu as posés, jamais ceux du départ. Seulement si la grille a une seule solution.",
+  "reperer": [
+   "Cherche deux coins en diagonale remplis avec le même chiffre, par exemple 7, et un troisième coin rempli avec 8.",
+   "Vérifie qu'aucun de ces trois chiffres n'était donné au départ, et que le rectangle tient dans deux blocs.",
+   "Regarde le quatrième coin, en face du 8.",
+   "Efface-y le 8."
+  ],
+  "pourquoi": "Avec le 8 au quatrième coin, le rectangle n'aurait que 7 et 8, sans aucun chiffre de départ. On pourrait les échanger partout et respecter quand même la grille donnée : elle aurait deux solutions.",
+  "piege": "Un seul chiffre de départ parmi les quatre coins et la règle ne vaut plus : ce chiffre empêche l'échange."
+ },
+ "bugPlusOne": {
+  "idee": "Toutes les cases vides ont deux candidats, sauf une qui en a trois : cette case prend le chiffre présent une fois de trop.",
+  "quand": "Tout à la fin d'une grille, quand il ne reste presque que des cases à deux candidats. Seulement si la grille a une seule solution.",
+  "reperer": [
+   "Vérifie que toutes les cases vides ont exactement deux candidats, sauf une qui en a trois.",
+   "Pour chacun de ses trois chiffres, compte ses places dans sa ligne, sa colonne et son bloc.",
+   "Le bon est celui qui a trois places dans chacune des trois. Les deux autres en ont deux.",
+   "Pose-le dans cette case."
+  ],
+  "pourquoi": "Sans ce chiffre dans la case, chaque case vide aurait deux candidats et chaque chiffre deux places dans chaque zone où il manque. Une grille dans cet état a zéro solution, ou au moins deux, jamais une seule. La case prend donc ce chiffre.",
+  "piege": "Une deuxième case à trois candidats suffit pour que la règle ne s'applique plus. Compte-les toutes, et vérifie que tes candidats sont à jour."
+ },
+ "extendedRectangle": {
+  "idee": "Six cases, sur deux rangées et trois blocs, ne peuvent pas contenir seulement trois chiffres : un candidat en plus est forcément juste.",
+  "quand": "Quand trois chiffres reviennent ensemble dans deux lignes voisines d'une même rangée de blocs, ou dans deux colonnes voisines. Seulement si la grille a une seule solution.",
+  "reperer": [
+   "Choisis deux lignes d'une même rangée de trois blocs, et une colonne dans chacun de ces blocs. Tu as six cases. Fais aussi l'essai avec deux colonnes et trois lignes.",
+   "Vérifie qu'elles sont vides et n'ont que trois chiffres, à part quelques candidats en plus.",
+   "Si une seule case a des candidats en plus, efface-y les trois chiffres.",
+   "Si plusieurs cases ont le même chiffre en plus et rien d'autre, efface-le des cases qui les voient toutes."
+  ],
+  "pourquoi": "Avec trois chiffres seulement, chaque ligne aurait les trois, dans un certain ordre. On pourrait échanger les deux lignes dans ces six cases sans changer les colonnes ni les blocs : la grille aurait deux solutions. Au moins un candidat en plus est donc juste.",
+  "piege": "Il n'est pas question ici de deux chiffres ni de quatre coins. Les deux rangées doivent traverser les trois mêmes blocs."
+ },
+ "hiddenQuad": {
+  "idee": "Dans une zone, quatre chiffres n'ont de place que dans quatre cases : leurs autres candidats s'effacent.",
+  "quand": "En dernier parmi les groupes d'une même zone (ligne, colonne ou bloc), quand elle est presque vide.",
+  "reperer": [
+   "Dans une zone, écris où chaque chiffre qui manque peut aller.",
+   "Cherche quatre chiffres qui évitent tous les mêmes cases.",
+   "Vérifie que leurs places réunies ne font que quatre cases.",
+   "Efface tous les autres candidats de ces quatre cases."
+  ],
+  "pourquoi": "Chacun des quatre chiffres doit aller dans une de ces quatre cases, et une case n'en reçoit qu'un. Les quatre cases sont donc remplies par ces quatre chiffres.",
+  "piege": "Vérifie d'abord les autres cases vides de la zone. Si elles forment une paire ou un triplet nu, tu obtiens le même résultat avec moins d'effort."
+ },
+ "finnedXWing": {
+  "idee": "Un X-Wing gêné par une ou deux places en trop, toutes dans un même bloc : il efface encore, mais seulement dans ce bloc.",
+  "quand": "Quand deux lignes font presque un X-Wing. Les places en trop s'appellent la nageoire.",
+  "reperer": [
+   "Prends un chiffre et deux lignes où il occupe les deux mêmes colonnes.",
+   "Sur ces lignes, repère ses places hors de ces colonnes. Elles doivent toutes être dans un même bloc : c'est la nageoire.",
+   "Regarde les cases des deux colonnes, hors des deux lignes, qui voient toute la nageoire.",
+   "Efface le chiffre de ces cases seulement. Essaie aussi en échangeant lignes et colonnes."
+  ],
+  "pourquoi": "Si aucune case de la nageoire n'a le chiffre, le X-Wing est complet et l'efface du reste de ses deux colonnes. Si une case de la nageoire a le chiffre, toutes les cases qui voient cette nageoire le perdent. Une case touchée dans les deux cas le perd donc toujours.",
+  "piege": "N'efface pas dans toute la colonne comme pour un vrai X-Wing. Seules les cases qui voient aussi la nageoire sont sûres, en pratique une ou deux dans son bloc."
+ },
+ "sashimiXWing": {
+  "idee": "Un X-Wing dont un coin manque, remplacé par une ou deux places du même bloc que ce coin : il efface quand même dans ce bloc.",
+  "quand": "Après les X-Wing à nageoire. Cherche une ligne avec deux places, et une autre qui n'en partage qu'une seule colonne.",
+  "reperer": [
+   "Prends un chiffre et une ligne où il n'a que deux places : ses colonnes sont celles du motif.",
+   "Cherche une autre ligne qui a une place dans l'une de ces colonnes, et rien dans l'autre.",
+   "Ses places restantes, la nageoire, doivent être dans un même bloc, celui du coin absent.",
+   "Efface le chiffre des autres cases de la colonne du coin absent qui sont dans ce bloc."
+  ],
+  "pourquoi": "Si le chiffre n'est pas dans la nageoire, la seconde ligne n'a plus qu'une place : le chiffre est alors dans une colonne, la première ligne le met dans l'autre, et les deux colonnes sont servies. S'il est dans la nageoire, il est exclu des cases qu'elle voit. Dans les deux cas, les cases communes le perdent.",
+  "piege": "Le coin manque, et c'est permis. L'erreur est de chercher les quatre coins et de passer à côté."
+ },
+ "jellyfish": {
+  "idee": "Sur quatre lignes, un chiffre n'a de place que dans quatre colonnes : il disparaît du reste de ces quatre colonnes. Cela marche aussi en échangeant lignes et colonnes.",
+  "quand": "Très rarement, quand un chiffre manque encore sur au moins cinq lignes. Avant de le chercher, regarde s'il n'y a pas un motif plus petit dans l'autre sens.",
+  "reperer": [
+   "Choisis un chiffre et garde les lignes où il a deux à quatre places.",
+   "Cherche quatre lignes dont toutes les places tombent dans quatre colonnes au plus.",
+   "Efface le chiffre des autres cases de ces quatre colonnes."
+  ],
+  "pourquoi": "Il faut placer le chiffre une fois sur chacune des quatre lignes, donc quatre fois. Une colonne n'en accepte qu'un et il n'y a que quatre colonnes : chacune reçoit le sien sur une de ces lignes.",
+  "piege": "Compte les colonnes de toutes les lignes choisies, pas seulement des plus vides. Une cinquième colonne, même pour une seule place, casse le motif."
+ },
+ "finnedSwordfish": {
+  "idee": "Un Swordfish gêné par des places en trop, toutes dans un même bloc : il n'efface plus que dans ce bloc.",
+  "quand": "Quand trois lignes tiennent presque dans trois colonnes pour un chiffre, avec une ou deux places qui dépassent. Ces places sont la nageoire.",
+  "reperer": [
+   "Prends un chiffre et trois lignes dont les places tombent dans trois colonnes, sauf quelques-unes.",
+   "Vérifie que les places qui dépassent sont toutes dans un même bloc.",
+   "Dans les trois colonnes, hors des trois lignes, garde les cases qui voient toute la nageoire.",
+   "Efface le chiffre de ces cases. Essaie aussi en échangeant lignes et colonnes."
+  ],
+  "pourquoi": "Si le chiffre n'est pas dans la nageoire, les trois lignes le placent dans trois colonnes : le Swordfish est complet et efface le reste des colonnes. S'il est dans la nageoire, il est exclu des cases qu'elle voit. Une case touchée dans les deux cas le perd toujours.",
+  "piege": "Des places en trop dans deux blocs différents ne forment pas cette nageoire : la case à nettoyer doit voir toutes les places en trop, pas seulement une."
+ },
+ "sashimiSwordfish": {
+  "idee": "Un Swordfish à nageoire où l'une des trois lignes n'a plus qu'une place dans les trois colonnes : il efface toujours dans le bloc de la nageoire.",
+  "quand": "En même temps que le Swordfish à nageoire. Ne rejette pas une ligne parce qu'elle paraît trop vide.",
+  "reperer": [
+   "Prends un chiffre et deux lignes qui tiennent dans trois colonnes.",
+   "Ajoute une troisième ligne qui n'a qu'une place dans ces colonnes, et ses autres places groupées dans un seul bloc : c'est la nageoire.",
+   "Cherche dans les trois colonnes, hors des trois lignes, les cases qui voient toute la nageoire.",
+   "Efface le chiffre de ces cases."
+  ],
+  "pourquoi": "Sans la nageoire, chacune des trois lignes garde au moins une place dans les trois colonnes : le chiffre y va trois fois, une par colonne, et le reste des colonnes le perd. Avec la nageoire, les cases qu'elle voit le perdent. Une case touchée dans les deux cas le perd toujours.",
+  "piege": "Une ligne de départ qui n'aurait aucune place dans les trois colonnes ne convient pas. Il en faut au moins une, sinon le premier cas est impossible."
+ },
+ "finnedJellyfish": {
+  "idee": "Un Jellyfish (quatre lignes, quatre colonnes) avec des places en trop dans un seul bloc : il n'efface plus que dans ce bloc.",
+  "quand": "En tout dernier parmi les motifs à un seul chiffre. Une chaîne courte donne souvent le même effacement.",
+  "reperer": [
+   "Prends un chiffre et quatre lignes dont presque toutes les places tombent dans quatre colonnes.",
+   "Vérifie que les places qui dépassent, la nageoire, sont toutes dans un même bloc.",
+   "Dans les quatre colonnes, hors des quatre lignes, efface le chiffre des cases qui voient toute la nageoire."
+  ],
+  "pourquoi": "Si le chiffre n'est pas dans la nageoire, les quatre lignes le placent une fois dans chacune des quatre colonnes, et le reste des colonnes le perd. S'il est dans la nageoire, les cases qu'elle voit le perdent. Une case touchée dans les deux cas le perd toujours.",
+  "piege": "Avec autant de cases, on oublie facilement une place. Relis les quatre lignes en entier avant d'effacer."
+ },
+ "sashimiJellyfish": {
+  "idee": "Un Jellyfish à nageoire où l'une des quatre lignes n'a plus qu'une place dans les quatre colonnes : il efface encore dans le bloc de la nageoire.",
+  "quand": "Presque jamais à la main. Essaie d'abord les chaînes sur ce même chiffre, elles sont plus courtes.",
+  "reperer": [
+   "Prends un chiffre et trois lignes qui tiennent dans quatre colonnes.",
+   "Ajoute une quatrième ligne avec une seule place dans ces colonnes, et ses autres places dans un même bloc : la nageoire.",
+   "Efface le chiffre des cases des quatre colonnes, hors des quatre lignes, qui voient toute la nageoire."
+  ],
+  "pourquoi": "Sans la nageoire, chaque ligne garde une place dans les quatre colonnes : le chiffre y va quatre fois, une par colonne, et le reste des colonnes le perd. Avec la nageoire, les cases qu'elle voit le perdent. Une case touchée dans les deux cas le perd toujours.",
+  "piege": "La ligne presque vide n'est pas une erreur de recherche. Ce qui compte, c'est que toutes ses autres places soient dans un seul bloc."
+ },
+ "wxyzWing": {
+  "idee": "Quatre cases, réparties en deux petits groupes, se partagent quatre chiffres : au moins un des deux groupes contient un certain chiffre.",
+  "quand": "Après les XY-Wing et XYZ-Wing. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases.",
+  "reperer": [
+   "Cherche un groupe de trois cases d'une même zone avec quatre chiffres en tout, et une case à deux candidats. Deux groupes de deux cases avec trois chiffres chacun conviennent aussi.",
+   "Trouve un chiffre commun aux deux groupes dont toutes les places se voient d'un groupe à l'autre : c'est le lien, les deux groupes ne peuvent pas l'avoir tous les deux.",
+   "Trouve un second chiffre commun.",
+   "Efface-le des cases qui voient toutes ses places dans les deux groupes."
+  ],
+  "pourquoi": "Un groupe qui perd un chiffre garde autant de chiffres que de cases : il les utilise tous. Le chiffre du lien manque à au moins un des deux groupes, qui contient alors forcément le second chiffre. Au moins un groupe l'a donc.",
+  "piege": "Le lien doit être complet : chaque place du chiffre dans un groupe voit chaque place dans l'autre. Une seule paire qui ne se voit pas casse tout."
+ },
+ "alsXZ": {
+  "idee": "Deux groupes de cases qui ont chacun un chiffre de trop, reliés par un chiffre qu'ils ne peuvent pas avoir tous les deux : au moins un des groupes contient un autre chiffre commun.",
+  "quand": "Quand les ailes ne donnent plus rien, dans les zones qui ont beaucoup de cases à deux ou trois candidats. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases.",
+  "reperer": [
+   "Repère un ensemble presque verrouillé, par exemple deux cases avec 1, 4 et 7 en tout.",
+   "Cherches-en un second, sans case commune, qui partage au moins deux chiffres avec lui.",
+   "Vérifie que l'un de ces chiffres, le lien, a toutes ses places qui se voient d'un ensemble à l'autre.",
+   "Efface l'autre chiffre commun des cases qui voient toutes ses places dans les deux ensembles."
+  ],
+  "pourquoi": "Les deux ensembles ne peuvent pas contenir tous les deux le chiffre du lien. Celui qui ne l'a pas garde autant de chiffres que de cases, et les utilise tous : il contient donc l'autre chiffre commun. Au moins un des deux ensembles l'a.",
+  "piege": "On efface le second chiffre, pas le lien. Et la case à nettoyer doit voir toutes les places de ce chiffre, dans les deux ensembles."
+ },
+ "sueDeCoq": {
+  "idee": "Au croisement d'une ligne et d'un bloc, quelques cases et leurs voisines ont exactement autant de chiffres que de cases : tous ces chiffres sont pris là.",
+  "quand": "Quand deux ou trois cases d'un croisement entre un bloc et une ligne (ou une colonne) ont beaucoup de candidats, au moins deux de plus que de cases.",
+  "reperer": [
+   "Prends deux ou trois cases vides au croisement d'un bloc et d'une ligne, et liste leurs candidats.",
+   "Ajoute des cases du reste de la ligne qui utilisent surtout ces chiffres, puis des cases du reste du bloc. Ces deux ajouts ne doivent avoir aucun chiffre commun.",
+   "Compte. S'il y a autant de chiffres que de cases, le motif est là.",
+   "Efface du reste de la ligne tous les chiffres comptés sauf ceux de l'ajout du bloc. Efface du reste du bloc tous les chiffres comptés sauf ceux de l'ajout de la ligne."
+  ],
+  "pourquoi": "Un même chiffre ne peut pas servir deux fois : il faudrait une fois côté ligne et une fois côté bloc, or les deux ajouts n'ont aucun chiffre commun. N cases ont donc N chiffres différents, et tous sont utilisés. Un chiffre absent de l'ajout du bloc est forcément sur la ligne, et un chiffre absent de l'ajout de la ligne est forcément dans le bloc.",
+  "piege": "Le compte doit tomber juste. Avec un chiffre de plus que de cases, on ne sait plus lesquels sont pris."
+ },
+ "fireworkTriple": {
+  "idee": "Trois chiffres n'ont, sur une ligne et une colonne qui se croisent, que les trois mêmes cases utiles : ils les remplissent.",
+  "quand": "Quand une ligne et une colonne ont beaucoup de places groupées dans le bloc où elles se croisent.",
+  "reperer": [
+   "Choisis une case vide, le croisement d'une ligne et d'une colonne.",
+   "Hors du bloc du croisement, cherche les chiffres qui ont au plus une place sur la ligne, et au plus une place sur la colonne.",
+   "Il t'en faut trois, avec la même case sur la ligne et la même case sur la colonne pour les trois.",
+   "Efface tout autre candidat de ces deux cases et du croisement. Efface aussi les trois chiffres du bloc, hors de la ligne et de la colonne."
+  ],
+  "pourquoi": "Si un de ces chiffres n'est dans aucune des deux cases extérieures, il est dans le bloc à la fois pour la ligne et pour la colonne : il est donc au croisement. Chacun des trois occupe au moins une des trois cases, et une case n'a qu'un chiffre : ils les remplissent, une case chacun. Ailleurs dans le bloc, un de ces chiffres devrait prendre les deux cases extérieures à la fois, ce qui en laisserait une seule pour les deux autres.",
+  "piege": "La place sur la ligne doit être la même pour les trois chiffres, et celle sur la colonne aussi. Trois chiffres avec chacun sa case ne donnent rien."
+ },
+ "fireworkQuad": {
+  "idee": "Quatre cases en rectangle sur quatre blocs, avec deux chiffres bloqués à un croisement et deux autres au croisement opposé : ces quatre chiffres remplissent les quatre cases.",
+  "quand": "Quand tu trouves deux chiffres en feu d'artifice (deux seulement) à un croisement. Cherche alors deux autres chiffres au coin opposé.",
+  "reperer": [
+   "Choisis un croisement et cherche deux chiffres qui, hors de son bloc, ont au plus une place sur la ligne et au plus une sur la colonne. Ce sont les deux ailes, les mêmes pour les deux chiffres.",
+   "Va au quatrième coin du rectangle. Cherche-y deux autres chiffres qui ont les deux mêmes ailes.",
+   "Efface tout autre candidat : chaque croisement ne garde que ses deux chiffres, chaque aile ne garde que les quatre.",
+   "Dans le bloc de chaque croisement, efface aussi ses deux chiffres hors de sa ligne et de sa colonne."
+  ],
+  "pourquoi": "Un chiffre absent des deux ailes est forcément à son croisement. Les quatre chiffres occupent donc chacun au moins une des quatre cases : ils les remplissent toutes, une chacun. Un chiffre placé ailleurs dans le bloc de son croisement prendrait les deux ailes à la fois, et il ne resterait que deux cases pour trois chiffres.",
+  "piege": "Les quatre chiffres doivent être différents. Et chaque croisement garde ses deux chiffres à lui, pas les quatre."
+ },
+ "alignedPair": {
+  "idee": "Prends deux cases et essaie toutes leurs paires de chiffres : un chiffre dont toutes les paires sont impossibles disparaît.",
+  "quand": "Quand deux cases proches sont entourées de cases à deux candidats ou de petits groupes. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases.",
+  "reperer": [
+   "Prends deux cases d'une même rangée de blocs, et un chiffre de la première.",
+   "Associe-le tour à tour à chaque candidat de la seconde.",
+   "Pour chaque paire, cherche une case voisine à deux candidats qui les perdrait tous les deux, ou un ensemble presque verrouillé qui perdrait deux chiffres.",
+   "Si toutes les paires échouent, efface le chiffre essayé."
+  ],
+  "pourquoi": "Un ensemble de N cases avec N + 1 chiffres qui en perd deux n'a plus que N - 1 chiffres : impossible de le remplir. Chaque paire qui provoque cela est donc fausse. Si le chiffre essayé ne va avec aucun candidat de la seconde case, il est faux.",
+  "piege": "Une seule paire encore possible suffit à sauver le chiffre. Et deux fois le même chiffre n'est interdit que si les deux cases se voient."
+ },
+ "bivalueOddagon": {
+  "idee": "Une boucle de cinq ou sept cases ne peut pas se remplir avec deux chiffres seulement : au moins un candidat en plus est juste.",
+  "quand": "Quand la même paire de candidats revient dans au moins trois cases, et que d'autres cases ont cette paire plus un chiffre. Aucune supposition sur le nombre de solutions.",
+  "reperer": [
+   "Repère toutes les cases qui contiennent les deux chiffres, avec ou sans candidat en plus.",
+   "Relie-les en boucle fermée : chaque case voit la suivante, la dernière voit la première.",
+   "Compte les cases. Il en faut un nombre impair, 5 ou 7.",
+   "Si une seule case a des candidats en plus, efface-y les deux chiffres. Si plusieurs ont le même chiffre en plus et rien d'autre, efface-le des cases qui les voient toutes."
+  ],
+  "pourquoi": "Avec deux chiffres, deux voisines doivent toujours être différentes : on alterne. Sur une boucle impaire, la dernière case a le même chiffre que la première, alors qu'elles se voient. Au moins une case prend donc un candidat en plus.",
+  "piege": "Une boucle de quatre ou six cases se remplit très bien. Seul un nombre impair est impossible."
+ },
+ "xChain": {
+  "idee": "Pour un seul chiffre, on enchaîne des zones où il n'a que deux places : au moins un des deux bouts de la chaîne a ce chiffre.",
+  "quand": "Quand gratte-ciel, cerf-volant et coloriage ne suffisent pas, pour un chiffre qui a beaucoup de zones à deux places. Une zone est une ligne, une colonne ou un bloc.",
+  "reperer": [
+   "Choisis un chiffre et une zone où il n'a que deux places. Pars de l'une et suppose qu'elle est fausse : l'autre est juste.",
+   "Cherche une place qui voit cette case juste : elle est fausse. Il faut qu'elle soit dans une zone où le chiffre n'a que deux places.",
+   "Continue ainsi, et termine sur une place juste.",
+   "Efface le chiffre des cases qui voient le départ et l'arrivée."
+  ],
+  "pourquoi": "Dans une zone à deux places, si l'une est fausse, l'autre est juste. Entre deux cases qui se voient, si l'une est juste, l'autre est fausse. En suivant ces pas, si le départ est faux, l'arrivée est juste : au moins un des deux bouts a le chiffre.",
+  "piege": "La chaîne commence et finit par une zone à deux places. Si le dernier pas est « ces deux cases se voient », elle ne prouve rien."
+ },
+ "groupedXChain": {
+  "idee": "Une chaîne sur un seul chiffre où deux ou trois cases alignées d'un même bloc comptent comme une seule place.",
+  "quand": "Quand une X-Chain s'arrête sur une ligne ou un bloc où le chiffre a trois places, dont deux côte à côte.",
+  "reperer": [
+   "Choisis un chiffre. Dans une ligne, une colonne ou un bloc où il a trois places ou plus, cherche à les ranger en deux paquets.",
+   "Un paquet est une case, ou deux ou trois cases alignées dans un même bloc.",
+   "Suis la chaîne comme d'habitude : si un paquet n'a pas le chiffre, l'autre paquet l'a.",
+   "Efface le chiffre des cases qui voient toutes les cases des deux bouts."
+  ],
+  "pourquoi": "Si le chiffre n'est dans aucune case d'un paquet, il est dans l'autre, puisque les deux paquets couvrent toutes ses places dans la zone. Un paquet qui a le chiffre l'exclut des cases qui voient tout le paquet. La chaîne garantit donc qu'au moins un des deux bouts a le chiffre.",
+  "piege": "Une case n'est touchée par un paquet que si elle voit toutes ses cases. Une seule ne suffit pas."
+ },
+ "xyChain": {
+  "idee": "Une suite de cases à deux candidats, chacune reliée à la suivante par un chiffre commun : au moins un des deux bouts prend le même chiffre.",
+  "quand": "Quand la grille a beaucoup de cases à deux candidats mais pas d'XY-Wing utile.",
+  "reperer": [
+   "Pars d'une case à deux candidats, par exemple 6 et 7. Suppose qu'elle n'a pas le 7 : elle vaut 6.",
+   "Va vers une case à deux candidats qu'elle voit et qui contient ce 6 : elle perd le 6 et prend son autre chiffre.",
+   "Continue de case en case, jusqu'à une case qui vaut 7.",
+   "Efface le 7 des cases qui voient la première et la dernière case."
+  ],
+  "pourquoi": "Chaque case n'a que deux candidats : si elle perd l'un, elle prend l'autre. Si la première n'est pas 7, les conséquences s'enchaînent et la dernière est 7. Au moins une des deux vaut donc 7.",
+  "piege": "Le chiffre d'arrivée doit être celui que tu as refusé au départ. Finir sur un autre chiffre ne permet pas cet effacement."
+ },
+ "medusa": {
+  "idee": "Le coloriage à deux couleurs, étendu à plusieurs chiffres : on colorie des candidats, pas des cases.",
+  "quand": "Quand le coloriage d'un seul chiffre s'arrête sur une case à deux candidats, qui permet de passer à l'autre chiffre.",
+  "reperer": [
+   "Choisis un candidat et colorie-le en vert.",
+   "S'il n'a qu'une autre place dans une ligne, une colonne ou un bloc, colorie cette place en bleu. Si sa case n'a que deux candidats, colorie l'autre candidat en bleu.",
+   "Continue de proche en proche, en alternant vert et bleu.",
+   "Efface un candidat non colorié qui rencontre les deux couleurs. Si une couleur se contredit, efface-la partout."
+  ],
+  "pourquoi": "Entre deux candidats coloriés de proche en proche, exactement un est juste : une couleur est donc toute juste et l'autre toute fausse. Un candidat gêné par le vert et par le bleu est faux dans les deux cas. Une couleur qui met deux fois le même chiffre dans une zone, ou deux chiffres dans une case, ou qui vide une case, est fausse.",
+  "piege": "Une même case peut porter les deux couleurs, sur deux chiffres différents. C'est normal, et ses autres candidats sont alors à effacer."
+ },
+ "aic": {
+  "idee": "Une chaîne de « si celui-ci est faux, celui-là est juste », qui passe librement d'un chiffre à l'autre : au moins un de ses deux bouts est juste.",
+  "quand": "Quand les motifs courts sont épuisés. C'est la méthode générale : ailes, gratte-ciel et X-Chain en sont des cas particuliers. AIC veut dire chaîne d'inférences alternées.",
+  "reperer": [
+   "Suppose qu'un candidat est faux. Cherche ce que cela rend juste : l'autre place du chiffre dans une zone à deux places, ou l'autre candidat d'une case à deux candidats.",
+   "Cherche ce que ce candidat juste rend faux : les autres candidats de sa case, ou le même chiffre dans une case qu'il voit.",
+   "Alterne ces deux pas et finis sur un candidat juste.",
+   "Efface tout candidat qui serait impossible avec l'un et avec l'autre bout."
+  ],
+  "pourquoi": "Chaque pas est une conséquence certaine. Si le départ est faux, l'arrivée est juste : au moins un des deux bouts est donc juste. Un candidat exclu par chacun des deux bouts est faux dans tous les cas.",
+  "piege": "Les deux bouts peuvent être justes ensemble. La chaîne dit « au moins un », pas « un seul », sauf si elle se referme en boucle."
+ },
+ "groupedAIC": {
+  "idee": "Une chaîne d'inférences où un maillon peut être un paquet de deux ou trois cases alignées dans un bloc.",
+  "quand": "Quand une chaîne normale bloque parce qu'un chiffre a trois places dans une zone (ligne, colonne ou bloc), dont deux côte à côte dans un bloc.",
+  "reperer": [
+   "Commence une chaîne comme d'habitude : ce candidat est faux, donc celui-ci est juste.",
+   "Quand un chiffre a trois places ou plus dans une zone, regarde si elles forment deux paquets, chacun aligné dans un seul bloc.",
+   "Si un paquet est exclu, l'autre a le chiffre. S'il a le chiffre, toute case qui voit le paquet entier le perd.",
+   "Efface ce que les deux bouts de la chaîne excluent tous les deux."
+  ],
+  "pourquoi": "« Le chiffre est dans ce paquet » est une affirmation juste ou fausse, comme pour une seule case. Les deux pas de la chaîne restent donc des conséquences certaines, et au moins un des deux bouts est juste.",
+  "piege": "Un paquet n'exclut une case que si elle voit toutes les cases du paquet. Vérifie-le à chaque pas."
+ },
+ "alsXYWing": {
+  "idee": "Trois groupes de cases qui ont chacun un chiffre de trop, reliés l'un à l'autre : au moins un des deux groupes des bouts contient un certain chiffre.",
+  "quand": "Quand un ALS-XZ échoue parce que les deux ensembles ne se touchent pas : un troisième peut faire le pont. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases.",
+  "reperer": [
+   "Choisis un ensemble du milieu. Une case à deux candidats en est déjà un.",
+   "Trouve un premier ensemble relié à lui par un chiffre dont toutes les places se voient d'un ensemble à l'autre.",
+   "Trouve un second ensemble relié au milieu de la même façon, par un autre chiffre.",
+   "Cherche un chiffre commun aux deux ensembles des bouts, et efface-le des cases qui voient toutes ses places dans ces deux ensembles."
+  ],
+  "pourquoi": "Un ensemble qui perd un chiffre contient tous les autres. Si le premier n'a pas le chiffre cherché, il a son lien ; le milieu perd ce lien et garde l'autre ; le second ensemble perd celui-là et contient le chiffre cherché. Au moins un des deux bouts l'a donc.",
+  "piege": "Les deux liens doivent être deux chiffres différents. Avec le même chiffre des deux côtés, le milieu ne transmet rien."
+ },
+ "alsChain": {
+  "idee": "Une suite de quatre groupes ou plus qui ont chacun un chiffre de trop : si le premier n'a pas un chiffre, le dernier l'a.",
+  "quand": "Quand trois ensembles ne suffisent pas à relier deux endroits. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases.",
+  "reperer": [
+   "Pars d'un ensemble et choisis le chiffre à effacer ailleurs, par exemple 3. Suppose que l'ensemble ne l'a pas : il a donc tous ses autres chiffres.",
+   "Prends un de ces chiffres. Cherche un ensemble voisin dont toutes les places de ce chiffre sont exclues par le premier.",
+   "Cet ensemble perd un chiffre, donc il a tous les autres. Recommence depuis lui.",
+   "Arrête-toi quand un ensemble contient forcément le 3, puis efface le 3 des cases qui voient toutes ses places aux deux bouts."
+  ],
+  "pourquoi": "Un ensemble qui perd un chiffre garde autant de chiffres que de cases, il les utilise donc tous. L'effet passe d'ensemble en ensemble : si le premier n'a pas le chiffre, le dernier l'a. Au moins un des deux l'a.",
+  "piege": "D'un ensemble au suivant, on doit entrer par un chiffre et sortir par un autre. Note ces deux chiffres pour chaque ensemble."
+ },
+ "alsAIC": {
+  "idee": "Une chaîne d'inférences qui traverse un groupe de cases avec un chiffre de trop, comme si c'était un seul maillon.",
+  "quand": "Quand une chaîne arrive sur une case à trois candidats et s'arrête : ses voisines peuvent former avec elle un groupe qui la prolonge. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases.",
+  "reperer": [
+   "Suis une chaîne : ce candidat est faux, donc celui-ci est juste, donc celui-là est faux.",
+   "Quand elle rend faux un chiffre partout dans un ensemble presque verrouillé, cet ensemble contient tous ses autres chiffres.",
+   "Repars avec un de ces chiffres : il est exclu des cases qui voient toutes ses places dans l'ensemble.",
+   "Efface ce que les deux bouts de la chaîne excluent tous les deux."
+  ],
+  "pourquoi": "N cases avec N + 1 chiffres qui en perdent un utilisent forcément les N autres. C'est une conséquence certaine, comme « il ne reste que cette place ». La chaîne prouve donc toujours qu'au moins un de ses deux bouts est juste.",
+  "piege": "Le chiffre qui entre doit être exclu de toutes les cases de l'ensemble où il est possible. S'il y garde une place, l'ensemble ne dit plus rien."
+ },
+ "rectangleAIC": {
+  "idee": "Une chaîne qui passe par un rectangle de quatre cases : il ne peut pas contenir seulement deux chiffres, donc si un candidat en plus est faux, l'autre est juste.",
+  "quand": "Quand un rectangle à deux chiffres a exactement deux chiffres en plus et qu'aucun type de rectangle unique ne marche. Seulement si la grille a une seule solution.",
+  "reperer": [
+   "Repère un rectangle sur deux lignes, deux colonnes et deux blocs, dont les quatre cases ont les deux mêmes chiffres, par exemple 4 et 5.",
+   "Vérifie qu'il n'y a que deux chiffres en plus dans tout le rectangle, par exemple 1 et 7.",
+   "Suis une chaîne qui rend le 1 faux partout dans le rectangle : alors le 7 est juste dans une de ses cases.",
+   "Efface ce que le départ et l'arrivée excluent tous les deux."
+  ],
+  "pourquoi": "Avec 4 et 5 seulement, on pourrait échanger ces deux chiffres et la grille aurait deux solutions. Au moins un des chiffres en plus est donc juste. La chaîne en déduit qu'au moins un de ses deux bouts est juste.",
+  "piege": "Avec trois chiffres en plus, le 1 faux ne rend pas le 7 juste. Il en faut exactement deux."
+ },
+ "frankenSwordfish": {
+  "idee": "Un X-Wing ou un Swordfish où un bloc remplace une des lignes ou des colonnes.",
+  "quand": "Quand un chiffre a peu de places dans un bloc et qu'un poisson classique échoue à cause de lui. Un poisson, c'est autant de zones de départ que de zones d'arrivée, pour un seul chiffre.",
+  "reperer": [
+   "Choisis un chiffre et deux ou trois zones de départ, des lignes et des blocs, sans place commune entre elles. Fais aussi l'essai avec des colonnes et des blocs.",
+   "Cherche autant de zones d'arrivée, des colonnes et des blocs, qui contiennent toutes ces places.",
+   "Si quelques places dépassent, elles forment la nageoire.",
+   "Efface le chiffre des autres cases des zones d'arrivée. Avec une nageoire, garde seulement les cases qui voient toutes ses places."
+  ],
+  "pourquoi": "Chaque zone de départ doit recevoir le chiffre, et sans place commune cela fait autant d'exemplaires que de zones. Chaque zone d'arrivée n'en accepte qu'un : si la nageoire est vide, chacune a le sien et le reste le perd. Si le chiffre est dans la nageoire, les cases qui la voient toute le perdent aussi.",
+  "piege": "Deux zones de départ ne doivent partager aucune place du chiffre. Sinon un seul exemplaire pourrait servir aux deux et le compte est faux."
+ },
+ "mutantFish": {
+  "idee": "Un poisson où lignes, colonnes et blocs se mélangent librement : autant de zones de départ que de zones d'arrivée, pour un seul chiffre.",
+  "quand": "Après le poisson Franken, sur une grille extrême, quand on peut trier les places d'un chiffre. Une chaîne donne parfois la même chose plus vite.",
+  "reperer": [
+   "Choisis un chiffre. Cherche deux ou trois zones où il a peu de places et qui n'en partagent aucune : une ligne et une colonne conviennent ensemble.",
+   "Barre leurs places avec le même nombre d'autres zones, de n'importe quel genre.",
+   "Une ou deux places peuvent dépasser : c'est la nageoire.",
+   "Efface le chiffre des autres cases des zones qui barrent. Avec une nageoire, seulement si elles voient toutes ses places."
+  ],
+  "pourquoi": "Les zones de départ, sans place commune, demandent chacune un exemplaire différent. Les zones d'arrivée, en même nombre, n'en acceptent qu'un chacune : sans nageoire elles sont toutes servies, et leurs autres cases perdent le chiffre. Si le chiffre est dans la nageoire, les cases qui la voient toute le perdent.",
+  "piege": "Si une ligne et une colonne de départ se croisent sur une place du chiffre, le motif est faux. Leur croisement doit être rempli ou sans ce candidat."
+ },
+ "tridagon": {
+  "idee": "Douze cases dans quatre blocs ne peuvent pas se remplir avec trois chiffres seulement : au moins un candidat en plus est juste.",
+  "quand": "Sur une grille extrême, quand les trois mêmes chiffres manquent dans quatre blocs placés en rectangle.",
+  "reperer": [
+   "Repère quatre blocs en rectangle, et dans chacun trois cases vides : une par ligne et une par colonne, avec les trois mêmes chiffres.",
+   "Vérifie le sens. Dans chaque bloc, note la colonne de la case de haut en bas. 1-2-3, 2-3-1 et 3-1-2 sont un sens, 1-3-2, 2-1-3 et 3-2-1 l'autre. Il faut trois blocs dans un sens et un dans l'autre.",
+   "Repère les cases qui ont un candidat en plus.",
+   "S'il n'y en a qu'une, efface-y les trois chiffres. Si elles ont toutes le même candidat en plus, efface-le des cases qui les voient toutes."
+  ],
+  "pourquoi": "On a essayé tous les remplissages : avec trois blocs dans un sens et un dans l'autre, trois chiffres donnent toujours deux chiffres égaux sur une même ligne ou colonne. Au moins un candidat en plus est donc juste. Cela ne suppose pas que la solution soit unique.",
+  "piege": "Avec deux blocs dans chaque sens, ou quatre dans le même, les douze cases se remplissent très bien. Vérifie le sens avant d'effacer."
+ },
+ "skLoop": {
+  "idee": "Huit petits groupes de cases forment un anneau autour d'un rectangle et se partagent juste assez de chiffres : tous ces chiffres sont pris là.",
+  "quand": "Sur une grille extrême, quand quatre chiffres posés sont aux coins d'un rectangle sur quatre blocs, et que leurs voisines ont trois ou quatre candidats.",
+  "reperer": [
+   "Prends quatre cases en rectangle sur quatre blocs. Dans chaque bloc, regarde les deux voisines du coin sur sa ligne et les deux sur sa colonne : cela fait huit groupes en anneau.",
+   "Deux groupes qui se suivent sont sur la même ligne, la même colonne ou dans le même bloc. Note les chiffres que chacun partage avec le suivant : chaque candidat d'un groupe doit servir d'un côté ou de l'autre.",
+   "Additionne ces chiffres sur les huit passages, en recomptant un chiffre à chaque passage où il sert.",
+   "Si le total égale le nombre de cases vides de l'anneau, efface les chiffres de chaque passage du reste de sa ligne, de sa colonne ou de son bloc."
+  ],
+  "pourquoi": "Dans un passage, les cases sont dans la même zone : chaque chiffre y sert une fois au plus. Le total est donc le plus grand nombre de cases que l'on peut remplir, et il est égal au nombre de cases vides. Chaque chiffre sert donc dans chacun de ses passages, et il est exclu du reste de la zone.",
+  "piege": "Le total compte des emplacements, pas des chiffres différents : le même chiffre peut être compté dans deux passages. Un seul de trop et rien n'est prouvé."
+ },
+ "exocet": {
+  "idee": "Deux cases d'un bloc, la base, et deux cases dans les blocs voisins, les cibles : les cibles prennent exactement les deux chiffres de la base.",
+  "quand": "Sur une grille qui résiste à tout, quand deux cases alignées d'un bloc n'ont que trois ou quatre candidats en tout.",
+  "reperer": [
+   "La base : deux cases vides d'un bloc, sur la même rangée (ligne ou colonne), avec trois ou quatre candidats en tout.",
+   "Les cibles : une case dans chacun des deux autres blocs de la bande (les trois blocs alignés que la rangée traverse), sur les deux autres rangées, une par rangée. À côté de chaque cible, dans sa file (la direction qui coupe la rangée), la case de l'autre rangée est sa compagne : elle ne doit avoir aucun chiffre de la base.",
+   "Prends trois files : celles des deux cibles et celle de la troisième case de la base. Hors de la bande, les places de chaque chiffre de la base y tiennent dans deux rangées, ou dans une rangée et une file.",
+   "Si tout est vérifié, efface des cibles les chiffres absents de la base."
+  ],
+  "pourquoi": "Un chiffre juste de la base doit apparaître dans chacune des trois files. Hors de la bande il ne peut y être que deux fois au plus, et dans la bande les cibles sont sa seule place : il occupe donc au moins une cible. Les deux chiffres de la base occupent ainsi les deux cibles, une chacun.",
+  "piege": "Oublier les compagnes est l'erreur classique. Si l'une d'elles peut avoir un chiffre de la base, il peut éviter les cibles et tout s'effondre."
+ },
+ "multiSector": {
+  "idee": "On prend des cases au croisement de quelques lignes et colonnes, et on compte les chiffres qu'elles peuvent recevoir : s'il y en a juste assez, ils sont tous pris là.",
+  "quand": "Sur une grille extrême, quand des lignes et des colonnes ont beaucoup de cases vides et que certains chiffres sont posés ensemble dans les mêmes rangées.",
+  "reperer": [
+   "Choisis quelques lignes et quelques colonnes, et garde les cases vides de leurs croisements.",
+   "Sépare les neuf chiffres en deux familles. Compte les chiffres de la première dans chaque ligne, et ceux de la seconde dans chaque colonne, parmi les candidats de ces cases.",
+   "Additionne tous ces comptes.",
+   "Si le total égale le nombre de cases, efface chaque chiffre compté du reste de la ligne ou de la colonne où il a été compté."
+  ],
+  "pourquoi": "Dans une ligne ou une colonne, un chiffre sert une fois au plus. Chaque case prend un chiffre, donc un des comptes : N cases demandent N comptes différents. S'il n'y en a que N, ils servent tous, et chaque chiffre compté est pris par une case du groupe.",
+  "piege": "Un chiffre appartient à une seule famille. Le compter à la fois par ligne et par colonne fausse le total."
+ },
+ "deathBlossom": {
+  "idee": "Une case, la tige, dont chaque candidat fait réagir un groupe voisin, un pétale : tous les pétales excluent le même candidat.",
+  "quand": "Quand une case à deux, trois ou quatre candidats est entourée de cases à peu de candidats. Un ensemble presque verrouillé, ce sont des cases d'une même zone (ligne, colonne ou bloc) avec juste un chiffre de plus que de cases.",
+  "reperer": [
+   "Choisis la tige, une case à peu de candidats.",
+   "Pour chacun de ses candidats, cherche un ensemble presque verrouillé dont toutes les places de ce chiffre voient la tige : c'est son pétale. Une case à deux candidats peut en être un.",
+   "Cherche un autre chiffre présent dans tous les pétales.",
+   "Efface-le des cases qui voient toutes ses places dans tous les pétales."
+  ],
+  "pourquoi": "La tige prend l'un de ses candidats. Le pétale de ce candidat perd alors ce chiffre et contient tous ses autres chiffres, dont le chiffre commun. Au moins un pétale contient donc ce chiffre, et une case qui voit toutes ses places dans tous les pétales ne peut pas l'avoir.",
+  "piege": "Il faut un pétale pour chaque candidat de la tige. S'il en manque un, ce candidat peut être le bon et rien n'est prouvé."
+ },
+ "krakenFish": {
+  "idee": "Un poisson gêné par une nageoire trop loin pour conclure : une chaîne partie de la nageoire arrive au même effacement.",
+  "quand": "Quand un X-Wing ou un Swordfish à nageoire effacerait une case intéressante, mais que cette case ne voit pas la nageoire.",
+  "reperer": [
+   "Prends un chiffre et deux ou trois lignes dont presque toutes les places tombent dans autant de colonnes, ou l'inverse. Les places en trop sont la nageoire : ici elles peuvent être dans plusieurs blocs.",
+   "Choisis une case que le motif complet effacerait.",
+   "Suppose le chiffre dans une place de la nageoire et suis les conséquences jusqu'à cette case.",
+   "Si chaque place de la nageoire l'exclut aussi, efface le chiffre de cette case."
+  ],
+  "pourquoi": "Si aucune place de la nageoire n'a le chiffre, le poisson est complet et exclut la case. Si l'une l'a, la chaîne partie d'elle exclut la case. Tous les cas sont couverts : la case perd le chiffre.",
+  "piege": "Il faut une chaîne pour chaque place de la nageoire. Une place oubliée et la preuve ne tient plus."
+ },
+ "tridagonChain": {
+  "idee": "Un tridagone a plusieurs candidats en plus : au moins un est juste, et tous mènent au même effacement.",
+  "quand": "Quand tu as trouvé un tridagone mais que ses candidats en plus sont différents, ou trop loin l'un de l'autre.",
+  "reperer": [
+   "Repère le tridagone : quatre blocs en rectangle, trois cases par bloc avec les trois mêmes chiffres, trois blocs dans un sens et un dans l'autre.",
+   "Liste tous les candidats en plus de ces douze cases. Cinq au plus, pour rester lisible.",
+   "Suppose chacun d'eux juste, l'un après l'autre, et suis ses conséquences.",
+   "Efface un candidat que toutes ces suites excluent."
+  ],
+  "pourquoi": "Les trois chiffres seuls ne peuvent pas remplir les douze cases : au moins un candidat en plus est juste. Si chacun d'eux exclut le même candidat, celui-ci est faux, quel que soit le bon.",
+  "piege": "N'oublie aucun candidat en plus, même dans une case qui en a deux. Un seul cas non essayé et la conclusion n'est plus sûre."
+ },
+ "cellForcingChain": {
+  "idee": "On essaie tous les candidats d'une case : s'ils mènent tous à la même conclusion, elle est sûre.",
+  "quand": "Quand aucun motif ne se voit plus. Choisis une case à deux ou trois candidats, bien reliée au reste.",
+  "reperer": [
+   "Choisis une case et note ses candidats.",
+   "Suppose le premier juste. Suis une chaîne de conséquences certaines et note ce qui devient juste ou faux.",
+   "Recommence avec chacun des autres candidats, à partir de la même grille de départ.",
+   "Garde seulement ce qui apparaît dans toutes les suites."
+  ],
+  "pourquoi": "La case prend forcément l'un de ses candidats. Si chacun d'eux entraîne la même conclusion, elle est vraie, même sans savoir lequel est le bon.",
+  "piege": "Efface tes suppositions entre deux essais. Mélanger les conséquences de deux candidats donne des erreurs."
+ },
+ "unitForcingChain": {
+  "idee": "On essaie toutes les places d'un chiffre dans une ligne, une colonne ou un bloc : si elles mènent toutes à la même conclusion, elle est sûre.",
+  "quand": "Après les essais par case, avec un chiffre qui n'a que deux ou trois places dans une zone (ligne, colonne ou bloc).",
+  "reperer": [
+   "Choisis un chiffre et une zone où il a peu de places.",
+   "Suppose-le dans la première place et suis les conséquences certaines.",
+   "Recommence pour chaque autre place de la même zone.",
+   "Garde la conclusion que toutes les places donnent. Une place peut être elle-même la conclusion."
+  ],
+  "pourquoi": "Le chiffre va forcément dans l'une de ces places. Si chacune entraîne la même conclusion, elle est vraie, où que soit le chiffre.",
+  "piege": "Relis la zone entière avant de commencer. Une place oubliée, et la preuve est incomplète."
+ },
+ "contradictionChain": {
+  "idee": "On suppose un candidat juste, et on trouve qu'un même autre candidat devrait être à la fois juste et faux : la supposition est fausse.",
+  "quand": "Quand un candidat semble avoir beaucoup de conséquences. C'est une chaîne d'inférences vue autrement : cherche d'abord les chaînes habituelles.",
+  "reperer": [
+   "Choisis un candidat et suppose-le juste.",
+   "Suis une première suite de conséquences certaines.",
+   "Repars de la même supposition et suis une seconde suite, dans une autre direction.",
+   "Si l'une dit qu'un candidat est juste et l'autre qu'il est faux, efface le candidat supposé."
+  ],
+  "pourquoi": "Chaque pas est une conséquence certaine de la même supposition. Un candidat ne peut pas être juste et faux : la supposition est donc impossible.",
+  "piege": "Les deux suites doivent partir du même candidat supposé juste. Et c'est lui que l'on efface, pas celui où elles se rencontrent."
+ },
+ "forcingChain": {
+  "idee": "On suppose un candidat juste et on pose tout ce qui en découle : si la grille devient impossible, il est faux.",
+  "quand": "En dernier recours, au crayon ou sur une copie, avec un candidat d'une case très contrainte.",
+  "reperer": [
+   "Choisis un candidat dans une case à deux candidats si possible, et pose-le pour voir.",
+   "Ne pose ensuite que des chiffres obligés : une case à un seul candidat, ou un chiffre à une seule place.",
+   "Arrête-toi si une case n'a plus de candidat, ou si un chiffre n'a plus de place dans une ligne, une colonne ou un bloc.",
+   "Efface alors le candidat de départ, et retire tout ce que tu as posé pour voir."
+  ],
+  "pourquoi": "Tous les chiffres posés sont obligés dès que le candidat supposé est juste. Comme ils mènent à une grille impossible, il est faux.",
+  "piege": "Si tu n'arrives à aucune impossibilité, tu n'as rien prouvé. Le candidat n'est pas juste pour autant."
+ },
+ "cellForcingNet": {
+  "idee": "On essaie tous les candidats d'une case en posant à chaque fois tous les chiffres obligés : ce qui revient à chaque essai est sûr.",
+  "quand": "Quand une seule chaîne ne suffit plus, parce qu'une conséquence a besoin de plusieurs autres à la fois. C'est là qu'une chaîne devient un filet.",
+  "reperer": [
+   "Choisis une case à deux ou trois candidats.",
+   "Sur une copie, pose le premier, puis tous les chiffres obligés : dernier candidat d'une case ou dernière place d'un chiffre.",
+   "Repars de la grille de départ et fais de même pour chaque autre candidat.",
+   "Compare les copies : un chiffre posé partout au même endroit est sûr, un candidat effacé partout est faux."
+  ],
+  "pourquoi": "La case prend l'un de ses candidats, donc l'une des copies ne contient que des conséquences vraies. Ce qui est commun à toutes les copies est vrai dans tous les cas.",
+  "piege": "Si une copie devient impossible, ne la compare pas aux autres : son candidat de départ est faux, et tu peux l'effacer tout de suite."
+ },
+ "regionForcingNet": {
+  "idee": "On essaie toutes les places d'un chiffre dans une zone en posant à chaque fois tous les chiffres obligés : ce qui revient à chaque essai est sûr.",
+  "quand": "Quand aucune case n'a peu de candidats, mais qu'un chiffre a deux à quatre places dans une ligne, une colonne ou un bloc (une zone).",
+  "reperer": [
+   "Choisis un chiffre et une zone, et note toutes ses places.",
+   "Sur une copie, pose le chiffre à la première place, puis tous les chiffres obligés qui suivent.",
+   "Refais une copie pour chaque autre place.",
+   "Garde les effacements et les chiffres communs à toutes les copies."
+  ],
+  "pourquoi": "Le chiffre est forcément à l'une de ces places, donc l'une des copies ne contient que des conséquences vraies. Ce que toutes les copies ont en commun est vrai, quelle que soit la bonne place.",
+  "piege": "Compare les copies à la fin, pas en cours de route. Une case peut perdre le même candidat pour des raisons différentes dans chaque copie : cela compte quand même."
+ },
+ "forcingNet": {
+  "idee": "Une preuve par l'absurde qui en contient d'autres : pour avancer sous une supposition, on démontre qu'une seconde supposition est impossible.",
+  "quand": "Tout à la fin, sur les grilles les plus dures, quand poser les chiffres obligés ne mène à aucune impossibilité.",
+  "reperer": [
+   "Suppose un candidat juste et pose tous les chiffres obligés.",
+   "Quand plus rien n'avance, suppose un second candidat, en plus du premier.",
+   "Si ce second candidat rend la grille impossible, efface-le et retire ses conséquences, mais garde la première supposition.",
+   "Continue jusqu'à une impossibilité sans second candidat : le premier est alors faux."
+  ],
+  "pourquoi": "Chaque preuve intérieure montre qu'un second candidat est faux si le premier est juste. Avec ces effacements et les chiffres obligés, la première supposition mène à une grille impossible : elle est fausse.",
+  "piege": "Ce que tu effaces dans une preuve intérieure n'est faux que sous la première supposition. Quand elle tombe, remets ces candidats."
+ }
+}
