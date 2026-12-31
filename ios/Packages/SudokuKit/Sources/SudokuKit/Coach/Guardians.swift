@@ -31,8 +31,15 @@ extension CoachBoard {
     private func singleGuardian(_ roof: [Int], _ mask: UInt16) -> GuardianResult? {
         guard roof.count == 1 else { return nil }
         let elim = refs(roof, mask: mask)
-        return elim.isEmpty ? nil : GuardianResult(type: 1, eliminations: elim, why: [
-            Say("Seule %1$@ peut éviter cela : elle prend forcément un de ses autres candidats, %2$@.", .cell(roof[0]), .digits(Sudoku.digits(cand[roof[0]] & ~mask)))])
+        return elim.isEmpty ? nil : GuardianResult(type: 1, eliminations: elim, why: [onlyWayOut(roof[0], mask)])
+    }
+
+    /// Une seule case gardienne : ce qu'elle prend, hors des chiffres `mask`.
+    func onlyWayOut(_ c: Int, _ mask: UInt16) -> Say {
+        let extra = Sudoku.digits(cand[c] & ~mask)
+        return extra.count == 1
+            ? Say("Seule %1$@ peut éviter cela : elle prend forcément le %2$@.", .cell(c), .digit(extra[0]))
+            : Say("Seule %1$@ peut éviter cela : elle prend forcément un de ses autres candidats, %2$@.", .cell(c), .digits(extra))
     }
 
     /// Au moins un gardien est vrai : un candidat que chacun d'eux exclut est faux.

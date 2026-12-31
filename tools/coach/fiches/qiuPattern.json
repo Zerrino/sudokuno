@@ -1,0 +1,13 @@
+{
+  "idee": "Deux rangées dont les cases remplies ne forment qu'une chaîne. Deux cases alignées avec elles ne peuvent pas prendre toutes les deux certains chiffres.",
+  "quand": "Très rare. Quand deux lignes d'une même rangée de blocs, ou deux colonnes, ont presque les mêmes chiffres déjà placés, face à face. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Prends deux lignes d'une même rangée de blocs. Compte les colonnes où une seule des deux cases est remplie, puis les chiffres placés dans une seule des deux lignes. Le total doit être 2.",
+    "Dans un de leurs blocs, choisis deux colonnes. Note les chiffres qui, dans ce bloc, n'ont de place que dans ces deux lignes et ces deux colonnes.",
+    "Dans un autre bloc de ces deux colonnes, regarde deux cases vides sur une même ligne, une dans chaque colonne. Elles ne prennent pas toutes les deux un des chiffres notés.",
+    "Si l'une n'a que des chiffres notés, efface-les de l'autre. Si elles ont le même chiffre en plus, efface-le des cases qui les voient toutes les deux.",
+    "Fais aussi l'essai avec deux colonnes, en échangeant partout lignes et colonnes."
+  ],
+  "pourquoi": "Si les deux cases prenaient chacune un de ces chiffres, on pourrait les échanger, puis réparer les deux rangées en échangeant des cases face à face. Les cases remplies, reliées en une seule chaîne, laissent toujours une façon de réparer : la grille aurait deux solutions.",
+  "piege": "Compte toutes les cases remplies des deux rangées, pas seulement les chiffres de départ. Un total de 4 ne permet aucune conclusion."
+}

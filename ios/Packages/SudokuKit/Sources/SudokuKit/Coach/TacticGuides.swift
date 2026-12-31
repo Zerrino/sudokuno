@@ -1051,6 +1051,69 @@ extension TacticGuide {
                 example: CoachExample(givens: "002300501010040098708500006076000000850020040904000803007005002000006710000870000",
                                       values: "002300571010040098708500406076000000850020047924000803007005082080006710000870000",
                                       candidates: "1898000050c00000001k000k320022060000008400008183000600050000884gcc830i8g000005900084910000000000211g21001g001d1c008985009400000q008k0a840000008o0j1c8h00000b941k8o"))
+        case .borescoper:
+            TacticGuide(
+                idea: Say("Un carré de cases dans un bloc, et deux bras qui le prolongent. Avec trois ou quatre chiffres seulement, la grille aurait deux solutions."),
+                whenToLook: Say("Rare. Quand un bloc a trois ou quatre cases vides en carré, avec les mêmes chiffres dans deux blocs voisins. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Dans un bloc, prends deux lignes et deux colonnes : elles se croisent en quatre cases. Les quatre doivent être vides, ou trois d'entre elles."),
+                    Say("Prolonge les deux lignes par deux cases d'une même colonne, dans un autre bloc. Prolonge les deux colonnes par deux cases d'une même ligne, dans un autre bloc."),
+                    Say("Compte les chiffres, à part quelques candidats en plus : trois chiffres pour sept cases, quatre chiffres pour huit cases."),
+                    Say("Si une seule case a des candidats en plus, efface-y les chiffres du motif."),
+                    Say("Si plusieurs cases ont le même chiffre en plus, efface-le des cases qui les voient toutes. Si deux cases d'une même zone sont les seules places d'un chiffre du motif, efface les autres chiffres du motif de ces deux cases."),
+                ],
+                why: Say("Quel que soit le remplissage avec ces seuls chiffres, il en existe un autre qui met les mêmes chiffres dans chaque ligne, colonne et bloc. On a vérifié les 24 remplissages de sept cases et les 384 de huit cases."),
+                trap: Say("Sept cases avec quatre chiffres ne suffisent pas : la plupart des remplissages ne permettent alors aucun échange."),
+                example: CoachExample(givens: "050709040009380050000010030860000013002100000003900000010460087000000000400000005",
+                                      values: "351729040609384050000615039860000913592130070103900500915460087000000000400000005",
+                                      candidates: "0000000000005000500022000000002300032248480000002200000000280i2o220000000000000000505800580028000028500012520000000000060600002266704iag271f921b00667042a027179200"))
+        case .uniqueMatrix:
+            TacticGuide(
+                idea: Say("Neuf cases, à trois lignes et trois colonnes, qui n'ont que quatre chiffres. Un candidat en plus est forcément juste."),
+                whenToLook: Say("Très rare. Quand une bande de trois lignes ou de trois colonnes est presque vide, avec toujours les mêmes chiffres. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Prends les trois lignes d'une même rangée de blocs, et une colonne dans chacun de ces trois blocs. Fais aussi l'essai avec trois colonnes et trois lignes."),
+                    Say("Vérifie que les neuf cases où elles se croisent sont vides, et qu'elles n'ont que quatre chiffres, à part quelques candidats en plus."),
+                    Say("Si une seule case a des candidats en plus, efface-y les quatre chiffres."),
+                    Say("Si plusieurs cases ont le même chiffre en plus, efface-le des cases qui les voient toutes. Si deux cases d'une même zone sont les seules places d'un des quatre chiffres, efface les trois autres de ces deux cases."),
+                ],
+                why: Say("Avec quatre chiffres, ces neuf cases ont 1056 remplissages possibles. Dans chacun, on peut échanger deux chiffres dans quatre ou six cases sans changer les chiffres d'une ligne, d'une colonne ou d'un bloc : la grille aurait deux solutions."),
+                trap: Say("Il faut une colonne par bloc et quatre chiffres au plus. Avec cinq chiffres, certains remplissages ne permettent aucun échange."),
+                example: CoachExample(givens: "900600400000098000010000500000000000005416000000020968750000009000001000006800240",
+                                      values: "900600481500198000018000590000980154895416000001020968750060819089001000136809240",
+                                      candidates: "002226002k2m000000003a2e0000003426361e0000262c2e0000361632260000240000000000000000002426260c28002k002k00000000000a06000e0000000a00002m2s0034243k000000002g0000002g"))
+        case .rotatingPattern:
+            TacticGuide(
+                idea: Say("Une matrice unique à laquelle il manque une case. Elle ne sert que si chaque façon de la remplir en cache une autre."),
+                whenToLook: Say("Très rare. Quand huit des neuf cases d'une matrice unique sont vides, et que leurs candidats laissent peu de choix. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Cherche une matrice unique : trois lignes d'une même rangée de blocs et une colonne dans chaque bloc, ou l'inverse. Une seule des neuf cases ne convient pas."),
+                    Say("Vérifie que les huit autres n'ont que quatre chiffres, à part quelques candidats en plus."),
+                    Say("Mets de côté les candidats en plus, et écris toutes les façons de remplir les huit cases."),
+                    Say("Pour chaque façon, cherche un autre remplissage avec les mêmes chiffres dans chaque ligne, chaque colonne et chaque bloc. S'il en manque un seul, arrête : on ne peut rien conclure."),
+                    Say("Si chaque façon en a un, un candidat en plus est juste. Sers-t'en comme dans la matrice unique."),
+                ],
+                why: Say("Si les huit cases ne recevaient que ces quatre chiffres, ce serait une des façons que tu as écrites. L'autre remplissage donnerait une seconde solution, alors que la grille n'en a qu'une."),
+                trap: Say("La règle ne marche pas toujours. Avec tous les candidats, 192 remplissages sur 864 ne permettent aucun échange : il faut vérifier chaque façon."),
+                example: CoachExample(givens: "900000004060000050734000281000843000008070500000625000216000845070000060800000002",
+                                      values: "985000604162000050734000281000843000008070500390625408216000845070000060800000002",
+                                      candidates: "0000002705230024000000002c4468a400a40000008g9g900000001g0i21000000a1a3b0180a00810081000614000021000000002100000000a484a00000000o00840r4h4b850084000o840p1h19a5a500"))
+        case .qiuPattern:
+            TacticGuide(
+                idea: Say("Deux rangées dont les cases remplies ne forment qu'une chaîne. Deux cases alignées avec elles ne peuvent pas prendre toutes les deux certains chiffres."),
+                whenToLook: Say("Très rare. Quand deux lignes d'une même rangée de blocs, ou deux colonnes, ont presque les mêmes chiffres déjà placés, face à face. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Prends deux lignes d'une même rangée de blocs. Compte les colonnes où une seule des deux cases est remplie, puis les chiffres placés dans une seule des deux lignes. Le total doit être 2."),
+                    Say("Dans un de leurs blocs, choisis deux colonnes. Note les chiffres qui, dans ce bloc, n'ont de place que dans ces deux lignes et ces deux colonnes."),
+                    Say("Dans un autre bloc de ces deux colonnes, regarde deux cases vides sur une même ligne, une dans chaque colonne. Elles ne prennent pas toutes les deux un des chiffres notés."),
+                    Say("Si l'une n'a que des chiffres notés, efface-les de l'autre. Si elles ont le même chiffre en plus, efface-le des cases qui les voient toutes les deux."),
+                    Say("Fais aussi l'essai avec deux colonnes, en échangeant partout lignes et colonnes."),
+                ],
+                why: Say("Si les deux cases prenaient chacune un de ces chiffres, on pourrait les échanger, puis réparer les deux rangées en échangeant des cases face à face. Les cases remplies, reliées en une seule chaîne, laissent toujours une façon de réparer : la grille aurait deux solutions."),
+                trap: Say("Compte toutes les cases remplies des deux rangées, pas seulement les chiffres de départ. Un total de 4 ne permet aucune conclusion."),
+                example: CoachExample(givens: "100720800000650000057000060026470900000000000001086540090000420000019000008047006",
+                                      values: "160720800000650000057000064026475910000102600071086542790060421600019700018047396",
+                                      candidates: "00008c00000c000k8kce4c8e00004d0324a4420000c48445030000440000000000000044cs4c8s00840000646484000084000000000000000k4k0044000000000c0e060000004g4g0i00000i0000000000"))
         case .alignedPair:
             TacticGuide(
                 idea: Say("Prends deux cases et essaie toutes leurs paires de chiffres : un chiffre dont toutes les paires sont impossibles disparaît."),

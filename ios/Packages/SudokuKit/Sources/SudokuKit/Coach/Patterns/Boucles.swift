@@ -149,8 +149,7 @@ extension CoachBoard {
         let roof = cells.filter { cand[$0] & ~keep($0) != 0 }
         guard let x = roof.first else { return nil }
         if roof.count == 1 {
-            return GuardianResult(type: 1, eliminations: refs(roof, mask: keep(x)), why: [
-                Say("Seule %1$@ peut éviter cela : elle prend forcément un de ses autres candidats, %2$@.", .cell(x), .digits(Sudoku.digits(cand[x] & ~keep(x))))])
+            return GuardianResult(type: 1, eliminations: refs(roof, mask: keep(x)), why: [onlyWayOut(x, keep(x))])
         }
         let common = excludedByAll(roof, keep), extra = roof.reduce(UInt16(0)) { $0 | (cand[$1] & ~keep($1)) }
         if !common.isEmpty {

@@ -1,0 +1,12 @@
+{
+  "idee": "Neuf cases, à trois lignes et trois colonnes, qui n'ont que quatre chiffres. Un candidat en plus est forcément juste.",
+  "quand": "Très rare. Quand une bande de trois lignes ou de trois colonnes est presque vide, avec toujours les mêmes chiffres. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Prends les trois lignes d'une même rangée de blocs, et une colonne dans chacun de ces trois blocs. Fais aussi l'essai avec trois colonnes et trois lignes.",
+    "Vérifie que les neuf cases où elles se croisent sont vides, et qu'elles n'ont que quatre chiffres, à part quelques candidats en plus.",
+    "Si une seule case a des candidats en plus, efface-y les quatre chiffres.",
+    "Si plusieurs cases ont le même chiffre en plus, efface-le des cases qui les voient toutes. Si deux cases d'une même zone sont les seules places d'un des quatre chiffres, efface les trois autres de ces deux cases."
+  ],
+  "pourquoi": "Avec quatre chiffres, ces neuf cases ont 1056 remplissages possibles. Dans chacun, on peut échanger deux chiffres dans quatre ou six cases sans changer les chiffres d'une ligne, d'une colonne ou d'un bloc : la grille aurait deux solutions.",
+  "piege": "Il faut une colonne par bloc et quatre chiffres au plus. Avec cinq chiffres, certains remplissages ne permettent aucun échange."
+}

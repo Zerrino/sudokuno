@@ -176,6 +176,10 @@ extension Tactic {
         case .krakenJellyfish: L("Jellyfish Kraken")
         case .threeDigitPattern: L("Motif impossible à trois chiffres")
         case .fourDigitPattern: L("Motif impossible à quatre chiffres")
+        case .borescoper: L("Motif de Borescoper")
+        case .uniqueMatrix: L("Matrice unique")
+        case .rotatingPattern: L("Matrice moins une case")
+        case .qiuPattern: L("Motif de Qiu")
         case .exocet: "Exocet"
         case .alignedExocet: L("Exocet à cibles alignées")
         case .singleTargetExocet: L("Exocet à une cible")

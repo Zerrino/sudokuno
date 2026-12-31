@@ -25,7 +25,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     case hiddenQuad, finnedXWing, sashimiXWing, jellyfish, finnedSwordfish, sashimiSwordfish
     case finnedJellyfish, sashimiJellyfish
     // Ensembles presque verrouillés et chaînes
-    case wxyzWing, alsXZ, sueDeCoq, disjointSubset, subsetCount, fatRing, fireworkTriple, fireworkQuad, alignedPair, bivalueOddagon
+    case wxyzWing, alsXZ, sueDeCoq, disjointSubset, subsetCount, fatRing, fireworkTriple, fireworkQuad, borescoper, uniqueMatrix, rotatingPattern, qiuPattern, alignedPair, bivalueOddagon
     case xChain, groupedXChain, xyChain, medusa, mWing, sWing, hWing, lWing, aic, groupedAIC
     case alsXYWing, alsWWing, alsChain, alsAIC, rectangleAIC
     case frankenSwordfish, mutantFish, frankenJellyfish, mutantJellyfish, digitTemplates, tridagon, threeDigitPattern, skLoop, exocet
@@ -56,7 +56,8 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
              .hiddenRectangle, .avoidableRectangle, .bugPlusOne, .extendedRectangle,
              .incompleteRectangle, .avoidableRectangle2, .avoidableRectangle3, .extendedRectangle4, .extendedRectangle3, .largeRectangle,
              .uniqueLoop, .bugPlusN, .bugLite,
-             .clueCover, .gurthSymmetry, .antiGurth, .reverseBugLite, .reverseBug: .uniqueness
+             .clueCover, .gurthSymmetry, .antiGurth, .reverseBugLite, .reverseBug,
+             .borescoper, .uniqueMatrix, .rotatingPattern, .qiuPattern: .uniqueness
         case .alsXZ, .sueDeCoq, .disjointSubset, .subsetCount, .fatRing, .alsXYWing, .alsWWing, .alsChain, .deathBlossom, .alignedPair: .lockedSets
         case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC: .chains
         case .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .threeDigitPattern, .fourDigitPattern, .tridagonChain, .skLoop, .exocet,

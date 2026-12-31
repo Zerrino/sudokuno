@@ -1,0 +1,13 @@
+{
+  "idee": "Une matrice unique à laquelle il manque une case. Elle ne sert que si chaque façon de la remplir en cache une autre.",
+  "quand": "Très rare. Quand huit des neuf cases d'une matrice unique sont vides, et que leurs candidats laissent peu de choix. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Cherche une matrice unique : trois lignes d'une même rangée de blocs et une colonne dans chaque bloc, ou l'inverse. Une seule des neuf cases ne convient pas.",
+    "Vérifie que les huit autres n'ont que quatre chiffres, à part quelques candidats en plus.",
+    "Mets de côté les candidats en plus, et écris toutes les façons de remplir les huit cases.",
+    "Pour chaque façon, cherche un autre remplissage avec les mêmes chiffres dans chaque ligne, chaque colonne et chaque bloc. S'il en manque un seul, arrête : on ne peut rien conclure.",
+    "Si chaque façon en a un, un candidat en plus est juste. Sers-t'en comme dans la matrice unique."
+  ],
+  "pourquoi": "Si les huit cases ne recevaient que ces quatre chiffres, ce serait une des façons que tu as écrites. L'autre remplissage donnerait une seconde solution, alors que la grille n'en a qu'une.",
+  "piege": "La règle ne marche pas toujours. Avec tous les candidats, 192 remplissages sur 864 ne permettent aucun échange : il faut vérifier chaque façon."
+}

@@ -1,0 +1,13 @@
+{
+  "idee": "Un carré de cases dans un bloc, et deux bras qui le prolongent. Avec trois ou quatre chiffres seulement, la grille aurait deux solutions.",
+  "quand": "Rare. Quand un bloc a trois ou quatre cases vides en carré, avec les mêmes chiffres dans deux blocs voisins. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Dans un bloc, prends deux lignes et deux colonnes : elles se croisent en quatre cases. Les quatre doivent être vides, ou trois d'entre elles.",
+    "Prolonge les deux lignes par deux cases d'une même colonne, dans un autre bloc. Prolonge les deux colonnes par deux cases d'une même ligne, dans un autre bloc.",
+    "Compte les chiffres, à part quelques candidats en plus : trois chiffres pour sept cases, quatre chiffres pour huit cases.",
+    "Si une seule case a des candidats en plus, efface-y les chiffres du motif.",
+    "Si plusieurs cases ont le même chiffre en plus, efface-le des cases qui les voient toutes. Si deux cases d'une même zone sont les seules places d'un chiffre du motif, efface les autres chiffres du motif de ces deux cases."
+  ],
+  "pourquoi": "Quel que soit le remplissage avec ces seuls chiffres, il en existe un autre qui met les mêmes chiffres dans chaque ligne, colonne et bloc. On a vérifié les 24 remplissages de sept cases et les 384 de huit cases.",
+  "piege": "Sept cases avec quatre chiffres ne suffisent pas : la plupart des remplissages ne permettent alors aucun échange."
+}
