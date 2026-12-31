@@ -58,19 +58,25 @@ extension CoachBoard {
     }
 
     private func incompleteStep(_ p: Incomplete, _ g: GuardianResult) -> CoachStep {
-        incompleteStep(p, g.eliminations, g.why, units: g.units, others: g.otherCells)
+        incompleteStep(p, g.eliminations, guardianBeats(g, p.cells, { _ in p.mask }), units: g.units, others: g.otherCells)
     }
 
-    private func incompleteStep(_ p: Incomplete, _ elim: [CandidateRef], _ why: [Say], units: [Int], others: [Int] = []) -> CoachStep {
-        var look = [Say("Les quatre cases %1$@ sont les coins d'un rectangle posé sur deux blocs seulement. Chacune peut recevoir le %2$@ ou le %3$@.", .cells(p.cells), .digit(p.a), .digit(p.b))]
-        for d in [p.a, p.b] {
-            let without = p.cells.filter { cand[$0] & Sudoku.bit(d) == 0 }
-            if !without.isEmpty { look.append(Say("Le %1$@ manque en %2$@.", .digit(d), .cells(without))) }
-        }
-        return CoachStep(.incompleteRectangle, eliminations: elim, look: look, why: [
-            Say("Le motif serait complet si ces quatre cases ne recevaient que le %1$@ et le %2$@. On pourrait alors échanger ces deux chiffres : chaque ligne, colonne et bloc garderait les mêmes chiffres. La grille aurait deux solutions. Or elle n'en a qu'une : ce cas est impossible.", .digit(p.a), .digit(p.b)),
-            Say("Qu'un candidat manque n'y change rien : l'échange doit respecter les règles du sudoku, pas les candidats déjà retirés.")
-        ] + why, paint: Paint(units: units, cells: p.cells, otherCells: others, on: refs(p.cells, mask: p.mask), off: refs(p.roof + others, mask: ~p.mask)))
+    /// `more` : ce qui suit une fois le motif complet exclu.
+    private func incompleteStep(_ p: Incomplete, _ elim: [CandidateRef], _ more: [Beat], units: [Int], others: [Int] = []) -> CoachStep {
+        let on = refs(p.cells, mask: p.mask), guards = refs(p.roof, mask: ~p.mask)
+        let missing = [p.a, p.b].map { d in (digit: d, cells: p.cells.filter { cand[$0] & Sudoku.bit(d) == 0 }) }.filter { !$0.cells.isEmpty }
+        let holes = missing.flatMap(\.cells).uniqued()
+        let beats = [
+            Beat(.look, Say("Les quatre cases %1$@ sont les coins d'un rectangle posé sur deux blocs seulement. Chacune peut recevoir le %2$@ ou le %3$@.", .cells(p.cells), .digit(p.a), .digit(p.b)),
+                 paint: Paint(cells: p.cells, on: on, faded: guards)),
+            Beat(.why, Say("Le motif serait complet si ces quatre cases ne recevaient que le %1$@ et le %2$@. On pourrait alors échanger ces deux chiffres : chaque ligne, colonne et bloc garderait les mêmes chiffres. La grille aurait deux solutions. Or elle n'en a qu'une : ce cas est impossible.", .digit(p.a), .digit(p.b)),
+                 paint: Paint(cells: [p.cells[0], p.cells[3]], otherCells: [p.cells[1], p.cells[2]], on: on, faded: guards)),
+            Beat(role: .why, lines: missing.map { Say("Le %1$@ manque en %2$@.", .digit($0.digit), .cells($0.cells)) }
+                 + [Say("Qu'un candidat manque n'y change rien : l'échange doit respecter les règles du sudoku, pas les candidats déjà retirés.")],
+                 paint: Paint(cells: p.cells.filter { !holes.contains($0) }, otherCells: holes, on: on, faded: guards)),
+        ]
+        return CoachStep(.incompleteRectangle, eliminations: elim, beats: beats + more,
+                         overview: Paint(units: units, cells: p.cells, otherCells: others, on: on, off: refs(p.roof + others, mask: ~p.mask)))
     }
 
     /// Type 6. Les gardiens sont sur une diagonale. x a au moins une place sur chacune des deux lignes (ou colonnes) du
@@ -86,9 +92,12 @@ extension CoachBoard {
                 guard lines.allSatisfy({ inUnit($0, x).isSubset(of: box) }) else { continue }
                 let elim = refs(p.roof, mask: Sudoku.bit(x))
                 guard !elim.isEmpty else { continue }
+                let on = refs(r, mask: Sudoku.bit(x))
                 return incompleteStep(p, elim, [
-                    Say("Dans %1$@, le %2$@ n'a de place que dans le rectangle. Il y est donc deux fois, sans partager de ligne ni de colonne : il occupe deux coins en diagonale.", .units(lines), .digit(x)),
-                    Say("S'il occupait %1$@, les deux autres coins, qui n'ont que deux candidats, prendraient l'autre chiffre : le motif serait complet. Le %2$@ est donc sur l'autre diagonale.", .cells(p.roof), .digit(x))
+                    Beat(.look, Say("Dans %1$@, le %2$@ n'a de place que dans le rectangle. Il y est donc deux fois, sans partager de ligne ni de colonne : il occupe deux coins en diagonale.", .units(lines), .digit(x)),
+                         paint: Paint(units: lines, cells: r, on: on)),
+                    Beat(.why, Say("S'il occupait %1$@, les deux autres coins, qui n'ont que deux candidats, prendraient l'autre chiffre : le motif serait complet. Le %2$@ est donc sur l'autre diagonale.", .cells(p.roof), .digit(x)),
+                         paint: Paint(units: lines, cells: floor, otherCells: p.roof, on: refs(floor, mask: Sudoku.bit(x)), excluded: elim)),
                 ], units: lines)
             }
         }
@@ -105,9 +114,12 @@ extension CoachBoard {
             for (x, y) in [(p.a, p.b), (p.b, p.a)] where cand[o] & Sudoku.bit(y) != 0 {
                 // Sans x dans les deux voisins (déjà posé sur la ligne, par exemple), « x y irait » serait faux.
                 guard sides.allSatisfy({ cand[$0] & Sudoku.bit(x) != 0 }), inUnit(row, x).isSubset(of: box), inUnit(col, x).isSubset(of: box) else { continue }
-                return incompleteStep(p, [CandidateRef(cell: o, digit: y)], [
-                    Say("Regarde %1$@ et %2$@, qui se croisent en %3$@. Dans chacune, le %4$@ n'a de place que dans le rectangle.", .unit(row), .unit(col), .cell(o), .digit(x)),
-                    Say("Si %1$@ prenait le %2$@, les deux coins voisins prendraient le %3$@. %4$@ voit ces deux coins et n'a que deux candidats : cette case prendrait le %2$@. Le motif serait complet, donc le %2$@ est faux en %1$@.", .cell(o), .digit(y), .digit(x), .cell(f))
+                let out = [CandidateRef(cell: o, digit: y)], on = refs(sides, mask: Sudoku.bit(x))
+                return incompleteStep(p, out, [
+                    Beat(.look, Say("Regarde %1$@ et %2$@, qui se croisent en %3$@. Dans chacune, le %4$@ n'a de place que dans le rectangle.", .unit(row), .unit(col), .cell(o), .digit(x)),
+                         paint: Paint(units: [row, col], cells: r, on: refs(r.filter { $0 != f }, mask: Sudoku.bit(x)))),
+                    Beat(.why, Say("Si %1$@ prenait le %2$@, les deux coins voisins prendraient le %3$@. %4$@ voit ces deux coins et n'a que deux candidats : cette case prendrait le %2$@. Le motif serait complet, donc le %2$@ est faux en %1$@.", .cell(o), .digit(y), .digit(x), .cell(f)),
+                         paint: Paint(units: [row, col], cells: sides + [f], otherCells: [o], on: on + refs([f], mask: Sudoku.bit(y)), excluded: out)),
                 ], units: [row, col])
             }
         }
@@ -149,9 +161,16 @@ extension CoachBoard {
                     let full = holdA.isEmpty
                         ? Say("Le motif serait complet avec le %1$@ en %2$@.", .digit(b), .cells(holdB))
                         : Say("Le motif serait complet avec le %1$@ en %2$@ et le %3$@ en %4$@.", .digit(a), .cells(holdA), .digit(b), .cells(holdB))
-                    return CoachStep(tactic, eliminations: g.eliminations, look: look, why: [full,
-                        Say("On pourrait alors échanger le %1$@ et le %2$@ dans les quatre cases sans toucher à un chiffre de départ : chaque ligne, colonne et bloc garderait les mêmes chiffres. La grille aurait deux solutions. Or elle n'en a qu'une : ce cas est impossible.", .digit(a), .digit(b))
-                    ] + g.why, paint: Paint(units: g.units, cells: r, otherCells: g.otherCells, on: refs(open, mask: mask), off: refs(roof + g.otherCells, mask: ~mask)))
+                    let on = refs(open, mask: mask), guards = refs(roof, mask: ~mask)
+                    let done = refs(holdA, mask: Sudoku.bit(a)) + refs(holdB, mask: Sudoku.bit(b))
+                    let beats = [
+                        Beat(role: .look, lines: look, paint: Paint(cells: filled, otherCells: open, on: on, faded: guards)),
+                        Beat(.look, full, paint: Paint(cells: filled, otherCells: open, on: done, faded: guards)),
+                        Beat(.why, Say("On pourrait alors échanger le %1$@ et le %2$@ dans les quatre cases sans toucher à un chiffre de départ : chaque ligne, colonne et bloc garderait les mêmes chiffres. La grille aurait deux solutions. Or elle n'en a qu'une : ce cas est impossible.", .digit(a), .digit(b)),
+                             paint: Paint(cells: diagonal, otherCells: other, on: done, faded: guards)),
+                    ]
+                    return CoachStep(tactic, eliminations: g.eliminations, beats: beats + guardianBeats(g, r, { _ in mask }),
+                                     overview: Paint(units: g.units, cells: r, otherCells: g.otherCells, on: on, off: refs(roof + g.otherCells, mask: ~mask)))
                 }
             }
         }
@@ -231,12 +250,17 @@ extension CoachBoard {
                 guard fits, let g = guardianResult(f.cells, f.mask, types: type...type), fillable(f.cells, f.mask) else { continue }
                 let k = f.cells.count / 2, byRow = Sudoku.row(f.cells[0]) == Sudoku.row(f.cells[1])
                 let lines = [f.cells[0], f.cells[k]].map { byRow ? Sudoku.row($0) : 9 + Sudoku.col($0) }
-                return CoachStep(tactic, eliminations: g.eliminations, look: [
-                    Say("Dans %1$@, les cases %2$@ forment deux rangées de %3$@ cases, face à face.", .units(lines), .cells(f.cells), .number(k)),
-                    Say("Elles n'ont que les chiffres %1$@, à part des candidats en plus en %2$@.", .digits(Sudoku.digits(f.mask)), .cells(f.roof))
-                ], why: [
-                    Say("Le motif serait complet si ces cases ne recevaient que ces %1$@ chiffres. Chaque rangée les aurait alors tous. On pourrait échanger les deux rangées, case contre case : chaque ligne, colonne et bloc garderait les mêmes chiffres. La grille aurait deux solutions. Or elle n'en a qu'une : ce cas est impossible.", .number(k))
-                ] + g.why, paint: Paint(units: g.units, cells: f.cells, otherCells: g.otherCells, on: refs(f.cells, mask: f.mask), off: refs(f.roof, mask: ~f.mask) + refs(g.otherCells.filter { !f.cells.contains($0) }, mask: Sudoku.allDigits)))
+                let one = Array(f.cells[..<k]), two = Array(f.cells[k...]), on = refs(f.cells, mask: f.mask), guards = refs(f.roof, mask: ~f.mask)
+                let beats = [
+                    Beat(.look, Say("Dans %1$@, les cases %2$@ forment deux rangées de %3$@ cases, face à face.", .units(lines), .cells(f.cells), .number(k)),
+                         paint: Paint(units: lines, cells: one, otherCells: two)),
+                    Beat(.look, Say("Elles n'ont que les chiffres %1$@, à part des candidats en plus en %2$@.", .digits(Sudoku.digits(f.mask)), .cells(f.roof)),
+                         paint: Paint(cells: f.cells, on: on, off: guards)),
+                    Beat(.why, Say("Le motif serait complet si ces cases ne recevaient que ces %1$@ chiffres. Chaque rangée les aurait alors tous. On pourrait échanger les deux rangées, case contre case : chaque ligne, colonne et bloc garderait les mêmes chiffres. La grille aurait deux solutions. Or elle n'en a qu'une : ce cas est impossible.", .number(k)),
+                         paint: Paint(cells: one, otherCells: two, on: on, faded: guards)),
+                ]
+                return CoachStep(tactic, eliminations: g.eliminations, beats: beats + guardianBeats(g, f.cells, { _ in f.mask }),
+                                 overview: Paint(units: g.units, cells: f.cells, otherCells: g.otherCells, on: on, off: guards + refs(g.otherCells.filter { !f.cells.contains($0) }, mask: Sudoku.allDigits)))
             }
         }
         return nil

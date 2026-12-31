@@ -583,7 +583,7 @@ final class SudokunoUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         if let old = field.value as? String, !old.isEmpty, old != field.placeholderValue {
-            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.count))
+            field.buttons.firstMatch.tap() // la croix : effacer au clavier dépend de la place du curseur
         }
         field.typeText(search)
         let row = element(app, "technique-\(id)")

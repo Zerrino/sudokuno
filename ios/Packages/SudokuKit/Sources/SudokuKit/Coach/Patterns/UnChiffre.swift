@@ -254,7 +254,7 @@ extension CoachBoard {
         }
         var beats = [
             Beat(.look, Say("Ne regarde que le %1$@. Il lui faut une case, et une seule, dans chaque ligne, chaque colonne et chaque bloc. Voici toutes ses places encore possibles.", .digit(d)), paint: Paint(off: refs(all, d))),
-            Beat(.look, Say("C'est une vue d'ensemble : le Coach a compté toutes les façons de placer d'un coup les %1$@ qui manquent, on les appelle des gabarits. Leur nombre : %2$@. Personne ne fait cette liste à la main.", .digit(d), .number(p.count)),
+            Beat(.look, Say("C'est une vue d'ensemble : le Coach a compté toutes les façons de placer d'un coup les %1$@ qui manquent, on les appelle des gabarits. Leur nombre : %2$@. À la main, cette liste est presque toujours trop longue à faire.", .digit(d), .number(p.count)),
                  absent ? Say("Tous passent par %1$@. Voici comment le vérifier sans la liste.", .cell(cell)) : Say("Aucun ne passe par %1$@. Voici comment le vérifier sans la liste.", .cells(out.cells)),
                  paint: Paint(cells: absent ? [cell] : [], off: refs(all - out, d), excluded: refs(out, d))),
         ]

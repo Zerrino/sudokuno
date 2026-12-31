@@ -199,7 +199,7 @@ extension CoachBoard {
     }
 
     /// Un temps par phrase de `GuardianResult`. L'image montre les cases gardiennes, leurs candidats en plus, et ce qui tombe.
-    private func guardianBeats(_ g: GuardianResult, _ cells: [Int], _ keep: (Int) -> UInt16, outline: [Int]) -> [Beat] {
+    func guardianBeats(_ g: GuardianResult, _ cells: [Int], _ keep: (Int) -> UInt16, outline: [Int] = []) -> [Beat] {
         let roof = cells.filter { cand[$0] & ~keep($0) != 0 }, floor = cells.filter { !roof.contains($0) }
         let guards = roof.flatMap { refs([$0], mask: ~keep($0)) }
         let kept = roof.flatMap { refs([$0], mask: keep($0)) }

@@ -170,12 +170,21 @@ extension CoachBoard {
                         paint: Paint(units: [b], cells: [x] + eSpots.cells, otherCells: [y] + dSpots.cells,
                                      on: [CandidateRef(cell: x, digit: d), CandidateRef(cell: y, digit: e)] + refs(dSpots, d) + refs(eSpots, e), otherUnits: [r, s]))
         }
+        // Deux raisons possibles : être sur un des deux alignements, ou voir les deux cases jumelles sans y être.
+        let aside = elim.map(\.cell).filter { !(lineX | lineY).contains($0) }.uniqued()
+        var conclusion: [Say] = []
+        if elim.contains(where: { !aside.contains($0.cell) }) {
+            conclusion.append(Say("Dans les deux cas, %1$@ ont leurs deux chiffres dans ces cases. Leurs autres cases ne peuvent avoir ni le %2$@ ni le %3$@.", .units([r, s].sorted()), .digit(p), .digit(q)))
+        }
+        if !aside.isEmpty {
+            conclusion.append(Say("%1$@ et %2$@ prennent toujours un %3$@ et un %4$@ à elles deux. Une case qui les voit toutes les deux ne peut avoir ni l'un ni l'autre : %5$@.", .cell(x), .cell(y), .digit(p), .digit(q), .cells(aside)))
+        }
         return CoachStep(tactic, eliminations: elim, beats: bridgeLook(x, y, b, r, s, ds, ds) + [
             Beat(.why, Say("Si %1$@ et %2$@ prenaient toutes les deux le %3$@, ce chiffre n'aurait plus aucune place dans %4$@. C'est impossible, et c'est pareil pour le %5$@ : ces deux cases ont donc des chiffres différents.", .cell(x), .cell(y), .digit(p), .unit(b), .digit(q)),
                  paint: Paint(units: [b], cells: [x, y], otherCells: inUnit(b, p).cells, on: refs(twins, p), otherUnits: [r, s], excluded: refs(inUnit(b, p), p))),
             filled(p, q), filled(q, p),
         ], overview: Paint(units: [b], cells: [x, y], otherCells: spots.cells, on: refs([x, y] + spots.cells, mask: cand[x]), otherUnits: [r, s]),
-        conclusion: [Say("Dans les deux cas, %1$@ ont leurs deux chiffres dans ces cases. Leurs autres cases ne peuvent avoir ni le %2$@ ni le %3$@.", .units([r, s].sorted()), .digit(p), .digit(q))])
+        conclusion: conclusion)
     }
 
     // MARK: - Noms des ailes
