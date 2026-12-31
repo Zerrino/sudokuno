@@ -1,0 +1,13 @@
+{
+  "idee": "Une boucle d'au moins six cases où tournent les deux mêmes chiffres : elle ne peut pas se remplir avec ces deux chiffres seulement, donc un candidat en plus est juste.",
+  "quand": "Quand la même paire de candidats revient dans beaucoup de cases, au moins cinq ou six, et qu'aucun rectangle ne donne rien. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Choisis une paire présente dans beaucoup de cases, par exemple 4 et 5.",
+    "Pars d'une de ces cases. Va à une autre case de la paire sur la même ligne, puis sur la même colonne, et continue ainsi jusqu'à revenir au départ.",
+    "Contrôle les blocs : chacun doit contenir deux cases de la boucle, ou aucune.",
+    "Si une seule case de la boucle a des candidats en plus, efface-y les deux chiffres de la paire.",
+    "Si deux cases en ont, cherche comme pour un rectangle unique : même chiffre en plus, chiffre enfermé dans ces deux cases, ou ensemble de chiffres dans une zone."
+  ],
+  "pourquoi": "Avec deux chiffres seulement, ils alterneraient le long de la boucle. Chaque ligne, colonne ou bloc touché aurait un exemplaire de chacun. On pourrait donc les échanger partout sans rien changer d'autre : la grille aurait deux solutions.",
+  "piege": "N'oublie pas les blocs. Une boucle qui passe une seule fois dans un bloc a l'air bonne, car ses lignes et ses colonnes le sont, mais elle ne prouve rien : l'échange changerait le contenu de ce bloc."
+}

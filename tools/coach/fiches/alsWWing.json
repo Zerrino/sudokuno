@@ -1,0 +1,12 @@
+{
+  "idee": "Un W-Wing où une des deux cases jumelles, ou les deux, est un groupe de cases avec juste un chiffre de trop. Au moins un des deux groupes contient le chiffre cherché.",
+  "quand": "Quand un W-Wing échoue parce qu'il manque la seconde case jumelle. Cherche alors un petit groupe d'une même zone (ligne, colonne ou bloc) qui contient les deux mêmes chiffres.",
+  "reperer": [
+    "Trouve un groupe avec un chiffre de plus que de cases, par exemple deux cases avec 4, 5 et 9. Une case à deux candidats en est déjà un.",
+    "Trouve un second groupe qui a deux chiffres en commun avec lui, par exemple 4 et 9.",
+    "Cherche une zone où le 9 n'a que deux places, ou deux paquets de places. L'une doit voir tous les 9 du premier groupe, l'autre tous les 9 du second.",
+    "Efface le 4 des cases qui voient tous les 4 des deux groupes."
+  ],
+  "pourquoi": "Le 9 de la zone est d'un côté ou de l'autre. Le groupe qui le voit perd le 9. Il lui reste juste autant de chiffres que de cases : il les utilise tous, donc le 4 aussi. Au moins un des deux groupes contient le 4.",
+  "piege": "Le pont doit voir toutes les places de son chiffre dans le groupe. S'il en manque une, le groupe peut encore avoir ce chiffre et la conclusion tombe."
+}

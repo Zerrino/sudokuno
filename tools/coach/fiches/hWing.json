@@ -1,0 +1,12 @@
+{
+  "idee": "Une case à deux candidats à un bout, une zone où un chiffre n'a que deux places à l'autre bout, et un seul appui entre les deux. Au moins un des deux bouts est juste.",
+  "quand": "Quand tu suis une case à deux candidats comme pour un M-Wing ou un XY-Wing, mais que l'arrivée se fait dans une zone et sur un autre chiffre.",
+  "reperer": [
+    "Prends une case à deux candidats, par exemple 4 et 5. Le 5 est le premier bout : suppose qu'il est faux, la case vaut 4.",
+    "Suis le 4 vers une case qu'elle voit. Si cette case n'a que deux candidats, elle prend l'autre. Si elle est dans une zone où le 4 n'a que deux places, le 4 passe à la seconde.",
+    "Termine par une zone où un chiffre, par exemple le 9, n'a que deux places, dont une vient d'être exclue. L'autre place est le second bout.",
+    "Si la case du second bout voit celle du départ, efface-y le 5. Avec le même chiffre aux deux bouts, efface-le des cases qui les voient tous les deux."
+  ],
+  "pourquoi": "Chaque pas est forcé : si le 5 du départ est faux, le 9 de l'arrivée est vrai. Au moins un des deux est donc vrai. Un 5 dans la case d'arrivée exclurait les deux à la fois : il est faux.",
+  "piege": "H vient de « hybride », et les auteurs n'appellent pas tous H-Wing la même forme. Ici, c'est toute aile avec une case à deux candidats à un bout, une zone à l'autre, qui n'est pas un M-Wing."
+}

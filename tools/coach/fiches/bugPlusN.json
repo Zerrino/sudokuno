@@ -1,0 +1,14 @@
+{
+  "idee": "Toutes les cases vides ont deux candidats, sauf quelques-unes. Un des candidats en plus de ces cases est forcément juste.",
+  "quand": "À la fin d'une grille, quand il ne reste que des cases à deux candidats, sauf deux à six cases. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Repère les cases qui ont plus de deux candidats. Il ne doit pas y en avoir plus de six.",
+    "Dans chacune, cherche les deux candidats à garder : ceux avec lesquels chaque chiffre a deux places dans la ligne, dans la colonne et dans le bloc. Les autres candidats sont en plus.",
+    "Contrôle toute la grille : avec les candidats gardés, chaque chiffre qui manque dans une zone y a exactement deux places.",
+    "Si le chiffre en plus est partout le même, efface-le des cases qui voient toutes les cases où il est en plus.",
+    "S'il n'y a que deux de ces cases et qu'elles se voient, regarde leurs chiffres : si le seul chiffre en plus de l'une est un chiffre gardé de l'autre, efface-le de l'autre.",
+    "Si ces deux cases sont dans une même zone, cherche aussi un chiffre gardé qui n'a que ces deux places, ou un ensemble de chiffres dans la zone."
+  ],
+  "pourquoi": "Si chaque case prenait un de ses deux candidats gardés, on pourrait donner à toutes l'autre candidat. Chaque ligne, colonne et bloc garderait les mêmes chiffres : la grille aurait deux solutions. Un candidat en plus est donc vrai.",
+  "piege": "On sait qu'un candidat en plus est vrai, pas lequel, et il peut y en avoir plusieurs. N'en pose aucun sans autre preuve."
+}

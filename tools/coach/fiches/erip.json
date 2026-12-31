@@ -1,0 +1,12 @@
+{
+  "idee": "Deux cases jumelles à deux candidats regardent un même bloc, l'une par une ligne, l'autre par une colonne. Si un de leurs chiffres n'a dans ce bloc que des places en croix, il relie les deux cases.",
+  "quand": "Quand deux cases ont les deux mêmes candidats sans se voir, et qu'un bloc est traversé par la ligne de l'une et par la colonne de l'autre. ERIP veut dire paire au croisement d'un rectangle vide.",
+  "reperer": [
+    "Trouve deux cases avec les deux mêmes candidats, par exemple 4 et 6.",
+    "Cherche un bloc traversé par la ligne de l'une et par la colonne de l'autre. Elles y dessinent une croix.",
+    "Regarde les quatre cases du bloc en dehors de la croix. Si le 4 n'y est ni posé ni possible, efface le 6 des cases qui voient les deux jumelles.",
+    "Si le 6 n'y est pas non plus, efface les deux chiffres du reste de la ligne et de la colonne, en dehors du bloc, et de la case où elles se croisent. Efface-les aussi des cases qui voient les deux jumelles."
+  ],
+  "pourquoi": "Dans le bloc, le 4 est sur la ligne d'une jumelle ou sur la colonne de l'autre. La jumelle qu'il voit perd le 4 et vaut 6 : au moins une des deux vaut 6. Si les deux chiffres sont en croix, les jumelles ne peuvent pas être égales : ce chiffre n'aurait plus de place dans le bloc.",
+  "piege": "Vérifie bien les quatre cases en dehors de la croix. Un seul 4 possible dans l'une d'elles, et la conclusion tombe."
+}

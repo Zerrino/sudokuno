@@ -1,0 +1,13 @@
+{
+  "idee": "Deux cases ont les deux mêmes candidats, dans deux blocs alignés. Trois cases du troisième bloc disent si l'une des deux prend forcément un chiffre donné.",
+  "quand": "Quand deux cases jumelles à deux candidats sont dans la même bande (trois blocs alignés) sans se voir. C'est très rapide à vérifier.",
+  "reperer": [
+    "Trouve deux cases avec les deux mêmes candidats, par exemple 4 et 9, dans deux blocs alignés et sur deux lignes différentes.",
+    "Va dans le troisième bloc de cette bande. Regarde ses trois cases sur la ligne qui reste, celle où il n'y a aucune des deux jumelles.",
+    "Si le 9 n'est ni posé ni possible dans ces trois cases, efface le 4 des cases qui voient les deux jumelles.",
+    "Si le 4 n'y est pas non plus, efface les deux chiffres partout ailleurs sur les deux lignes des jumelles, en dehors du troisième bloc.",
+    "Fais la même recherche avec des colonnes et trois blocs empilés."
+  ],
+  "pourquoi": "Dans le troisième bloc, le 9 est forcément sur la ligne de l'une des deux jumelles. Cette jumelle perd le 9 et vaut 4. Au moins une des deux vaut donc 4. Si le 4 est dans le même cas, les deux jumelles ont des chiffres différents, et les deux chiffres sont placés sur leurs deux lignes.",
+  "piege": "Le chiffre absent des trois cases n'est pas celui que l'on efface. Si le 9 manque, c'est le 4 qui disparaît. Et un 9 déjà posé dans ces trois cases compte comme présent."
+}

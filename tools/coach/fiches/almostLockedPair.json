@@ -1,0 +1,14 @@
+{
+  "idee": "Une ligne et un bloc se croisent. Une case à deux candidats d'un côté, une seule case pour ces deux chiffres de l'autre : le croisement prend exactement un des deux.",
+  "quand": "Quand une case à deux candidats est sur une ligne ou une colonne, et que ces deux chiffres ont peu de places dans un bloc traversé par cette ligne. Pense-y après les paires et les triplets.",
+  "reperer": [
+    "Prends une case à deux candidats, par exemple 2 et 7. Regarde sa ligne, puis un bloc que cette ligne traverse et où la case n'est pas.",
+    "Dans ce bloc, en dehors de la ligne, cherche les places du 2 et du 7.",
+    "Si ces deux chiffres n'y ont à eux deux qu'une seule case, le motif est là.",
+    "Efface le 2 et le 7 des autres cases de la ligne, en dehors du bloc.",
+    "Dans la case trouvée dans le bloc, garde seulement le 2 et le 7.",
+    "Essaie aussi avec une colonne, et dans l'autre sens : la case à deux candidats dans le bloc, la case unique sur la ligne."
+  ],
+  "pourquoi": "La case à deux candidats prend le 2 ou le 7 : il en reste au plus un pour le croisement. Dans le bloc, la case unique en prend au plus un : il en reste au moins un pour le croisement. Il en a donc exactement un, et tous les 2 et les 7 des deux zones ont leur place.",
+  "piege": "Les cases du croisement gardent leurs candidats. On n'efface que dans le reste de la zone de la case à deux candidats, et dans la case unique."
+}

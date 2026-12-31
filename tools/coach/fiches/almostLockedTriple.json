@@ -1,0 +1,14 @@
+{
+  "idee": "La même idée que la paire presque verrouillée, avec trois chiffres : deux cases d'un côté, deux cases de l'autre, et le croisement prend exactement un des trois chiffres.",
+  "quand": "Quand deux cases d'une ligne n'ont à elles deux que trois chiffres, et que ces chiffres ont peu de places dans un bloc traversé par la ligne.",
+  "reperer": [
+    "Trouve sur une ligne deux cases qui n'ont à elles deux que trois chiffres, par exemple 1, 4 et 5.",
+    "Regarde un bloc traversé par cette ligne, qui ne contient aucune des deux cases.",
+    "Dans ce bloc, en dehors de la ligne, vérifie que le 1, le 4 et le 5 n'ont à eux trois que deux cases.",
+    "Efface ces trois chiffres des autres cases de la ligne, en dehors du bloc.",
+    "Dans les deux cases du bloc, garde seulement ces trois chiffres.",
+    "Essaie aussi avec une colonne, et en échangeant les rôles du bloc et de la ligne."
+  ],
+  "pourquoi": "Les deux cases de la ligne prennent deux des trois chiffres : il en reste au plus un pour le croisement. Dans le bloc, deux cases en prennent au plus deux : il en reste au moins un pour le croisement. Il en a donc exactement un, et toutes les places de ces chiffres sont connues.",
+  "piege": "Compte les chiffres, pas les candidats de chaque case : 1 et 4 dans l'une, 4 et 5 dans l'autre, cela fait bien trois chiffres. Avec un quatrième, le compte ne tombe plus juste."
+}

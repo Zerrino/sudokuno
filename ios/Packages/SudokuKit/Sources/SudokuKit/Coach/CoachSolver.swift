@@ -142,6 +142,8 @@ struct CoachBoard {
         Stage(tactics: [.lockedTriple]) { b, _ in b.lockedSubset(3) },
         Stage(tactics: [.nakedTriple]) { b, _ in b.nakedSubset(3, .nakedTriple) },
         Stage(tactics: [.hiddenTriple]) { b, _ in b.hiddenSubset(3, .hiddenTriple) },
+        Stage(tactics: [.almostLockedPair]) { b, _ in b.almostLocked(2) },
+        Stage(tactics: [.almostLockedTriple]) { b, _ in b.almostLocked(3) },
         Stage(tactics: [.xWing]) { b, _ in b.fish(2) },
         Stage(tactics: [.skyscraper, .twoStringKite, .crane]) { b, only in
             // Trois motifs cousins, trouvés par la même recherche : on garde le plus simple des trois.
@@ -153,6 +155,8 @@ struct CoachBoard {
         Stage(tactics: [.emptyRectangle]) { b, _ in b.chain(.groupedDigit, maxNodes: 4, only: .emptyRectangle) },
         Stage(tactics: [.xyWing]) { b, _ in b.xyWing() },
         Stage(tactics: [.wWing]) { b, _ in b.wWing() },
+        Stage(tactics: [.chuteRemotePair]) { b, _ in b.bridgedPair(crossed: false, .chuteRemotePair) },
+        Stage(tactics: [.erip]) { b, _ in b.bridgedPair(crossed: true, .erip) },
         Stage(tactics: [.xyzWing]) { b, _ in b.xyzWing() },
         Stage(tactics: [.swordfish]) { b, _ in b.fish(3) },
         Stage(tactics: [.nakedQuad]) { b, _ in b.nakedSubset(4, .nakedQuad) },
@@ -167,6 +171,9 @@ struct CoachBoard {
         Stage(tactics: [.avoidableRectangle2, .avoidableRectangle3]) { b, only in b.avoidableRectangleMore(only) },
         Stage(tactics: [.extendedRectangle4, .extendedRectangle3]) { b, only in b.extendedRectangleMore(only) },
         Stage(tactics: [.largeRectangle]) { b, _ in b.largeRectangle() },
+        Stage(tactics: [.uniqueLoop]) { b, _ in b.uniqueLoop() },
+        Stage(tactics: [.bugPlusN]) { b, _ in b.bugPlusN() },
+        Stage(tactics: [.bugLite]) { b, _ in b.bugLite() },
         Stage(tactics: [.hiddenQuad]) { b, _ in b.hiddenSubset(4, .hiddenQuad) },
         Stage(tactics: [.finnedXWing]) { b, _ in b.finnedFish(2, sashimi: false) },
         Stage(tactics: [.sashimiXWing]) { b, _ in b.finnedFish(2, sashimi: true) },
@@ -186,7 +193,11 @@ struct CoachBoard {
         Stage(tactics: [.groupedXChain]) { b, _ in b.chain(.groupedDigit, only: .groupedXChain) },
         Stage(tactics: [.xyChain]) { b, _ in b.chain(.bivalue, only: .xyChain) },
         Stage(tactics: [.medusa]) { b, _ in b.coloring(multiDigit: true) },
-        Stage(tactics: [.aic]) { b, _ in b.chain(.basic, maxNodes: readable, only: .aic) },
+        // Une aile est la plus courte des chaînes : la même recherche les trouve en premier, et leur donne leur nom.
+        Stage(tactics: [.mWing, .sWing, .hWing, .lWing, .aic]) { b, only in
+            // Demandée seule, une aile a toujours six maillons : inutile de chercher plus loin.
+            b.chain(.basic, maxNodes: only == nil || only == .aic ? readable : 6, among: only.map { [$0] } ?? [.mWing, .sWing, .hWing, .lWing, .aic])
+        },
         Stage(tactics: [.groupedAIC]) { b, _ in b.chain(.grouped, maxNodes: readable, only: .groupedAIC) },
         // Grands ensembles, puis chaînes longues : plus pénibles à suivre que ce qui précède.
         Stage(tactics: [.alsXZ]) { b, _ in b.alsXZ(totals: [6, 7, 8, 9, 10], .alsXZ) },
@@ -194,7 +205,9 @@ struct CoachBoard {
         Stage(tactics: [.aic]) { b, _ in b.chain(.basic, only: .aic) },
         Stage(tactics: [.groupedAIC]) { b, _ in b.chain(.grouped, only: .groupedAIC) },
         Stage(tactics: [.alsChain]) { b, _ in b.chain(.lockedSets, only: .alsChain) },
-        Stage(tactics: [.alsAIC]) { b, _ in b.chain(.everything(rectangles: false), only: .alsAIC) },
+        Stage(tactics: [.alsWWing, .alsAIC]) { b, only in
+            b.chain(.everything(rectangles: false), maxNodes: only == .alsWWing ? 6 : 24, among: only.map { [$0] } ?? [.alsWWing, .alsAIC])
+        },
         Stage(tactics: [.rectangleAIC]) { b, _ in
             b.uniqueness ? b.chain(.everything(rectangles: true), only: .rectangleAIC) : nil
         },

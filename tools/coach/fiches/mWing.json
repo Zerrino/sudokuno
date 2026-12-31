@@ -1,0 +1,13 @@
+{
+  "idee": "Une case à deux candidats et deux zones où un chiffre n'a que deux places. Au bout, on retrouve le même chiffre qu'au départ : au moins un des deux bouts est juste.",
+  "quand": "Quand un W-Wing échoue parce que la seconde case a plus de deux candidats. Regarde si le chiffre voulu n'a que deux places dans une autre zone.",
+  "reperer": [
+    "Prends une case à deux candidats, par exemple 4 et 6. Le 6 sera le chiffre des deux bouts.",
+    "Trouve une ligne, une colonne ou un bloc où le 4 n'a que deux places, dont une vue par cette case.",
+    "Dans l'autre place du 4, vérifie que le 6 est possible.",
+    "Trouve une zone où ce 6 n'a que deux places. La seconde place est l'autre bout.",
+    "Efface le 6 des cases qui voient la case de départ et ce bout."
+  ],
+  "pourquoi": "Si la case de départ n'est pas 6, elle vaut 4. Le 4 passe alors à son autre place, qui ne peut plus être 6. Le 6 de la dernière zone est donc à l'autre bout. L'un des deux bouts au moins est 6.",
+  "piege": "La case où l'on change de chiffre peut avoir d'autres candidats, ce n'est pas gênant. En revanche, les deux zones doivent avoir exactement deux places."
+}

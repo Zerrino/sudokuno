@@ -1,5 +1,10 @@
 # Lot Exocets (L10) : note de passation
 
+> **Après intégration (31/12/2026).** `exocet` est complet (`exocets(.exocet)`) et passe en premier. hard100 : 0 erreur,
+> `forcingChain` 884, `forcingNet` 143, `exocet` 148, `alignedExocet` 2, et **0** pour une cible, Senior et double.
+> À faire avant le générateur : recalculer les usages `necessaire` des graines (mesurés avec l'ancien `exocet`), et décider
+> si `doubleExocet` doit passer avant `exocet`, sinon le joueur ne le verra presque jamais dans une explication.
+
 **Statut : fini côté moteur.** 31/12/2026. Chapitres D0 à D5. Reste au superviseur : fichiers partagés, exemples, corpus, traductions, Kotlin. `CoachBoard.exocet()` n'est pas modifié.
 
 ## Techniques

@@ -1,0 +1,12 @@
+{
+  "idee": "Trois zones à la suite, chacune avec un chiffre qui n'a que deux places. Aucune case à deux candidats n'est nécessaire. Au moins un des deux bouts est juste.",
+  "quand": "Quand il y a peu de cases à deux candidats, mais plusieurs chiffres qui n'ont que deux places dans une ligne, une colonne ou un bloc.",
+  "reperer": [
+    "Note les chiffres qui n'ont que deux places dans une zone. Prends-en un, par exemple le 1 : une de ses places est le premier bout.",
+    "Dans son autre place, cherche un second chiffre, par exemple le 9, qui n'a lui aussi que deux places dans une zone.",
+    "Va à l'autre place du 9 et cherche un troisième appui, par exemple le 6 avec deux places. Sa dernière place est le second bout.",
+    "Si les deux bouts se voient, efface le 6 du premier bout et le 1 du second. Avec le même chiffre aux deux bouts, efface-le des cases qui les voient tous les deux."
+  ],
+  "pourquoi": "Si le premier bout n'est pas 1, le 1 va à son autre place et prend cette case. Le 9 qui s'y trouvait va à son autre place, et le 6 est chassé vers le second bout. Donc le premier bout est 1, ou le second est 6.",
+  "piege": "On peut aussi rester sur le même chiffre pendant deux appuis, en passant par deux cases qui se voient. Mais avec un seul chiffre du début à la fin, c'est une X-Chain."
+}

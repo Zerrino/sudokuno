@@ -9,20 +9,22 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     // Bases
     case pointing, claiming
     case lockedPair, nakedPair, hiddenPair, lockedTriple, nakedTriple, hiddenTriple
+    case almostLockedPair, almostLockedTriple
     // Motifs à un chiffre, ailes, coloriage
     case xWing, skyscraper, twoStringKite, crane, emptyRectangle
-    case xyWing, wWing, xyzWing, swordfish, nakedQuad, simpleColoring, remotePair
+    case xyWing, wWing, chuteRemotePair, erip, xyzWing, swordfish, nakedQuad, simpleColoring, remotePair
     // Unicité
     case uniqueRectangle1, uniqueRectangle2, uniqueRectangle4, uniqueRectangle5, uniqueRectangle6
     case uniqueRectangle3, hiddenRectangle, avoidableRectangle, bugPlusOne, extendedRectangle
     case incompleteRectangle, avoidableRectangle2, avoidableRectangle3, extendedRectangle4, extendedRectangle3, largeRectangle
+    case uniqueLoop, bugPlusN, bugLite
     // Poissons à nageoire, quadruplets
     case hiddenQuad, finnedXWing, sashimiXWing, jellyfish, finnedSwordfish, sashimiSwordfish
     case finnedJellyfish, sashimiJellyfish
     // Ensembles presque verrouillés et chaînes
     case wxyzWing, alsXZ, sueDeCoq, fireworkTriple, fireworkQuad, alignedPair, bivalueOddagon
-    case xChain, groupedXChain, xyChain, medusa, aic, groupedAIC
-    case alsXYWing, alsChain, alsAIC, rectangleAIC
+    case xChain, groupedXChain, xyChain, medusa, mWing, sWing, hWing, lWing, aic, groupedAIC
+    case alsXYWing, alsWWing, alsChain, alsAIC, rectangleAIC
     case frankenSwordfish, mutantFish, tridagon, skLoop, exocet
     case alignedExocet, singleTargetExocet, seniorExocet, doubleExocet, multiSector
     // Dernier recours
@@ -40,17 +42,18 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     public var family: Family {
         switch self {
         case .fullHouse, .hiddenSingleBox, .hiddenSingleLine, .nakedSingle: .singles
-        case .pointing, .claiming: .intersections
+        case .pointing, .claiming, .almostLockedPair, .almostLockedTriple: .intersections
         case .lockedPair, .nakedPair, .hiddenPair, .lockedTriple, .nakedTriple, .hiddenTriple, .nakedQuad, .hiddenQuad: .subsets
         case .xWing, .swordfish, .jellyfish, .finnedXWing, .sashimiXWing, .finnedSwordfish, .sashimiSwordfish,
              .finnedJellyfish, .sashimiJellyfish, .frankenSwordfish, .mutantFish, .krakenFish: .fish
         case .skyscraper, .twoStringKite, .crane, .emptyRectangle: .singleDigit
-        case .xyWing, .wWing, .xyzWing, .wxyzWing: .wings
+        case .xyWing, .wWing, .chuteRemotePair, .erip, .xyzWing, .wxyzWing, .mWing, .sWing, .hWing, .lWing: .wings
         case .simpleColoring, .medusa: .coloring
         case .uniqueRectangle1, .uniqueRectangle2, .uniqueRectangle3, .uniqueRectangle4, .uniqueRectangle5, .uniqueRectangle6,
              .hiddenRectangle, .avoidableRectangle, .bugPlusOne, .extendedRectangle,
-             .incompleteRectangle, .avoidableRectangle2, .avoidableRectangle3, .extendedRectangle4, .extendedRectangle3, .largeRectangle: .uniqueness
-        case .alsXZ, .sueDeCoq, .alsXYWing, .alsChain, .deathBlossom, .alignedPair: .lockedSets
+             .incompleteRectangle, .avoidableRectangle2, .avoidableRectangle3, .extendedRectangle4, .extendedRectangle3, .largeRectangle,
+             .uniqueLoop, .bugPlusN, .bugLite: .uniqueness
+        case .alsXZ, .sueDeCoq, .alsXYWing, .alsWWing, .alsChain, .deathBlossom, .alignedPair: .lockedSets
         case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC: .chains
         case .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .tridagonChain, .skLoop, .exocet,
              .alignedExocet, .singleTargetExocet, .seniorExocet, .doubleExocet, .multiSector: .exotic
@@ -69,7 +72,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
         case ...(.nakedSingle): .facile
         case ...(.hiddenPair): .moyen
         case ...(.xWing): .difficile
-        case ...(.largeRectangle): .expert
+        case ...(.bugLite): .expert
         case ...(.groupedAIC): .diabolique
         default: .legende
         }

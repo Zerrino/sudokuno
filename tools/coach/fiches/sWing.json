@@ -1,0 +1,12 @@
+{
+  "idee": "Au milieu, une case à deux candidats. Chacun de ses deux chiffres part vers une zone où il n'a que deux places. Au moins un des deux bouts est juste.",
+  "quand": "Quand une case à deux candidats voit, pour chacun de ses chiffres, une place d'une zone où ce chiffre n'en a que deux.",
+  "reperer": [
+    "Prends une case à deux candidats, par exemple 1 et 5.",
+    "Trouve une zone où le 1 n'a que deux places, dont une vue par cette case. L'autre place est le premier bout.",
+    "Fais la même chose avec le 5, dans une autre zone : l'autre place du 5 est le second bout.",
+    "Si les deux bouts se voient, efface le 5 du premier bout et le 1 du second."
+  ],
+  "pourquoi": "Si le premier bout n'est pas 1, le 1 est à la place vue par la case du milieu. Celle-ci vaut donc 5, et le 5 doit aller à l'autre place de sa zone, le second bout. Donc le premier bout est 1, ou le second est 5. Un bout qui prendrait le chiffre de l'autre rendrait les deux faux.",
+  "piege": "Les deux bouts n'ont pas le même chiffre. On n'efface donc rien dans une case qui les voit tous les deux : seulement dans les bouts eux-mêmes."
+}

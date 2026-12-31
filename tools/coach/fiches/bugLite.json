@@ -1,0 +1,13 @@
+{
+  "idee": "Un petit groupe de cases où, avec deux candidats par case, chaque chiffre est deux fois dans chaque zone, ou jamais. Un candidat en plus de ce groupe est forcément juste.",
+  "quand": "Quand il y a beaucoup de cases à deux candidats, surtout des paires qui se répondent d'une rangée à l'autre. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Pars d'une case à deux candidats, par exemple 1 et 2.",
+    "Dans sa ligne, sa colonne et son bloc, il faut une autre case pour le 1 et une autre pour le 2. Ajoute ces cases, et garde deux candidats dans chacune.",
+    "Recommence avec les nouveaux chiffres, jusqu'à ce que chacun soit dans deux cases du groupe, ou dans aucune, pour chaque ligne, chaque colonne et chaque bloc.",
+    "Si une seule case du groupe a des candidats en plus, efface-y ses deux chiffres gardés.",
+    "Si plusieurs cases ont le même chiffre en plus, efface-le des cases qui les voient toutes. Si deux cases d'une même zone sont les seules places d'un chiffre gardé dans les deux, efface l'autre chiffre gardé de chacune."
+  ],
+  "pourquoi": "Dans une zone, le groupe a autant de cases que de chiffres gardés. S'il se remplissait avec eux, chacun serait pris dans une de ses deux cases. En donnant à chaque case son autre chiffre gardé, chacun passerait dans la seconde : une autre solution.",
+  "piege": "Compte aussi les blocs, et compte seulement les cases du groupe. Un chiffre présent une seule fois dans une ligne, une colonne ou un bloc suffit à tout faire tomber."
+}

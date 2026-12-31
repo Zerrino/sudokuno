@@ -190,17 +190,20 @@ extension CoachBoard {
     // MARK: - Recherche
 
     /// La chaîne la plus courte de ce graphe qui sert à quelque chose, si elle porte le nom demandé.
-    func chain(_ kind: InferenceGraph.Kind, maxNodes: Int = 24, only: Tactic) -> CoachStep? {
+    func chain(_ kind: InferenceGraph.Kind, maxNodes: Int = 24, only: Tactic) -> CoachStep? { chain(kind, maxNodes: maxNodes, among: [only]) }
+
+    /// La même recherche, si la chaîne porte l'un de ces noms.
+    func chain(_ kind: InferenceGraph.Kind, maxNodes: Int = 24, among names: [Tactic]) -> CoachStep? {
         let g = InferenceGraph(self, kind)
         let n = g.nodes.count
         var dist = [Int](repeating: 0, count: n * 2)
         var parent = [Int](repeating: -1, count: n * 2)
         var via = [Int](repeating: -1, count: n * 2)
         var queue: [Int] = []
-        var best: (links: [InferenceLink], elim: [CandidateRef], placement: Placement?, ring: Bool)?
+        var best: (tactic: Tactic, links: [InferenceLink], elim: [CandidateRef], placement: Placement?, ring: Bool)?
         var bestLength = maxNodes + 1
         // Un rectangle conclut parfois avec un seul lien ; ailleurs, un lien seul n'apprend rien de neuf.
-        let minNodes = only == .rectangleAIC ? 2 : 4
+        let minNodes = names == [.rectangleAIC] ? 2 : 4
 
         for a in 0..<n where !g.strong[a].isEmpty {
             for s in queue { dist[s] = 0 }
@@ -228,8 +231,9 @@ extension CoachBoard {
                         var links = g.links(states, states.map { via[$0] })
                         if closes { links.append(InferenceLink(from: last, to: first, isStrong: false, reason: g.weakReason(last, first))) }
                         let elim = closes ? ringEliminations(links) : open
-                        if proven || !elim.isEmpty, Self.name(links, ring: closes) == only {
-                            best = (links, elim, proven ? Placement(cell: first.cells.first, digit: first.digit) : nil, closes)
+                        let tactic = Self.name(links, ring: closes)
+                        if proven || !elim.isEmpty, names.contains(tactic) {
+                            best = (tactic, Self.fromItsCell(links, tactic), elim, proven ? Placement(cell: first.cells.first, digit: first.digit) : nil, closes)
                             bestLength = length
                             break search
                         }
@@ -252,7 +256,7 @@ extension CoachBoard {
             }
         }
         guard let best else { return nil }
-        return chainStep(only, best.links, elim: best.elim, placement: best.placement, ring: best.ring)
+        return chainStep(best.tactic, best.links, elim: best.elim, placement: best.placement, ring: best.ring)
     }
 
     /// Le nom d'une chaîne se lit dans ses liens.
@@ -272,7 +276,7 @@ extension CoachBoard {
         let oneDigit = links.allSatisfy { $0.from.digit == links[0].from.digit && $0.to.digit == links[0].from.digit }
         let sameDigitWeak = weak.allSatisfy { $0.from.digit == $0.to.digit }
         if sets > 0 {
-            guard sets + cellLinks == strong.count, sameDigitWeak else { return .alsAIC }
+            guard sets + cellLinks == strong.count, sameDigitWeak else { return ring ? .alsAIC : wing(links) ?? .alsAIC }
             switch strong.count {
             case 2: return setCells == 4 ? .wxyzWing : .alsXZ
             case 3: return .alsXYWing
@@ -300,7 +304,7 @@ extension CoachBoard {
         }
         if grouped { return .groupedAIC }
         if cellLinks == strong.count && sameDigitWeak { return .xyChain }
-        return .aic
+        return ring ? .aic : wing(links) ?? .aic
     }
 
     // MARK: - ALS-XZ
@@ -423,7 +427,7 @@ extension CoachBoard {
         }.cells
         // Ensembles de cases (ALS) : un sur deux dans la seconde teinte, pour les distinguer.
         let sets = Self.sets(links)
-        if [.wxyzWing, .alsXZ, .alsXYWing, .alsChain].contains(tactic) {
+        if [.wxyzWing, .alsXZ, .alsXYWing, .alsWWing, .alsChain].contains(tactic) {
             whole.cells = sets.enumerated().filter { $0.offset % 2 == 0 }.flatMap(\.element.cells).uniqued()
             whole.otherCells = sets.enumerated().filter { $0.offset % 2 == 1 }.flatMap(\.element.cells).uniqued().filter { !whole.cells.contains($0) }
         }
@@ -535,6 +539,7 @@ extension CoachBoard {
                     only.cells = s.cells; only.otherCells = []
                     return Beat(.look, Say("Groupe %1$@ : %2$@ (%3$@).", .number(i + 1), .cells(s.cells), .digits(s.digits)), paint: only)
                 }
+        case .mWing, .sWing, .hWing, .lWing, .alsWWing: return wingIntro(t, links, whole)
         case .alsAIC:
             let crossed = sets.filter { $0.cells.count > 1 }
             return one(Say("Suis une chaîne qui traverse un groupe « presque verrouillé » : dans une même ligne, colonne ou bloc, juste un chiffre de plus que de cases. S'il perd un chiffre, il utilise tous les autres."))

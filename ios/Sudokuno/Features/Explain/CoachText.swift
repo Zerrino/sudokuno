@@ -146,6 +146,18 @@ extension Tactic {
         case .krakenFish: L("Poisson Kraken")
         case .tridagon: L("Tridagone")
         case .tridagonChain: L("Chaîne par tridagone")
+        case .uniqueLoop: L("Boucle unique")
+        case .bugPlusN: "BUG+n"
+        case .bugLite: "BUG Lite"
+        case .almostLockedPair: L("Paire presque verrouillée")
+        case .almostLockedTriple: L("Triplet presque verrouillé")
+        case .chuteRemotePair: L("Paires à distance dans une bande")
+        case .erip: L("Paire et rectangle vide (ERIP)")
+        case .mWing: "M-Wing"
+        case .sWing: "S-Wing"
+        case .hWing: "H-Wing"
+        case .lWing: "L-Wing"
+        case .alsWWing: "ALS-W-Wing"
         case .exocet: "Exocet"
         case .alignedExocet: L("Exocet à cibles alignées")
         case .singleTargetExocet: L("Exocet à une cible")
