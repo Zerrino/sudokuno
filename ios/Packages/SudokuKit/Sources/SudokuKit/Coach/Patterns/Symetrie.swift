@@ -517,7 +517,7 @@ extension CoachBoard {
             : Say("Ajoute en pensée le %1$@ en %2$@ et le %3$@ en %4$@.", .digit(mine[0].digit), .cell(holes[0]), .digit(mine[1].digit), .cell(holes[1]))
         let same = digits.count == 1
             ? Say("Les deux cases sont alors l'une en face de l'autre, avec le même chiffre, le %1$@.", .digit(digits[0]))
-            : Say("Ces cases vont alors deux par deux, l'une en face de l'autre. Et %1$@ y ont les mêmes chiffres : %2$@.", .units(units), .digits(digits))
+            : Say("Ces cases vont alors deux par deux, l'une en face de l'autre. Et, dans ces cases, %1$@ ont les mêmes chiffres : %2$@.", .units(units), .digits(digits))
         var why = [Say("Si c'était juste, il resterait les mêmes chiffres à placer de chaque côté : dans %1$@, et en face dans %2$@.", .cells(top), .cells(bottom)),
                    Say("On pourrait donc échanger chaque case avec celle d'en face, qui est dans le même bloc : chaque ligne, colonne et bloc garderait les mêmes chiffres. La grille aurait deux solutions. Or elle n'en a qu'une : ce cas est impossible.")]
         if !found.isEmpty { why.append(Say("Dans ces autres cases, tu as déjà rempli %1$@. Ce ne sont pas des chiffres de départ : rien n'empêche de les échanger aussi.", .cells(found))) }
@@ -565,7 +565,7 @@ extension CoachBoard {
                      paint: Paint(units: units, cells: column)),
                 Beat(.why, Say("Si on pouvait changer l'ordre dans plusieurs groupes de ce genre, sans bouger les deux chiffres de départ et sans répéter un chiffre dans %1$@, la grille aurait deux solutions. Or elle n'en a qu'une.", .units(units)),
                      paint: Paint(units: units, cells: [one, two])),
-                Beat(.why, Say("Un ordinateur a essayé toutes les façons de remplir ces 27 cases. Presque toutes peuvent être réordonnées ainsi. Celles qui ne le peuvent pas ont deux points communs, dans %1$@, où aucun chiffre n'est donné.", .unit(own)),
+                Beat(.why, Say("Un ordinateur a essayé toutes les façons de remplir ces 27 cases. Presque toutes peuvent être réordonnées ainsi. Celles qui ne le peuvent pas ont deux points communs, dans %1$@, où aucun chiffre n'est donné. Les voici.", .unit(own)),
                      paint: Paint(units: [own], cells: [one, two])),
                 opposite(one, x, goal[0]), opposite(two, y, goal[1]),
             ]

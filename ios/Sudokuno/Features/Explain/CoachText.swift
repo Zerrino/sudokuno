@@ -47,13 +47,13 @@ enum CoachText {
     /// « 1, 3 et 4 ».
     static func list(_ items: [String]) -> String {
         guard items.count > 1 else { return items.first ?? "" }
-        return L("%1$@ et %2$@", items.dropLast().joined(separator: ", "), items.last!)
+        return L("%1$@ et %2$@", items.dropLast().joined(separator: L(", ")), items.last!)
     }
 
     /// « L3C1 ou L3C2 » : le chiffre est dans l'une de ces cases.
     static func either(_ items: [String]) -> String {
         guard items.count > 1 else { return items.first ?? "" }
-        return L("%1$@ ou %2$@", items.dropLast().joined(separator: ", "), items.last!)
+        return L("%1$@ ou %2$@", items.dropLast().joined(separator: L(", ")), items.last!)
     }
 
     static func title(_ step: CoachStep) -> String { step.isRing ? L("%@ (boucle)", step.tactic.name) : step.tactic.name }

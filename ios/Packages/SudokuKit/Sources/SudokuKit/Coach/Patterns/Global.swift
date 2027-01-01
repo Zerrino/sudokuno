@@ -142,9 +142,9 @@ extension CoachBoard {
                     : Say("Et si ce nombre était %1$@ ? Il faudrait %2$@ chiffres pour avancer depuis %3$@ ou reculer depuis %4$@. Or aucun chiffre ne le peut.", .number(n), room, .units(go), .units(turn)), paint: paint)
             }
             if w.isGap {
-                return Beat(.why, turn.isEmpty ? Say("Et si ce nombre était %1$@ ? Il faudrait en faire avancer %2$@ depuis %3$@. Or c'est encore possible pour %4$@ seulement : il en manque.", .number(n), room, .units(go), .digits(w.digits))
-                    : go.isEmpty ? Say("Et si ce nombre était %1$@ ? Il faudrait en faire reculer %2$@ depuis %3$@. Or c'est encore possible pour %4$@ seulement : il en manque.", .number(n), room, .units(turn), .digits(w.digits))
-                    : Say("Et si ce nombre était %1$@ ? Il faudrait %2$@ chiffres pour avancer depuis %3$@ ou reculer depuis %4$@. Or c'est encore possible pour %5$@ seulement : il en manque.", .number(n), room, .units(go), .units(turn), .digits(w.digits)), paint: paint)
+                return Beat(.why, turn.isEmpty ? Say("Et si ce nombre était %1$@ ? Il faudrait en faire avancer %2$@ depuis %3$@. Or, parmi les chiffres, seuls ceux-ci le peuvent encore : %4$@. Il en manque.", .number(n), room, .units(go), .digits(w.digits))
+                    : go.isEmpty ? Say("Et si ce nombre était %1$@ ? Il faudrait en faire reculer %2$@ depuis %3$@. Or, parmi les chiffres, seuls ceux-ci le peuvent encore : %4$@. Il en manque.", .number(n), room, .units(turn), .digits(w.digits))
+                    : Say("Et si ce nombre était %1$@ ? Il faudrait %2$@ chiffres pour avancer depuis %3$@ ou reculer depuis %4$@. Or, parmi les chiffres, seuls ceux-ci le peuvent encore : %5$@. Il en manque.", .number(n), room, .units(go), .units(turn), .digits(w.digits)), paint: paint)
             }
             return Beat(.why, turn.isEmpty ? Say("Et si ce nombre était %1$@ ? Il n'en avancerait que %5$@ depuis %2$@. Or ces chiffres n'ont pas d'autre parcours : %3$@. Cela en fait %4$@ : un de trop.", .number(n), .units(go), .digits(w.digits), count, room)
                 : go.isEmpty ? Say("Et si ce nombre était %1$@ ? Il n'en reculerait que %5$@ depuis %2$@. Or ces chiffres n'ont pas d'autre parcours : %3$@. Cela en fait %4$@ : un de trop.", .number(n), .units(turn), .digits(w.digits), count, room)
@@ -154,6 +154,7 @@ extension CoachBoard {
         let go = lines(best.assumed & 7), turn = lines(best.assumed >> 3), paint = Paint(units: (go + turn).uniqued().sorted(), cells: best.cells, on: out)
         beats.append(Beat(.why, turn.isEmpty ? Say("Suppose maintenant que le %1$@ soit ici : %2$@. Il avance alors forcément depuis %3$@.", .digit(d), .cells(best.cells), .units(go))
             : go.isEmpty ? Say("Suppose maintenant que le %1$@ soit ici : %2$@. Il recule alors forcément depuis %3$@.", .digit(d), .cells(best.cells), .units(turn))
+            : go == turn ? Say("Suppose maintenant que le %1$@ soit ici : %2$@. Il avance ou recule alors depuis %3$@.", .digit(d), .cells(best.cells), .units(go))
             : Say("Suppose maintenant que le %1$@ soit ici : %2$@. Il avance alors depuis %3$@, ou recule depuis %4$@.", .digit(d), .cells(best.cells), .units(go), .units(turn)), paint: paint))
         for n in 0...3 { if let w = best.then[n] { beats.append(tell(n, w, assumed: true)) } }
         return CoachStep(.braidAnalysis, eliminations: out, beats: beats, overview: Paint(units: (0..<3).map(c.line), cells: best.cells),
@@ -235,7 +236,7 @@ extension CoachBoard {
             let cross = (CellSet.units[r.boxes[i]] & r.ring).first
             let paint = Paint(cells: cells(plus, gone) { $0 > 0 }, otherCells: blue, otherUnits: [r.boxes[i]])
             if i == 0 {
-                beats.append(Beat(.look, Say("Retire maintenant %1$@. Ses cases déjà comptées s'effacent, sauf %2$@, qui comptait double.", .unit(r.boxes[0]), .cell(cross)), paint: Paint(cells: paint.cells, otherUnits: [r.boxes[0]])))
+                beats.append(Beat(.look, Say("Retire maintenant %1$@. Ses cases déjà comptées s'annulent, sauf %2$@, qui comptait double.", .unit(r.boxes[0]), .cell(cross)), paint: Paint(cells: paint.cells, otherUnits: [r.boxes[0]])))
                 beats.append(Beat(.look, Say("Ses autres cases sont retirées sans avoir été comptées. Note-les en bleu : %1$@.", .cells(new)), paint: paint))
             } else {
                 beats.append(Beat(.look, Say("Retire de même %1$@. Il reste %2$@, et ces cases passent en bleu : %3$@.", .unit(r.boxes[i]), .cell(cross), .cells(new)), paint: paint))

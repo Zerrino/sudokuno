@@ -133,7 +133,7 @@ extension CoachBoard {
         let first = Beat(.look, Say("Les cases %1$@ et %2$@ ont les deux mêmes candidats : %3$@.", .cell(x), .cell(y), .digits(ds)),
                          paint: Paint(cells: twins, on: refs(twins, mask: mask)))
         let block = (r < 9) == (s < 9)
-            ? Say("Elles sont dans deux blocs alignés. Le troisième est %1$@. Trois de ses cases ne sont ni sur l'alignement de l'une, ni sur celui de l'autre : %2$@.", .unit(b), .cells(away))
+            ? Say("Elles sont dans deux blocs alignés. Le troisième est %1$@. Trois de ses cases ne sont ni dans %2$@, ni dans %3$@ : %4$@.", .unit(b), .unit(r), .unit(s), .cells(away))
             : Say("Regarde %1$@. Deux zones s'y croisent : %2$@, où se trouve %3$@, et %4$@, où se trouve %5$@. Quatre cases du bloc sont en dehors de cette croix : %6$@.", .unit(b), .unit(r), .cell(x), .unit(s), .cell(y), .cells(away))
         let none = bridges.count == 2 ? Say("Aucun de ces deux chiffres n'y est posé ni possible.") : Say("Le %1$@ n'y est ni posé ni possible.", .digit(bridges[0]))
         return [first, Beat(.look, block, none, paint: Paint(units: [b], cells: twins, otherCells: away, on: refs(twins, mask: mask), otherUnits: [r, s]))]

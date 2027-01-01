@@ -372,7 +372,7 @@ extension CoachBoard {
                  paint: Paint(units: [box], cells: pair, otherCells: square, on: ex, off: wy)),
             Beat(.why, Say("Si le %1$@ et le %2$@ du bloc sont côte à côte dans une des deux rangées, tout reste juste. Sinon, dans %3$@, chaque rangée a maintenant un des deux chiffres en double, et l'autre lui manque.", .digit(x), .digit(y), .units(lines)),
                  paint: Paint(units: lines, cells: square)),
-            Beat(.why, Say("Pour réparer, échange une case en double avec la case d'en face. Un autre chiffre est alors en double : recommence avec lui, jusqu'à ce que tout soit juste. Tu peux commencer par l'une ou l'autre des deux cases en double : les deux suites d'échanges n'ont aucune case en commun."),
+            Beat(.why, Say("Pour réparer, échange une des deux cases qui ont ce chiffre en double avec la case d'en face. Un autre chiffre est alors en double : recommence avec lui, jusqu'à ce que tout soit juste. Tu peux commencer par l'une ou l'autre de ces deux cases : les deux suites d'échanges n'ont aucune case en commun."),
                  paint: Paint(units: lines, cells: square, otherCells: fixed)),
             Beat(.why, still, paint: Paint(units: lines, cells: chain, otherCells: fixed.filter { !chain.contains($0) }, path: chain.count > 1 ? chain : [])),
             Beat(.why, Say("La grille aurait donc deux solutions. Or elle n'en a qu'une : %1$@ ne prennent pas toutes les deux un de ces chiffres.", .cells(pair)),

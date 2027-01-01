@@ -81,7 +81,7 @@ extension CoachBoard {
                  paint: Paint(cells: cells, on: refs(CellSet(cells), d), path: loop)),
         ]
         if !closed.isEmpty {
-            beats.append(Beat(.look, Say("Chaque pas de la boucle suit une ligne, une colonne ou un bloc. Ici, le %1$@ n'a que les deux cases du pas : %2$@.", .digit(d), .units(closed)),
+            beats.append(Beat(.look, Say("Chaque pas de la boucle suit une ligne, une colonne ou un bloc. Zones où le %1$@ n'a que les deux cases du pas : %2$@.", .digit(d), .units(closed)),
                               paint: Paint(units: closed, cells: cells, on: refs(CellSet(cells), d), path: loop)))
         }
         let look = guards.count == 1

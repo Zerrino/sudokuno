@@ -979,8 +979,20 @@ T.update({
     "你的存档仍然存在，但目前无法读取。存档没有被清除，在此期间也不会保存任何内容。当你返回 App 时，Sudokuno 会重试；如果在那之前关闭 App，现在玩的内容将会丢失。"),
 })
 
-# Textes du Coach (explications du moteur), dans leur propre fichier.
+# Textes du Coach (explications du moteur, fiches, noms de techniques) : d'abord translations_coach.py, puis
+# coach/traductions.json {clé française: {langue: texte}}. Termes choisis : coach/glossaire.md.
 from translations_coach import COACH
+
+def unique(pairs):
+    keys = [k for k, _ in pairs]
+    assert len(keys) == len(set(keys)), "Clé en double dans traductions.json : " + next(k for k in keys if keys.count(k) > 1)
+    return dict(pairs)
+
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "coach", "traductions.json"), encoding="utf-8") as fh:
+    for k, values in json.load(fh, object_pairs_hook=unique).items():
+        assert k not in T and k not in P and k not in COACH, f"Clé déjà traduite ailleurs : {k}"
+        assert set(values) == set(LANGS), f"4 langues attendues : {k}"
+        COACH[k] = tuple(values[lang] for lang in LANGS)
 T.update(COACH)
 
 def formats(s):
@@ -991,6 +1003,34 @@ for k, values in COACH.items():
     assert len(values) == len(LANGS), f"4 langues attendues : {k}"
     for v in values:
         assert formats(v) == formats(k), f"Valeurs différentes : {k} → {v}"
+        assert v.strip(), f"Traduction vide : {k}"
+
+# Mots français absents des trois autres langues latines : une traduction qui en contient n'a pas été faite.
+FRENCH = re.compile(r"\b(chiffres?|lignes?|colonnes|dans|une|des|les|est|sont|grille|cette|avec|pour|où|donc)\b", re.I)
+# Clés du Coach qui s'écrivent comme en français dans au moins une langue.
+SAME = {", ", "%1$@ (+%2$@).", "%1$@ ou %2$@", "%@ sashimi", "Double Exocet", "Intersections", "Jellyfish Franken",
+        "Jellyfish Kraken", "Placements", "Techniques"}
+for k, values in COACH.items():
+    assert k in SAME or k not in values, f"Traduction restée en français : {k}"
+    for lang, v in zip(LANGS, values):
+        assert bool(re.search("[\u4e00-\u9fff]", v)) == (lang == "zh-Hans") or not re.search(r"[^\W\d_]{3}", k) \
+            or k.startswith("Jellyfish "), f"Mauvaise langue ({lang}) : {k} → {v}"
+        assert lang == "zh-Hans" or not FRENCH.search(v), f"Français dans la traduction ({lang}) : {v}"
+
+# Largeur du plus long nom de technique par langue, mesurée avant les 124 techniques (un caractère chinois en vaut deux).
+# zh-Hans : 22 au lieu de 19, pour « 扩展唯一矩形（类型 4） » ; cela reste bien moins large que les autres langues.
+NAME_WIDTH = dict(zip(LANGS, (33, 36, 38, 22)))
+
+def check_names(path):
+    """Nom affiché de chaque technique (`Tactic.name`) : pas plus large que les noms que l'écran montre déjà."""
+    body = open(path, encoding="utf-8").read().split("extension Tactic {")[1]
+    names = re.findall(r'case \.\w+: L\("([^"]+)"(?:, "([^"]+)")?\)', body)
+    assert len(names) > 80, "Noms des techniques introuvables dans CoachText.swift"
+    for k, arg in names:
+        for lang, v in zip(LANGS, T[k]):
+            v = v.replace("%@", arg)
+            width = sum(2 if c > "\u2e7f" else 1 for c in v)
+            assert width <= NAME_WIDTH[lang], f"Nom trop long ({lang}, {width} > {NAME_WIDTH[lang]}) : {v}"
 
 def unit(v):
     return {"stringUnit": {"state": "translated", "value": v}}
@@ -1023,6 +1063,10 @@ def main():
     kotlin_keys = scan(android_src, "*.kt") | scan(os.path.join(root, "android", "sudokukit", "src", "main"), "*.kt", "Say")
     check(swift_keys, "iOS")
     check(kotlin_keys, "Android")
+    check_names(os.path.join(ios_app, "Features", "Explain", "CoachText.swift"))
+    unused = sorted(set(COACH) - swift_keys - kotlin_keys)
+    if unused:
+        print(f"Textes du Coach que plus rien n'utilise, à retirer ({len(unused)}) :", *unused, sep="\n  ")
 
     # --- iOS : String Catalog ---
     strings = {}

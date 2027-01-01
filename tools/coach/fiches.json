@@ -709,7 +709,7 @@
   "reperer": [
    "Choisis un chiffre. Cherche deux ou trois zones où il a peu de places et qui n'en partagent aucune : une ligne et une colonne conviennent ensemble.",
    "Barre leurs places avec le même nombre d'autres zones, de n'importe quel genre.",
-   "Une ou deux places peuvent dépasser : c'est la nageoire.",
+   "Une ou deux places peuvent rester hors des zones d'arrivée : c'est la nageoire.",
    "Efface le chiffre des autres cases des zones qui barrent. Avec une nageoire, seulement si elles voient toutes ses places."
   ],
   "pourquoi": "Les zones de départ, sans place commune, demandent chacune un exemplaire différent. Les zones d'arrivée, en même nombre, n'en acceptent qu'un chacune : sans nageoire elles sont toutes servies, et leurs autres cases perdent le chiffre. Si le chiffre est dans la nageoire, les cases qui la voient toute le perdent.",
@@ -748,7 +748,7 @@
    "Prends trois files : celles des deux cibles et celle de la troisième case de la base. Hors de la bande, les places de chaque chiffre de la base y tiennent dans deux rangées, ou dans une rangée et une file.",
    "Si tout est vérifié, efface des cibles les chiffres absents de la base."
   ],
-  "pourquoi": "Un chiffre juste de la base doit apparaître dans chacune des trois files. Hors de la bande il ne peut y être que deux fois au plus, et dans la bande les cibles sont sa seule place : il occupe donc au moins une cible. Les deux chiffres de la base occupent ainsi les deux cibles, une chacun.",
+  "pourquoi": "Un chiffre juste de la base doit apparaître dans chacune des trois files. Hors de la bande il peut y être au plus deux fois, et dans la bande les cibles sont sa seule place : il occupe donc au moins une cible. Les deux chiffres de la base occupent ainsi les deux cibles, une chacun.",
   "piege": "Oublier les compagnes est l'erreur classique. Si l'une d'elles peut avoir un chiffre de la base, il peut éviter les cibles et tout s'effondre."
  },
  "multiSector": {
@@ -792,7 +792,7 @@
   "quand": "Quand tu as trouvé un tridagone mais que ses candidats en plus sont différents, ou trop loin l'un de l'autre.",
   "reperer": [
    "Repère le tridagone : quatre blocs en rectangle, trois cases par bloc avec les trois mêmes chiffres, trois blocs dans un sens et un dans l'autre.",
-   "Liste tous les candidats en plus de ces douze cases. Cinq au plus, pour rester lisible.",
+   "Liste tous les candidats en plus de ces douze cases. S'il y en a plus de cinq, choisis un autre motif : il faut les essayer tous.",
    "Suppose chacun d'eux juste, l'un après l'autre, et suis ses conséquences.",
    "Efface un candidat que toutes ces suites excluent."
   ],

@@ -524,10 +524,10 @@ extension CoachBoard {
         // 4. Pourquoi les cibles prennent les chiffres de la base.
         var why = [Say("Un bon chiffre de la base va une fois dans chacune des trois zones. Dans les trois blocs, il n'y a de place que dans une cible : ailleurs, la base l'exclut ou la compagne ne l'a pas.")]
         if let w = e.wild {
-            why += [Say("Ailleurs, un chiffre autre que le %1$@ ne va que deux fois au plus : s'il est bon, il lui faut la cible. Or la cible n'a qu'un chiffre, et la base en a deux.", .digit(w)),
+            why += [Say("Ailleurs, un chiffre autre que le %1$@ va au plus deux fois : s'il est bon, il lui faut la cible. Or la cible n'a qu'un chiffre, et la base en a deux.", .digit(w)),
                     Say("Le second bon chiffre est donc forcément le %1$@. L'autre est dans la cible %2$@, qui ne garde que des chiffres de la base, sans le %1$@.", .digit(w), .cell(e.targets[0]))]
         } else {
-            why.append(Say("Ailleurs, il ne va que deux fois au plus. Il occupe donc au moins une cible."))
+            why.append(Say("Ailleurs, il va au plus deux fois. Il occupe donc au moins une cible."))
             why.append(r.form == .double
                 ? Say("Chaque base a deux bons chiffres et deux cibles : ses cibles les prennent, un chacune. Tout autre candidat y est impossible.")
                 : Say("Les deux bons chiffres de la base occupent chacun au moins une cible, et il y a deux cibles : une chacun. Tout autre candidat y est impossible."))
@@ -541,7 +541,7 @@ extension CoachBoard {
         if r.form == .double {
             beats.append(Beat(role: .why, lines: [
                 Say("Les cibles %1$@ voient les deux cases de l'autre base, %2$@. Celle-ci ne peut donc pas avoir les mêmes chiffres.", .cells(e.targets), .cells(r.parts[1].base)),
-                Say("Les deux bases se partagent ainsi les quatre chiffres : chacun est juste une fois dans une base, et une fois dans une cible.")
+                Say("Les deux bases se partagent ainsi les quatre chiffres : chacun est le bon chiffre d'exactement une case de base et d'exactement une cible.")
             ], paint: Paint(cells: e.targets, otherCells: r.parts[1].base, on: refs(e.targets, mask: r.mask), off: refs(r.parts[1].base, mask: r.mask))))
         }
 

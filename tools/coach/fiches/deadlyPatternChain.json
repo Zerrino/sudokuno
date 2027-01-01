@@ -3,7 +3,7 @@
   "quand": "Quand tu as repéré un rectangle unique, un rectangle étendu, une boucle unique ou un BUG, mais que ses candidats en plus ne donnent rien directement. Seulement si la grille a une seule solution.",
   "reperer": [
     "Repère le motif, et nomme-le : les cases qui, avec les seuls chiffres du motif, donneraient deux solutions.",
-    "Liste ses gardiens : tous les candidats en plus de ces cases. Cinq au plus, pour rester lisible.",
+    "Liste ses gardiens : tous les candidats en plus de ces cases. S'il y en a plus de cinq, choisis un autre motif : il faut les essayer tous.",
     "Suppose chacun d'eux vrai, l'un après l'autre, et suis ses conséquences.",
     "Si toutes ces suites excluent le même candidat, efface-le. Si toutes donnent le même chiffre à une case, place-le."
   ],

@@ -8,6 +8,6 @@
     "Hors des trois blocs, chaque chiffre de la base doit tenir deux fois au plus dans les trois files : toutes ses places sont dans deux rangées, dans une rangée et une file, ou dans deux files.",
     "Si tout est vérifié, efface des cibles les chiffres absents de la base."
   ],
-  "pourquoi": "Un chiffre juste de la base va une fois dans chacune des trois files. Hors des trois blocs, il n'y va que deux fois au plus, et dans ces blocs les cibles sont sa seule place : il occupe donc au moins une cible. Deux chiffres, deux cibles : une chacun. La position des cibles ne compte pas.",
+  "pourquoi": "Un chiffre juste de la base va une fois dans chacune des trois files. Hors des trois blocs, il y va au plus deux fois, et dans ces blocs les cibles sont sa seule place : il occupe donc au moins une cible. Deux chiffres, deux cibles : une chacun. La position des cibles ne compte pas.",
   "piege": "Une compagne qui garde un seul chiffre de la base suffit à tout casser. Regarde aussi les cases remplies : une compagne où ce chiffre est déjà posé compte aussi."
 }

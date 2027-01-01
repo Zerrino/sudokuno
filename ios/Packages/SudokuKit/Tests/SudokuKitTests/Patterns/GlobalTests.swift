@@ -127,7 +127,7 @@ struct GlobalTests {
                 #expect(!supposed)
                 supposed = true
                 o[Int(d) - 1] = kept
-                let go = l.key.contains("avance") ? units(2) : [], turn = l.key.contains("recule") ? units(go.isEmpty ? 2 : 3) : []
+                let go = l.key.contains("avance") ? units(2) : [], turn = l.key.contains("recule") ? units(a.count - 1) : []
                 #expect(Set(kept) == Set(go + turn.map { $0 + 3 }), "\(l.key)")
                 continue
             }
