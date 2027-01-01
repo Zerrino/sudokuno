@@ -245,6 +245,6 @@ struct CoachBoard {
         Stage(tactics: [.fourDigitPattern]) { b, _ in b.impossiblePattern(4) },
         // Jamais la plus courte : elle ne sort que si on la demande (fiche, exercices). Voir tools/coach/lots/Fleur.md.
         Stage(tactics: [.blossomLoop]) { b, only in only == nil ? nil : b.blossomLoop(only) },
-        Stage(tactics: [.deathBlossom, .krakenFish, .krakenJellyfish, .tridagonChain, .cellForcingChain, .unitForcingChain, .contradictionChain]) { b, only in b.forcing(only) },
+        Stage(tactics: [.deathBlossom, .krakenFish, .krakenJellyfish, .tridagonChain, .deadlyPatternChain, .impossiblePatternChain, .almostExocet, .cellForcingChain, .unitForcingChain, .contradictionChain]) { b, only in b.forcing(only) },
     ]
 }

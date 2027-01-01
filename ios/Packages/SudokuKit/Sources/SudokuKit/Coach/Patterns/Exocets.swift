@@ -171,7 +171,7 @@ extension CoachBoard {
 
     // MARK: - Recherche
 
-    private func exocetsInBand(_ turned: Bool, _ band: Int, _ forms: [ExocetForm]) -> [Exocet] {
+    func exocetsInBand(_ turned: Bool, _ band: Int, _ forms: [ExocetForm]) -> [Exocet] {
         func at(_ l: Int, _ k: Int) -> Int { turned ? k * 9 + l : l * 9 + k }
         // Par chiffre et colonne : lignes où il est posé ou candidat.
         var spots = [[UInt16]](repeating: [UInt16](repeating: 0, count: 9), count: 10)
@@ -255,7 +255,7 @@ extension CoachBoard {
         return out
     }
 
-    private func reading(_ e: Exocet) -> ExocetReading? {
+    func reading(_ e: Exocet) -> ExocetReading? {
         let all = cases(e)
         guard !all.isEmpty else { return nil }
         var r = ExocetReading(form: e.form, parts: [e], targets: e.targets, inTarget: e.targets.map { _ in 0 }, base: e.base, inBase: [0, 0], sure: e.mask)
@@ -463,7 +463,7 @@ extension CoachBoard {
         return (0..<3).filter { m[$0] != 0 }.map { e.columnUnit(e.columns[$0]) }
     }
 
-    private func exocetStep(_ tactic: Tactic, _ r: ExocetReading, _ hits: [ExocetHit]) -> CoachStep {
+    func exocetStep(_ tactic: Tactic, _ r: ExocetReading, _ hits: [ExocetHit]) -> CoachStep {
         let e = r.parts[0], digits = Sudoku.digits(r.mask), zones = e.columnUnits
         let all = Paint(units: zones, cells: r.base, otherCells: r.targets, on: refs(r.base, mask: r.mask), off: refs(r.targets, mask: r.mask))
         var beats: [Beat] = []

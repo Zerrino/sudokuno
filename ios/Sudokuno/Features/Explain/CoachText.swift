@@ -184,6 +184,9 @@ extension Tactic {
         case .alignedTriple: L("Exclusion par trois")
         case .setEquivalence: L("Égalité d'ensembles")
         case .blossomLoop: L("Boucle à fleur")
+        case .deadlyPatternChain: L("Chaîne par motif d'unicité")
+        case .impossiblePatternChain: L("Chaîne par motif impossible")
+        case .almostExocet: L("Presque Exocet")
         case .exocet: "Exocet"
         case .alignedExocet: L("Exocet à cibles alignées")
         case .singleTargetExocet: L("Exocet à une cible")

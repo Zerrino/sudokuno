@@ -1,0 +1,13 @@
+{
+  "idee": "Un seul candidat gêne un Exocet. Ou bien il est faux et l'Exocet donne un retrait, ou bien il est vrai et une chaîne donne le même.",
+  "quand": "Sur une grille qui résiste à tout, quand un Exocet est presque là, ou qu'il lui manque peu pour en dire davantage.",
+  "reperer": [
+    "Cherche une base et ses cibles comme pour un Exocet, en acceptant un seul candidat de trop.",
+    "Mets ce candidat de côté et vérifie que toutes les conditions de l'Exocet sont remplies sans lui.",
+    "Note ce que l'Exocet retirerait alors.",
+    "Reviens à la grille de départ et suppose ce candidat vrai : suis ses conséquences.",
+    "Si elles excluent un des candidats notés, efface-le."
+  ],
+  "pourquoi": "Le candidat mis de côté est faux ou vrai, il n'y a pas d'autre cas. S'il est faux, l'Exocet est juste et retire la cible. S'il est vrai, la chaîne la retire aussi.",
+  "piege": "L'Exocet seul ne prouve rien ici : tant que le second cas n'est pas vérifié, n'efface rien. Et mets de côté un seul candidat, pas deux."
+}

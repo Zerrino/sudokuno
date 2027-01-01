@@ -1729,6 +1729,53 @@ extension TacticGuide {
                 example: CoachExample(givens: "740058900908607500065940730087005000609800000450090006806000400090000003000080601",
                                       values: "740058962908607514065940738087065009609800000450090006806000400090006003000080601",
                                       candidates: "0000050500000000000006000006000000000300000000030000000700000f0000070a0000070000270f072q2g0000072700074760000027000m278600ai2g0j000b2r2300426i000m260e0u008e00ai00"))
+        case .deadlyPatternChain:
+            TacticGuide(
+                idea: Say("Un motif interdit par l'unicité a plusieurs gardiens. Au moins un est vrai, et des chaînes montrent que tous mènent à la même conclusion."),
+                whenToLook: Say("Quand tu as repéré un rectangle unique, un rectangle étendu, une boucle unique ou un BUG, mais que ses candidats en plus ne donnent rien directement. Seulement si la grille a une seule solution."),
+                spotting: [
+                    Say("Repère le motif, et nomme-le : les cases qui, avec les seuls chiffres du motif, donneraient deux solutions."),
+                    Say("Liste ses gardiens : tous les candidats en plus de ces cases. Cinq au plus, pour rester lisible."),
+                    Say("Suppose chacun d'eux vrai, l'un après l'autre, et suis ses conséquences."),
+                    Say("Si toutes ces suites excluent le même candidat, efface-le. Si toutes donnent le même chiffre à une case, place-le."),
+                ],
+                why: Say("Sans aucun gardien, on pourrait échanger les chiffres du motif et la grille aurait deux solutions. Au moins un gardien est donc vrai. Comme chacun mène à la même conclusion, elle est vraie, quel que soit le bon."),
+                trap: Say("N'oublie aucun gardien, même quand une case en a deux. On sait qu'au moins un est vrai, pas qu'un seul l'est : il faut donc une suite pour chacun."),
+                example: CoachExample(givens: "000000890002060500000300060500003000020780006010400000003040200400075030080900000",
+                                      values: "000500890002067500100390762570003409324789156019450307003040200461275938280931600",
+                                      candidates: "300c3000030a00000dc08c0041000000090d000o4g000048000000000050110300004200000000000000000000500000000012004200a08g0050005000210h00000000000000000000002g00000000280o"))
+        case .impossiblePatternChain:
+            TacticGuide(
+                idea: Say("Une boucle impaire ne peut pas se remplir en alternant. Ses gardiens l'évitent : au moins un est vrai, et des chaînes montrent que tous mènent à la même conclusion."),
+                whenToLook: Say("Quand tu as repéré une aile brisée ou un oddagone, mais qu'aucune case ne voit tous les gardiens. La règle ne suppose rien sur le nombre de solutions."),
+                spotting: [
+                    Say("Cherche une boucle de cinq ou sept cases, chacune voyant la suivante : un seul chiffre pour une aile brisée, les deux mêmes chiffres partout pour un oddagone."),
+                    Say("Aile brisée : les gardiens sont les autres places du chiffre dans les zones que suit la boucle."),
+                    Say("Oddagone : les gardiens sont les candidats en plus de ses cases."),
+                    Say("S'il y a quatre gardiens au plus, suppose chacun d'eux vrai, l'un après l'autre, et suis ses conséquences."),
+                    Say("Si toutes ces suites excluent le même candidat, efface-le. Si toutes donnent le même chiffre à une case, place-le."),
+                ],
+                why: Say("Sans gardien, il faudrait alterner le long d'une boucle qui a un nombre impair de cases, ce qui est impossible. Au moins un gardien est donc vrai, et chacun mène à la même conclusion."),
+                trap: Say("Un seul gardien non essayé et la conclusion n'est plus sûre. Regarde chaque zone que suit la boucle, pas seulement ses cases."),
+                example: CoachExample(givens: "000000403091008070000200010030400001010000000000050002300184000007030906002097000",
+                                      values: "020010403691348275003200019030400701010003000970851302369184527107532906002697130",
+                                      candidates: "6g004ga0009g0050000000000000000000006o0o0000301g5000004i005g001290008g000i005oa03200508g480000180000000018000000000000000000000048000000000048000o4g00000000000048"))
+        case .almostExocet:
+            TacticGuide(
+                idea: Say("Un seul candidat gêne un Exocet. Ou bien il est faux et l'Exocet donne un retrait, ou bien il est vrai et une chaîne donne le même."),
+                whenToLook: Say("Sur une grille qui résiste à tout, quand un Exocet est presque là, ou qu'il lui manque peu pour en dire davantage."),
+                spotting: [
+                    Say("Cherche une base et ses cibles comme pour un Exocet, en acceptant un seul candidat de trop."),
+                    Say("Mets ce candidat de côté et vérifie que toutes les conditions de l'Exocet sont remplies sans lui."),
+                    Say("Note ce que l'Exocet retirerait alors."),
+                    Say("Reviens à la grille de départ et suppose ce candidat vrai : suis ses conséquences."),
+                    Say("Si elles excluent un des candidats notés, efface-le."),
+                ],
+                why: Say("Le candidat mis de côté est faux ou vrai, il n'y a pas d'autre cas. S'il est faux, l'Exocet est juste et retire la cible. S'il est vrai, la chaîne la retire aussi."),
+                trap: Say("L'Exocet seul ne prouve rien ici : tant que le second cas n'est pas vérifié, n'efface rien. Et mets de côté un seul candidat, pas deux."),
+                example: CoachExample(givens: "980700600500080000007006000400000030008090700000004008020103000009060500000000012",
+                                      values: "980701600500089170007506800400807030008095741700004008825173400009462587674958312",
+                                      candidates: "000006000e00000i0s00181606000000000c030900000e0000828c008g1300030082001g061400120000000000008g11160700821g00000000000000009090050500000000000000000000000000000000"))
         case .cellForcingChain:
             TacticGuide(
                 idea: Say("On essaie tous les candidats d'une case : s'ils mènent tous à la même conclusion, elle est sûre."),

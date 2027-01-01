@@ -132,6 +132,48 @@ struct InferenceGraph {
     }
 }
 
+/// Tout ce qui découle de chaque candidat supposé vrai, par le chemin le plus court. États : `nœud * 2 + 1` = vrai, `nœud * 2` = faux.
+struct ForcingTrees {
+    struct Tree { var dist: [Int32]; var parent: [Int32]; var via: [Int32] }
+    let g: InferenceGraph
+    private(set) var trees: [Int: Tree] = [:]
+
+    init(_ b: CoachBoard) {
+        g = InferenceGraph(b, .everything(rectangles: false))
+        let n = g.nodes.count
+        for c in b.empty.cells {
+            for d in Sudoku.digits(b.cand[c]) {
+                guard let a = g.find(d, cell: c) else { continue }
+                var t = Tree(dist: .init(repeating: 0, count: n * 2), parent: .init(repeating: -1, count: n * 2), via: .init(repeating: -1, count: n * 2))
+                var queue = [a * 2 + 1]
+                t.dist[a * 2 + 1] = 1
+                var head = 0
+                while head < queue.count {
+                    let s = queue[head]; head += 1
+                    func visit(_ next: Int, _ reason: Int32) {
+                        guard t.dist[next] == 0 else { return }
+                        t.dist[next] = t.dist[s] + 1; t.parent[next] = Int32(s); t.via[next] = reason
+                        queue.append(next)
+                    }
+                    if s % 2 == 0 { for e in g.strong[s / 2] { visit(Int(e.to) * 2 + 1, e.reason) } }
+                    else { for m in g.weak[s / 2] { visit(Int(m) * 2, -1) } }
+                }
+                trees[a] = t
+            }
+        }
+    }
+
+    /// Les liens qui mènent du départ (un nœud, supposé vrai) à cet état.
+    func branch(_ start: Int, _ end: Int) -> [InferenceLink] {
+        let t = trees[start]!
+        var states: [Int] = []
+        var s = end
+        while s >= 0 { states.append(s); s = Int(t.parent[s]) }
+        states.reverse()
+        return g.links(states, states.map { Int(t.via[$0]) })
+    }
+}
+
 /// Un ensemble presque verrouillé : N cases d'une même unité, N + 1 chiffres.
 struct LockedSet: Hashable { let cells: CellSet; let mask: UInt16 }
 
@@ -559,38 +601,17 @@ extension CoachBoard {
     /// Toutes les possibilités d'une case (ou d'un chiffre dans une unité) mènent à la même conclusion.
     /// Ou bien une seule possibilité mène à deux conclusions contraires : elle est fausse.
     func forcing(_ only: Tactic?) -> CoachStep? {
-        let g = InferenceGraph(self, .everything(rectangles: false))
-        let n = g.nodes.count
-        struct Tree { var dist: [Int32]; var parent: [Int32]; var via: [Int32] }
-        var trees: [Int: Tree] = [:]
-        for c in empty.cells {
-            for d in Sudoku.digits(cand[c]) {
-                guard let a = g.find(d, cell: c) else { continue }
-                var t = Tree(dist: .init(repeating: 0, count: n * 2), parent: .init(repeating: -1, count: n * 2), via: .init(repeating: -1, count: n * 2))
-                var queue = [a * 2 + 1]
-                t.dist[a * 2 + 1] = 1
-                var head = 0
-                while head < queue.count {
-                    let s = queue[head]; head += 1
-                    func visit(_ next: Int, _ reason: Int32) {
-                        guard t.dist[next] == 0 else { return }
-                        t.dist[next] = t.dist[s] + 1; t.parent[next] = Int32(s); t.via[next] = reason
-                        queue.append(next)
-                    }
-                    if s % 2 == 0 { for e in g.strong[s / 2] { visit(Int(e.to) * 2 + 1, e.reason) } }
-                    else { for m in g.weak[s / 2] { visit(Int(m) * 2, -1) } }
-                }
-                trees[a] = t
-            }
-        }
-        func branch(_ start: Int, _ end: Int) -> [InferenceLink] {
-            let t = trees[start]!
-            var states: [Int] = []
-            var s = end
-            while s >= 0 { states.append(s); s = Int(t.parent[s]) }
-            states.reverse()
-            return g.links(states, states.map { Int(t.via[$0]) })
-        }
+        let trees = ForcingTrees(self)
+        if let only, Tactic.guardianChains.contains(only) { return guardianChain(only, trees) }
+        // Demandée seule, une autre technique ne change pas. Dans une résolution, l'explication la plus courte gagne.
+        let usual = forcing(only, trees)
+        guard only == nil else { return usual }
+        return guardianChain(nil, trees, below: usual?.beats.count ?? CoachBoard.longestGuardian) ?? usual
+    }
+
+    func forcing(_ only: Tactic?, _ all: ForcingTrees) -> CoachStep? {
+        let g = all.g, trees = all.trees
+        func branch(_ start: Int, _ end: Int) -> [InferenceLink] { all.branch(start, end) }
         let singles = g.nodes.indices.filter { g.nodes[$0].isSingle && trees[$0] != nil }
 
         // Départs (au moins deux possibilités) : les candidats d'une case, ou les places d'un chiffre dans une unité.
@@ -753,7 +774,7 @@ extension CoachBoard {
         isTrue ? Say("Le but : montrer que %1$@ est vrai dans tous les cas.", .node(target)) : Say("Le but : montrer que %1$@ est faux dans tous les cas.", .node(target))
     }
 
-    private func forcingStep(_ tactic: Tactic, branches: [[InferenceLink]], eliminations: [CandidateRef], placements: [Placement],
+    func forcingStep(_ tactic: Tactic, branches: [[InferenceLink]], eliminations: [CandidateRef], placements: [Placement],
                              look: [Beat], openings: [Say], end: [Say], paint start: Paint) -> CoachStep {
         var all = look
         for (i, b) in branches.enumerated() {

@@ -1,0 +1,12 @@
+{
+  "idee": "Un motif interdit par l'unicité a plusieurs gardiens. Au moins un est vrai, et des chaînes montrent que tous mènent à la même conclusion.",
+  "quand": "Quand tu as repéré un rectangle unique, un rectangle étendu, une boucle unique ou un BUG, mais que ses candidats en plus ne donnent rien directement. Seulement si la grille a une seule solution.",
+  "reperer": [
+    "Repère le motif, et nomme-le : les cases qui, avec les seuls chiffres du motif, donneraient deux solutions.",
+    "Liste ses gardiens : tous les candidats en plus de ces cases. Cinq au plus, pour rester lisible.",
+    "Suppose chacun d'eux vrai, l'un après l'autre, et suis ses conséquences.",
+    "Si toutes ces suites excluent le même candidat, efface-le. Si toutes donnent le même chiffre à une case, place-le."
+  ],
+  "pourquoi": "Sans aucun gardien, on pourrait échanger les chiffres du motif et la grille aurait deux solutions. Au moins un gardien est donc vrai. Comme chacun mène à la même conclusion, elle est vraie, quel que soit le bon.",
+  "piege": "N'oublie aucun gardien, même quand une case en a deux. On sait qu'au moins un est vrai, pas qu'un seul l'est : il faut donc une suite pour chacun."
+}

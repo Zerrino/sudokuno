@@ -31,7 +31,7 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
     case frankenSwordfish, mutantFish, frankenJellyfish, mutantJellyfish, digitTemplates, tridagon, threeDigitPattern, skLoop, exocet
     case alignedExocet, singleTargetExocet, seniorExocet, doubleExocet, multiSector, setEquivalence, fourDigitPattern
     // Dernier recours
-    case blossomLoop, deathBlossom, krakenFish, krakenJellyfish, tridagonChain, cellForcingChain, unitForcingChain, contradictionChain, forcingChain
+    case blossomLoop, deathBlossom, krakenFish, krakenJellyfish, tridagonChain, deadlyPatternChain, impossiblePatternChain, almostExocet, cellForcingChain, unitForcingChain, contradictionChain, forcingChain
     case cellForcingNet, regionForcingNet, forcingNet
 
     public enum Family: String, CaseIterable, Sendable {
@@ -57,10 +57,10 @@ public enum Tactic: String, CaseIterable, Codable, Sendable, Comparable {
              .incompleteRectangle, .avoidableRectangle2, .avoidableRectangle3, .extendedRectangle4, .extendedRectangle3, .largeRectangle,
              .uniqueLoop, .bugPlusN, .bugLite,
              .clueCover, .gurthSymmetry, .antiGurth, .reverseBugLite, .reverseBug,
-             .borescoper, .uniqueMatrix, .rotatingPattern, .qiuPattern: .uniqueness
+             .borescoper, .uniqueMatrix, .rotatingPattern, .qiuPattern, .deadlyPatternChain: .uniqueness
         case .alsXZ, .sueDeCoq, .disjointSubset, .subsetCount, .fatRing, .alsXYWing, .alsWWing, .alsChain, .deathBlossom, .alignedPair, .alignedTriple: .lockedSets
         case .remotePair, .xChain, .groupedXChain, .xyChain, .aic, .groupedAIC, .alsAIC, .rectangleAIC, .blossomLoop: .chains
-        case .braidAnalysis, .setEquivalence, .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .threeDigitPattern, .fourDigitPattern, .tridagonChain, .skLoop, .exocet,
+        case .braidAnalysis, .setEquivalence, .fireworkTriple, .fireworkQuad, .bivalueOddagon, .tridagon, .threeDigitPattern, .fourDigitPattern, .tridagonChain, .impossiblePatternChain, .almostExocet, .skLoop, .exocet,
              .alignedExocet, .singleTargetExocet, .seniorExocet, .doubleExocet, .multiSector: .exotic
         case .cellForcingChain, .unitForcingChain, .contradictionChain, .forcingChain, .cellForcingNet, .regionForcingNet, .forcingNet: .lastResort
         }

@@ -1,0 +1,13 @@
+{
+  "idee": "Une boucle impaire ne peut pas se remplir en alternant. Ses gardiens l'évitent : au moins un est vrai, et des chaînes montrent que tous mènent à la même conclusion.",
+  "quand": "Quand tu as repéré une aile brisée ou un oddagone, mais qu'aucune case ne voit tous les gardiens. La règle ne suppose rien sur le nombre de solutions.",
+  "reperer": [
+    "Cherche une boucle de cinq ou sept cases, chacune voyant la suivante : un seul chiffre pour une aile brisée, les deux mêmes chiffres partout pour un oddagone.",
+    "Aile brisée : les gardiens sont les autres places du chiffre dans les zones que suit la boucle.",
+    "Oddagone : les gardiens sont les candidats en plus de ses cases.",
+    "S'il y a quatre gardiens au plus, suppose chacun d'eux vrai, l'un après l'autre, et suis ses conséquences.",
+    "Si toutes ces suites excluent le même candidat, efface-le. Si toutes donnent le même chiffre à une case, place-le."
+  ],
+  "pourquoi": "Sans gardien, il faudrait alterner le long d'une boucle qui a un nombre impair de cases, ce qui est impossible. Au moins un gardien est donc vrai, et chacun mène à la même conclusion.",
+  "piege": "Un seul gardien non essayé et la conclusion n'est plus sûre. Regarde chaque zone que suit la boucle, pas seulement ses cases."
+}

@@ -346,7 +346,7 @@ extension CoachBoard {
     }
 
     /// Le cas impossible, puis l'échange qui le rend impossible.
-    private func mateBeats(_ cells: [Int], _ keep: (Int) -> UInt16) -> [Beat] {
+    func mateBeats(_ cells: [Int], _ keep: (Int) -> UInt16) -> [Beat] {
         let pairs = cells.flatMap { refs([$0], mask: keep($0)) }, guards = cells.flatMap { refs([$0], mask: ~keep($0)) }
         let one = mateFilling(cells, keep), two = pairs.filter { !one.contains($0) }
         return [
