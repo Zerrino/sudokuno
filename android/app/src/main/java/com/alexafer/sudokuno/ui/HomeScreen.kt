@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -25,6 +26,7 @@ import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.EmojiEvents
 import androidx.compose.material.icons.rounded.GridView
@@ -32,6 +34,7 @@ import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Tag
 import androidx.compose.material3.Button
@@ -60,6 +63,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -106,32 +110,39 @@ fun LevelPill(level: Level) {
         color = tint, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
 }
 
-/** Écran secondaire avec flèche retour (équivalent d'un écran poussé dans une NavigationStack). */
+/** Cadre d'un écran secondaire : la barre du haut, le corps dessous. `closes` : croix « Fermer » au lieu de la flèche retour. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SubScreen(title: String, router: Router, actions: @Composable () -> Unit = {}, pinned: (@Composable () -> Unit)? = null,
-              content: @Composable ColumnScope.() -> Unit) {
+internal fun SubScaffold(title: String, onBack: () -> Unit, closes: Boolean = false, actions: @Composable () -> Unit = {}, body: @Composable ColumnScope.() -> Unit) {
     val p = LocalPalette.current
     Scaffold(
         containerColor = p.background,
         topBar = {
             TopAppBar(
-                title = { Text(title, fontWeight = FontWeight.SemiBold) },
-                navigationIcon = { IconButton(onClick = { router.pop() }, Modifier.testTag("back")) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, L("Accueil")) } },
+                title = { Text(title, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                navigationIcon = {
+                    if (closes) IconButton(onClick = onBack, Modifier.testTag("techniqueClose")) { Icon(Icons.Rounded.Close, L("Fermer")) }
+                    else IconButton(onClick = onBack, Modifier.testTag("back")) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, L("Accueil")) }
+                },
                 actions = { actions() },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = p.background),
             )
         },
-    ) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize()) {
-            // Zone fixe (la grille de l'explication) : elle reste visible pendant que le reste défile.
-            pinned?.let { Box(Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp)) { it() } }
-            Column(
-                Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-                content = content,
-            )
-        }
+    ) { pad -> Column(Modifier.padding(pad).consumeWindowInsets(pad).fillMaxSize(), content = body) }
+}
+
+/** Écran secondaire avec flèche retour (équivalent d'un écran poussé dans une NavigationStack). */
+@Composable
+fun SubScreen(title: String, router: Router, actions: @Composable () -> Unit = {}, pinned: (@Composable () -> Unit)? = null,
+              content: @Composable ColumnScope.() -> Unit) {
+    SubScaffold(title, onBack = { router.pop() }, actions = actions) {
+        // Zone fixe (la grille de l'explication) : elle reste visible pendant que le reste défile.
+        pinned?.let { Box(Modifier.padding(horizontal = 16.dp).padding(bottom = 12.dp)) { it() } }
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+            content = content,
+        )
     }
 }
 
@@ -170,7 +181,10 @@ fun HomeScreen(model: AppModel, router: Router) {
                 Shortcut(L("Mes grilles"), Icons.Rounded.GridView, Modifier.weight(1f)) { router.push(Route.MY_GRIDS) }
                 Shortcut(L("Historique"), Icons.Rounded.History, Modifier.weight(1f)) { router.push(Route.HISTORY) }
             }
-            Shortcut(L("Statistiques"), Icons.Rounded.BarChart, Modifier.fillMaxWidth()) { router.push(Route.STATS) }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Shortcut(L("Techniques"), Icons.Rounded.School, Modifier.weight(1f)) { router.push(Route.TECHNIQUES) }
+                Shortcut(L("Statistiques"), Icons.Rounded.BarChart, Modifier.weight(1f)) { router.push(Route.STATS) }
+            }
         }
         BoxWithConstraints(Modifier.padding(pad).fillMaxSize()) {
             // Grand écran (≥ 840 dp, tablette ou paysage) : deux colonnes, série, jour, reprise et raccourcis à gauche,

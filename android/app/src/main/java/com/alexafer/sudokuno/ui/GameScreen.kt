@@ -169,7 +169,9 @@ fun GameScreen(model: AppModel, router: Router, session: GameSession) {
             null -> {}
         }
     }
-    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
+    // À l'ouverture, et quand une fiche de technique se referme : le clavier revient à la partie.
+    val covering = router.technique != null
+    LaunchedEffect(covering) { if (!covering) runCatching { focus.requestFocus() } }
 
     BoxWithConstraints(
         Modifier.fillMaxSize().background(p.background).safeDrawingPadding()
@@ -190,7 +192,7 @@ fun GameScreen(model: AppModel, router: Router, session: GameSession) {
                 Column(Modifier.width(minOf(400.dp, mw * 0.38f)).fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     Header(model, router, session)
                     InfoRow(session, settings.showMistakes)
-                    HintArea(session)
+                    HintArea(session, router)
                     Spacer(Modifier.weight(1f))
                     ValidateArea(session, showFailure) { showFailure = true }
                     Controls(session, big)
@@ -209,7 +211,7 @@ fun GameScreen(model: AppModel, router: Router, session: GameSession) {
                 InfoRow(session, settings.showMistakes)
                 // Le bandeau d'indice s'affiche sous la grille sans la faire bouger (avant, elle remontait à chaque indice).
                 BoardWithHint(Modifier.weight(1f).fillMaxWidth().padding(top = 4.dp), 12.dp,
-                    board = { Board(model, session) }, banner = { HintArea(session, resize = false) })
+                    board = { Board(model, session) }, banner = { HintArea(session, router, resize = false) })
                 ValidateArea(session, showFailure) { showFailure = true }
                 Controls(session, big)
                 NumberPad(session, grid = false, big = big)
@@ -612,18 +614,19 @@ private fun Key(session: GameSession, d: Int, modifier: Modifier, size: Int) {
 
 /** `resize` : le bandeau s'ouvre en glissant (colonne de côté) ; sinon fondu seul, il ne pousse rien (sous la grille). */
 @Composable
-private fun HintArea(session: GameSession, resize: Boolean = true) {
+private fun HintArea(session: GameSession, router: Router, resize: Boolean = true) {
     val hint = session.activeHint
     val reduced = Motion.reduced()
     AnimatedVisibility(hint != null,
         enter = if (resize) Motion.enter(reduced) else Motion.fadeAppear(reduced),
         exit = if (resize) Motion.exit(reduced) else Motion.fadeAway(reduced)) {
-        if (hint != null) HintBanner(hint, session.hintStage, onNext = { session.advanceHint() }, onClose = { session.clearHint() })
+        if (hint != null) HintBanner(hint, session.hintStage, onNext = { session.advanceHint() }, onClose = { session.clearHint() },
+            onTechnique = { router.openTechnique(it) })
     }
 }
 
 @Composable
-private fun HintBanner(hint: Hint, stage: Int, onNext: () -> Unit, onClose: () -> Unit) {
+private fun HintBanner(hint: Hint, stage: Int, onNext: () -> Unit, onClose: () -> Unit, onTechnique: (Tactic) -> Unit) {
     val p = LocalPalette.current
     val region = regionName(hint)
     val title = when (hint.kind) {
@@ -646,16 +649,25 @@ private fun HintBanner(hint: Hint, stage: Int, onNext: () -> Unit, onClose: () -
     }
     // TalkBack : « le bloc en haut à gauche » plutôt que « le bloc 1 » (texte affiché inchangé).
     val spokenMessage = message.replace(region, StepText.spoken { regionName(hint) })
-    Row(Modifier.fillMaxWidth().card(p).padding(start = 14.dp, top = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    // Le nom de la technique mène à sa fiche, sans quitter la partie.
+    val named = hint.technique.takeIf { hint.kind == Hint.Kind.PLACEMENT }
+    // Un nom à toucher fait déjà 48 dp de haut : pas de marge en plus, l'ampoule et la croix s'alignent sur lui.
+    Row(Modifier.fillMaxWidth().card(p).padding(start = 14.dp, top = if (named != null) 0.dp else 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         val warning = hint.kind == Hint.Kind.MISTAKE || hint.kind == Hint.Kind.NOTE_MISTAKE
-        Icon(if (warning) Icons.Rounded.Warning else Icons.Rounded.Lightbulb, null,
+        Icon(if (warning) Icons.Rounded.Warning else Icons.Rounded.Lightbulb, null, Modifier.padding(top = if (named != null) 12.dp else 0.dp),
             tint = if (warning) p.error else p.flameEnd)
         Column(Modifier.weight(1f)) {
             // Le texte défile si la place manque (petit écran avec une grande police) ; le bouton reste toujours visible.
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) {
-                Text(title, fontWeight = FontWeight.Bold, lineHeight = 20.sp, modifier = Modifier.testTag("hintTitle"))
+                Box(Modifier.testTag("hintTitle")) {
+                    // La zone de toucher déborde sur le message, sans agrandir le bandeau.
+                    if (named != null) TechniqueName(title, "hintTechnique", overlap = 12.dp) { onTechnique(named) }
+                    else Text(title, fontWeight = FontWeight.Bold, lineHeight = 20.sp)
+                }
                 Text(message, color = p.secondaryText, style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.semantics { contentDescription = spokenMessage })
+                val support = hint.supportingTechnique.takeIf { hint.kind == Hint.Kind.PLACEMENT && stage < 2 }
+                if (support != null) TechniqueName(support.displayName, "hintSupport") { onTechnique(support) }
             }
             // Vrai bouton de 48 dp de haut (avant : un texte touchable de la hauteur d'une ligne).
             TextButton(onClick = onNext, modifier = Modifier.heightIn(min = 48.dp).testTag("hintNext"),
@@ -671,7 +683,7 @@ private fun HintBanner(hint: Hint, stage: Int, onNext: () -> Unit, onClose: () -
             }
         }
         // La croix reste dans le coin ; sa zone de toucher fait 48 dp (avant : 18 dp).
-        IconButton(onClick = onClose, modifier = Modifier.offset(y = (-6).dp).size(48.dp).testTag("hintClose")) {
+        IconButton(onClick = onClose, modifier = Modifier.offset(y = if (named != null) 0.dp else (-6).dp).size(48.dp).testTag("hintClose")) {
             Icon(Icons.Rounded.Close, L("Fermer l'indice"), Modifier.size(18.dp), tint = p.secondaryText)
         }
     }

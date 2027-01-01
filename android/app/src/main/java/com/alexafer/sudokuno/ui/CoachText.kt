@@ -5,7 +5,6 @@ import com.alexafer.sudokuno.kit.coach.Beat
 import com.alexafer.sudokuno.kit.coach.CoachStep
 import com.alexafer.sudokuno.kit.coach.Say
 import com.alexafer.sudokuno.kit.coach.Tactic
-import com.alexafer.sudokuno.kit.coach.guide
 
 /**
  * Met en mots ce que dit le moteur du Coach. Les phrases elles-mêmes sont écrites dans le moteur (`Say`), pour que
@@ -63,71 +62,23 @@ object CoachText {
         Beat.Role.WHY -> L("Pourquoi")
         Beat.Role.CONCLUDE -> L("Donc")
     }
-
-    /** Comment repérer soi-même cette technique sur une grille. */
-    fun tip(t: Tactic): String = when (t) {
-        Tactic.FULL_HOUSE ->
-            L("Commence toujours par les lignes, colonnes et blocs presque pleins : s'il ne reste qu'une case, le chiffre manquant y va.")
-        Tactic.HIDDEN_SINGLE_BOX, Tactic.HIDDEN_SINGLE_LINE ->
-            L("Concentre-toi sur un chiffre et un bloc. Barre mentalement les lignes et les colonnes qui contiennent déjà ce chiffre : s'il ne reste qu'une case libre dans le bloc, elle est pour lui.")
-        Tactic.NAKED_SINGLE ->
-            L("Choisis une case et compte les chiffres déjà présents dans sa ligne, sa colonne et son bloc. S'il n'en manque qu'un, c'est lui. C'est plus facile dans les zones déjà bien remplies.")
-        Tactic.POINTING, Tactic.CLAIMING ->
-            L("Dans un bloc, regarde où un chiffre peut encore aller. Si toutes ses places sont alignées, ce chiffre est réservé à cet alignement. Fais aussi le contrôle inverse : une ligne dont les places tiennent dans un seul bloc.")
-        Tactic.LOCKED_PAIR, Tactic.NAKED_PAIR, Tactic.LOCKED_TRIPLE, Tactic.NAKED_TRIPLE, Tactic.NAKED_QUAD ->
-            L("Dans une ligne, une colonne ou un bloc, cherche des cases qui n'ont presque plus de candidats. Deux cases avec les deux mêmes candidats (ou trois cases qui s'en partagent trois) se réservent ces chiffres.")
-        Tactic.HIDDEN_PAIR, Tactic.HIDDEN_TRIPLE, Tactic.HIDDEN_QUAD ->
-            L("Raisonne par chiffre plutôt que par case : dans une unité, cherche deux chiffres (ou trois) qui n'ont que les mêmes cases possibles. Ces cases cachent souvent d'autres candidats, qu'on peut alors effacer.")
-        Tactic.X_WING, Tactic.SWORDFISH, Tactic.JELLYFISH ->
-            L("Ne regarde qu'un seul chiffre à la fois. Cherche des lignes où il n'a que deux places (ou trois), et vérifie si ces places tombent dans les mêmes colonnes. Pense aussi à inverser lignes et colonnes.")
-        Tactic.FINNED_X_WING, Tactic.SASHIMI_X_WING, Tactic.FINNED_SWORDFISH, Tactic.SASHIMI_SWORDFISH,
-        Tactic.FINNED_JELLYFISH, Tactic.SASHIMI_JELLYFISH, Tactic.FRANKEN_SWORDFISH, Tactic.MUTANT_FISH, Tactic.KRAKEN_FISH ->
-            L("Cherche un X-Wing ou un Swordfish raté de peu : une ou deux places en trop, toutes dans le même bloc. Regarde alors les cases de ce bloc que le motif complet aurait nettoyées.")
-        Tactic.SKYSCRAPER, Tactic.TWO_STRING_KITE, Tactic.CRANE, Tactic.EMPTY_RECTANGLE ->
-            L("Ne regarde qu'un chiffre. Repère deux zones où il n'a que deux places, puis cherche une place de l'une qui voit une place de l'autre. Les deux places restantes font alors le travail.")
-        Tactic.XY_WING ->
-            L("Repère les cases à deux candidats. Prends-en une comme pivot et cherche deux cases qu'elle voit, chacune partageant un chiffre différent avec elle et ayant le même autre chiffre.")
-        Tactic.W_WING ->
-            L("Repère deux cases éloignées qui ont exactement les deux mêmes candidats. Cherche ensuite une zone où l'un de ces chiffres n'a que deux places, chacune vue par une des deux cases.")
-        Tactic.XYZ_WING ->
-            L("Repère une case à trois candidats : ce sera le pivot. Cherche deux cases à deux candidats qu'elle voit, formées de ses chiffres : elles ont un chiffre en commun, et leur autre chiffre diffère. Seule une case qui voit le pivot et les deux ailes perd ce chiffre commun.")
-        Tactic.SIMPLE_COLORING, Tactic.MEDUSA ->
-            L("Choisis un chiffre qui a souvent deux places seulement dans une zone, et colorie-les en alternant. Quand tu ne peux plus avancer, cherche une couleur qui se contredit, ou un candidat qui voit les deux.")
-        Tactic.REMOTE_PAIR ->
-            L("Quand quatre cases ou plus ont les deux mêmes candidats, essaie de passer de l'une à l'autre. Après un nombre impair de pas, les deux bouts sont forcément différents.")
-        Tactic.UNIQUE_RECTANGLE_1, Tactic.UNIQUE_RECTANGLE_2, Tactic.UNIQUE_RECTANGLE_3, Tactic.UNIQUE_RECTANGLE_4,
-        Tactic.UNIQUE_RECTANGLE_5, Tactic.UNIQUE_RECTANGLE_6, Tactic.HIDDEN_RECTANGLE, Tactic.AVOIDABLE_RECTANGLE,
-        Tactic.EXTENDED_RECTANGLE ->
-            L("Repère deux cases à deux candidats identiques sur une même ligne ou colonne, puis cherche les mêmes chiffres en face, dans un seul autre bloc. Si le rectangle se ferme, une de ses cases doit casser le motif.")
-        Tactic.BUG_PLUS_ONE ->
-            L("En fin de grille, quand presque toutes les cases ont deux candidats, cherche la seule qui en a trois. Le bon chiffre est celui qui a trois places dans sa ligne, sa colonne et son bloc.")
-        Tactic.WXYZ_WING, Tactic.ALS_XZ, Tactic.SUE_DE_COQ, Tactic.ALS_XY_WING,
-        Tactic.ALS_CHAIN, Tactic.ALS_AIC, Tactic.DEATH_BLOSSOM ->
-            L("Dans chaque zone, cherche de petits groupes de cases avec juste un chiffre de plus que de cases. Une case à deux candidats en est déjà un. Relie-les par un chiffre qui ne peut pas être dans les deux à la fois.")
-        Tactic.X_CHAIN, Tactic.GROUPED_X_CHAIN, Tactic.XY_CHAIN, Tactic.AIC, Tactic.GROUPED_AIC, Tactic.RECTANGLE_AIC ->
-            L("Pars d'un « soit l'un, soit l'autre » : un chiffre qui n'a que deux places dans une unité, ou une case à deux candidats. Suis ces liens de proche en proche, en alternant. Quand les deux bouts visent un même candidat, il tombe.")
-        Tactic.SK_LOOP ->
-            L("Sur une grille qui résiste à tout, cherche quatre chiffres déjà posés qui forment un rectangle sur quatre blocs. Regarde les deux voisines de chacun sur sa ligne et sur sa colonne, à l'intérieur de son bloc : si ces seize cases se partagent peu de chiffres, compte-les.")
-        Tactic.FIREWORK_TRIPLE, Tactic.FIREWORK_QUAD ->
-            L("Choisis une ligne et une colonne qui se coupent. Hors du bloc du croisement, cherche des chiffres qui n'y ont chacun qu'une place, toujours les deux mêmes. Avec trois chiffres dans ce cas, le motif est complet.")
-        Tactic.ALIGNED_PAIR ->
-            L("Prends deux cases entourées de petits groupes presque verrouillés. Pour un chiffre de la première, essaie chaque chiffre de la seconde : si toutes les paires cassent un groupe, ce chiffre tombe.")
-        Tactic.BIVALUE_ODDAGON ->
-            L("Quand les deux mêmes candidats reviennent dans beaucoup de cases, cherche une boucle de cinq ou sept cases qui se voient de proche en proche. Repère ensuite celles qui ont un candidat en plus.")
-        Tactic.TRIDAGON, Tactic.TRIDAGON_CHAIN ->
-            L("Repère trois chiffres absents de quatre blocs en rectangle. Si les trois mêmes candidats y remplissent trois cases par bloc, une par ligne et par colonne, regarde les rares cases qui ont autre chose.")
-        Tactic.EXOCET ->
-            L("Sur une grille extrême, cherche dans un bloc deux cases alignées qui n'ont que trois ou quatre candidats en tout. Regarde ensuite dans les deux blocs voisins si ces chiffres n'ont qu'une case possible par colonne.")
-        Tactic.MULTI_SECTOR ->
-            L("Sépare les chiffres en deux groupes. Prends quelques lignes et colonnes, puis compte un groupe par ligne et l'autre par colonne. S'il y a autant de chiffres comptés que de cases vides, le motif est là.")
-        Tactic.CELL_FORCING_CHAIN, Tactic.UNIT_FORCING_CHAIN, Tactic.CELL_FORCING_NET, Tactic.REGION_FORCING_NET ->
-            L("Prends une case à deux ou trois candidats, ou un chiffre qui a peu de places dans une zone. Suis les conséquences de chaque possibilité : si elles se rejoignent, la conclusion est sûre.")
-        Tactic.CONTRADICTION_CHAIN, Tactic.FORCING_CHAIN, Tactic.FORCING_NET ->
-            L("C'est l'outil de dernier recours des experts, quand aucun motif ne se voit. Choisis un candidat dans une case très contrainte et déroule ses conséquences obligatoires, au crayon. Si tu arrives à une impossibilité, le candidat de départ est faux.")
-        // Techniques ajoutées depuis : la fiche dit comment les repérer.
-        else -> t.guide!!.spotting.joinToString(" ") { text(it) }
-    }
 }
+
+val Tactic.Family.displayName: String
+    get() = when (this) {
+        Tactic.Family.SINGLES -> L("Placements")
+        Tactic.Family.INTERSECTIONS -> L("Intersections")
+        Tactic.Family.SUBSETS -> L("Groupes de cases")
+        Tactic.Family.FISH -> L("Poissons")
+        Tactic.Family.SINGLE_DIGIT -> L("Motifs à un chiffre")
+        Tactic.Family.WINGS -> L("Ailes")
+        Tactic.Family.COLORING -> L("Coloriage")
+        Tactic.Family.UNIQUENESS -> L("Unicité")
+        Tactic.Family.LOCKED_SETS -> L("Ensembles presque verrouillés")
+        Tactic.Family.CHAINS -> L("Chaînes")
+        Tactic.Family.EXOTIC -> L("Grilles extrêmes")
+        Tactic.Family.LAST_RESORT -> L("Dernier recours")
+    }
 
 val Tactic.displayName: String
     get() = when (this) {

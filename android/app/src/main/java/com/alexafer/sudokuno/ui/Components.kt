@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -18,13 +19,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.RemoveCircle
 import androidx.compose.material.icons.rounded.Share
@@ -126,6 +132,22 @@ internal fun SwipeToDelete(enabled: Boolean, onDelete: () -> Unit, content: @Com
         onDismiss = { if (it == SwipeToDismissBoxValue.EndToStart) onDelete() },
     ) {
         Box(Modifier.background(p.card)) { content() }
+    }
+}
+
+/**
+ * Le nom d'une technique, qui mène à sa fiche (explication, indice). Zone de toucher de 48 dp, dont le bas peut déborder de
+ * `overlap` sur le texte qui suit.
+ */
+@Composable
+internal fun TechniqueName(name: String, tag: String, style: TextStyle = LocalTextStyle.current, overlap: Dp = 0.dp, onClick: () -> Unit) {
+    Row(Modifier.layout { measurable, constraints ->
+        val row = measurable.measure(constraints)
+        layout(row.width, row.height - overlap.roundToPx()) { row.place(0, 0) }
+    }.heightIn(min = 48.dp).clickable(role = Role.Button, onClickLabel = L("Ouvre la fiche de la technique"), onClick = onClick).testTag(tag),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(name, Modifier.weight(1f, fill = false), fontWeight = FontWeight.Bold, style = style)
+        Icon(Icons.Outlined.Info, null, Modifier.size(20.dp), tint = LocalPalette.current.accent)
     }
 }
 

@@ -80,11 +80,10 @@ class CoachTextTest {
         assertFalse("le mode « lu » ne fuit pas", StepText.speaking)
     }
 
-    @Test fun everyTacticHasItsOwnNameAndATip() {
+    @Test fun everyTacticHasItsOwnName() {
         for (language in AppLanguage.entries - AppLanguage.SYSTEM) {
             TestSupport.loadTranslations(language)
             assertEquals(Tactic.entries.size, Tactic.entries.map { it.displayName }.toSet().size)
-            for (t in Tactic.entries) assertTrue(CoachText.tip(t).isNotEmpty())
         }
     }
 

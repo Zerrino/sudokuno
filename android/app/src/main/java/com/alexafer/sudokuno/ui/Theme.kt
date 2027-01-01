@@ -33,6 +33,8 @@ data class Palette(
     val freeze: Color, val success: Color, val isDark: Boolean,
     /** Pastille « 0 indice restant » : gris assez foncé pour un chiffre blanc (≥ 4,5:1), en clair comme en sombre. */
     val badgeEmpty: Color = Color(0xFF636366),
+    /** Seconde zone d'un motif (zones d'arrivée d'un poisson) : assez loin du jaune des zones de départ. */
+    val coverRegion: Color,
 ) {
     val flame: Brush get() = Brush.verticalGradient(listOf(flameEnd, flameStart))
 }
@@ -44,7 +46,7 @@ val LightPalette = Palette(
     given = c(0x17172B), entry = c(0x4B3FD9), note = c(0x6E6C85), selection = c(0xC9C4FF), related = c(0xEFEDFB),
     sameDigit = c(0xDDD9FF), error = c(0xD93A40), errorFill = c(0xFDE3E4), hintRegion = c(0xFFF3DC), hintCell = c(0xFFD27A),
     accent = c(0x4B3FD9), accentStrong = c(0x4B3FD9), secondaryText = c(0x6B6982), flameStart = c(0xFF4D2E), flameEnd = c(0xFFB23F),
-    freeze = c(0x2E9BE6), success = c(0x1F9D55), isDark = false,
+    freeze = c(0x2E9BE6), success = c(0x1F9D55), isDark = false, coverRegion = c(0xE6E1FA),
 )
 
 val DarkPalette = Palette(
@@ -52,7 +54,7 @@ val DarkPalette = Palette(
     given = c(0xEDECFA), entry = c(0xA49DFF), note = c(0x9C9AB5), selection = c(0x463F9C), related = c(0x24233A),
     sameDigit = c(0x343070), error = c(0xFF6B70), errorFill = c(0x4A1D22), hintRegion = c(0x3A2F17), hintCell = c(0x8A6118),
     accent = c(0xA49DFF), accentStrong = c(0x5B4FE6), secondaryText = c(0x9C9AB5), flameStart = c(0xFF5A3C), flameEnd = c(0xFFC05A),
-    freeze = c(0x5DB8FF), success = c(0x4ADE80), isDark = true,
+    freeze = c(0x5DB8FF), success = c(0x4ADE80), isDark = true, coverRegion = c(0x302A4D),
 )
 
 val LocalPalette = staticCompositionLocalOf { LightPalette }

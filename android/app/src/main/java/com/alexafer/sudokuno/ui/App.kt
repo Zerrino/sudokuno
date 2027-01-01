@@ -26,11 +26,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import com.alexafer.sudokuno.i18n.L
 import com.alexafer.sudokuno.kit.PuzzleCode
+import com.alexafer.sudokuno.kit.coach.Tactic
 import com.alexafer.sudokuno.model.AppModel
 import com.alexafer.sudokuno.model.Challenge
 import com.alexafer.sudokuno.model.CompletionSummary
@@ -45,7 +47,7 @@ import kotlinx.coroutines.withContext
 import java.net.URI
 import java.net.URLDecoder
 
-enum class Route { HOME, STREAK, STATS, SETTINGS, LEADERBOARD, ENTER_CODE, CREATOR, HISTORY, LEGENDS, MY_GRIDS, EXPLAIN, PLAYBACK }
+enum class Route { HOME, STREAK, STATS, SETTINGS, LEADERBOARD, ENTER_CODE, CREATOR, HISTORY, LEGENDS, MY_GRIDS, EXPLAIN, PLAYBACK, TECHNIQUES }
 
 /**
  * Navigation et lancement des parties (équivalent du Router iOS). `scope` : celui d'`AppViewModel`, pour qu'une partie en
@@ -61,21 +63,29 @@ class Router(private val scope: CoroutineScope) {
 
     val current: Route get() = stack.last()
     fun push(r: Route) { stack.add(r) }
-    /** Grille (chiffres de départ) dont on montre la résolution expliquée. */
-    var explained by mutableStateOf<com.alexafer.sudokuno.kit.Grid?>(null)
+    /** Grille dont on montre la résolution expliquée : le calcul et la place survivent à la rotation. */
+    internal var explained by mutableStateOf<ExplainState?>(null)
         private set
-    fun explain(givens: com.alexafer.sudokuno.kit.Grid) { explained = givens; push(Route.EXPLAIN) }
+    fun explain(givens: com.alexafer.sudokuno.kit.Grid) { explained?.stop(); explained = ExplainState(givens, scope); push(Route.EXPLAIN) }
+    /** Fiche de technique ouverte par-dessus l'écran en cours (liste, explication, partie), qui garde sa place. */
+    internal var technique by mutableStateOf<TechniqueState?>(null)
+        private set
+    fun openTechnique(t: Tactic) { technique = TechniqueState(t) }
+    fun closeTechnique() { technique = null }
     /** Partie de l'historique qu'on revoit coup par coup. */
     var reviewed by mutableStateOf<com.alexafer.sudokuno.model.HistoryEntry?>(null)
         private set
     fun review(entry: com.alexafer.sudokuno.model.HistoryEntry) { reviewed = entry; push(Route.PLAYBACK) }
-    fun pop() { if (stack.size > 1) stack.removeAt(stack.lastIndex) }
+    fun pop() { if (stack.size > 1 && stack.removeAt(stack.lastIndex) == Route.EXPLAIN) explained?.stop() }
 
     fun play(message: String? = null, make: suspend () -> GameSession) {
         if (loadingMessage != null) return
         loadingMessage = message ?: L("Préparation de la grille…")
         loading = scope.launch {
-            try { activeGame = make() } finally { loadingMessage = null }
+            try {
+                activeGame = make()
+                closeTechnique() // la partie qui s'ouvre (lien reçu) ne reste pas cachée sous une fiche
+            } finally { loadingMessage = null }
         }
     }
 
@@ -108,7 +118,9 @@ fun SudokunoApp(model: AppModel, router: Router) {
 
     Box(Modifier.fillMaxSize().background(p.background).semantics { testTagsAsResourceId = true }) {
         val game = router.activeGame
-        if (game != null) {
+        val technique = router.technique
+        // Fiche ouverte : TalkBack n'atteint plus l'écran du dessous.
+        Box(if (technique != null) Modifier.clearAndSetSemantics {} else Modifier) { if (game != null) {
             BackHandler { model.save(game); router.activeGame = null }
             GameScreen(model, router, game)
         } else {
@@ -126,7 +138,12 @@ fun SudokunoApp(model: AppModel, router: Router) {
                 Route.MY_GRIDS -> MyGridsScreen(model, router)
                 Route.EXPLAIN -> router.explained?.let { ExplainScreen(it, router) }
                 Route.PLAYBACK -> router.reviewed?.let { PlaybackScreen(model, it, router) }
+                Route.TECHNIQUES -> TechniquesScreen(router)
             }
+        } }
+        if (technique != null) {
+            BackHandler { router.closeTechnique() }
+            TechniqueScreen(technique, fromList = game == null && router.current == Route.TECHNIQUES) { router.closeTechnique() }
         }
         // Lien impossible à ouvrir : dit au joueur, la partie en cours reste ouverte.
         router.linkProblem?.let { problem ->

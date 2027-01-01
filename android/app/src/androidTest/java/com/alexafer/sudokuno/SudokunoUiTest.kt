@@ -448,7 +448,7 @@ class SudokunoUiTest {
             rule.waitForIdle()
         }
         assertTrue("Une preuve par l'absurde doit être affichée", found)
-        rule.waitText("on raisonne par l'absurde")
+        rule.waitText("On raisonne par l'absurde")
         rule.waitText("Contradiction")
         snap("99c-explication-legende")
         // Le coach : comment repérer la technique, puis l'hypothèse déroulée sur la grille.
@@ -467,7 +467,7 @@ class SudokunoUiTest {
 
     private fun has(tag: String) = rule.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
     private fun text(tag: String) =
-        rule.onNodeWithTag(tag, useUnmergedTree = true).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.joinToString() ?: ""
+        rule.onNodeWithTag(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.joinToString() ?: ""
 
     private fun coach(theme: String) {
         val grid = "9..31..8.....7...586.5.4..16.......2...84....3....7.....1...2...8....37..9.....18"
@@ -488,20 +488,20 @@ class SudokunoUiTest {
         rule.onNodeWithTag("explainTechnique").assertIsDisplayed()
         snap("97b-coach-chaine-ensemble-$theme")
         checkNotesAreWhereLinksEnd()
-        assertTrue(description("explainReason").contains("ligne 2, colonne 2"))
+        assertTrue(description("explainBeat-1").contains("ligne 2, colonne 2"))
         tap("explainBeats")
         rule.waitTag("explainCurrentBeat")
         rule.onNodeWithTag("explainTechnique").assertIsDisplayed()
         assertTrue("seule la phrase en cours est affichée", !has("explainReason") && !has("explainBeat-1"))
         rule.onNodeWithTag("explainBeatBack").assertIsNotEnabled()
-        rule.waitText("1 / 9")
+        rule.waitText("1 / 10")
         tap("explainBeatForward")
         tap("explainBeatForward")
-        rule.waitText("3 / 9")
+        rule.waitText("3 / 10")
         rule.onNodeWithTag("explainLegend").assertExists()
         snap("97c-coach-deuxieme-lien-$theme")
-        repeat(6) { tap("explainBeatForward") }
-        rule.waitText("9 / 9")
+        repeat(7) { tap("explainBeatForward") }
+        rule.waitText("10 / 10")
         rule.onNodeWithTag("explainBeatForward").assertIsNotEnabled()
         snap("97d-coach-conclusion-$theme")
         // L'étape suivante a moins de temps : on revient à sa vue d'ensemble.
@@ -514,7 +514,7 @@ class SudokunoUiTest {
         rule.waitTag("explainBeat-1")
         tap("explainBeat-1")
         rule.waitTag("explainCurrentBeat")
-        rule.waitText("2 / 9")
+        rule.waitText("2 / 10")
         tap("explainBeatStop")
         rule.waitTag("explainBeats")
     }
@@ -540,6 +540,30 @@ class SudokunoUiTest {
         android.util.Log.i("SudokunoUiTest", "notes mesurées : $notes, écart maximal avec les liens : $worst px (case : ${side / 9f} px)")
         assertTrue("$notes notes mesurées", notes > 80)
         assertTrue("écart de $worst px", worst <= 2f)
+    }
+
+    /** Accueil → Techniques → une fiche, son exemple déroulé jusqu'au bout, puis la technique suivante (`test15` d'iOS). */
+    @Test fun t15b_fichesDeTechniques() {
+        launch()
+        rule.waitTag("level-F")
+        tap("shortcut-Techniques")
+        rule.waitTag("technique-fullHouse")
+        snap("100-techniques-liste")
+        rule.onNodeWithTag("techniqueSearch").performTextInput("x-wing")
+        rule.waitTag("technique-xWing")
+        rule.onNodeWithTag("technique-xWing").performClick()
+        rule.waitTag("explainCurrentBeat", 10_000)
+        assertEquals("X-Wing", text("techniqueName"))
+        var guard = 0
+        while (!rule.onNodeWithTag("explainBeatForward").fetchSemanticsNode().config.contains(SemanticsProperties.Disabled) && guard++ < 20) tap("explainBeatForward")
+        rule.onNodeWithTag("explainBoard").assertIsDisplayed()
+        snap("101-fiche-x-wing")
+        // Changer de technique depuis le dernier temps : le nouvel exemple peut en avoir moins.
+        tap("techniqueNext")
+        rule.waitUntil(5_000) { text("techniqueName") == "Swordfish" }
+        rule.onNodeWithTag("back").performClick()
+        rule.waitTag("technique-xWing") // la recherche est gardée
+        assertTrue(!has("technique-fullHouse"))
     }
 
     /** Le réglage « Techniques de solution unique » change l'explication. */
