@@ -8,7 +8,7 @@ import com.alexafer.sudokuno.kit.Solver
 import com.alexafer.sudokuno.kit.Sudoku
 
 // Exercices par technique du Coach. Les grilles sont trouvées et vérifiées À L'AVANCE (`tools/coach/forge`), puis livrées dans
-// un fichier texte commun à iOS et Android (`tools/coach/banque/practice-bank.txt`). L'app ne fait que tirer une ligne, la
+// un fichier texte commun à iOS et Android (`practice-bank.txt`, dans les ressources du moteur Swift). L'app ne fait que tirer une ligne, la
 // transformer (chiffres, lignes, colonnes, transposition) et vérifier le résultat par UNE recherche du Coach.
 //
 // Traduction de PracticeBank.swift, à garder identique (mêmes tirages, dans le même ordre) : le corpus
@@ -266,15 +266,18 @@ class PracticeBank(text: String) {
         return null
     }
 
-    internal companion object {
+    companion object {
+        /** La banque livrée, lue au premier usage. À appeler hors du fil de l'écran. */
+        val shared: PracticeBank by lazy { PracticeBank(PracticeBank::class.java.getResource("/practice-bank.txt")!!.readText()) }
+
         /** Essais de variantes avant de rendre la grille d'origine. */
-        const val ATTEMPTS = 6
+        internal const val ATTEMPTS = 6
 
         /** Les fins de ligne reconnues par Swift (`Character.isNewline`). */
         private val LINE_ENDS = charArrayOf('\n', '\r', '\u000B', '\u000C', '\u0085', '\u2028', '\u2029')
 
         /** Le coup de la technique dans cet état, s'il existe, s'il fait quelque chose et s'il est conforme à la solution. */
-        fun check(e: PracticeExercise, solution: Grid): CoachStep? = e.step(solution)?.takeIf { s ->
+        internal fun check(e: PracticeExercise, solution: Grid): CoachStep? = e.step(solution)?.takeIf { s ->
             s.tactic == e.tactic && (s.placements.isNotEmpty() || s.eliminations.isNotEmpty()) &&
                 s.placements.all { e.values[it.cell] == 0 && solution[it.cell] == it.digit } &&
                 s.eliminations.all { e.candidates[it.cell] and Sudoku.bit(it.digit) != 0 && solution[it.cell] != it.digit }

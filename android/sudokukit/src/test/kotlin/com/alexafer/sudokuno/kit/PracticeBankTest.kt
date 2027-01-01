@@ -22,14 +22,14 @@ import java.io.File
 
 /**
  * Les exercices par technique, traduction de PracticeBankTests.swift et PracticeCorpusTests.swift. La banque
- * `tools/coach/banque/practice-bank.txt` est commune à iOS et Android. Le corpus `tools/exercices-corpus.txt` est calculé par le
+ * `practice-bank.txt` est commune à iOS et Android. Le corpus `tools/exercices-corpus.txt` est calculé par le
  * moteur Swift (format : PracticeCorpusTests.swift) : ne jamais le modifier d'ici, corriger le Kotlin.
  * Le rejeu de chaque exercice depuis ses départs (usages, techniques plus simples) reste côté Swift.
  */
 class PracticeBankTest {
     private companion object {
         fun tool(path: String): File = generateSequence(File("").absoluteFile) { it.parentFile }.map { File(it, "tools/$path") }.first { it.isFile }
-        val bank by lazy { PracticeBank(tool("coach/banque/practice-bank.txt").readText()) }
+        val bank get() = PracticeBank.shared
     }
 
     private fun shelf(t: Tactic) = bank.shelves.getValue(t).exercises
@@ -91,7 +91,7 @@ class PracticeBankTest {
 
     /** Chaque exercice, sans exception : la ligne se relit et se réécrit à l'identique, et le moteur Kotlin retrouve le coup écrit. */
     @Test fun everyMoveIsFoundAgain() {
-        val written = tool("coach/banque/practice-bank.txt").readLines().filter { it.isNotEmpty() && it[0] != '#' && it[0] != '@' }
+        val written = PracticeBank::class.java.getResource("/practice-bank.txt")!!.readText().lines().filter { it.isNotEmpty() && it[0] != '#' && it[0] != '@' }
         val all = Tactic.entries.flatMap { t -> shelf(t) }
         assertEquals(written.size, all.size)
         // L'origine n'est pas gardée à la lecture : on compare sans elle.

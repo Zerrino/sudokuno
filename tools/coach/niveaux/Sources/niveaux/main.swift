@@ -17,9 +17,11 @@ case "mesurer": mesurer(args)   // mesurer <fichier etiquette;grille>
 case "noter": noter(args)       // noter <fichier>
 case "variantes": variantes(args) // variantes <fichier> <n>
 case "choix": choix(args)       // choix <fichier>
-case "banque": banque(args)     // banque <niveau> <combien> <graine> <secondes>
+case "fabriquer": fabriquer(args) // fabriquer <niveau> <dossier> <secondes>
+case "assembler": assembler(args) // assembler <réserve> <Resources>
+case "relire": relire(args)     // relire <Resources> <fichier> <de> <à>
 case "points": points(args)     // points <banque ou fichier>
-default: print("tirer | mesurer | noter | variantes | choix | banque | points")
+default: print("tirer | mesurer | noter | variantes | choix | fabriquer | assembler | relire | points")
 }
 
 /// Grilles du générateur actuel (figé) et grilles sans contrainte de niveau.

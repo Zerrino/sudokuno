@@ -1,6 +1,7 @@
 # Niveaux calculés avec le Coach : étude et proposition
 
-01/01/2027, sur HEAD 434e6dd (moteur iOS identique à 317a176). Prototype : rien n'est branché dans l'app.
+01/01/2027, sur HEAD 434e6dd (moteur iOS identique à 317a176). La banque, le code `B` et la
+liste du jour sont dans le moteur iOS (sections 12 à 14) ; l'app ne s'en sert pas encore.
 Le générateur, `Grader` et `Scoring` actuels ne changent pas.
 
 ## 1. La proposition
@@ -149,7 +150,7 @@ données brutes n'ont pas été trouvées en téléchargement.
 
 ## 6. Banque d'essai
 
-`tools/coach/niveaux/banque/essai.csv`, 1 200 grilles, toutes à symétrie centrale. Un cœur de Mac M3, priorité basse.
+Remplacée par la banque livrée (section 12). 1 200 grilles, toutes à symétrie centrale. Un cœur de Mac M3, priorité basse.
 
 | Niveau | Essais pour 200 | Réussite | Temps | Chiffres donnés (médiane) | Notes |
 |---|---|---|---|---|---|
@@ -212,11 +213,11 @@ Les anciens records restent battables. Ceux d'Expert, et dans une moindre mesure
 
 | Sujet | Fichiers |
 |---|---|
-| Note | `Coach/PuzzleCanon`, `PuzzleProfile`, `PuzzleRating`, `PuzzleVariant` (Swift livré, Kotlin à porter avec un corpus commun) |
-| Banque | nouveau `PuzzleBank` (Swift et Kotlin) et un fichier de ressources commun ; `Package.swift` pour la ressource |
-| Code partagé | `PuzzleCode.swift`, `PuzzleCode.kt` : nouvelle lettre, grille + note + contrôle ; les anciens codes ne bougent pas |
+| Note | `Coach/PuzzleCanon`, `PuzzleProfile`, `PuzzleRating`, `PuzzleVariant` (Swift et Kotlin livrés, corpus commun `tools/niveaux-corpus.txt`) |
+| Banque | `PuzzleBank.swift` livré, Kotlin à écrire ; fichiers communs (section 12) |
+| Code partagé | `PuzzleCode.swift` livré, `PuzzleCode.kt` à écrire (section 13) |
 | Fabrication | `PuzzleFactory.swift` et son équivalent Android : nouvelle partie depuis la banque |
-| Grille du jour | liste figée datée, branchée avant `DailySchedule` ; avant la date, chemin actuel |
+| Grille du jour | `DailyList` livré, sans date (section 14), Kotlin à écrire |
 | Bac à sable | `CreatorView`, `MyGridsView` : note à la place de l'ancien niveau ; `PuzzleAnalysis` inchangé |
 | App | `AppModel` (tirage, statistiques), `HomeView`, `StatsView`, `HistoryView`, `PlaybackView`, `CompletionView`, `ShareContent`, `EnterCodeView`, équivalents Android |
 | Textes | `tools/translations.py`, fiches du magasin, notes de vérification (règle 5.6) |
@@ -238,11 +239,11 @@ Points à surveiller :
 
 ## 10. Non vérifié, doutes
 
-- Diabolique : 30 % des grilles de la banque ont `alignedPair` pour sommet, une technique pénible à suivre. À juger en
-  jouant.
-- Difficile : les notes basses manquent (2 grilles à 3,3, aucune à 3,2), car on exige deux passages.
+- Expert : 35 grilles sur 2 000 seulement à 4,2 et 4,3. Deux passages du niveau et le barème de l'effort mènent vite à 4,4.
+- Facile : environ 4 % des grilles ont plus de 45 chiffres donnés (60 au plus), toutes notées 1,2 à 1,4. Une limite est possible, mais
+  avant la sortie : ensuite, la liste du jour est figée.
 - Aucune grille n'a été jouée par une personne. Aucune comparaison directe avec la note de Sudoku Explainer ou de HoDoKu.
-- Kotlin, app, ressources et nouveau code : non écrits.
+- Kotlin (banque, code, liste) et app : non écrits.
 - La banque Légende a été faite en trois passages, et 4 grilles à `krakenFish` ou `deathBlossom` ont été remplacées.
 
 ## 11. Rejouer
@@ -254,13 +255,82 @@ $B mesurer anciennes.txt > mesures.jsonl    # coup par coup
 $B noter anciennes.txt > notes.csv
 $B variantes echantillon.txt 20             # stabilité
 $B choix echantillon.txt                    # coups possibles
-$B banque 3 200 1000000 600 > difficile.csv # niveau, nombre, graine, secondes au plus
-$B points difficile.csv                     # score figé
-python3 -I analyse/verifier_banque.py difficile.csv   # fichier sans ligne d'en-tête
+$B fabriquer 3 <réserve> 560                # niveau, dossier, secondes au plus ; relancer pour continuer
+$B points <réserve>/niveau3.csv             # score figé
+R=../../../ios/Packages/SudokuKit/Sources/SudokuKit/Resources
+$B assembler <réserve> $R                   # écrit les deux .bin
+$B relire $R puzzle-bank 0 10000            # recalcule note, solution, contrôles ; idem daily-puzzles
+python3 -I analyse/verifier_fichiers.py $R/puzzle-bank.bin $R/daily-puzzles.bin
 ```
 
-Tests : `swift test -c release -Xswiftc -enable-testing --filter PuzzleRatingTests`. `analyse/temps_humains.py` refait le
+Tests : `swift test -c release -Xswiftc -enable-testing --filter "PuzzleRatingTests|PuzzleBankTests"`. `analyse/temps_humains.py` refait le
 tableau par note de la section 4.
+
+## 12. Banque livrée
+
+10 000 grilles pour les parties, 1 512 pour la grille du jour. Mêmes contrôles que la banque d'essai.
+
+| Niveau | Grilles | Chiffres donnés (médiane) | Notes : nombre de grilles |
+|---|---|---|---|
+| Facile | 2 000 | 26 à 60 (34) | 1,2 : 200 ; 1,3 : 300 ; 1,4 : 293 ; 1,5 : 292 ; 1,6 : 307 ; 1,7 : 302 ; 1,8 : 306 |
+| Moyen | 2 000 | 22 à 38 (28) | 2,2 : 296 ; 2,3 : 313 ; 2,4 : 305 ; 2,5 : 288 ; 2,6 : 294 ; 2,7 : 276 ; 2,8 : 228 |
+| Difficile | 2 000 | 23 à 40 (28) | 3,1 : 63 ; 3,2 : 139 ; 3,3 : 144 ; 3,4 : 181 ; 3,5 : 210 ; 3,6 : 426 ; 3,7 : 412 ; 3,8 : 425 |
+| Expert | 2 000 | 23 à 39 (28) | 4,2 : 2 ; 4,3 : 33 ; 4,4 : 346 ; 4,5 : 409 ; 4,6 : 398 ; 4,7 : 407 ; 4,8 : 405 |
+| Diabolique | 2 000 | 22 à 35 (28) | 5,2 : 18 ; 5,3 : 105 ; 5,4 : 315 ; 5,5 : 437 ; 5,6 : 439 ; 5,7 : 436 ; 5,8 : 250 |
+
+- Difficile : 487 grilles à un seul passage du niveau (24 %), notées de 3,1 à 3,4. Toutes les autres, d'Expert et Diabolique
+  comprises, en ont au moins deux.
+- Diabolique : 200 grilles à `alignedPair` (10 %).
+- Les 11 512 solutions sont différentes, même après transformation, tous niveaux et les deux fichiers confondus.
+- L'outil a recalculé les 11 512 notes dans les fichiers finals. `verifier_fichiers.py`, écrit sans le moteur, a relu le format,
+  résolu les 11 512 grilles et cherché les doublons. Zéro défaut des deux côtés.
+
+**Fabrication.** `fabriquer` n'écrit que des grilles acceptées, avec leur graine. Une ligne coupée est oubliée, et la reprise repart
+après la dernière graine : Moyen, arrêté de force puis repris, a donné le même fichier à l'octet près qu'en une fois. Environ
+55 minutes de calcul en tout. La réserve (3 Mo de CSV) n'est pas dans le dépôt.
+
+**Emplacement unique** : `ios/Packages/SudokuKit/Sources/SudokuKit/Resources/`, `puzzle-bank.bin` (265 491 octets) et
+`daily-puzzles.bin` (39 998 octets).
+
+- iOS : `resources: [.process("Resources")]` dans `Package.swift`, lu par `Bundle.module`.
+- Android, dans `sudokukit/build.gradle.kts`, puis `getResourceAsStream("/puzzle-bank.bin")` :
+
+```kotlin
+sourceSets.main { resources.srcDir(rootDir.resolve("../ios/Packages/SudokuKit/Sources/SudokuKit/Resources")) }
+```
+
+**Format 1** : décrit en tête de `PuzzleFile` (`PuzzleBank.swift`). En-tête `SKNB`, format, édition, version de la note, nombre de
+sections ; par section, niveau et nombre ; par grille, note puis les bits d'un code `C` ; somme de contrôle à la fin. Environ 26 octets
+par grille.
+
+**Tirage** : `PuzzleBank.shared.draw(niveau, given:, seed:)`. L'app garde les identifiants donnés. Quand le niveau est épuisé,
+`restarted` est vrai : l'app retire les identifiants de ce niveau, puis ajoute le nouveau. Un identifiant contient l'édition :
+refaire la banque demande une nouvelle édition (`assembler`), sinon d'anciens identifiants désigneraient d'autres grilles.
+
+## 13. Code `SKN1-B-…`
+
+Symboles de la grille comme dans un code `C`, puis deux pour la note, deux de contrôle. Environ 60 caractères.
+
+- Contrôle modulo 1021 : un symbole changé, ou deux échangés, sont toujours refusés. Le contrôle des codes `C` (modulo 31, figé) laisse
+  passer un « 0 » tapé « Z », et l'inverse.
+- La note est après la grille : la lettre `B` tapée `C`, ou l'inverse, est toujours refusée.
+- `PuzzleFactory.isConfirmed(code)` : la note est-elle du niveau calculé ? Sinon, `PuzzleFactory.make` rend la même grille avec son
+  code `C` : elle se joue comme une grille créée.
+- Une note confirmée ne prouve pas que la grille vient de la banque : un joueur peut en fabriquer une bonne.
+- La même grille peut avoir plusieurs codes (`C`, ou `B` avec un autre dixième). « Déjà jouée » et « hors classement » doivent comparer
+  `code.grid`, pas le code : sinon on apprend une grille, puis on la rejoue classée.
+
+## 14. Grille du jour
+
+`DailyList.firstDay` vaut `nil` : aucune date n'est choisie et l'ancien chemin sert partout.
+
+- Liste de 216 semaines, du lundi au dimanche, aux niveaux de `DailySchedule`. Elle commence au lundi de la semaine de bascule :
+  au moins 1 506 jours sans répétition, quel que soit le jour choisi.
+- Ensuite (proposition), elle recommence, chaque grille présentée autrement selon le jour : même note, même niveau, sans fin.
+- Une fois la date publiée, ne plus changer ni la date ni `daily-puzzles.bin`.
+- Le jour où la date est posée, un test échoue exprès : y écrire les grilles de la veille et du jour de bascule.
+
+`tools/puzzle-bank-corpus.txt` : valeurs fixes (fichiers, tirages, codes, jours) à comparer en Kotlin.
 
 ## Sources
 

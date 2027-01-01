@@ -1,25 +1,78 @@
 import Foundation
 import SudokuKit
 
-/// Une grille de la banque, avec ce qui permet de la refaire (`graine`).
+/// Une grille de la réserve. `seed` : la graine qui la refait, avec la recette du niveau.
 struct BankGrid { let puzzle: Grid, solution: Grid, rating: PuzzleRating, key: String }
 
+/// Ce qu'on veut dans un niveau. `total` : banque des parties plus grille du jour.
+struct Recette {
+    let niveau: Int
+    let total: Int
+    /// Dixièmes acceptés, et combien de grilles au plus pour chacun.
+    let dixiemes: [Int: Int]
+    /// Difficile seulement : grilles à un seul passage du niveau, gardées pour les notes basses (en tout, et par dixième).
+    var seuls = 0, seulsParNote = 0, notesSeules: ClosedRange<Int> = 0...0
+    /// Grilles au plus dont la technique la plus dure est `alignedPair`.
+    var paires = Int.max
+    /// Quand un niveau piétine (les notes basses d'Expert sont rares), ses quotas par dixième s'élargissent à partir de ce nombre.
+    var elargi: (apres: Int, max: Int)?
+
+    static func de(_ n: Int) -> Recette {
+        /// Au plus `part` % du total par dixième.
+        func parts(_ notes: ClosedRange<Int>, _ part: Int, _ total: Int) -> [Int: Int] { Dictionary(uniqueKeysWithValues: notes.map { ($0, total * part / 100) }) }
+        switch n {
+        case 1: return Recette(niveau: 1, total: 2240, dixiemes: parts(12...18, 15, 2240))
+        case 2: return Recette(niveau: 2, total: 2460, dixiemes: parts(22...28, 15, 2460))
+        case 3: return Recette(niveau: 3, total: 2460, dixiemes: parts(31...38, 21, 2460), seuls: 600, seulsParNote: 175, notesSeules: 31...34)
+        case 4: return Recette(niveau: 4, total: 2460, dixiemes: parts(42...48, 18, 2460), elargi: (2202, 500))
+        default: return Recette(niveau: 5, total: 2010, dixiemes: parts(52...58, 22, 2000), paires: 200)
+        }
+    }
+}
+
+/// Ce qui est déjà fait : les quotas ne dépendent que des grilles acceptées, dans l'ordre des graines.
+struct Reserve {
+    let recette: Recette
+    var n = 0, parNote: [Int: Int] = [:], seuls = 0, seulsParNote: [Int: Int] = [:], paires = 0, vues: Set<String> = []
+
+    func quota(_ tenths: Int) -> Int? {
+        recette.dixiemes[tenths].map { q in recette.elargi.map { n >= $0.apres ? max(q, $0.max) : q } ?? q }
+    }
+
+    /// La technique du niveau sert au moins deux fois (pas de goulot unique), sauf les Difficile à note basse.
+    func convient(_ r: PuzzleRating) -> Bool {
+        guard let max = quota(r.tenths), parNote[r.tenths, default: 0] < max else { return false }
+        if r.hardest == .alignedPair, paires >= recette.paires { return false }
+        if recette.niveau < 3 || r.passagesAtLevel >= 2 { return true }
+        return recette.notesSeules.contains(r.tenths) && seuls < recette.seuls && seulsParNote[r.tenths, default: 0] < recette.seulsParNote
+    }
+
+    var plusBas: Int { recette.dixiemes.keys.filter { parNote[$0, default: 0] < quota($0)! }.min() ?? 99 }
+
+    mutating func ajoute(tenths: Int, hardest: String, auNiveau: Int, cle: String) -> Bool {
+        guard vues.insert(cle).inserted else { return false }
+        n += 1
+        parNote[tenths, default: 0] += 1
+        if hardest == Tactic.alignedPair.rawValue { paires += 1 }
+        if recette.niveau >= 3, auNiveau < 2 { seuls += 1; seulsParNote[tenths, default: 0] += 1 }
+        return true
+    }
+}
+
 /// Un essai : solution au hasard, retrait symétrique jusqu'à la grille minimale, puis retour de chiffres (par paires
-/// symétriques) tant qu'elle est trop dure. Les grilles sont notées telles quelles pendant la recherche, et sur la forme
-/// canonique à la fin. Même graine, même grille.
-func essai(niveau: Int, graine: UInt64, ouvertes: Set<Int>, motifs: inout [String: Int]) -> BankGrid? {
+/// symétriques) tant qu'elle ne convient pas. Les grilles sont notées telles quelles pendant la recherche, et sur la forme
+/// canonique à la fin. Même graine et mêmes quotas, même grille.
+func essai(_ reserve: Reserve, graine: UInt64, motifs: inout [String: Int]) -> BankGrid? {
     func refus(_ m: String) -> BankGrid? { motifs[m, default: 0] += 1; return nil }
+    let niveau = reserve.recette.niveau, bas = reserve.plusBas
     var rng = SeededRandom(seed: graine)
     var (p, sol) = Generator.minimalPuzzle(rng: &rng)
     func brute() -> PuzzleRating? { PuzzleRating(PuzzleProfile(asPresented: p, solution: sol)) }
     guard var r = brute() else { return refus("sans note") }
-    guard let bas = ouvertes.min() else { return nil }
     if r.tenths < bas { return refus("trop facile") }
     var paires = (0...40).filter { p[$0] == 0 }
     rng.shuffle(&paires)
-    // Pas de goulot unique : la technique du niveau doit servir au moins deux fois.
-    func convient(_ r: PuzzleRating) -> Bool { ouvertes.contains(r.tenths) && (!(3...5).contains(niveau) || r.passagesAtLevel >= 2) }
-    while !convient(r) {
+    while !reserve.convient(r) {
         guard let i = paires.popLast() else { return refus("rien a ce niveau") }
         p[i] = sol[i]; p[80 - i] = sol[80 - i]
         guard let n = brute() else { return refus("sans note") }
@@ -39,36 +92,46 @@ func essai(niveau: Int, graine: UInt64, ouvertes: Set<Int>, motifs: inout [Strin
         let plusDure = u.tactics.last(where: { !$0.tactic.needsUniqueness })?.tactic
         if PuzzleRating.levelNumber(plusDure) < niveau { return refus("raccourci d'unicite") }
     }
-    // Le score (figé) ne connaît pas toutes les techniques du Coach : hors Légende, il doit savoir déduire chaque chiffre.
-    if niveau < 6, Grader.grade(p) == .legende { return refus("score bloque") }
+    // Le score (figé) ne connaît pas toutes les techniques du Coach : il doit savoir déduire chaque chiffre.
+    if Grader.grade(p) == .legende { return refus("score bloque") }
     let canon = PuzzleCanon.canonical(p, solution: sol)
-    guard let final = PuzzleRating(PuzzleProfile(asPresented: canon.puzzle, solution: canon.solution)), ouvertes.contains(final.tenths)
+    guard let final = PuzzleRating(PuzzleProfile(asPresented: canon.puzzle, solution: canon.solution)), !final.usesLastResort, reserve.convient(final)
     else { return refus("note finale") }
     return BankGrid(puzzle: p, solution: sol, rating: final, key: canon.solution.string)
 }
 
-/// banque <niveau 1-6> <combien> <graine de départ> <secondes au plus>
-func banque(_ a: [String]) {
-    let niveau = Int(a[2])!, combien = Int(a[3])!, depart = UInt64(a[4])!, limite = Double(a[5])!
+/// fabriquer <niveau 1-5> <dossier> <secondes au plus>
+///
+/// Complète `<dossier>/niveau<n>.csv`. Relancer la même commande reprend après la dernière graine écrite : le fichier final
+/// est le même, quelles que soient les interruptions. Colonnes : niveau ; note ; technique ; passages ; du niveau ;
+/// chiffres donnés ; graine ; grille ; solution ; solution canonique.
+func fabriquer(_ a: [String]) {
+    let recette = Recette.de(Int(a[2])!), chemin = a[3] + "/niveau\(a[2]).csv", limite = Double(a[4])!
     let t0 = Date()
-    var motifs: [String: Int] = [:], vues: Set<String> = [], parNote: [Int: Int] = [:], n = 0, essais: UInt64 = 0
-    while n < combien, Date().timeIntervalSince(t0) < limite {
-        let g = depart + essais
-        essais += 1
-        // Un dixième reçoit au plus un septième des grilles (Facile, Moyen) ou un quart (au-dessus, où les notes basses sont
-        // rares) : le niveau a des grilles de notes variées.
-        // On vise l'intérieur du niveau (x,2 à x,8), pas la frontière.
-        let ouvertes = niveau == 6 ? Set(60...69) : Set((niveau * 10 + 2...niveau * 10 + 8).filter { parNote[$0, default: 0] < (niveau < 3 ? (combien + 6) / 7 : (combien + 3) / 4) })
-        guard let b = essai(niveau: niveau, graine: g, ouvertes: ouvertes, motifs: &motifs) else { continue }
-        guard vues.insert(b.key).inserted else { motifs["solution deja vue", default: 0] += 1; continue }
-        n += 1
-        parNote[b.rating.tenths, default: 0] += 1
-        let r = b.rating
-        print(niveau, r.tenths, r.hardest?.rawValue ?? "-", r.passages, r.passagesAtLevel, b.puzzle.clueCount, g, b.puzzle.string, b.solution.string, separator: ";")
+    var reserve = Reserve(recette: recette), graine = UInt64(recette.niveau) * 1_000_000_000_000, motifs: [String: Int] = [:], essais = 0
+    // Une ligne coupée par un arrêt brutal est oubliée, puis refaite.
+    let lignes = ((try? String(contentsOfFile: chemin, encoding: .utf8)) ?? "").split(separator: "\n", omittingEmptySubsequences: false).dropLast()
+    for l in lignes {
+        let c = l.split(separator: ";").map(String.init)
+        precondition(c.count == 10 && reserve.ajoute(tenths: Int(c[1])!, hardest: c[2], auNiveau: Int(c[4])!, cle: c[9]), "réserve abîmée : \(l)")
+        graine = UInt64(c[6])! + 1
     }
-    let s = Date().timeIntervalSince(t0)
-    let m = motifs.sorted { $0.value > $1.value }.map { "\($0.key) \($0.value)" }.joined(separator: ", ")
-    FileHandle.standardError.write(Data("niveau \(niveau): \(n) grilles, \(essais) essais, \(String(format: "%.1f", s)) s ; refus : \(m)\n".utf8))
+    try! lignes.map { $0 + "\n" }.joined().write(toFile: chemin, atomically: true, encoding: .utf8)
+    let sortie = FileHandle(forWritingAtPath: chemin)!
+    sortie.seekToEndOfFile()
+    let avant = reserve.n
+    while reserve.n < recette.total, Date().timeIntervalSince(t0) < limite {
+        let g = graine
+        graine += 1; essais += 1
+        guard let b = essai(reserve, graine: g, motifs: &motifs) else { continue }
+        let r = b.rating, nom = r.hardest?.rawValue ?? "-"
+        guard reserve.ajoute(tenths: r.tenths, hardest: nom, auNiveau: r.passagesAtLevel, cle: b.key) else { motifs["solution deja vue", default: 0] += 1; continue }
+        let c = ["\(recette.niveau)", "\(r.tenths)", nom, "\(r.passages)", "\(r.passagesAtLevel)", "\(b.puzzle.clueCount)", "\(g)", b.puzzle.string, b.solution.string, b.key]
+        sortie.write(Data((c.joined(separator: ";") + "\n").utf8))
+    }
+    let m = motifs.sorted { ($1.value, $0.key) < ($0.value, $1.key) }.map { "\($0.key) \($0.value)" }.joined(separator: ", ")
+    print("niveau \(recette.niveau) : \(reserve.n)/\(recette.total) (+\(reserve.n - avant)), \(essais) essais, \(Int(Date().timeIntervalSince(t0))) s ; un seul passage \(reserve.seuls), paires alignées \(reserve.paires)")
+    print("  notes", reserve.parNote.sorted { $0.key < $1.key }.map { "\($0.key):\($0.value)" }.joined(separator: " "), "; refus :", m)
 }
 
 /// Ce que le score figé (`Scoring`, v4) donne sur ces grilles, jouées dans l'ordre de l'explication, au temps de référence

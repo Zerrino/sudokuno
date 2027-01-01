@@ -57,6 +57,9 @@ public enum PuzzleCode: Hashable, Codable, Sendable {
     /// Ancien code Diabolique (`SKN1-X-…`, générateur v1, sans chaînes). Toujours lu et rejoué à l'identique ;
     /// les nouvelles parties Diabolique utilisent `.level(.diabolique, …)` (`SKN1-Z-…`, chaînes obligatoires).
     case diaboliqueV1(seed: UInt64)
+    /// Grille de la banque (`SKN1-B-…`) : le code contient la grille et sa note, en dixièmes (10 à 59). La note d'un code reçu
+    /// n'est qu'une affirmation : `PuzzleFactory.make` la vérifie.
+    case bank(Grid, tenths: Int)
 
     /// Version du générateur. Ne JAMAIS modifier le comportement d'une version publiée :
     /// créer une nouvelle version et garder l'ancien code.
@@ -69,14 +72,18 @@ public enum PuzzleCode: Hashable, Codable, Sendable {
         case .daily(let day):
             return "\(Self.prefix)-J-\(day.key)"
         case .custom(let grid):
-            let symbols = Self.encodeCustom(grid)
-            let groups = stride(from: 0, to: symbols.count, by: 4).map { String(symbols[$0..<min($0 + 4, symbols.count)]) }
-            return "\(Self.prefix)-C-" + groups.joined(separator: "-")
+            return "\(Self.prefix)-C-" + Self.grouped(Self.encodeCustom(grid))
+        case .bank(let grid, let tenths):
+            return "\(Self.prefix)-B-" + Self.grouped(Self.encodeBank(grid, tenths: tenths))
         case .level(let level, let seed):
             return Self.seedString(letter: level.codeLetter, level: level, seed: seed)
         case .diaboliqueV1(let seed):
             return Self.seedString(letter: "X", level: .diabolique, seed: seed)
         }
+    }
+
+    private static func grouped(_ symbols: [Character]) -> String {
+        stride(from: 0, to: symbols.count, by: 4).map { String(symbols[$0..<min($0 + 4, symbols.count)]) }.joined(separator: "-")
     }
 
     static func seedString(letter: Character, level: Level, seed: UInt64) -> String {
@@ -97,6 +104,16 @@ public enum PuzzleCode: Hashable, Codable, Sendable {
         switch self {
         case .level(let l, _): l
         case .diaboliqueV1: .diabolique
+        case .bank(_, let tenths): Level(rawValue: tenths / 10 - 1)
+        default: nil
+        }
+    }
+
+    /// La grille écrite dans le code (`C` ou `B`). Deux codes différents peuvent porter la même : pour savoir si une grille a
+    /// déjà été jouée, comparer les grilles, pas les codes.
+    public var grid: Grid? {
+        switch self {
+        case .custom(let g), .bank(let g, _): g
         default: nil
         }
     }
@@ -119,6 +136,14 @@ public enum PuzzleCode: Hashable, Codable, Sendable {
                 switch ch { case "O": "0"; case "I", "L": "1"; default: ch }
             }) else { return nil }
             self = .custom(grid)
+            return
+        }
+
+        if kind == "B" {
+            guard let (grid, tenths) = Self.decodeBank(rest.map { ch in
+                switch ch { case "O": "0"; case "I", "L": "1"; default: ch }
+            }) else { return nil }
+            self = .bank(grid, tenths: tenths)
             return
         }
 
@@ -161,11 +186,23 @@ public enum PuzzleCode: Hashable, Codable, Sendable {
     // Un dernier symbole de contrôle détecte les fautes de frappe.
 
     static func encodeCustom(_ grid: Grid) -> [Character] {
+        var symbols = gridSymbols(grid)
+        symbols.append(alphabet[customChecksum(symbols)])
+        return symbols
+    }
+
+    /// 81 bits de présence, puis 4 bits par chiffre donné : les bits d'une grille, dans les codes `C` et `B` et dans `PuzzleFile`.
+    static func bits(of grid: Grid) -> [Bool] {
         var bits: [Bool] = grid.cells.map { $0 != 0 }
         for v in grid.cells where v != 0 {
             let x = Int(v - 1)
             for k in (0..<4).reversed() { bits.append((x >> k) & 1 == 1) }
         }
+        return bits
+    }
+
+    private static func gridSymbols(_ grid: Grid) -> [Character] {
+        var bits = bits(of: grid)
         while bits.count % 5 != 0 { bits.append(false) }
         var symbols: [Character] = []
         for i in stride(from: 0, to: bits.count, by: 5) {
@@ -173,7 +210,6 @@ public enum PuzzleCode: Hashable, Codable, Sendable {
             for k in 0..<5 { v = v << 1 | (bits[i + k] ? 1 : 0) }
             symbols.append(alphabet[v])
         }
-        symbols.append(alphabet[customChecksum(symbols)])
         return symbols
     }
 
@@ -181,6 +217,10 @@ public enum PuzzleCode: Hashable, Codable, Sendable {
         guard raw.count >= 18, let check = raw.last else { return nil }
         let symbols = Array(raw.dropLast())
         guard alphabet[customChecksum(symbols)] == check else { return nil }
+        return grid(from: symbols)
+    }
+
+    private static func grid(from symbols: [Character]) -> Grid? {
         var bits: [Bool] = []
         for ch in symbols {
             guard let v = alphabet.firstIndex(of: ch) else { return nil }
@@ -202,6 +242,36 @@ public enum PuzzleCode: Hashable, Codable, Sendable {
         }
         let grid = Grid(cells: cells)
         return grid.isConsistent ? grid : nil
+    }
+
+    // MARK: - Grilles de la banque (format B)
+    //
+    // Les symboles de la grille, comme dans un code `C`, puis deux symboles pour la note et deux de contrôle. La note est après
+    // la grille : lu comme un `C` (lettre mal tapée), un code `B` a toujours trop de symboles pour ses chiffres, et l'inverse.
+
+    static func encodeBank(_ grid: Grid, tenths: Int) -> [Character] {
+        let symbols = gridSymbols(grid) + [alphabet[tenths / 32], alphabet[tenths % 32]]
+        let check = bankChecksum(symbols)
+        return symbols + [alphabet[check / 32], alphabet[check % 32]]
+    }
+
+    static func decodeBank(_ raw: [Character]) -> (Grid, Int)? {
+        guard raw.count >= 21 else { return nil }
+        let values = raw.compactMap { alphabet.firstIndex(of: $0) }
+        guard values.count == raw.count else { return nil }
+        let n = raw.count
+        guard values[n - 2] * 32 + values[n - 1] == bankChecksum(Array(raw[0..<(n - 2)])) else { return nil }
+        let tenths = values[n - 4] * 32 + values[n - 3]
+        guard (10...59).contains(tenths), let grid = grid(from: Array(raw[0..<(n - 4)])) else { return nil }
+        return (grid, tenths)
+    }
+
+    /// Somme pondérée modulo 1021, un nombre premier plus grand que tous les écarts et tous les poids : un symbole changé, ou deux
+    /// symboles échangés, se voient toujours. (Le contrôle modulo 31 des codes `C` confond « 0 » et « Z ».)
+    static func bankChecksum(_ symbols: [Character]) -> Int {
+        var sum = 11
+        for (k, ch) in symbols.enumerated() { sum += (k + 1) * (alphabet.firstIndex(of: ch) ?? 0) }
+        return sum % 1021
     }
 
     /// Poids de 1 à 30, jamais nuls modulo 31, même pour un code long.

@@ -78,10 +78,9 @@ public struct PuzzleAnalysis: Sendable, Equatable {
         (0..<81).allSatisfy { (grid[$0] == 0) == (grid[80 - $0] == 0) }
     }
 
-    /// Une grille créée peut-elle être jouée (solution unique) ?
+    /// La grille écrite dans ce code (`C` ou `B`) peut-elle être jouée (solution unique) ?
     public static func isPlayable(_ code: PuzzleCode) -> Bool {
-        if case .custom(let grid) = code { return analyze(grid).isPlayable }
-        return true
+        code.grid.map { analyze($0).isPlayable } ?? true
     }
 }
 

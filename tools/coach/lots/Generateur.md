@@ -6,7 +6,7 @@
 
 | Fichier | Rôle |
 |---|---|
-| `tools/coach/banque/practice-bank.txt` | la banque, 672 Ko (environ 300 Ko compressée) |
+| `ios/Packages/SudokuKit/Sources/SudokuKit/Resources/practice-bank.txt` | la banque, 672 Ko (environ 300 Ko compressée) |
 | `…/Coach/PracticeBank.swift` | lecture, tirage déterministe, variante, vérification |
 | `…/PracticeBankTests.swift` | chaque exercice rejoué depuis ses départs, tirages, fautes |
 | `tools/coach/forge/` | l'outil qui fabrique la banque, jamais livré dans l'app |
@@ -57,12 +57,9 @@ Pour ces huit-là, un exercice donne l'état et demande la technique. Ne jamais 
 - `coachbench/rnd.txt` : tiré par notre banc (commande `dumprandom`). Non utilisé, l'outil tire les siennes.
 - `coachbench/dl/hard.txt` : ni licence ni source notée. Rien n'en est livré : `forge absent` compare les solutions, à transformation près, aux 48 766 grilles du recueil, 0 en commun. Un premier contrôle en avait trouvé 28, arrivées par des voisines de graines du dépôt ; elles sont écartées.
 
-## Où mettre le fichier
+## Où est le fichier
 
-Un seul fichier pour les deux apps, sans copie (proposition, **non compilée**) :
-
-- iOS, `project.yml`, sous `sources` : `- path: ../tools/coach/banque/practice-bank.txt` avec `buildPhase: resources`, puis `Bundle.main`.
-- Android, `app/build.gradle.kts`, dans `android { }` : `sourceSets["main"].assets.srcDir(rootProject.file("../tools/coach/banque"))`. Le dossier ne doit contenir que ce fichier.
+Avec les autres banques, dans `ios/Packages/SudokuKit/Sources/SudokuKit/Resources/` : ressource SwiftPM sur iOS (`PracticeBank.shared`), ressource JVM de `:sudokukit` sur Android.
 
 ## Refaire ou agrandir la banque
 
@@ -76,8 +73,8 @@ cd tools/coach/forge && swift build -c release
 .build/release/forge matrice   <pool> 300
 .build/release/forge voisines  <pool> ../ 560 [techniques]
 .build/release/forge exclure   <pool> <recueil>
-.build/release/forge banque    <pool> ../banque/practice-bank.txt
-.build/release/forge tableau   ../banque/practice-bank.txt <pool>
+.build/release/forge banque    <pool> ../../../ios/Packages/SudokuKit/Sources/SudokuKit/Resources/practice-bank.txt
+.build/release/forge tableau   ../../../ios/Packages/SudokuKit/Sources/SudokuKit/Resources/practice-bank.txt <pool>
 ```
 
 Chaque commande reprend la réserve `<pool>` et s'arrête au temps demandé. La banque livrée a demandé environ 105 minutes. Garder la réserve (22 000 exercices) évite de tout refaire ; sans elle, l'outil repart de zéro. Après un changement du moteur, il faut une réserve neuve : les lignes déjà rangées ne sont pas revérifiées par l'outil, seulement par les tests.

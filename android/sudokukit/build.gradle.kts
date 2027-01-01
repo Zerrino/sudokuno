@@ -16,6 +16,9 @@ kotlin {
     compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
 }
 
+// Banques de grilles et d'exercices : les fichiers du moteur Swift, sans copie.
+sourceSets.main { resources.srcDir(rootDir.resolve("../ios/Packages/SudokuKit/Sources/SudokuKit/Resources")) }
+
 dependencies {
     implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)

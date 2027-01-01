@@ -2,11 +2,11 @@ import Foundation
 import Testing
 @testable import SudokuKit
 
-/// La banque d'exercices `tools/coach/banque/practice-bank.txt`, commune à iOS et Android. Chaque exercice est relu depuis le départ :
+/// La banque d'exercices `practice-bank.txt`, commune à iOS et Android. Chaque exercice est relu depuis le départ :
 /// `swift test -c release -Xswiftc -enable-testing --filter PracticeBankTests` (en Debug, un exercice par technique).
 @Suite("Exercices par technique")
 struct PracticeBankTests {
-    static let text = (try? String(contentsOf: CoachTests.corpusURL.deletingLastPathComponent().appending(path: "coach/banque/practice-bank.txt"), encoding: .utf8)) ?? ""
+    static let text = (try? String(contentsOf: Bundle.module.url(forResource: "practice-bank", withExtension: "txt")!, encoding: .utf8)) ?? ""
     static let bank = PracticeBank(text: text)
 
     static func sample(_ t: Tactic) -> [PracticeExercise] {

@@ -1,9 +1,11 @@
 // Exercices par technique du Coach. Les grilles sont trouvées et vérifiées À L'AVANCE (`tools/coach/forge`), puis livrées dans
-// un fichier texte commun à iOS et Android (`tools/coach/banque/practice-bank.txt`). L'app ne fait que tirer une ligne, la
+// un fichier texte commun à iOS et Android (`Resources/practice-bank.txt`). L'app ne fait que tirer une ligne, la
 // transformer (chiffres, lignes, colonnes, transposition) et vérifier le résultat par UNE recherche du Coach.
 //
 // À part du générateur figé : rien ici n'appelle `Generator`, `LogicalSolver.nextStep`, `Grader` ni `Scoring`. Aucun code de grille partagé
 // ne doit dépendre de ce tirage : pour partager un exercice, mettre la grille dans le code.
+
+import Foundation
 
 extension Tactic {
     /// Les techniques dans l'ordre où le moteur les essaie vraiment (`CoachBoard.stages`, puis les derniers recours). Ce n'est
@@ -154,6 +156,13 @@ public enum PracticeStatus: String, Sendable {
 /// Les exercices livrés. Lecture, tirage, variante : tout est déterministe.
 public struct PracticeBank: Sendable {
     public struct Shelf: Sendable { public let status: PracticeStatus; public let exercises: [PracticeExercise] }
+    /// La banque livrée, lue au premier usage. À appeler hors du thread principal.
+    public static let shared: PracticeBank = {
+        guard let url = Bundle.module.url(forResource: "practice-bank", withExtension: "txt"), let text = try? String(contentsOf: url, encoding: .utf8)
+        else { fatalError("Ressource practice-bank.txt absente") }
+        return PracticeBank(text: text)
+    }()
+
     public let shelves: [Tactic: Shelf]
     /// Lignes refusées (technique inconnue de cette version, ligne abîmée) : l'app s'en passe, un test exige zéro.
     public let rejected: Int

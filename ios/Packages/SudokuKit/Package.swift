@@ -8,7 +8,11 @@ let package = Package(
         .library(name: "SudokuKit", targets: ["SudokuKit"]),
     ],
     targets: [
-        .target(name: "SudokuKit"),
+        .target(
+            name: "SudokuKit",
+            // Banques communes à iOS et Android : `android/sudokukit` lit le même dossier.
+            resources: [.process("Resources")]
+        ),
         .testTarget(
             name: "SudokuKitTests",
             dependencies: ["SudokuKit"]
