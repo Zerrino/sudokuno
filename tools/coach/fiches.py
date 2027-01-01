@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Fiches du Coach : écrit le code du moteur à partir des données françaises de ce dossier.
 
-    python3 tools/coach/fiches.py             réécrit ios/…/Coach/TacticGuides.swift
-    python3 tools/coach/fiches.py --check     dit seulement si le fichier est à jour (code de sortie 1 sinon)
-    python3 tools/coach/fiches.py --kotlin F  écrit la version Android dans le fichier F
+    python3 tools/coach/fiches.py             réécrit ios/…/Coach/TacticGuides.swift et android/…/coach/TacticGuides.kt
+    python3 tools/coach/fiches.py --check     dit seulement si les deux fichiers sont à jour (code de sortie 1 sinon)
     python3 tools/coach/fiches.py --keys      liste les textes des fiches, un par ligne (pour le traducteur)
 
 Sources (une technique ajoutée = un fichier déposé dans chaque dossier, rien d'autre à modifier) :
@@ -20,6 +19,8 @@ import glob, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENGINE = os.path.join(HERE, "..", "..", "ios", "Packages", "SudokuKit", "Sources", "SudokuKit", "Coach")
 OUT = os.path.normpath(os.path.join(ENGINE, "TacticGuides.swift"))
+OUT_KOTLIN = os.path.normpath(os.path.join(HERE, "..", "..", "android", "sudokukit", "src", "main", "kotlin", "com", "alexafer",
+                                           "sudokuno", "kit", "coach", "TacticGuides.kt"))
 FIELDS = ("idee", "quand", "reperer", "pourquoi", "piege")
 
 
@@ -106,18 +107,17 @@ def main():
                 for t in v if isinstance(v, list) else [v]:
                     seen.setdefault(t, None)
         print("\n".join(seen))
-    elif args[:1] == ["--kotlin"]:
-        with open(args[1], "w", encoding="utf-8") as fh:
-            fh.write(build(True))
     elif args[:1] == ["--check"]:
-        if not os.path.exists(OUT) or open(OUT, encoding="utf-8").read() != build(False):
-            sys.exit("TacticGuides.swift n'est pas à jour : python3 tools/coach/fiches.py")
+        for path in (OUT, OUT_KOTLIN):
+            if not os.path.exists(path) or open(path, encoding="utf-8").read() != build(path == OUT_KOTLIN):
+                sys.exit(f"{os.path.basename(path)} n'est pas à jour : python3 tools/coach/fiches.py")
         print("À jour.")
     else:
-        text = build(False)
-        with open(OUT, "w", encoding="utf-8") as fh:
-            fh.write(text)
-        print(f"{text.count('TacticGuide(') } fiches → {os.path.relpath(OUT)}")
+        for path in (OUT, OUT_KOTLIN):
+            text = build(path == OUT_KOTLIN)
+            with open(path, "w", encoding="utf-8") as fh:
+                fh.write(text)
+            print(f"{text.count('TacticGuide(')} fiches → {os.path.relpath(path)}")
 
 
 if __name__ == "__main__":

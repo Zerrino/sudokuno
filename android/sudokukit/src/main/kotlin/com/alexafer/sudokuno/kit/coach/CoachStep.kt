@@ -62,21 +62,33 @@ data class Paint(
     val links: List<InferenceLink> = emptyList(),
     /** Montrer aussi ce que le coup retire ou place. */
     val showsResult: Boolean = false,
+    /** Zones d'arrivée d'un poisson, ou seconde zone du motif (autre teinte que `units`). */
+    val otherUnits: List<Int> = emptyList(),
+    /** Candidats exclus DANS CE TEMPS (un cas, un essai) : pas forcément ce que le coup retire à la fin. */
+    val excluded: List<CandidateRef> = emptyList(),
+    /** Candidats mis de côté pendant ce temps (la nageoire vide, par exemple). */
+    val faded: List<CandidateRef> = emptyList(),
+    /** Cases à relier d'un trait, dans l'ordre. La première est répétée à la fin quand la ligne se referme. */
+    val path: List<Int> = emptyList(),
 )
 
 /** Un temps de l'explication : une idée, et ce qu'il faut regarder pour la comprendre. */
 data class Beat(val role: Role, val lines: List<Say>, val paint: Paint) {
     enum class Role(val id: String) { LOOK("look"), WHY("why"), CONCLUDE("conclude") }
+
+    internal constructor(role: Role, vararg lines: Say, paint: Paint) : this(role, lines.asList(), paint)
 }
 
 /** Un coup du Coach : ce qu'il change, et l'explication complète en plusieurs temps. */
 class CoachStep internal constructor(
     val tactic: Tactic,
-    val placements: List<Placement>,
-    val eliminations: List<CandidateRef>,
+    val placements: List<Placement> = emptyList(),
+    val eliminations: List<CandidateRef> = emptyList(),
+    /** Un temps par idée ou par cas, chacun avec son image. */
     beats: List<Beat>,
     overview: Paint,
-    conclusion: List<Say>,
+    /** Phrases dites juste avant le résultat. */
+    conclusion: List<Say> = emptyList(),
 ) {
     /** Couleurs du motif entier (vue d'ensemble, avant de dérouler les temps). */
     val overview: Paint = overview.copy(showsResult = true)
@@ -103,7 +115,7 @@ class CoachStep internal constructor(
     ) : this(
         tactic, placements, eliminations,
         listOf(Beat(Beat.Role.LOOK, look, paint)) + if (why.isEmpty()) emptyList() else listOf(Beat(Beat.Role.WHY, why, paint)),
-        paint, emptyList(),
+        paint,
     )
 
     private companion object {

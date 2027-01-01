@@ -8,6 +8,13 @@ import com.alexafer.sudokuno.kit.coach.InferenceLink
 import com.alexafer.sudokuno.kit.coach.LinkReason
 import com.alexafer.sudokuno.kit.coach.Say
 import com.alexafer.sudokuno.kit.coach.Tactic
+import com.alexafer.sudokuno.kit.coach.guide
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.int
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -47,7 +54,7 @@ class CoachTest {
             append("|${b.role.id}:")
             append(b.lines.joinToString("/") { l -> l.key + "{" + l.args.joinToString(";") { text(it) } + "}" })
             val p = b.paint
-            append("#${ints(p.units)}#${ints(p.cells)}#${ints(p.otherCells)}#${refs(p.on)}#${refs(p.off)}#${p.links.size}")
+            append("#${ints(p.otherUnits)}#${refs(p.excluded)}#${refs(p.faded)}#${ints(p.path)}#${ints(p.units)}#${ints(p.cells)}#${ints(p.otherCells)}#${refs(p.on)}#${refs(p.off)}#${p.links.size}")
         }
     }
 
@@ -122,8 +129,33 @@ class CoachTest {
             for ((a, b) in chain.zipWithNext()) assertTrue(name, a.to == b.from && a.isStrong != b.isStrong)
             for (l in chain) assertTrue("$name $l", isValid(l, c))
         }
+        checkPictures(s, c)
         for (b in s.beats) for (l in b.lines) for (i in 0 until 9) {
             assertEquals(l.key, i < l.args.size, l.key.contains("%${i + 1}\$@"))
+        }
+    }
+
+    /** L'image de chaque temps montre les cases que ses phrases citent, et ne colorie que de vrais candidats. */
+    private fun checkPictures(s: CoachStep, c: IntArray) {
+        for (b in s.beats) {
+            val p = b.paint
+            val name = "${s.tactic.id} ${b.role.id}"
+            assertTrue(name, b.lines.isNotEmpty())
+            val colors = listOf(p.on, p.off, p.excluded, p.faded)
+            for (r in colors.flatten()) assertTrue("$name $r", c[r.cell] and Sudoku.bit(r.digit) != 0)
+            assertEquals("$name : un candidat a deux couleurs", colors.sumOf { it.toSet().size }, colors.flatten().toSet().size)
+            val shown = (p.cells + p.otherCells + p.path + colors.flatten().map { it.cell }).toMutableSet()
+            if (p.showsResult) shown += s.eliminations.map { it.cell } + s.placements.map { it.cell }
+            for (l in b.lines) for (a in l.args) {
+                val isShown = when (a) {
+                    is Say.Arg.Cell -> a.cell in shown
+                    is Say.Arg.Cells -> shown.containsAll(a.cells)
+                    is Say.Arg.Node -> shown.containsAll(a.node.cells.cells)
+                    is Say.Arg.Zone -> b.role == Beat.Role.CONCLUDE || a.unit in p.units || a.unit in p.otherUnits || shown.any { it in Sudoku.units[a.unit] }
+                    else -> true
+                }
+                assertTrue("$name : $a cité mais pas montré. ${l.key}", isShown)
+            }
         }
     }
 
@@ -160,10 +192,11 @@ class CoachTest {
 
     // --- Tests ---
 
-    /** Le corpus, cherché en remontant depuis le dossier du module. */
+    /** Le dossier `tools` du dépôt, cherché en remontant depuis le dossier du module. */
+    private val tools = generateSequence(File("").absoluteFile) { it.parentFile }.map { File(it, "tools") }.first { File(it, "coach-corpus.txt").isFile }
+
     private fun corpus(): List<String> {
-        val file = generateSequence(File("").absoluteFile) { it.parentFile }.map { File(it, "tools/coach-corpus.txt") }.first { it.isFile }
-        return file.readLines(Charsets.UTF_8).filter { it.isNotEmpty() && !it.startsWith("#") }
+        return File(tools, "coach-corpus.txt").readLines(Charsets.UTF_8).filter { it.isNotEmpty() && !it.startsWith("#") }
     }
 
     @Test fun corpusMatches() {
@@ -215,6 +248,46 @@ class CoachTest {
         val e = Coach.explain(puzzle, solution, uniqueness = false)!!
         assertTrue(e.tactics.none { it.first.needsUniqueness })
         assertEquals(0, e.reveals)
+    }
+
+    // --- Fiches ---
+
+    /** Chaque technique a sa fiche et son exemple : le moteur y retrouve la technique, et chaque image dit vrai. */
+    @Test fun everyTacticHasAGuideAndAWorkingExample() {
+        val missing = ArrayList<String>()
+        for (t in Tactic.entries) {
+            val guide = t.guide
+            assertNotNull("pas de fiche : ${t.id}", guide)
+            assertTrue(t.id, guide!!.spotting.size in 2..6)
+            assertNotNull("pas d'exemple : ${t.id}", guide.example)
+            val example = guide.example!!
+            val (coached, solution) = example.step(t) ?: run { missing.add(t.id); null } ?: continue
+            val step = coached.step!!
+            assertTrue(t.id, step.tactic == t && step.beats.size >= 2)
+            check(step, CoachSolver(coached.values, coached.candidates, example.givens), solution)
+        }
+        assertEquals("le moteur ne trouve pas ces techniques dans leur exemple", emptyList<String>(), missing)
+    }
+
+    /** La conclusion trouvée dans l'exemple est celle qui a été vérifiée à part (`tools/coach/exemples*.json`). */
+    @Test fun examplesKeepTheirConclusion() {
+        fun refs(e: JsonObject, name: String) = e[name]!!.jsonArray.map { it.jsonObject }
+            .map { CandidateRef(it["cell"]!!.jsonPrimitive.int, it["digit"]!!.jsonPrimitive.int) }.toSet()
+        val list = LinkedHashMap<String, JsonObject>()
+        val alone = File(tools, "coach/exemples").listFiles { f -> f.extension == "json" }!!.sorted().map { Json.parseToJsonElement(it.readText()).jsonObject }
+        for (e in Json.parseToJsonElement(File(tools, "coach/exemples.json").readText()).jsonArray.map { it.jsonObject } + alone) list[e["tactic"]!!.jsonPrimitive.content] = e
+        assertTrue(list.size >= 75)
+        val missing = ArrayList<String>()
+        for ((id, e) in list) {
+            val t = Tactic.fromId(id) ?: continue // technique pas encore ajoutée au moteur
+            val example = t.guide!!.example!!
+            assertEquals("$id : relancer tools/coach/fiches.py", Grid.parse(e["values"]!!.jsonPrimitive.content), Grid(example.values))
+            assertEquals("$id : relancer tools/coach/fiches.py", e["candidates"]!!.jsonArray.map { it.jsonPrimitive.int }, example.candidates.toList())
+            val step = example.step(t)?.first?.step ?: run { missing.add(id); null } ?: continue
+            assertEquals(id, refs(e, "eliminations"), step.eliminations.toSet())
+            assertEquals(id, refs(e, "placements"), step.placements.map { CandidateRef(it.cell, it.digit) }.toSet())
+        }
+        assertEquals("le moteur ne trouve pas ces techniques dans leur exemple", emptyList<String>(), missing)
     }
 
     @Test fun easterMonsterHasItsLoop() {

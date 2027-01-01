@@ -22,15 +22,17 @@ data class Hint(
 
 object HintEngine {
     /** Indice calculé sur l'état ACTUEL de la grille du joueur (sans ses notes). */
-    fun hint(values: IntArray, solution: Grid, uniqueness: Boolean = true): Hint? = hint(values, IntArray(81), solution, uniqueness)
+    fun hint(values: IntArray, solution: Grid, uniqueness: Boolean = true, givens: Grid? = null): Hint? =
+        hint(values, IntArray(81), solution, uniqueness, givens)
 
     /**
      * Indice calculé sur l'état ACTUEL de la grille du joueur et de ses notes (`notes[i]` = masque `Sudoku.bit(d)` des
      * chiffres notés dans la case i). Priorité : chiffre faux, puis note fausse (première case vide, dans l'ordre 0…80,
      * dont les notes ne sont pas vides et n'ont pas le chiffre de la solution), puis placement, puis révélation.
      * Le placement vient du moteur du Coach (`uniqueness` : techniques qui supposent une solution unique).
+     * `givens` : chiffres de départ. Sans eux, les techniques qui en dépendent (symétries, rectangles évitables…) ne sortent pas.
      */
-    fun hint(values: IntArray, notes: IntArray, solution: Grid, uniqueness: Boolean = true): Hint? {
+    fun hint(values: IntArray, notes: IntArray, solution: Grid, uniqueness: Boolean = true, givens: Grid? = null): Hint? {
         val wrong = (0 until 81).firstOrNull { values[it] != 0 && values[it] != solution[it] }
         if (wrong != null) {
             return Hint(Hint.Kind.MISTAKE, wrong, solution[wrong], null, null,
@@ -43,7 +45,7 @@ object HintEngine {
                 Sudoku.units[18 + Sudoku.box(noted)].toList(), listOf(noted))
         }
 
-        val solver = CoachSolver(values, null, uniqueness)
+        val solver = CoachSolver(values, givens, uniqueness)
         var supporting: Tactic? = null
         while (true) {
             val step = solver.nextStep() ?: break

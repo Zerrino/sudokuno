@@ -3,6 +3,8 @@ package com.alexafer.sudokuno.kit.coach
 import com.alexafer.sudokuno.kit.CandidateRef
 import com.alexafer.sudokuno.kit.Placement
 import com.alexafer.sudokuno.kit.Sudoku
+import com.alexafer.sudokuno.kit.coach.Beat.Role.LOOK
+import com.alexafer.sudokuno.kit.coach.Beat.Role.WHY
 import com.alexafer.sudokuno.kit.coach.Say.Arg.Cell
 import com.alexafer.sudokuno.kit.coach.Say.Arg.Cells
 import com.alexafer.sudokuno.kit.coach.Say.Arg.Count
@@ -15,12 +17,10 @@ import com.alexafer.sudokuno.kit.combinations
 import com.alexafer.sudokuno.kit.popcount
 
 /*
- * Motifs des grilles extrêmes : feux d'artifice, exclusion par paire, oddagones, tridagone, Exocet, ensembles
+ * Motifs des grilles extrêmes : feux d'artifice, exclusion par paire, oddagones, tridagone, ensembles
  * multi-secteurs, poisson mutant. Chaque règle est démontrée en commentaire : aucune n'est admise « parce qu'elle marche ».
  * Traduction de CoachExotic.swift : l'ordre de parcours fait partie du contrat. Les boucles chaudes n'allouent rien.
  */
-
-private fun CoachBoard.has(c: Int, d: Int): Boolean = cand[c] and Sudoku.bit(d) != 0
 
 private fun maskOf(digits: List<Int>): Int = digits.fold(0) { acc, d -> acc or Sudoku.bit(d) }
 
@@ -76,19 +76,23 @@ internal fun CoachBoard.fireworkTriple(): CoachStep? {
                 val off = refs(offCross(x), mask)
                 val elim = refs(trio, mask.inv()) + off
                 if (elim.isEmpty()) continue
-                val why = arrayListOf(
-                    Say("Prends l'un de ces chiffres. S'il n'est ni en %1\$@ ni en %2\$@, il est dans %3\$@ à la fois pour %4\$@ et pour %5\$@ : c'est donc leur croisement, %6\$@.", Cell(y), Cell(z), Zone(b), Zone(r), Zone(c), Cell(x)),
-                    Say("Chacun des trois chiffres occupe ainsi au moins une des trois cases : ils les remplissent toutes, et chacun n'y va qu'une fois."),
+                val wings = listOf(y, z)
+                val whole = refs(trio, mask)
+                val paint = Paint(units = listOf(r, c), cells = listOf(x), otherCells = wings, on = whole, otherUnits = listOf(b))
+                val beats = arrayListOf(
+                    Beat(LOOK, Say("Regarde la croix formée par %1\$@ et %2\$@, qui se coupent en %3\$@.", Zone(r), Zone(c), Cell(x)), paint = Paint(units = listOf(r, c), cells = listOf(x))),
+                    Beat(LOOK, Say("Sans compter %1\$@, chacun de ces chiffres y a deux places au plus, toujours les mêmes : %3\$@ et %4\$@. Ces chiffres sont : %2\$@.", Zone(b), Digits(t), Cell(y), Cell(z)),
+                        paint = Paint(units = listOf(r, c), otherCells = wings, on = refs(wings, mask), otherUnits = listOf(b))),
+                    Beat(WHY, Say("Prends l'un de ces chiffres et suppose qu'il n'est ni en %1\$@ ni en %2\$@. Alors %4\$@ doit le placer dans %3\$@, et %5\$@ aussi. Comme %3\$@ n'en contient qu'un, c'est la même case : le croisement, %6\$@.", Cell(y), Cell(z), Zone(b), Zone(r), Zone(c), Cell(x)),
+                        paint = Paint(units = listOf(r, c), cells = listOf(x), on = refs(listOf(x), mask), otherUnits = listOf(b), faded = refs(wings, mask))),
+                    Beat(WHY, Say("Chacun des trois chiffres occupe donc au moins une des trois cases. Trois chiffres pour trois cases : chacun en prend exactement une, et tout autre candidat y est impossible."),
+                        paint = Paint(cells = listOf(x), otherCells = wings, on = whole, excluded = refs(trio, mask.inv()))),
                 )
                 if (off.isNotEmpty()) {
-                    why.add(Say("Ailleurs dans %1\$@, hors de la croix, un de ces chiffres devrait aller en %2\$@ et en %3\$@ à la fois : c'est exclu aussi.", Zone(b), Cell(y), Cell(z)))
+                    beats.add(Beat(WHY, Say("Si un de ces chiffres était ailleurs dans %1\$@, hors de la ligne et de la colonne, il devrait être en %2\$@ et en %3\$@ à la fois. Il ne resterait qu'une case pour les deux autres chiffres : impossible.", Zone(b), Cell(y), Cell(z)),
+                        paint = Paint(cells = listOf(x), otherCells = wings, otherUnits = listOf(b), excluded = off)))
                 }
-                return CoachStep(Tactic.FIREWORK_TRIPLE, eliminations = elim,
-                    look = listOf(
-                        Say("Regarde la croix formée par %1\$@ et %2\$@, qui se coupent en %3\$@.", Zone(r), Zone(c), Cell(x)),
-                        Say("Hors de %1\$@, les chiffres %2\$@ n'y ont que deux places possibles : %3\$@ et %4\$@.", Zone(b), Digits(t), Cell(y), Cell(z)),
-                    ),
-                    why = why, paint = Paint(units = listOf(r, c), cells = listOf(x), otherCells = listOf(y, z), on = refs(trio, mask)))
+                return CoachStep(Tactic.FIREWORK_TRIPLE, eliminations = elim, beats = beats, overview = paint)
             }
         }
     }
@@ -116,22 +120,34 @@ internal fun CoachBoard.fireworkQuad(): CoachStep? {
             val pm = maskOf(p)
             val qm = maskOf(q)
             if (pm and qm != 0) continue
+            val crosses = listOf(x1, x2)
+            val wings = listOf(y, z)
+            val inside = refs(listOf(x1), pm.inv()) + refs(listOf(x2), qm.inv()) + refs(wings, (pm or qm).inv())
             // Dans le bloc d'un croisement, hors de la croix : le chiffre irait aux deux ailes à la fois, impossible.
-            val elim = refs(listOf(x1), pm.inv()) + refs(listOf(x2), qm.inv()) + refs(listOf(y, z), (pm or qm).inv()) +
-                refs(offCross(x1), pm) + refs(offCross(x2), qm)
+            val spread = refs(offCross(x1), pm) + refs(offCross(x2), qm)
+            val elim = inside + spread
             if (elim.isEmpty()) continue
-            return CoachStep(Tactic.FIREWORK_QUAD, eliminations = elim,
-                look = listOf(
-                    Say("Les cases %1\$@ forment un rectangle sur quatre blocs.", Cells(listOf(x1, y, z, x2))),
-                    Say("Sur la ligne et la colonne de %1\$@, les chiffres %2\$@ n'ont hors de son bloc que les places %3\$@ et %4\$@.", Cell(x1), Digits(p), Cell(y), Cell(z)),
-                    Say("Sur la ligne et la colonne de %1\$@, les chiffres %2\$@ n'ont hors de son bloc que les places %3\$@ et %4\$@.", Cell(x2), Digits(q), Cell(y), Cell(z)),
-                ),
-                why = listOf(
-                    Say("Un de ces chiffres absent des deux ailes %1\$@ et %2\$@ va forcément au croisement de sa ligne et de sa colonne.", Cell(y), Cell(z)),
-                    Say("Quatre chiffres occupent donc chacun au moins une des quatre cases : ils les remplissent toutes, et %1\$@ ne garde que %2\$@, %3\$@ que %4\$@.", Cell(x1), Digits(p), Cell(x2), Digits(q)),
-                    Say("Ailleurs dans le bloc d'un croisement, hors de la croix, son chiffre devrait aller aux deux ailes à la fois : c'est exclu aussi."),
-                ),
-                paint = Paint(cells = listOf(x1, x2), otherCells = listOf(y, z), on = refs(listOf(x1, y, z), pm), off = refs(listOf(x2, y, z), qm)))
+            val square = listOf(x1, y, x2, z, x1)
+            val on = refs(listOf(x1, y, z), pm)
+            val off = refs(listOf(x2, y, z), qm)
+            val boxes = crosses.map { 18 + Sudoku.box(it) }
+            fun arms(x: Int) = listOf(Sudoku.row(x), 9 + Sudoku.col(x))
+            val beats = arrayListOf(
+                Beat(LOOK, Say("Les cases %1\$@ forment un rectangle sur quatre blocs.", Cells(listOf(x1, y, z, x2))), paint = Paint(cells = crosses, otherCells = wings, path = square)),
+                Beat(LOOK, Say("Premier croisement, %1\$@ : sur sa ligne et sa colonne, sans compter son bloc, les chiffres %2\$@ ont deux places au plus, %3\$@ et %4\$@.", Cell(x1), Digits(p), Cell(y), Cell(z)),
+                    paint = Paint(units = arms(x1), cells = listOf(x1), otherCells = wings, on = on, otherUnits = listOf(boxes[0]))),
+                Beat(LOOK, Say("Second croisement, %1\$@ : sur sa ligne et sa colonne, sans compter son bloc, les chiffres %2\$@ ont deux places au plus, %3\$@ et %4\$@.", Cell(x2), Digits(q), Cell(y), Cell(z)),
+                    paint = Paint(units = arms(x2), cells = listOf(x2), otherCells = wings, off = off, otherUnits = listOf(boxes[1]))),
+                Beat(WHY, Say("Appelle %1\$@ et %2\$@ les ailes. Prends un de ces chiffres. S'il n'est dans aucune aile, sa ligne et sa colonne le placent toutes les deux dans le bloc de son croisement. C'est la même case : le croisement.", Cell(y), Cell(z)),
+                    paint = Paint(cells = crosses, on = refs(listOf(x1), pm), off = refs(listOf(x2), qm), otherUnits = boxes, faded = refs(wings, pm or qm))),
+                Beat(WHY, Say("Chacun des quatre chiffres occupe donc au moins une des quatre cases : ils les remplissent, une case chacun. Chaque croisement ne garde que ses deux chiffres : %1\$@ garde %2\$@, et %3\$@ garde %4\$@.", Cell(x1), Digits(p), Cell(x2), Digits(q)),
+                    paint = Paint(cells = crosses, otherCells = wings, on = on, off = off, excluded = inside)),
+            )
+            if (spread.isNotEmpty()) {
+                beats.add(Beat(WHY, Say("Si un chiffre était ailleurs dans le bloc de son croisement, hors de sa ligne et de sa colonne, il devrait prendre les deux ailes. Il ne resterait que deux cases pour les trois autres chiffres : impossible."),
+                    paint = Paint(cells = crosses, otherCells = wings, otherUnits = boxes, excluded = spread)))
+            }
+            return CoachStep(Tactic.FIREWORK_QUAD, eliminations = elim, beats = beats, overview = Paint(cells = crosses, otherCells = wings, on = on, off = off, path = square))
         }
     }
     return null
@@ -186,26 +202,30 @@ internal fun CoachBoard.alignedPairExclusion(): CoachStep? {
                         kills[n] = if (turn == 0) killer(a, partners[n]) else killer(partners[n], a)
                         if (kills[n] == -2) continue@candidate
                     }
-                    val why = ArrayList<Say>()
+                    val target = listOf(CandidateRef(c, a))
+                    val pair = listOf(c, o)
+                    val beats = arrayListOf(Beat(LOOK, Say("Prends les cases %1\$@ et %2\$@. Mets le %3\$@ en %1\$@ pour voir, puis essaie chaque candidat de %2\$@ avec lui.", Cell(c), Cell(o), Digit(a)),
+                        paint = Paint(cells = pair, on = target, off = refs(listOf(o), cand[o]))))
                     var used = CellSet.EMPTY
+                    // Un temps par paire, avec le groupe qu'elle casse.
                     for (n in partners.indices) {
                         val b = partners[n]
+                        val other = CandidateRef(o, b)
                         if (kills[n] < 0) {
-                            why.add(Say("Avec le %1\$@ aussi en %2\$@ : les deux cases se voient, c'est impossible.", Digit(b), Cell(o)))
+                            beats.add(Beat(WHY, Say("Le %1\$@ aussi en %2\$@ ? Impossible : les deux cases se voient.", Digit(b), Cell(o)), paint = Paint(cells = pair, on = target, excluded = listOf(other))))
                             continue
                         }
                         val s = sets[kills[n]]
+                        val group = s.cells.cells
                         used = used or s.cells
-                        why.add(
-                            if (s.size == 1) Say("Avec le %1\$@ en %2\$@ : la case %3\$@ perdrait ses deux candidats.", Digit(b), Cell(o), Cell(s.cells.first))
-                            else Say("Avec le %1\$@ en %2\$@ : les %3\$@ cases %4\$@ n'auraient plus que %5\$@ chiffres.", Digit(b), Cell(o), Count(s.size), Cells(s.cells.cells), Count(s.size - 1)),
-                        )
+                        beats.add(Beat(WHY,
+                            if (s.size == 1) Say("Avec le %1\$@ en %2\$@, la case %3\$@ voit les deux chiffres essayés et perd ses deux candidats : impossible.", Digit(b), Cell(o), Cell(group[0]))
+                            else Say("Avec le %1\$@ en %2\$@, les %3\$@ cases %4\$@ perdent les deux chiffres essayés. Il ne leur reste pas assez de chiffres (%5\$@ pour %3\$@ cases) : impossible.", Digit(b), Cell(o), Count(s.size), Cells(group), Count(s.size - 1)),
+                            paint = Paint(cells = pair, otherCells = group, on = target + other, excluded = refs(group, Sudoku.bit(a) or Sudoku.bit(b)))))
                     }
-                    why.add(Say("Aucune possibilité ne reste en %1\$@ : le %2\$@ n'est donc pas en %3\$@.", Cell(o), Digit(a), Cell(c)))
-                    val target = listOf(CandidateRef(c, a))
-                    return CoachStep(Tactic.ALIGNED_PAIR, eliminations = target,
-                        look = listOf(Say("Prends ensemble les cases %1\$@ et %2\$@, et essaie le %3\$@ en %1\$@.", Cell(c), Cell(o), Digit(a))),
-                        why = why, paint = Paint(cells = listOf(c, o), otherCells = used.cells, on = target, off = refs(listOf(o), cand[o])))
+                    return CoachStep(Tactic.ALIGNED_PAIR, eliminations = target, beats = beats,
+                        overview = Paint(cells = pair, otherCells = used.cells, on = target, off = refs(listOf(o), cand[o])),
+                        conclusion = listOf(Say("Plus aucun candidat n'est possible en %1\$@ : le %2\$@ ne peut donc pas être en %3\$@.", Cell(o), Digit(a), Cell(c))))
                 }
             }
         }
@@ -216,7 +236,7 @@ internal fun CoachBoard.alignedPairExclusion(): CoachStep? {
 // --- Rectangle étendu ---
 
 /** Ce qu'un motif impossible permet de retirer, et pourquoi. */
-private class Guarded(val eliminations: List<CandidateRef>, val why: List<Say>)
+private class Guarded(val eliminations: List<CandidateRef>, val why: Beat)
 
 /**
  * Un motif impossible sans ses candidats « gardiens » (ceux hors de `mask`) : l'un d'eux au moins est vrai.
@@ -224,17 +244,19 @@ private class Guarded(val eliminations: List<CandidateRef>, val why: List<Say>)
  */
 private fun CoachBoard.guardians(cells: List<Int>, mask: Int): Guarded? {
     if (cells.isEmpty()) return null
+    val extra = union(cells) and mask.inv()
     if (cells.size == 1) {
         val elim = refs(cells, mask)
         if (elim.isEmpty()) return null
-        return Guarded(elim, listOf(Say("Seule %1\$@ peut éviter cela : elle prend forcément un de ses autres candidats, %2\$@.", Cell(cells[0]), Digits(digitList(cand[cells[0]] and mask.inv())))))
+        return Guarded(elim, Beat(WHY, Say("Seule %1\$@ a autre chose : elle prend donc un candidat en plus (%2\$@), et perd les chiffres du motif.", Cell(cells[0]), Digits(digitList(extra))),
+            paint = Paint(cells = cells, off = refs(cells, extra), excluded = elim)))
     }
-    val extra = union(cells) and mask.inv()
     if (popcount(extra) != 1) return null
     val d = lowestDigit(extra)
-    val elim = places[d] and CellSet.of(cells).seenByAll
-    if (elim.isEmpty) return null
-    return Guarded(refs(elim, d), listOf(Say("Pour l'éviter, le %1\$@ est forcément dans l'une de ces cases : %2\$@. Une case qui les voit toutes ne peut pas l'avoir.", Digit(d), Cells(cells))))
+    val elim = refs(places[d] and CellSet.of(cells).seenByAll, d)
+    if (elim.isEmpty()) return null
+    return Guarded(elim, Beat(WHY, Say("Pour l'éviter, au moins une de ces cases prend le %1\$@ : %2\$@. Une case qui les voit toutes ne peut donc pas l'avoir.", Digit(d), Cells(cells)),
+        paint = Paint(cells = cells, off = refs(cells, extra), excluded = elim)))
 }
 
 /**
@@ -261,10 +283,15 @@ internal fun CoachBoard.extendedRectangle(): CoachStep? {
                 if (cells.any { cand[it] and mask == 0 }) continue
                 val odd = cells.filter { cand[it] and mask.inv() != 0 }
                 val g = guardians(odd, mask) ?: continue
-                return CoachStep(Tactic.EXTENDED_RECTANGLE, eliminations = g.eliminations,
-                    look = listOf(Say("Les six cases %1\$@ sont sur deux lignes ou colonnes et trois blocs. Hormis %2\$@, elles ne contiennent que les chiffres %3\$@.", Cells(cells), Cells(odd), Digits(t))),
-                    why = listOf(Say("Si toutes ne contenaient que ces trois chiffres, on pourrait échanger les deux rangées sans gêner le reste : la grille aurait deux solutions. Or elle n'en a qu'une.")) + g.why,
-                    paint = Paint(cells = cells, on = refs(cells, mask), off = refs(odd, mask.inv())))
+                val whole = Paint(cells = cells.take(3), otherCells = cells.drop(3), on = refs(cells, mask))
+                val more = refs(odd, mask.inv())
+                val paint = whole.copy(off = more)
+                return CoachStep(Tactic.EXTENDED_RECTANGLE, eliminations = g.eliminations, beats = listOf(
+                    Beat(LOOK, Say("Les six cases %1\$@ sont sur %2\$@ et dans les trois mêmes blocs. Toutes n'ont que les chiffres %3\$@, sauf %4\$@ (candidats en plus, en bleu).", Cells(cells), Zones(listOf(l1, l2).map { if (turned) 9 + it else it }), Digits(t), Cells(odd)), paint = paint),
+                    Beat(WHY, Say("Avec ces trois chiffres seulement, chaque rangée les aurait tous les trois. On pourrait échanger les deux rangées de trois cases : chaque ligne, colonne et bloc garderait les mêmes chiffres. La grille aurait deux solutions. Or elle n'en a qu'une."),
+                        paint = whole.copy(faded = more)),
+                    g.why,
+                ), overview = paint)
             }
         }
     }
@@ -330,10 +357,16 @@ internal fun CoachBoard.bivalueOddagon(): CoachStep? {
                 if (!search.start(s)) continue
                 val g = search.found!!
                 val path = search.path.asList()
-                return CoachStep(Tactic.BIVALUE_ODDAGON, eliminations = g.eliminations,
-                    look = listOf(Say("Suis la boucle %1\$@ : chaque case voit la suivante, la dernière voit la première, et toutes peuvent contenir le %2\$@ et le %3\$@.", Cells(path), Digit(x), Digit(y))),
-                    why = listOf(Say("Avec ces deux chiffres seulement, il faudrait les alterner d'une case à l'autre. Sur une boucle de %1\$@ cases, un nombre impair, on finit toujours avec deux voisines identiques : c'est impossible.", Count(length))) + g.why,
-                    paint = Paint(cells = path, on = refs(path, mask), off = refs(search.odd.take(search.oddCount), mask.inv())))
+                val loop = path + path[0]
+                val more = refs(search.odd.take(search.oddCount), mask.inv())
+                val paint = Paint(cells = path, on = refs(path, mask), off = more, path = loop)
+                fun turns(first: Int, second: Int) = path.mapIndexed { i, c -> CandidateRef(c, if (i % 2 == 0) first else second) }
+                return CoachStep(Tactic.BIVALUE_ODDAGON, eliminations = g.eliminations, beats = listOf(
+                    Beat(LOOK, Say("Suis la boucle %1\$@. Chaque case voit la suivante, et la dernière voit la première. Le %2\$@ et le %3\$@ sont possibles dans toutes.", Cells(path), Digit(x), Digit(y)), paint = paint),
+                    Beat(WHY, Say("Avec ces deux chiffres seulement, il faudrait alterner d'une case à la suivante. La boucle a %1\$@ cases, un nombre impair : la dernière aurait le même chiffre que la première, alors qu'elles se voient. C'est impossible.", Count(length)),
+                        paint = Paint(cells = listOf(path[0], path[length - 1]), on = turns(x, y), faded = turns(y, x) + more, path = loop)),
+                    g.why,
+                ), overview = paint)
             }
         }
     }
@@ -423,134 +456,41 @@ internal fun CoachBoard.tridagons(limit: Int): List<Tridagon> {
     return out
 }
 
-internal fun tridagonLook(t: Tridagon): List<Say> = listOf(
-    Say("Quatre blocs en rectangle ont chacun trois cases, une par ligne et une par colonne : %1\$@.", Cells(t.cells)),
-    Say("Hormis %1\$@, ces douze cases ne contiennent que les chiffres %2\$@.", Cells(t.guards), Digits(t.digits)),
-)
+/** Les trois cases de chaque bloc, puis le bloc dont le sens diffère des trois autres. */
+private fun tridagonBlocks(t: Tridagon): Pair<List<List<Int>>, Int> {
+    val blocks = t.cells.chunked(3)
+    // Sens d'un bloc : la colonne de ses cases, de haut en bas, avance ou recule.
+    val turns = blocks.map { (Sudoku.col(it[1]) - Sudoku.col(it[0]) + 3) % 3 == 1 }
+    return blocks to turns.indexOf(turns.count { it } == 1)
+}
 
-internal val tridagonRule = Say("Remplir ces douze cases avec ces trois chiffres seulement est impossible : dans cette disposition, tous les essais finissent avec deux chiffres identiques sur une même ligne ou colonne.")
+internal fun CoachBoard.tridagonPaint(t: Tridagon): Paint {
+    val (blocks, odd) = tridagonBlocks(t)
+    return Paint(cells = blocks.filterIndexed { i, _ -> i != odd }.flatten(), otherCells = blocks[odd], on = refs(t.cells, t.mask), off = refs(t.guards, t.mask.inv()))
+}
+
+internal fun CoachBoard.tridagonLook(t: Tridagon): List<Beat> {
+    val b = t.cells.chunked(3)
+    val paint = tridagonPaint(t)
+    return listOf(
+        Beat(LOOK, Say("Quatre blocs forment un rectangle. Dans chacun, prends trois cases, une par ligne et une par colonne : %1\$@ ; %2\$@ ; %3\$@ ; %4\$@.", Cells(b[0]), Cells(b[1]), Cells(b[2]), Cells(b[3])),
+            paint = Paint(cells = paint.cells, otherCells = paint.otherCells)),
+        Beat(LOOK, Say("Ces douze cases n'ont que les chiffres %2\$@, sauf %1\$@ (candidats en plus, en bleu).", Cells(t.guards), Digits(t.digits)), paint = paint),
+    )
+}
+
+internal fun tridagonRule(t: Tridagon): Say {
+    val (blocks, odd) = tridagonBlocks(t)
+    return Say("Avec ces trois chiffres seulement, on ne peut pas remplir les douze cases. Le sens des cases compte : trois blocs les ont dans un sens, et %1\$@ dans l'autre. Tous les remplissages donnent alors deux chiffres égaux sur une ligne ou une colonne.", Zone(18 + Sudoku.box(blocks[odd][0])))
+}
 
 internal fun CoachBoard.tridagon(): CoachStep? {
     for (t in tridagons(limit = 4)) {
         val g = guardians(t.guards, t.mask) ?: continue
-        return CoachStep(Tactic.TRIDAGON, eliminations = g.eliminations, look = tridagonLook(t), why = listOf(tridagonRule) + g.why,
-            paint = Paint(cells = t.cells, on = refs(t.cells, t.mask), off = refs(t.guards, t.mask.inv())))
+        val paint = tridagonPaint(t)
+        return CoachStep(Tactic.TRIDAGON, eliminations = g.eliminations, beats = tridagonLook(t) + Beat(WHY, tridagonRule(t), paint = paint) + g.why, overview = paint)
     }
     return null
-}
-
-// --- Exocet ---
-
-/**
- * Junior Exocet. Dans une bande : deux cases de base (même bloc, même ligne), 3 ou 4 chiffres en tout ; une cible dans
- * chacun des deux autres blocs, sur les deux autres lignes ; leurs compagnes (même colonne, dernière ligne) sans aucun
- * chiffre de base. Les trois colonnes de croisement passent par les cibles et la troisième case de la base.
- *
- * Preuve. Soit p un chiffre vrai de la base. Dans la bande, p n'est ni ailleurs sur la ligne de base, ni dans la
- * troisième colonne (même bloc), ni dans une compagne : sur les colonnes de croisement, il n'y va que dans une cible.
- * Or p occupe chacune des trois colonnes, et hors de la bande deux rangées couvrent toutes ses places (deux au plus).
- * Il est donc dans une cible au moins. Les deux chiffres vrais de la base remplissent ainsi les deux cibles, un chacun.
- */
-internal fun CoachBoard.exocet(): CoachStep? {
-    for (turned in listOf(false, true)) for (baseLine in 0 until 9) for (stack in 0 until 3) for (skip in 0 until 3) {
-        fun at(l: Int, k: Int) = if (turned) k * 9 + l else l * 9 + k
-        val base = (0 until 3).filter { it != skip }.map { at(baseLine, stack * 3 + it) }
-        if (values[base[0]] != 0 || values[base[1]] != 0) continue
-        val mask = union(base)
-        if (popcount(mask) !in 3..4) continue
-        val rest = (0 until 3).map { baseLine / 3 * 3 + it }.filter { it != baseLine }
-        val far = (0 until 3).filter { it != stack }
-        for (turn in 0..1) for (i in 0 until 9) {
-            val step = exocet(turned, baseLine, base, mask, rest[turn], rest[1 - turn], stack * 3 + skip, far[0] * 3 + i / 3, far[1] * 3 + i % 3)
-            if (step != null) return step
-        }
-    }
-    return null
-}
-
-/** Un Exocet précis : base, cibles en (l1, k1) et (l2, k2), colonnes de croisement k0, k1 et k2. */
-private fun CoachBoard.exocet(turned: Boolean, baseLine: Int, base: List<Int>, mask: Int, l1: Int, l2: Int, k0: Int, k1: Int, k2: Int): CoachStep? {
-    fun at(l: Int, k: Int) = if (turned) k * 9 + l else l * 9 + k
-    val targets = listOf(at(l1, k1), at(l2, k2))
-    val mates = listOf(at(l2, k1), at(l1, k2))
-    if (targets.any { values[it] != 0 || cand[it] and mask == 0 }) return null
-    if (mates.any { if (values[it] != 0) mask and Sudoku.bit(values[it]) != 0 else cand[it] and mask != 0 }) return null
-    val crossing = intArrayOf(k0, k1, k2)
-    // Miroirs : le chiffre de la cible 1 est aussi dans l'autre bloc, à côté de la cible 2 (et inversement).
-    val mirrors = listOf(
-        (0 until 3).map { at(l2, k2 / 3 * 3 + it) }.filter { it != targets[1] },
-        (0 until 3).map { at(l1, k1 / 3 * 3 + it) }.filter { it != targets[0] },
-    )
-    // Chiffres qui peuvent aller dans chaque cible.
-    val allowed = IntArray(2)
-    val crossed = ArrayList<Int>()
-    val mirrored = ArrayList<Int>()
-    val lines = IntArray(3)
-    for (d in Sudoku.digits(mask)) {
-        // Pour chaque colonne de croisement, les lignes hors de la bande où d est posé ou possible (un bit par ligne).
-        for (n in 0 until 3) {
-            lines[n] = 0
-            for (l in 0 until 9) {
-                if (l / 3 == baseLine / 3) continue
-                val c = at(l, crossing[n])
-                if (values[c] == d || has(c, d)) lines[n] = lines[n] or (1 shl l)
-            }
-        }
-        // Couverture avec la colonne n : une seule ligne, ou une seule autre colonne, suffit pour le reste.
-        fun mixed(n: Int): Boolean {
-            val a = lines[(n + 1) % 3]
-            val b = lines[(n + 2) % 3]
-            return lines[n] != 0 && (a == 0 || b == 0 || popcount(a or b) <= 1)
-        }
-        val rows = popcount(lines[0] or lines[1] or lines[2])
-        val columns = lines.count { it != 0 }
-        // Deux couvertures au plus : deux rangées, ou une rangée et une colonne de croisement, ou deux colonnes.
-        // Sinon, le motif n'est pas un Exocet.
-        if (rows > 2 && !mixed(0) && !mixed(1) && !mixed(2)) return null
-        // Une seule couverture suffit : il faudrait d dans les deux cibles, impossible.
-        val single = rows <= 1 || columns <= 1
-        for (t in 0..1) {
-            if (single || !has(targets[t], d)) continue
-            // Couvert par la colonne d'une cible : si d était dans cette cible, il manquerait une de ses trois places.
-            if (mixed(t + 1)) { crossed.add(d); continue }
-            if (mirrors[t].none { values[it] == d || has(it, d) }) { mirrored.add(d); continue }
-            allowed[t] = allowed[t] or Sudoku.bit(d)
-        }
-    }
-    // Couples encore possibles : p en cible 1, q en cible 2, et les deux dans la base.
-    val inTarget = IntArray(2)
-    val inBase = IntArray(2)
-    for (p in Sudoku.digits(allowed[0])) for (q in Sudoku.digits(allowed[1])) {
-        if (p == q) continue
-        for (turn in 0..1) {
-            val x = if (turn == 0) p else q
-            val y = if (turn == 0) q else p
-            if (!has(base[0], x) || !has(base[1], y)) continue
-            inTarget[0] = inTarget[0] or Sudoku.bit(p)
-            inTarget[1] = inTarget[1] or Sudoku.bit(q)
-            inBase[0] = inBase[0] or Sudoku.bit(x)
-            inBase[1] = inBase[1] or Sudoku.bit(y)
-        }
-    }
-    if (inBase[0] == 0) return null
-    val elim = (0..1).flatMap { refs(listOf(targets[it]), inTarget[it].inv()) } + (0..1).flatMap { refs(listOf(base[it]), inBase[it].inv()) }
-    if (elim.isEmpty()) return null
-    fun cross(k: Int) = if (turned) k else 9 + k
-    val why = arrayListOf(
-        Say("Prends un chiffre vrai de la base. Dans ces trois blocs, il ne peut croiser %1\$@ que dans une cible : partout ailleurs, la base ou les compagnes l'excluent.", Zones(crossing.sorted().map(::cross))),
-        Say("Il lui faut une place sur chacune des trois, et hors de ces blocs il n'en a que deux au plus. Il occupe donc une des cibles."),
-        Say("La base a deux chiffres et il y a deux cibles : elles prennent exactement les deux chiffres de la base, un chacune. Tout autre candidat y est impossible."),
-    )
-    val gone = digitList(mask and inBase[0].inv() and inBase[1].inv())
-    if (crossed.isNotEmpty()) why.add(Say("Si la cible prenait un chiffre dont les autres places dépendent de sa propre rangée (%1\$@), il lui manquerait une place : exclu.", Digits(crossed.distinct())))
-    if (mirrored.isNotEmpty()) why.add(Say("Le chiffre d'une cible doit aussi trouver place à côté de l'autre cible. Ce n'est pas possible ici pour : %1\$@.", Digits(mirrored.distinct())))
-    if (gone.isNotEmpty()) why.add(Say("Un chiffre qui ne peut aller dans aucune cible n'est pas non plus dans la base : %1\$@.", Digits(gone)))
-    return CoachStep(Tactic.EXOCET, eliminations = elim,
-        look = listOf(
-            Say("La base : %1\$@, avec les seuls candidats %2\$@.", Cells(base), Digits(digitList(mask))),
-            Say("Les cibles : %1\$@ et %2\$@, dans les deux blocs voisins. Leurs compagnes %3\$@ n'ont aucun de ces chiffres.", Cell(targets[0]), Cell(targets[1]), Cells(mates)),
-        ),
-        why = why, paint = Paint(units = crossing.map(::cross), cells = base, otherCells = targets, on = refs(base, mask), off = refs(targets, mask)))
 }
 
 // --- Ensemble multi-secteurs ---
@@ -597,24 +537,37 @@ internal fun CoachBoard.multiSectorLockedSet(): CoachStep? {
     }
     if (bestSize == Int.MAX_VALUE) return null
 
-    val r = (0 until 9).filter { bestRows and (1 shl it) != 0 }
-    val c = (0 until 9).filter { bestCols and (1 shl it) != 0 }
+    val rows = (0 until 9).filter { bestRows and (1 shl it) != 0 }
+    val cols = (0 until 9).filter { bestCols and (1 shl it) != 0 }.map { 9 + it }
     val away = Sudoku.ALL_DIGITS and bestHome.inv()
-    val cells = r.flatMap { x -> c.map { x * 9 + it } }.filter { values[it] == 0 }
-    val look = arrayListOf(Say("Prends les %1\$@ cases vides au croisement de %2\$@ et de %3\$@.", Count(bestSize), Zones(r), Zones(c.map { 9 + it })))
-    val elim = ArrayList<CandidateRef>()
-    for (u in r + c.map { 9 + it }) {
-        val inside = CellSet.units[u]
-        val m = union(cells.filter { it in inside }) and (if (u < 9) bestHome else away)
-        if (m != 0) look.add(Say("Compte dans %1\$@ : %2\$@.", Zone(u), Digits(digitList(m))))
-        elim.addAll(refs(((empty and inside) - CellSet.of(cells)).cells, m))
+    val cells = rows.flatMap { r -> cols.map { r * 9 + it - 9 } }.filter { values[it] == 0 }
+    val paint = Paint(units = rows, cells = cells, on = refs(cells, bestHome), off = refs(cells, away), otherUnits = cols)
+    val green = digitList(bestHome and union(cells))
+    val blue = digitList(away and union(cells))
+    val families = when {
+        blue.isEmpty() -> Say("Ici, une seule famille de chiffres, la verte, comptée ligne par ligne : %1\$@.", Digits(green))
+        green.isEmpty() -> Say("Ici, une seule famille de chiffres, la bleue, comptée colonne par colonne : %1\$@.", Digits(blue))
+        else -> Say("Sépare les chiffres en deux familles. La verte se compte ligne par ligne : %1\$@. La bleue se compte colonne par colonne : %2\$@.", Digits(green), Digits(blue))
     }
-    return CoachStep(Tactic.MULTI_SECTOR, eliminations = elim, look = look,
-        why = listOf(
-            Say("Cela fait %1\$@ chiffres comptés, pour %1\$@ cases. Chaque case en utilise un, et un même compte ne sert qu'une fois : ils servent donc tous.", Count(bestSize)),
-            Say("Chaque chiffre compté est ainsi placé dans le groupe : il disparaît du reste de sa ligne ou de sa colonne."),
-        ),
-        paint = Paint(cells = cells, on = refs(cells, bestHome), off = refs(cells, away)))
+    val beats = arrayListOf(
+        Beat(LOOK, Say("Prends %2\$@, puis %3\$@. Garde les %1\$@ cases vides où elles se croisent.", Count(bestSize), Zones(rows), Zones(cols)), paint = Paint(units = rows, cells = cells, otherUnits = cols)),
+        Beat(LOOK, families, paint = paint),
+    )
+    val elim = ArrayList<CandidateRef>()
+    for (u in rows + cols) {
+        val zone = CellSet.units[u]
+        val mine = cells.filter { it in zone }
+        val m = union(mine) and (if (u < 9) bestHome else away)
+        if (m == 0) continue
+        beats.add(
+            if (u < 9) Beat(LOOK, Say("Dans %1\$@, ces cases peuvent recevoir, dans la famille verte : %2\$@.", Zone(u), Digits(digitList(m))), paint = Paint(units = listOf(u), cells = mine, on = refs(mine, m)))
+            else Beat(LOOK, Say("Dans %1\$@, ces cases peuvent recevoir, dans la famille bleue : %2\$@.", Zone(u), Digits(digitList(m))), paint = Paint(units = listOf(u), cells = mine, off = refs(mine, m))),
+        )
+        elim.addAll(refs(((empty and zone) - CellSet.of(cells)).cells, m))
+    }
+    beats.add(Beat(WHY, Say("Additionne : cela fait %1\$@ emplacements, pour %1\$@ cases. Chaque case en utilise un. Un chiffre ne sert qu'une fois dans sa ligne ou sa colonne, donc aucun emplacement ne sert deux fois : ils servent tous.", Count(bestSize)), paint = paint))
+    beats.add(Beat(WHY, Say("Chaque chiffre compté est donc pris par une case du groupe, dans la ligne ou la colonne où on l'a compté. Il disparaît du reste de cette ligne ou de cette colonne."), paint = paint))
+    return CoachStep(Tactic.MULTI_SECTOR, eliminations = elim, beats = beats, overview = paint)
 }
 
 /** Pour chaque ligne (ou colonne) et chaque choix de colonnes (ou de lignes) : les candidats et le nombre de cases vides. */
@@ -712,17 +665,7 @@ internal fun CoachBoard.mutantFish(): CoachStep? {
                 cover.cellsHi = cellsHi
                 if (!cover.search(cellsLo, cellsHi, 0, (1 shl units[i]) or (1 shl units[j]) or (1 shl units[k]), -1, -1)) continue
                 val combo = if (n == 2) listOf(units[i], units[j]) else listOf(units[i], units[j], units[k])
-                val covers = cover.covers.toList()
-                val fins = cover.fins
-                val look = arrayListOf(Say("Ne regarde que le %1\$@, dans %2\$@ zones sans case commune : %3\$@. Ses places tombent dans %2\$@ autres zones : %4\$@.", Digit(d), Count(n), Zones(combo), Zones(covers)))
-                val why = arrayListOf(Say("Ces %1\$@ zones demandent chacune un %2\$@, et chaque zone qui les couvre ne peut en recevoir qu'un. Celles-ci ont donc toutes le leur, et n'en acceptent pas d'autre.", Count(n), Digit(d)))
-                if (!fins.isEmpty) {
-                    look.add(Say("Seule exception, la nageoire : %1\$@.", Cells(fins.cells)))
-                    why.add(Say("Si le %1\$@ est plutôt dans la nageoire, il disparaît des cases qu'elle voit. Une case concernée dans les deux cas perd le %1\$@ quoi qu'il arrive.", Digit(d)))
-                }
-                val shape = CellSet(cellsLo, cellsHi) - fins
-                return CoachStep(Tactic.MUTANT_FISH, eliminations = refs(cover.elim, d), look = look, why = why,
-                    paint = Paint(units = combo + covers, cells = shape.cells, otherCells = fins.cells, on = refs(shape, d), off = refs(fins, d)))
+                return mixedFishStep(Tactic.MUTANT_FISH, d, combo, cover.covers.toList(), CellSet(cellsLo, cellsHi) - cover.fins, cover.fins, cover.elim)
             }
         }
     }
@@ -893,9 +836,13 @@ internal fun CoachBoard.forcingNet(only: Tactic?): CoachStep? {
     } else {
         Say("Dans %1\$@, le %2\$@ est forcément dans l'une de ces cases : %3\$@. Essaie-les toutes.", Zone(best.unit), Digit(options[0].digit), Cells(options.map { it.cell }))
     }
-    val beats = arrayListOf(Beat(Beat.Role.LOOK, listOf(look), start))
     val goal = InferenceNode(bestDigit, bestCell)
-    for (option in options) {
+    val target = goal.candidates
+    // La case visée est annoncée, et reste marquée pendant tous les essais.
+    val aim = start.copy(otherCells = listOf(bestCell), on = if (isTrue) start.on + target else start.on, excluded = if (isTrue) emptyList() else target)
+    val beats = arrayListOf(Beat(LOOK, look, paint = start), Beat(LOOK, goalSay(goal, isTrue), paint = aim))
+    val openings = openings(options.map { InferenceNode(it.digit, it.cell) })
+    options.forEachIndexed { n, option ->
         val b = branch(option)!!
         val trace = b.trace(if (isTrue) b.moveAt[bestCell] else b.cause[bestCell * 9 + bestDigit - 1])
         val on = ArrayList<CandidateRef>()
@@ -906,20 +853,20 @@ internal fun CoachBoard.forcingNet(only: Tactic?): CoachStep? {
             on.add(CandidateRef(c, d))
             val lines = arrayListOf(
                 when (u) {
-                    -2 -> Say("Si %1\$@ est vrai :", Node(InferenceNode(d, c)))
+                    -2 -> openings[n]
                     -1 -> Say("%1\$@ prend le %2\$@ : c'est son seul candidat restant.", Cell(c), Digit(d))
                     else -> Say("%1\$@ prend le %2\$@ : c'est sa seule place dans %3\$@.", Cell(c), Digit(d), Zone(u))
                 },
             )
             val isLast = i == trace.size - 1
-            if (isLast) lines.add(if (isTrue) Say("Donc %1\$@ est vrai.", Node(goal)) else Say("Donc %1\$@ est faux.", Node(goal)))
-            beats.add(Beat(Beat.Role.WHY, lines, Paint(units = if (u >= 0) listOf(u) else emptyList(), cells = listOf(c), on = on.toList(),
-                off = if (isLast && !isTrue) goal.candidates else emptyList())))
+            if (isLast) lines.add(if (isTrue) Say("Dans cet essai, %1\$@ est donc vrai.", Node(goal)) else Say("Dans cet essai, %1\$@ est donc faux.", Node(goal)))
+            beats.add(Beat(WHY, lines, Paint(units = if (u >= 0) listOf(u) else emptyList(), cells = listOf(c), otherCells = listOf(bestCell), on = on.toList(),
+                excluded = if (isLast && !isTrue) target else emptyList())))
         }
     }
     return CoachStep(if (best.unit < 0) Tactic.CELL_FORCING_NET else Tactic.REGION_FORCING_NET,
         placements = if (isTrue) listOf(Placement(bestCell, bestDigit)) else emptyList(),
-        eliminations = if (isTrue) emptyList() else goal.candidates, beats = beats, overview = start,
+        eliminations = if (isTrue) emptyList() else target, beats = beats, overview = start,
         conclusion = listOf(
             if (isTrue) Say("Toutes les possibilités mènent à la même conclusion : %1\$@ est vrai.", Node(goal))
             else Say("Toutes les possibilités mènent à la même conclusion : %1\$@ est faux.", Node(goal)),

@@ -3,6 +3,8 @@ package com.alexafer.sudokuno.kit.coach
 import com.alexafer.sudokuno.kit.CandidateRef
 import com.alexafer.sudokuno.kit.Placement
 import com.alexafer.sudokuno.kit.Sudoku
+import com.alexafer.sudokuno.kit.coach.Beat.Role.LOOK
+import com.alexafer.sudokuno.kit.coach.Beat.Role.WHY
 import com.alexafer.sudokuno.kit.coach.Say.Arg.Cell
 import com.alexafer.sudokuno.kit.coach.Say.Arg.Cells
 import com.alexafer.sudokuno.kit.coach.Say.Arg.Count
@@ -212,6 +214,57 @@ private fun path(parent: IntArray, end: Int): List<Int> {
     return states
 }
 
+/** Tout ce qui découle de chaque candidat supposé vrai, par le chemin le plus court. États : `nœud * 2 + 1` = vrai, `nœud * 2` = faux. */
+internal class ForcingTrees(b: CoachBoard) {
+    val g: InferenceGraph = b.graph(InferenceGraph.Kind.EVERYTHING)
+    /** Les nœuds simples viennent en tête, un par candidat : ce sont les seuls départs, et les seules conclusions possibles. */
+    val singles: Int
+    private val dists: Array<IntArray>
+    private val parents: Array<IntArray>
+
+    init {
+        var n = 0
+        while (n < g.size && g.cellOf[n] >= 0) n++
+        singles = n
+        parents = Array(n) { IntArray(g.size * 2) }
+        val queue = IntArray(g.size * 2)
+        dists = Array(n) { a -> consequences(a, parents[a], queue) }
+    }
+
+    /** Pour chaque état, sa distance depuis le départ `start` supposé vrai (1 = le départ), ou 0 s'il n'en découle pas. */
+    fun dist(start: Int): IntArray = dists[start]
+
+    /** Les liens qui mènent du départ (un nœud, supposé vrai) à cet état. */
+    fun branch(start: Int, end: Int): List<InferenceLink> = g.links(path(parents[start], end))
+
+    private fun consequences(a: Int, parent: IntArray, queue: IntArray): IntArray {
+        val dist = IntArray(g.size * 2)
+        var size = 0
+        val start = a * 2 + 1
+        dist[start] = 1
+        parent[start] = -1
+        queue[size++] = start
+        var head = 0
+        while (head < size) {
+            val s = queue[head++]
+            val next = dist[s] + 1
+            if (s % 2 == 0) {
+                val edges = g.strong[s / 2]
+                for (k in 0 until edges.size step 2) {
+                    val t = edges[k] * 2 + 1
+                    if (dist[t] == 0) { dist[t] = next; parent[t] = s; queue[size++] = t }
+                }
+            } else {
+                for (k in g.weakStart[s / 2] until g.weakStart[s / 2 + 1]) {
+                    val t = g.weakTo[k] * 2
+                    if (dist[t] == 0) { dist[t] = next; parent[t] = s; queue[size++] = t }
+                }
+            }
+        }
+        return dist
+    }
+}
+
 /** Un ensemble presque verrouillé : N cases d'une même unité, N + 1 chiffres. */
 internal class LockedSet(val cells: CellSet, val mask: Int) {
     val size = cells.count
@@ -263,7 +316,7 @@ internal fun CoachBoard.lockedSets(upTo: Int): List<LockedSet> {
 // --- Ce qu'une chaîne prouve ---
 
 /** « A ou Z est vrai » : tout candidat incompatible avec les deux est faux. */
-private fun CoachBoard.incompatible(a: InferenceNode, z: InferenceNode): List<CandidateRef> {
+internal fun CoachBoard.incompatible(a: InferenceNode, z: InferenceNode): List<CandidateRef> {
     if (a.digit == z.digit) return refs(places[a.digit] and (a.cells or z.cells).seenByAll, a.digit)
     if (a.isSingle && a.cells == z.cells) {
         return refs(a.cells.cells, Sudoku.bit(a.digit).inv() and Sudoku.bit(z.digit).inv())
@@ -316,20 +369,24 @@ private fun CoachBoard.ringEliminations(links: List<InferenceLink>): List<Candid
 // --- Recherche ---
 
 /** La chaîne la plus courte de ce graphe qui sert à quelque chose, si elle porte le nom demandé. */
-internal fun CoachBoard.chain(kind: InferenceGraph.Kind, only: Tactic, maxNodes: Int = 24): CoachStep? {
+internal fun CoachBoard.chain(kind: InferenceGraph.Kind, only: Tactic, maxNodes: Int = 24): CoachStep? = chain(kind, listOf(only), maxNodes)
+
+/** La même recherche, si la chaîne porte l'un de ces noms. */
+internal fun CoachBoard.chain(kind: InferenceGraph.Kind, names: List<Tactic>, maxNodes: Int = 24): CoachStep? {
     val g = graph(kind)
     val n = g.size
     val dist = IntArray(n * 2)
     val parent = IntArray(n * 2)
     val queue = IntArray(n * 2)
     var size = 0
+    var bestTactic = names[0]
     var bestLinks: List<InferenceLink>? = null
     var bestElim: List<CandidateRef> = emptyList()
     var bestPlacement: Placement? = null
     var bestRing = false
     var bestLength = maxNodes + 1
     // Un rectangle conclut parfois avec un seul lien ; ailleurs, un lien seul n'apprend rien de neuf.
-    val minNodes = if (only == Tactic.RECTANGLE_AIC) 2 else 4
+    val minNodes = if (names.size == 1 && names[0] == Tactic.RECTANGLE_AIC) 2 else 4
 
     for (a in 0 until n) {
         if (g.strong[a].size == 0) continue
@@ -358,8 +415,10 @@ internal fun CoachBoard.chain(kind: InferenceGraph.Kind, only: Tactic, maxNodes:
                     var links = g.links(path(parent, s))
                     if (closes) links = links + InferenceLink(last, first, false, weakReason(last, first))
                     val elim = if (closes) ringEliminations(links) else if (proven) emptyList() else incompatible(first, last)
-                    if ((proven || elim.isNotEmpty()) && chainName(links, closes) == only) {
-                        bestLinks = links
+                    val name = chainName(links, closes)
+                    if ((proven || elim.isNotEmpty()) && name in names) {
+                        bestTactic = name
+                        bestLinks = fromItsCell(links, name)
                         bestElim = elim
                         bestPlacement = if (proven) Placement(firstCell, first.digit) else null
                         bestRing = closes
@@ -383,7 +442,7 @@ internal fun CoachBoard.chain(kind: InferenceGraph.Kind, only: Tactic, maxNodes:
             }
         }
     }
-    return chainStep(only, bestLinks ?: return null, bestElim, bestPlacement, bestRing)
+    return chainStep(bestTactic, bestLinks ?: return null, bestElim, bestPlacement, bestRing)
 }
 
 /** Le nom d'une chaîne se lit dans ses liens. */
@@ -419,7 +478,7 @@ internal fun chainName(links: List<InferenceLink>, ring: Boolean): Tactic {
         }
     }
     if (sets > 0) {
-        if (sets + cellLinks != strong || !sameDigitWeak) return Tactic.ALS_AIC
+        if (sets + cellLinks != strong || !sameDigitWeak) return (if (ring) null else wing(links)) ?: Tactic.ALS_AIC
         return when (strong) {
             2 -> if (setCells == 4) Tactic.WXYZ_WING else Tactic.ALS_XZ
             3 -> Tactic.ALS_XY_WING
@@ -441,7 +500,8 @@ internal fun chainName(links: List<InferenceLink>, ring: Boolean): Tactic {
         return Tactic.X_CHAIN
     }
     if (grouped) return Tactic.GROUPED_AIC
-    return if (cellLinks == strong && sameDigitWeak) Tactic.XY_CHAIN else Tactic.AIC
+    if (cellLinks == strong && sameDigitWeak) return Tactic.XY_CHAIN
+    return (if (ring) null else wing(links)) ?: Tactic.AIC
 }
 
 // --- ALS-XZ ---
@@ -503,24 +563,38 @@ private fun inside(s: LockedSet): LinkReason =
 // --- Explication d'une chaîne ---
 
 /** Une phrase par lien, qui se lit comme un raisonnement : « si … n'est pas là, alors … ». */
-private fun sentence(l: InferenceLink): Say {
+internal fun sentence(l: InferenceLink): Say {
     val from = Digit(l.from.digit)
     val to = Digit(l.to.digit)
     val r = l.reason
     if (l.isStrong) {
         when (r) {
             is LinkReason.Cell -> return Say("Sans le %1\$@, la case %2\$@ n'a plus qu'un candidat : elle prend le %3\$@.", from, Cell(r.cell), to)
-            is LinkReason.Zone -> return Say("Dans %2\$@, le %1\$@ n'a alors plus qu'un endroit possible : %3\$@ est vrai.", to, Zone(r.unit), Node(l.to))
+            is LinkReason.Zone -> {
+                // Dans un bloc en croix, les deux paquets peuvent partager le croisement : il vient d'être exclu.
+                val left = l.to.cells - l.from.cells
+                return if (left.count == 1) Say("Dans %2\$@, le %1\$@ n'a alors plus que cette place : %3\$@ est vrai.", to, Zone(r.unit), Node(InferenceNode(l.to.digit, left)))
+                else Say("Dans %2\$@, le %1\$@ n'a alors plus que ces places : %3\$@. Il est dans l'une d'elles.", to, Zone(r.unit), Cells(left.cells))
+            }
             is LinkReason.LockedSet ->
-                return Say("Les %1\$@ cases %2\$@ se partagent les chiffres %3\$@. Sans le %4\$@, il reste autant de chiffres que de cases : elles les prennent tous, donc aussi le %5\$@.", Count(r.cells.count), Cells(r.cells.cells), Digits(r.digits), from, to)
+                return Say("Les %1\$@ cases %2\$@ n'ont que ces chiffres : %3\$@, un de plus que de cases. Sans le %4\$@, il en reste juste assez : elles les prennent tous, donc aussi le %5\$@.", Count(r.cells.count), Cells(r.cells.cells), Digits(r.digits), from, to)
             is LinkReason.Rectangle ->
-                return Say("Le rectangle %1\$@ ne doit pas contenir seulement %2\$@, sinon la grille aurait deux solutions. Sans le %3\$@, c'est donc que %4\$@ est vrai.", Cells(r.cells.cells), Digits(r.digits), from, Node(l.to))
+                return if (l.to.isSingle) Say("Le rectangle %1\$@ ne peut pas se remplir avec %2\$@ seulement, sinon la grille aurait deux solutions. Il n'a que deux chiffres en plus. Sans le %3\$@, il reste l'autre : %4\$@ est vrai.", Cells(r.cells.cells), Digits(r.digits), from, Node(l.to))
+                else Say("Le rectangle %1\$@ ne peut pas se remplir avec %2\$@ seulement, sinon la grille aurait deux solutions. Il n'a que deux chiffres en plus. Sans le %3\$@, il reste l'autre, le %4\$@ : au moins une de ces cases l'a, %5\$@.", Cells(r.cells.cells), Digits(r.digits), from, to, Cells(l.to.cells.cells))
             LinkReason.Sight -> {}
         }
     }
     if (r is LinkReason.Cell) return Say("La case %1\$@ est donc prise par le %2\$@ : le %3\$@ n'y est pas.", Cell(r.cell), from, to)
-    if (r is LinkReason.Zone) return Say("Il ne peut pas y avoir deux %1\$@ dans %2\$@ : %3\$@ est donc faux.", from, Zone(r.unit), Node(l.to))
-    return Say("%1\$@ voit %2\$@ : le %3\$@ ne peut pas être aux deux endroits, donc %2\$@ est faux.", Node(l.from), Node(l.to), from)
+    if (r is LinkReason.Zone) {
+        return if (l.to.isSingle) Say("Il ne peut pas y avoir deux %1\$@ dans %2\$@ : %3\$@ est donc faux.", from, Zone(r.unit), Node(l.to))
+        else Say("Il ne peut pas y avoir deux %1\$@ dans %2\$@. Aucune de ces cases n'a donc le %1\$@ : %3\$@.", from, Zone(r.unit), Cells(l.to.cells.cells))
+    }
+    return when {
+        l.from.isSingle && l.to.isSingle -> Say("%1\$@ voit %2\$@ : le %3\$@ ne peut pas être aux deux endroits, donc %2\$@ est faux.", Node(l.from), Node(l.to), from)
+        l.to.isSingle -> Say("Une de ces cases a le %1\$@ : %2\$@. %3\$@ les voit toutes et ne peut donc pas l'avoir.", from, Cells(l.from.cells.cells), Cell(l.to.cells.first))
+        l.from.isSingle -> Say("%1\$@ a le %2\$@ et voit toutes ces cases, qui le perdent : %3\$@.", Cell(l.from.cells.first), from, Cells(l.to.cells.cells))
+        else -> Say("Une de ces cases a le %1\$@ : %2\$@. Chacune voit toutes les cases suivantes, qui le perdent donc : %3\$@.", from, Cells(l.from.cells.cells), Cells(l.to.cells.cells))
+    }
 }
 
 /** Surlignage au moment du lien `k` : ce qui est établi jusqu'ici, et la zone qui justifie le lien. */
@@ -529,8 +603,15 @@ private fun paint(links: List<InferenceLink>, k: Int): Paint {
     val off = LinkedHashSet<CandidateRef>()
     val shown = links.subList(0, k + 1).toList()
     for (l in shown) {
-        (if (l.isStrong) off else on).addAll(l.from.candidates)
-        (if (l.isStrong) on else off).addAll(l.to.candidates)
+        // Deux ensembles peuvent partager une case : le dernier état établi l'emporte, un candidat n'a jamais deux couleurs.
+        val from = l.from.candidates
+        val to = l.to.candidates
+        val isTrue = if (l.isStrong) to.filter { it !in from } else from.filter { it !in off }
+        val isFalse = if (l.isStrong) from else to
+        off.removeAll(isTrue.toSet())
+        on.removeAll(isFalse.toSet())
+        on.addAll(isTrue)
+        off.addAll(isFalse)
     }
     val l = links[k]
     val cells = when (val r = l.reason) {
@@ -542,41 +623,49 @@ private fun paint(links: List<InferenceLink>, k: Int): Paint {
     return Paint(units = units, cells = cells.cells, on = on.toList(), off = off.toList(), links = shown)
 }
 
-private fun beats(links: List<InferenceLink>): List<Beat> =
+internal fun beats(links: List<InferenceLink>): List<Beat> =
     links.mapIndexed { i, l -> Beat(Beat.Role.WHY, listOf(sentence(l)), paint(links, i)) }
 
-private fun chainStep(tactic: Tactic, links: List<InferenceLink>, elim: List<CandidateRef>, placement: Placement?, ring: Boolean): CoachStep {
+/** Techniques faites de groupes de cases : un sur deux dans la seconde teinte, pour les distinguer. */
+private val groupTactics = setOf(Tactic.WXYZ_WING, Tactic.ALS_XZ, Tactic.ALS_XY_WING, Tactic.ALS_W_WING, Tactic.ALS_CHAIN)
+
+private fun CoachBoard.chainStep(tactic: Tactic, links: List<InferenceLink>, elim: List<CandidateRef>, placement: Placement?, ring: Boolean): CoachStep {
     val first = links[0].from
     val last = if (ring) links[links.size - 2].to else links[links.size - 1].to
-    val strong = links.filter { it.isStrong }
-    // Vue d'ensemble : maillons de départ et d'arrivée de chaque lien fort, en deux couleurs.
-    val whole = Paint(
-        cells = links.fold(CellSet.EMPTY) { set, l ->
+    val groups = crossedGroups(links)
+    val cells = if (tactic in groupTactics) groups.filterIndexed { i, _ -> i % 2 == 0 }.flatMap { it.cells }.distinct() else {
+        links.fold(CellSet.EMPTY) { set, l ->
             when (val r = l.reason) {
                 is LinkReason.LockedSet -> set or r.cells
                 is LinkReason.Rectangle -> set or r.cells
                 else -> set or l.from.cells or l.to.cells
             }
-        }.cells,
-        on = strong.flatMap { it.to.candidates }.distinct(),
-        off = strong.flatMap { it.from.candidates }.distinct(),
-        links = links,
-    )
-    val opening = Paint(cells = first.cells.cells, off = first.candidates)
-    val all = listOf(Beat(Beat.Role.LOOK, listOf(intro(tactic, links), Say("Pars de ce point : que se passe-t-il si %1\$@ est faux ?", Node(first))), opening)) + beats(links)
+        }.cells
+    }
+    val others = if (tactic in groupTactics) groups.filterIndexed { i, _ -> i % 2 == 1 }.flatMap { it.cells }.distinct().filter { it !in cells } else emptyList()
+    val whole = paint(links, links.size - 1).copy(units = emptyList(), cells = cells, otherCells = others)
 
-    val end = ArrayList<Say>()
-    if (ring) {
-        end.add(Say("La chaîne revient à son point de départ : c'est une boucle. Dans chaque lien, exactement un des deux maillons est vrai, même si on ne sait pas encore lequel."))
-        end.add(Say("Tout candidat qui gêne les deux maillons d'un même lien est donc impossible."))
-        if (links.any { it.reason is LinkReason.LockedSet }) {
-            end.add(Say("Les ensembles traversés gardent aussi tous leurs autres chiffres : ces chiffres sont exclus des cases qui voient toutes leurs places."))
+    // Première image : toute la chaîne. Seconde : son départ.
+    val truth = Say("« Vrai » veut dire que le chiffre est dans la case, « faux » qu'il n'y est pas.")
+    val start = if (first.isSingle) Say("Pars d'ici : que se passe-t-il si %1\$@ est faux ?", Node(first))
+    else Say("Pars d'ici : que se passe-t-il si aucune de ces cases n'a le %1\$@ ? %2\$@.", Digit(first.digit), Cells(first.cells.cells))
+    val all = intro(tactic, links, groups, whole) + Beat(LOOK, truth, start, paint = Paint(cells = first.cells.cells, off = first.candidates)) + beats(links)
+
+    val end = when {
+        ring -> listOf(
+            Say("La chaîne revient à son point de départ : c'est une boucle, et on peut la suivre dans les deux sens. Entre deux étapes qui se suivent, exactement une est vraie, même si on ne sait pas encore laquelle."),
+            Say("Un candidat qui ne peut être vrai avec aucune de ces deux étapes est donc faux."),
+        ) + if (links.none { it.reason is LinkReason.LockedSet }) emptyList() else {
+            listOf(Say("Chaque groupe traversé contient aussi tous ses autres chiffres. Une case qui voit toutes les places d'un tel chiffre dans le groupe le perd donc."))
         }
-    } else if (placement != null || first == last) {
-        end.add(Say("Supposer que %1\$@ est faux oblige à ce qu'il soit vrai : c'est impossible, donc il est vrai.", Node(first)))
-    } else {
-        end.add(Say("Donc si %1\$@ est faux, %2\$@ est vrai : l'un des deux est toujours vrai.", Node(first), Node(last)))
-        end.addAll(consequence(first, last, elim))
+        placement != null -> listOf(absurd(InferenceNode(placement.digit, placement.cell)))
+        first == last && first.isSingle -> listOf(absurd(first))
+        first == last ->
+            listOf(Say("En supposant qu'aucune de ces cases n'a le %1\$@, on arrive à ce que l'une d'elles l'ait : %2\$@. La supposition était donc fausse : une case qui les voit toutes ne peut pas avoir le %1\$@.", Digit(first.digit), Cells(first.cells.cells)))
+        else -> listOf(
+            if (first.isSingle && last.isSingle) Say("Donc si %1\$@ est faux, %2\$@ est vrai. Au moins un des deux est vrai, peut-être les deux.", Node(first), Node(last))
+            else Say("Donc sans %1\$@, on a forcément %2\$@. Au moins un des deux est vrai, peut-être les deux.", Node(first), Node(last)),
+        ) + consequence(first, last, elim)
     }
     val step = CoachStep(tactic, listOfNotNull(placement), elim, all, whole, end)
     step.links = links
@@ -584,9 +673,29 @@ private fun chainStep(tactic: Tactic, links: List<InferenceLink>, elim: List<Can
     return step
 }
 
-/** Pourquoi « l'un des deux est vrai » exclut ces candidats-là. */
+private fun absurd(n: InferenceNode): Say =
+    Say("En supposant que %1\$@ est faux, on arrive à ce qu'il soit vrai. La supposition était donc fausse : %1\$@ est vrai.", Node(n))
+
+/** Un groupe de cases traversé par une chaîne, et ses chiffres. */
+private class CellGroup(val cells: List<Int>, val digits: List<Int>)
+
+/** Les ensembles presque verrouillés traversés, dans l'ordre (une case à deux candidats en est un). */
+private fun crossedGroups(links: List<InferenceLink>): List<CellGroup> = links.filter { it.isStrong }.mapNotNull { l ->
+    when (val r = l.reason) {
+        is LinkReason.LockedSet -> CellGroup(r.cells.cells, r.digits)
+        is LinkReason.Cell -> CellGroup(listOf(r.cell), listOf(l.from.digit, l.to.digit).sorted())
+        else -> null
+    }
+}
+
+/** Pourquoi « au moins un des deux est vrai » exclut ces candidats-là. */
 private fun consequence(a: InferenceNode, z: InferenceNode, elim: List<CandidateRef>): List<Say> {
-    if (a.digit == z.digit) return listOf(Say("Une case qui voit ces deux endroits à la fois ne peut donc pas contenir le %1\$@.", Digit(a.digit)))
+    if (a.digit == z.digit) {
+        return listOf(
+            if (a.isSingle && z.isSingle) Say("Une case qui voit les deux bouts de la chaîne ne peut donc pas contenir le %1\$@.", Digit(a.digit))
+            else Say("Une case qui voit toutes les cases des deux bouts ne peut donc pas contenir le %1\$@.", Digit(a.digit)),
+        )
+    }
     if (a.cells == z.cells) return listOf(Say("La case %1\$@ prendra donc l'un de ces deux chiffres : ses autres candidats sont impossibles.", Cell(a.cells.first)))
     return elim.map { e ->
         val startsHere = a.isSingle && a.cells.first == e.cell
@@ -596,53 +705,91 @@ private fun consequence(a: InferenceNode, z: InferenceNode, elim: List<Candidate
     }
 }
 
-/** Ce que le joueur doit repérer, technique par technique. */
-private fun intro(t: Tactic, links: List<InferenceLink>): Say {
-    val d = Digit(links[0].from.digit)
-    val units = Zones(links.mapNotNull { l -> if (l.isStrong) (l.reason as? LinkReason.Zone)?.unit else null })
+/** Ce que le joueur doit repérer, technique par technique. La première image montre toute la chaîne. */
+private fun CoachBoard.intro(t: Tactic, links: List<InferenceLink>, groups: List<CellGroup>, whole: Paint): List<Beat> {
+    val digit = links[0].from.digit
+    val d = Digit(digit)
+    val units = links.mapNotNull { l -> if (l.isStrong) (l.reason as? LinkReason.Zone)?.unit else null }.sorted()
+    fun one(vararg lines: Say) = listOf(Beat(LOOK, lines.asList(), whole))
     return when (t) {
-        Tactic.SKYSCRAPER -> Say("Ne regarde que le %1\$@. Il n'a que deux places dans %2\$@, et deux de ces places sont alignées : c'est la base du gratte-ciel.", d, units)
-        Tactic.TWO_STRING_KITE -> Say("Ne regarde que le %1\$@. Il n'a que deux places dans %2\$@, et une place de chaque se retrouve dans le même bloc : ce sont les deux cordes du cerf-volant.", d, units)
-        Tactic.CRANE -> Say("Ne regarde que le %1\$@. Il n'a que deux places dans %2\$@, et deux de ces places se voient.", d, units)
-        Tactic.EMPTY_RECTANGLE -> Say("Ne regarde que le %1\$@. Dans un des blocs, ses places tiennent sur une ligne et une colonne qui se croisent. Regarde %2\$@.", d, units)
-        Tactic.X_CHAIN -> Say("Ne regarde que le %1\$@, et suis les lignes, colonnes et blocs où il n'a que deux places.", d)
-        Tactic.GROUPED_X_CHAIN -> Say("Ne regarde que le %1\$@. Ses places peuvent aller par groupes de deux ou trois cases alignées dans un bloc : on les traite comme une seule.", d)
-        Tactic.XY_CHAIN -> Say("Suis des cases à deux candidats : chacune partage un chiffre avec la suivante, et la voit.")
-        Tactic.WXYZ_WING, Tactic.ALS_XZ -> Say("Repère deux ensembles de cases où il y a juste un chiffre de plus que de cases. On les appelle « presque verrouillés » : retire un chiffre, et tous les autres sont fixés.")
-        Tactic.ALS_XY_WING, Tactic.ALS_CHAIN -> Say("Suis des ensembles « presque verrouillés » : des cases avec juste un chiffre de plus que de cases. Retire un chiffre à l'un, et tous ses autres chiffres sont fixés.")
-        Tactic.ALS_AIC -> Say("Suis une chaîne qui passe par un ensemble « presque verrouillé » : des cases avec juste un chiffre de plus que de cases.")
-        Tactic.RECTANGLE_AIC -> Say("Suis une chaîne qui passe par un rectangle : ses quatre cases ne peuvent pas contenir seulement deux chiffres, car la grille n'a qu'une solution.")
-        Tactic.GROUPED_AIC -> Say("Suis une chaîne de « soit l'un, soit l'autre ». Un maillon peut être un groupe de cases alignées dans un bloc.")
-        else -> Say("Suis une chaîne de « soit l'un, soit l'autre » : un chiffre qui n'a que deux places dans une ligne, une colonne ou un bloc, ou une case à deux candidats.")
+        Tactic.SKYSCRAPER, Tactic.TWO_STRING_KITE, Tactic.CRANE -> {
+            // Deux zones, quatre places : celles du milieu se voient, les deux autres vont conclure.
+            val middle = listOf(links[0].to.cells.first, links[1].to.cells.first).sorted()
+            val ends = listOf(links[0].from.cells.first, links[2].to.cells.first).sorted()
+            val lines = when (t) {
+                Tactic.SKYSCRAPER -> listOf(
+                    Say("Ne regarde que le %1\$@. Il n'a que deux places dans chacune de ces zones : %2\$@. Une place de chacune est dans le même alignement : c'est la base du gratte-ciel. Les deux autres sont les toits.", d, Zones(units)),
+                    Say("La base : %1\$@. Les toits, en bleu : %2\$@.", Cells(middle), Cells(ends)))
+                Tactic.TWO_STRING_KITE -> listOf(
+                    Say("Ne regarde que le %1\$@. Il n'a que deux places dans chacune de ces zones, les deux cordes : %2\$@. Un bout de chaque corde est dans le même bloc. Les deux autres bouts vont conclure.", d, Zones(units)),
+                    Say("Dans le même bloc : %1\$@. Les deux autres bouts, en bleu : %2\$@.", Cells(middle), Cells(ends)))
+                else -> listOf(
+                    Say("Ne regarde que le %1\$@. Il n'a que deux places dans chacune de ces zones : %2\$@. Une place de l'une voit une place de l'autre. Les deux autres places vont conclure.", d, Zones(units)),
+                    Say("Celles qui se voient : %1\$@. Les deux autres, en bleu : %2\$@.", Cells(middle), Cells(ends)))
+            }
+            listOf(Beat(LOOK, lines, whole.copy(units = listOf(units[0]), otherUnits = listOf(units[1]), cells = middle, otherCells = ends)))
+        }
+        Tactic.EMPTY_RECTANGLE -> {
+            val box = units.last()
+            val line = units[0]
+            val cross = inUnit(box, digit)
+            val pair = inUnit(line, digit)
+            listOf(Beat(LOOK,
+                Say("Ne regarde que le %1\$@ dans %2\$@. Dans le bloc, ses places forment une croix : elles sont toutes sur une ligne et une colonne qui se coupent. Dans l'autre zone, il n'a que deux places.", d, Zones(listOf(box, line))),
+                Say("La croix : %1\$@. Les deux places, en bleu : %2\$@.", Cells(cross.cells), Cells(pair.cells)),
+                paint = whole.copy(units = listOf(box), otherUnits = listOf(line), cells = cross.cells, otherCells = pair.cells, on = refs(cross, digit), off = refs(pair - cross, digit))))
+        }
+        Tactic.X_CHAIN -> one(Say("Ne regarde que le %1\$@. La chaîne passe par des lignes, des colonnes ou des blocs où il n'a que deux places : si l'une est fausse, l'autre est vraie.", d))
+        Tactic.GROUPED_X_CHAIN -> one(Say("Ne regarde que le %1\$@. Deux ou trois cases alignées dans un bloc comptent ici comme une seule place : « le %1\$@ est dans l'une d'elles ».", d))
+        Tactic.XY_CHAIN -> one(Say("Suis des cases à deux candidats. Chacune voit la suivante et partage un chiffre avec elle : quand l'une prend ce chiffre, l'autre le perd et prend son autre candidat."))
+        Tactic.WXYZ_WING, Tactic.ALS_XZ -> {
+            val lines = arrayListOf(Say("Repère deux groupes de cases « presque verrouillés » : dans une même ligne, colonne ou bloc, juste un chiffre de plus que de cases. Si un groupe perd un chiffre, il doit utiliser tous les autres."))
+            if (groups.any { it.cells.size == 1 }) lines.add(Say("Une case à deux candidats est déjà un tel groupe."))
+            listOf(Beat(LOOK, lines, whole), Beat(LOOK,
+                Say("Premier groupe : %1\$@ (%2\$@). Second groupe, en bleu : %3\$@ (%4\$@). Le %5\$@ les relie : il ne peut pas être dans les deux à la fois.",
+                    Cells(groups[0].cells), Digits(groups[0].digits), Cells(groups[1].cells), Digits(groups[1].digits), Digit(links[1].from.digit)), paint = whole))
+        }
+        Tactic.ALS_XY_WING, Tactic.ALS_CHAIN ->
+            one(Say("Suis des groupes de cases « presque verrouillés » : dans une même ligne, colonne ou bloc, juste un chiffre de plus que de cases. Quand un groupe perd un chiffre, il utilise tous les autres et exclut l'un d'eux chez le suivant.")) +
+                groups.mapIndexed { i, g ->
+                    Beat(LOOK, Say("Groupe %1\$@ : %2\$@ (%3\$@).", Count(i + 1), Cells(g.cells), Digits(g.digits)), paint = whole.copy(cells = g.cells, otherCells = emptyList()))
+                }
+        Tactic.M_WING, Tactic.S_WING, Tactic.H_WING, Tactic.L_WING, Tactic.ALS_W_WING -> wingIntro(t, links, whole)
+        Tactic.ALS_AIC ->
+            one(Say("Suis une chaîne qui traverse un groupe « presque verrouillé » : dans une même ligne, colonne ou bloc, juste un chiffre de plus que de cases. S'il perd un chiffre, il utilise tous les autres.")) +
+                groups.filter { it.cells.size > 1 }.map { g ->
+                    Beat(LOOK, Say("Groupe traversé : %1\$@ (%2\$@).", Cells(g.cells), Digits(g.digits)), paint = whole.copy(cells = g.cells))
+                }
+        Tactic.RECTANGLE_AIC -> one(Say("Suis une chaîne qui passe par un rectangle de quatre cases sur deux blocs. Avec deux chiffres seulement, on pourrait les échanger et la grille aurait deux solutions. Au moins un des candidats en plus est donc vrai."))
+        Tactic.GROUPED_AIC -> one(Say("Suis une chaîne : chaque fois qu'un candidat est faux, un autre est vrai. Ici, deux ou trois cases alignées dans un bloc peuvent compter comme une seule place."))
+        else -> one(Say("Suis une chaîne : chaque fois qu'un candidat est faux, un autre est vrai. Cela arrive quand un chiffre n'a que deux places dans une ligne, une colonne ou un bloc, ou quand une case n'a que deux candidats."))
     }
 }
 
 // --- Chaînes forcées ---
 
-/** Les conséquences d'un candidat supposé vrai : distance (0 = pas atteint) et état précédent de chaque état. */
-private class Tree(val dist: IntArray, val parent: IntArray)
-
 /** Un départ (au moins deux possibilités) : les candidats d'une case, ou les places d'un chiffre dans une unité (`cell` = -1). */
 private class Start(val options: IntArray, val cell: Int, val unit: Int, val digit: Int)
 
 /** Un motif « l'un de ces candidats est vrai » dont toutes les possibilités (`options`) excluent `target`. */
-private class Motif(val tactic: Tactic, val cost: Int, val options: IntArray, val target: Int, val look: List<Say>, val paint: Paint)
+private class Motif(val tactic: Tactic, val cost: Int, val options: IntArray, val target: Int, val look: List<Beat>, val paint: Paint)
 
 /**
  * Toutes les possibilités d'une case (ou d'un chiffre dans une unité) mènent à la même conclusion.
  * Ou bien une seule possibilité mène à deux conclusions contraires : elle est fausse.
  */
 internal fun CoachBoard.forcing(only: Tactic?): CoachStep? {
-    val g = graph(InferenceGraph.Kind.EVERYTHING)
+    if (only != null && only in guardianChains) return guardianChain(only, forcingTrees)
+    // Demandée seule, une autre technique ne change pas. Dans une résolution, l'explication la plus courte gagne.
+    val usual = forcing(only, forcingTrees)
+    if (only != null) return usual
+    return guardianChain(null, forcingTrees, below = usual?.beats?.size ?: LONGEST_GUARDIAN) ?: usual
+}
+
+private fun CoachBoard.forcing(only: Tactic?, trees: ForcingTrees): CoachStep? {
+    val g = trees.g
     val n = g.size
-    val queue = IntArray(n * 2)
-    // Les nœuds simples viennent en tête, un par candidat : ce sont aussi les seules conclusions possibles.
-    var singles = 0
-    while (singles < n && g.cellOf[singles] >= 0) singles++
-    val trees = Array(singles) { a -> consequences(g, a, queue) }
-
-    fun branch(start: Int, end: Int): List<InferenceLink> = g.links(path(trees[start].parent, end))
-
+    val singles = trees.singles
     val starts = ArrayList<Start>()
     for (c in empty.cells) {
         if (popcount(cand[c]) > 1) starts.add(Start(Sudoku.digits(cand[c]).let { ds -> IntArray(ds.size) { g.find(ds[it], c) } }, c, 0, 0))
@@ -654,7 +801,7 @@ internal fun CoachBoard.forcing(only: Tactic?): CoachStep? {
 
     /** Une fleur : chaque candidat de la tige mène à la conclusion par un seul ensemble. */
     fun isBlossom(options: IntArray, target: Int): Boolean = options.all { o ->
-        val b = branch(o, target)
+        val b = trees.branch(o, target)
         b.size == 3 && b[1].isStrong && (b[1].reason is LinkReason.LockedSet || b[1].reason is LinkReason.Cell) &&
             b[0].from.digit == b[0].to.digit && b[2].from.digit == b[2].to.digit
     }
@@ -663,13 +810,13 @@ internal fun CoachBoard.forcing(only: Tactic?): CoachStep? {
     var bestTactic = Tactic.CELL_FORCING_CHAIN
     var bestTarget = 0
     var bestCost = Int.MAX_VALUE
-    val motifOnly = only == Tactic.KRAKEN_FISH || only == Tactic.TRIDAGON_CHAIN
+    val motifOnly = only == Tactic.KRAKEN_FISH || only == Tactic.KRAKEN_JELLYFISH || only == Tactic.TRIDAGON_CHAIN
     if (!motifOnly) for (s in starts) for (state in 0 until singles * 2) {
         if (state % 2 == 0 && state / 2 in s.options) continue
         var cost = 0
         var reached = true
         for (o in s.options) {
-            val dist = trees[o].dist[state]
+            val dist = trees.dist(o)[state]
             if (dist == 0) { reached = false; break }
             cost += dist
         }
@@ -687,7 +834,7 @@ internal fun CoachBoard.forcing(only: Tactic?): CoachStep? {
     /** Longueur totale des chemins qui excluent `target`, ou `Int.MAX_VALUE` si une possibilité ne l'exclut pas. */
     fun reach(options: IntArray, target: Int): Int {
         var cost = 0
-        for (o in options) { val k = trees[o].dist[target * 2]; if (k == 0) return Int.MAX_VALUE; cost += k }
+        for (o in options) { val k = trees.dist(o)[target * 2]; if (k == 0) return Int.MAX_VALUE; cost += k }
         return cost
     }
     if (only == null || only == Tactic.TRIDAGON_CHAIN) {
@@ -699,13 +846,16 @@ internal fun CoachBoard.forcing(only: Tactic?): CoachStep? {
                 if (node in options) continue
                 val cost = reach(options, node)
                 if (cost >= (motif?.cost ?: Int.MAX_VALUE)) continue
-                motif = Motif(Tactic.TRIDAGON_CHAIN, cost, options, node,
-                    tridagonLook(t) + listOf(tridagonRule, Say("L'un des candidats en plus est donc vrai. Essaie-les tous.")),
-                    Paint(cells = t.cells, on = refs(t.cells, t.mask), off = refs(t.guards, t.mask.inv())))
+                motif = Motif(Tactic.TRIDAGON_CHAIN, cost, options, node, tridagonLook(t) + listOf(
+                    Beat(LOOK, tridagonRule(t), paint = tridagonPaint(t)),
+                    Beat(LOOK, Say("Au moins un des candidats en plus est donc juste. Essaie-les tous."), paint = Paint(cells = t.guards, off = extra)),
+                ), tridagonPaint(t))
             }
         }
     }
-    if (only == null || only == Tactic.KRAKEN_FISH) krakenFish(g, motif, ::reach)?.let { motif = it }
+    // Taille 4 : seulement quand on la demande. Dans une résolution, elle n'a jamais été la plus courte (tools/coach/lots/Poissons.md).
+    if (only == null || only == Tactic.KRAKEN_FISH) krakenFish(g, 2..3, motif, ::reach)?.let { motif = it }
+    if (only == Tactic.KRAKEN_JELLYFISH) motif = krakenFish(g, 4..4, null, ::reach)
 
     // Une seule hypothèse, deux conclusions contraires.
     var clashCost = Int.MAX_VALUE
@@ -713,7 +863,7 @@ internal fun CoachBoard.forcing(only: Tactic?): CoachStep? {
     var clashNode = -1
     if (only == null || only == Tactic.CONTRADICTION_CHAIN) {
         for (a in 0 until singles) {
-            val dist = trees[a].dist
+            val dist = trees.dist(a)
             for (m in 0 until n) {
                 val no = dist[m * 2]
                 val yes = dist[m * 2 + 1]
@@ -725,46 +875,69 @@ internal fun CoachBoard.forcing(only: Tactic?): CoachStep? {
     val m = motif
     if (m != null && (m.tactic == only || (m.cost < bestCost && m.cost < clashCost))) {
         val target = g.nodes[m.target]
-        return forcingStep(m.tactic, m.options.map { branch(it, m.target * 2) }, eliminations = target.candidates, placements = emptyList(),
-            look = m.look, openings = m.options.map { Say("Si %1\$@ est vrai :", Node(g.nodes[it])) },
-            end = Say("Toutes les possibilités mènent à la même conclusion : %1\$@ est faux.", Node(target)), start = m.paint)
+        return forcingStep(m.tactic, m.options.map { trees.branch(it, m.target * 2) }, eliminations = target.candidates,
+            look = m.look, openings = openings(m.options.map { g.nodes[it] }),
+            end = listOf(Say("Toutes les possibilités mènent à la même conclusion : %1\$@ est faux.", Node(target))), start = m.paint)
     }
     if (clashStart >= 0 && (only == Tactic.CONTRADICTION_CHAIN || clashCost < bestCost)) {
         val assumed = g.nodes[clashStart]
-        return forcingStep(Tactic.CONTRADICTION_CHAIN, listOf(branch(clashStart, clashNode * 2 + 1), branch(clashStart, clashNode * 2)),
-            eliminations = assumed.candidates, placements = emptyList(),
-            look = listOf(Say("Essaie %1\$@ : on va montrer que c'est impossible.", Node(assumed))),
+        val node = g.nodes[clashNode]
+        val start = Paint(cells = assumed.cells.cells, on = assumed.candidates)
+        return forcingStep(Tactic.CONTRADICTION_CHAIN, listOf(trees.branch(clashStart, clashNode * 2 + 1), trees.branch(clashStart, clashNode * 2)),
+            eliminations = assumed.candidates,
+            look = listOf(Beat(LOOK, Say("Suppose que %1\$@ est vrai. Deux suites de conséquences vont se contredire.", Node(assumed)), paint = start)),
             openings = listOf(Say("Première conséquence, si %1\$@ est vrai :", Node(assumed)), Say("Seconde conséquence, toujours si %1\$@ est vrai :", Node(assumed))),
-            end = Say("%1\$@ serait à la fois vrai et faux : c'est impossible. L'hypothèse de départ est donc fausse.", Node(g.nodes[clashNode])),
-            start = Paint(cells = assumed.cells.cells, on = assumed.candidates))
+            end = listOf(Say("%1\$@ serait à la fois vrai et faux : c'est impossible. La supposition de départ est donc fausse.", Node(node))),
+            start = start.copy(otherCells = node.cells.cells))
     }
     if (best == null) return null
     val target = g.nodes[bestTarget / 2]
     val isTrue = bestTarget % 2 == 1
+    val branches = best.options.map { trees.branch(it, bestTarget) }
     val options = best.options.map { g.nodes[it] }
     val cells = options.map { it.cells.first }
-    val look = when {
+    val paint = Paint(units = if (best.cell < 0) listOf(best.unit) else emptyList(), cells = cells.distinct(), on = options.flatMap { it.candidates })
+    // Dès le départ, la case visée est montrée (seconde teinte) et nommée.
+    val aim = paint.copy(otherCells = target.cells.cells, on = if (isTrue) paint.on + target.candidates else paint.on, excluded = if (isTrue) emptyList() else target.candidates)
+    val say = when {
         best.cell < 0 -> Say("Dans %1\$@, le %2\$@ est forcément dans l'une de ces cases : %3\$@. Essaie-les toutes.", Zone(best.unit), Digit(best.digit), Cells(cells))
-        bestTactic == Tactic.DEATH_BLOSSOM -> Say("La case %1\$@ est la tige : ses candidats sont %2\$@. Chacun d'eux touche un ensemble « presque verrouillé », un pétale.", Cell(best.cell), Digits(digitList(cand[best.cell])))
+        bestTactic == Tactic.DEATH_BLOSSOM -> Say("La case %1\$@ est la tige. Ses candidats : %2\$@. Pour chacun, il y a un pétale : un groupe de cases avec juste un chiffre de plus que de cases, qui perd ce chiffre si la tige le prend.", Cell(best.cell), Digits(digitList(cand[best.cell])))
         else -> Say("La case %1\$@ contient forcément l'un de ces chiffres : %2\$@. Essaie-les tous.", Cell(best.cell), Digits(digitList(cand[best.cell])))
     }
-    return forcingStep(bestTactic, best.options.map { branch(it, bestTarget) },
+    val look = arrayListOf(Beat(LOOK, say, paint = paint))
+    if (bestTactic == Tactic.DEATH_BLOSSOM) for (b in branches) {
+        val petal = crossedGroups(listOf(b[1]))[0]
+        look.add(Beat(LOOK, Say("Le pétale du %1\$@ : %2\$@ (%3\$@).", Digit(b[0].from.digit), Cells(petal.cells), Digits(petal.digits)),
+            paint = Paint(cells = paint.cells, otherCells = petal.cells, on = b[0].from.candidates, off = b[1].from.candidates)))
+    }
+    look.add(Beat(LOOK, goalSay(target, isTrue), paint = aim))
+    return forcingStep(bestTactic, branches,
         eliminations = if (isTrue) emptyList() else target.candidates,
         placements = if (isTrue) listOf(Placement(target.cells.first, target.digit)) else emptyList(),
-        look = listOf(look), openings = options.map { Say("Si %1\$@ est vrai :", Node(it)) },
-        end = if (isTrue) Say("Toutes les possibilités mènent à la même conclusion : %1\$@ est vrai.", Node(target))
-        else Say("Toutes les possibilités mènent à la même conclusion : %1\$@ est faux.", Node(target)),
-        start = Paint(units = if (best.cell < 0) listOf(best.unit) else emptyList(), cells = cells.distinct(), on = options.flatMap { it.candidates }))
+        look = look, openings = openings(options),
+        end = listOf(
+            if (isTrue) Say("Toutes les possibilités mènent à la même conclusion : %1\$@ est vrai.", Node(target))
+            else Say("Toutes les possibilités mènent à la même conclusion : %1\$@ est faux.", Node(target)),
+        ), start = paint)
 }
+
+/** « Si ceci est vrai : ». Après le premier essai, rappeler que l'on repart de la grille de départ. */
+internal fun openings(options: List<InferenceNode>): List<Say> = options.mapIndexed { i, n ->
+    if (i == 0) Say("Si %1\$@ est vrai :", Node(n)) else Say("Reviens à la grille de départ. Si %1\$@ est vrai :", Node(n))
+}
+
+/** Le but annoncé avant les essais (`goal` en Swift). */
+internal fun goalSay(target: InferenceNode, isTrue: Boolean): Say =
+    if (isTrue) Say("Le but : montrer que %1\$@ est vrai dans tous les cas.", Node(target)) else Say("Le but : montrer que %1\$@ est faux dans tous les cas.", Node(target))
 
 /**
  * Poisson Kraken : sans ses nageoires, le motif retire un candidat ; chaque nageoire, si elle est vraie, le retire aussi.
  * Rend le meilleur motif s'il coûte moins que `known`, sinon `null`.
  */
-private inline fun CoachBoard.krakenFish(g: InferenceGraph, known: Motif?, reach: (IntArray, Int) -> Int): Motif? {
+private inline fun CoachBoard.krakenFish(g: InferenceGraph, sizes: IntRange, known: Motif?, reach: (IntArray, Int) -> Int): Motif? {
     var bestCost = known?.cost ?: Int.MAX_VALUE
     var best: Motif? = null
-    for (size in 2..3) for (d in 1..9) for (turn in 0..1) {
+    for (size in sizes) for (d in 1..9) for (turn in 0..1) {
         val lines = (9 * turn until 9 * turn + 9).filter { inUnit(it, d).count in 2..size + 2 }
         val columns = (9 - 9 * turn until 18 - 9 * turn).filter { !inUnit(it, d).isEmpty }
         if (lines.size < size || columns.size <= size) continue
@@ -784,17 +957,16 @@ private inline fun CoachBoard.krakenFish(g: InferenceGraph, known: Motif?, reach
                 for (x in CellSet(outLo, outHi).cells) {
                     val node = g.find(d, x)
                     val paths = reach(options, node)
-                    if (paths == Int.MAX_VALUE || paths + 2 * size >= bestCost) continue
+                    if (paths == Int.MAX_VALUE || paths + 2 * size >= bestCost || (size == 4 && !isKrakenJellyfish(d, x, fins))) continue
                     bestCost = paths + 2 * size
                     val cover = covers.units(k)
                     val shape = cells - fins
-                    best = Motif(Tactic.KRAKEN_FISH, bestCost, options, node,
-                        listOf(
-                            Say("Ne regarde que le %1\$@. Dans %2\$@, presque toutes ses places tombent dans %3\$@.", Digit(d), Zones(combo), Zones(cover)),
-                            Say("Seule exception, la nageoire : %1\$@.", Cells(spots)),
-                            Say("Sans la nageoire, le motif est complet et retire le %1\$@ de %2\$@. Reste à voir ce que donne la nageoire.", Digit(d), Cell(x)),
-                        ),
-                        Paint(units = combo + cover, cells = shape.cells, otherCells = spots, on = refs(shape, d), off = refs(fins, d)))
+                    val paint = fishPaint(d, combo, cover, shape, fins)
+                    val without = Paint(units = combo, cells = shape.cells, on = refs(shape, d), otherUnits = cover, excluded = listOf(CandidateRef(x, d)), faded = refs(fins, d))
+                    best = Motif(if (size == 4) Tactic.KRAKEN_JELLYFISH else Tactic.KRAKEN_FISH, bestCost, options, node, listOf(
+                        Beat(LOOK, finnedLook(d, combo, cover), finSay(fins), paint = paint),
+                        Beat(LOOK, Say("Si aucune case de la nageoire n'a le %1\$@, le motif est complet et %2\$@ perd le %1\$@. Il reste à vérifier que chaque case de la nageoire donne le même résultat.", Digit(d), Cell(x)), paint = without),
+                    ), paint)
                 }
             }
         }
@@ -802,47 +974,18 @@ private inline fun CoachBoard.krakenFish(g: InferenceGraph, known: Motif?, reach
     return best
 }
 
-/** Tout ce qui découle du candidat `a` supposé vrai. `queue` : tableau de travail, au moins deux fois le nombre de nœuds. */
-private fun consequences(g: InferenceGraph, a: Int, queue: IntArray): Tree {
-    val dist = IntArray(g.size * 2)
-    val parent = IntArray(g.size * 2)
-    var size = 0
-    val start = a * 2 + 1
-    dist[start] = 1
-    parent[start] = -1
-    queue[size++] = start
-    var head = 0
-    while (head < size) {
-        val s = queue[head++]
-        val next = dist[s] + 1
-        if (s % 2 == 0) {
-            val edges = g.strong[s / 2]
-            for (k in 0 until edges.size step 2) {
-                val t = edges[k] * 2 + 1
-                if (dist[t] == 0) { dist[t] = next; parent[t] = s; queue[size++] = t }
-            }
-        } else {
-            for (k in g.weakStart[s / 2] until g.weakStart[s / 2 + 1]) {
-                val t = g.weakTo[k] * 2
-                if (dist[t] == 0) { dist[t] = next; parent[t] = s; queue[size++] = t }
-            }
-        }
-    }
-    return Tree(dist, parent)
-}
-
-private fun forcingStep(
-    tactic: Tactic, branches: List<List<InferenceLink>>, eliminations: List<CandidateRef>, placements: List<Placement>,
-    look: List<Say>, openings: List<Say>, end: Say, start: Paint,
+internal fun forcingStep(
+    tactic: Tactic, branches: List<List<InferenceLink>>, eliminations: List<CandidateRef> = emptyList(), placements: List<Placement> = emptyList(),
+    look: List<Beat>, openings: List<Say>, end: List<Say>, start: Paint,
 ): CoachStep {
-    val all = arrayListOf(Beat(Beat.Role.LOOK, look, start))
+    val all = ArrayList(look)
     branches.forEachIndexed { i, b ->
         if (b.isEmpty()) { // la conclusion est l'une des possibilités de départ
-            all.add(Beat(Beat.Role.WHY, listOf(openings[i], Say("C'est directement la conclusion.")), start))
+            all.add(Beat(WHY, openings[i], Say("Cette possibilité est elle-même la conclusion : rien à démontrer."), paint = start))
         }
         beats(b).forEachIndexed { k, beat -> all.add(if (k == 0) beat.copy(lines = listOf(openings[i]) + beat.lines) else beat) }
     }
-    val step = CoachStep(tactic, placements, eliminations, all, start.copy(links = branches.flatten().distinct()), listOf(end))
+    val step = CoachStep(tactic, placements, eliminations, all, start.copy(links = branches.flatten().distinct()), end)
     step.branches = branches
     return step
 }

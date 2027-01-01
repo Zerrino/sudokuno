@@ -5,6 +5,7 @@ import com.alexafer.sudokuno.kit.coach.Beat
 import com.alexafer.sudokuno.kit.coach.CoachStep
 import com.alexafer.sudokuno.kit.coach.Say
 import com.alexafer.sudokuno.kit.coach.Tactic
+import com.alexafer.sudokuno.kit.coach.guide
 
 /**
  * Met en mots ce que dit le moteur du Coach. Les phrases elles-mêmes sont écrites dans le moteur (`Say`), pour que
@@ -31,8 +32,7 @@ object CoachText {
         is Say.Arg.Zone -> StepText.unit(a.unit)
         is Say.Arg.Zones -> units(a.units)
         is Say.Arg.Count -> "${a.number}"
-        is Say.Arg.Node -> L("le %1\$@ en %2\$@", "${a.node.digit}",
-            a.node.cells.cells.joinToString(if (StepText.speaking) ", " else "/") { StepText.cell(it) })
+        is Say.Arg.Node -> L("le %1\$@ en %2\$@", "${a.node.digit}", either(a.node.cells.cells.map { StepText.cell(it) }))
         is Say.Arg.Color -> if (a.side == 0) L("verte") else L("bleue")
     }
 
@@ -49,7 +49,12 @@ object CoachText {
     /** « 1, 3 et 4 ». */
     fun list(items: List<String>): String =
         if (items.size < 2) items.firstOrNull() ?: ""
-        else L("%1\$@ et %2\$@", items.dropLast(1).joinToString(", "), items.last())
+        else L("%1\$@ et %2\$@", items.dropLast(1).joinToString(L(", ")), items.last())
+
+    /** « L3C1 ou L3C2 » : le chiffre est dans l'une de ces cases. */
+    private fun either(items: List<String>): String =
+        if (items.size < 2) items.firstOrNull() ?: ""
+        else L("%1\$@ ou %2\$@", items.dropLast(1).joinToString(L(", ")), items.last())
 
     fun title(step: CoachStep): String = if (step.isRing) L("%@ (boucle)", step.tactic.displayName) else step.tactic.displayName
 
@@ -119,6 +124,8 @@ object CoachText {
             L("Prends une case à deux ou trois candidats, ou un chiffre qui a peu de places dans une zone. Suis les conséquences de chaque possibilité : si elles se rejoignent, la conclusion est sûre.")
         Tactic.CONTRADICTION_CHAIN, Tactic.FORCING_CHAIN, Tactic.FORCING_NET ->
             L("C'est l'outil de dernier recours des experts, quand aucun motif ne se voit. Choisis un candidat dans une case très contrainte et déroule ses conséquences obligatoires, au crayon. Si tu arrives à une impossibilité, le candidat de départ est faux.")
+        // Techniques ajoutées depuis : la fiche dit comment les repérer.
+        else -> t.guide!!.spotting.joinToString(" ") { text(it) }
     }
 }
 
@@ -199,4 +206,53 @@ val Tactic.displayName: String
         Tactic.CONTRADICTION_CHAIN -> L("Chaîne de contradiction")
         Tactic.FORCING_CHAIN -> L("Preuve par l'absurde")
         Tactic.FORCING_NET -> L("Réseau forcé")
+        Tactic.ALMOST_LOCKED_PAIR -> L("Paire presque verrouillée")
+        Tactic.ALMOST_LOCKED_TRIPLE -> L("Triplet presque verrouillé")
+        Tactic.CHUTE_REMOTE_PAIR -> L("Paires à distance dans une bande")
+        Tactic.ERIP -> L("Paire et rectangle vide (ERIP)")
+        Tactic.XYZ_RING -> L("Anneau XYZ")
+        Tactic.INCOMPLETE_RECTANGLE -> L("Rectangle incomplet")
+        Tactic.AVOIDABLE_RECTANGLE_2 -> L("Rectangle évitable, type %@", "2")
+        Tactic.AVOIDABLE_RECTANGLE_3 -> L("Rectangle évitable, type %@", "3")
+        Tactic.EXTENDED_RECTANGLE_4 -> L("Rectangle unique étendu, type %@", "4")
+        Tactic.EXTENDED_RECTANGLE_3 -> L("Rectangle unique étendu, type %@", "3")
+        Tactic.LARGE_RECTANGLE -> L("Grand rectangle étendu")
+        Tactic.UNIQUE_LOOP -> L("Boucle unique")
+        Tactic.BUG_PLUS_N -> "BUG+n"
+        Tactic.BUG_LITE -> "BUG Lite"
+        Tactic.CLUE_COVER -> L("Deux indices dans une bande")
+        Tactic.GURTH_SYMMETRY -> L("Symétrie de Gurth")
+        Tactic.ANTI_GURTH -> L("Symétrie impossible")
+        Tactic.REVERSE_BUG_LITE -> L("BUG inversé léger")
+        Tactic.REVERSE_BUG -> L("BUG inversé")
+        Tactic.BROKEN_WING -> L("Aile brisée")
+        Tactic.DISJOINT_SUBSET -> L("Ensemble réparti")
+        Tactic.SUBSET_COUNT -> L("Comptage de sous-ensemble")
+        Tactic.FAT_RING -> L("Grand anneau (Fat Ring)")
+        Tactic.BORESCOPER -> L("Motif de Borescoper")
+        Tactic.UNIQUE_MATRIX -> L("Matrice unique")
+        Tactic.ROTATING_PATTERN -> L("Matrice moins une case")
+        Tactic.QIU_PATTERN -> L("Motif de Qiu")
+        Tactic.BRAID_ANALYSIS -> L("Analyse des tresses")
+        Tactic.M_WING -> "M-Wing"
+        Tactic.S_WING -> "S-Wing"
+        Tactic.H_WING -> "H-Wing"
+        Tactic.L_WING -> "L-Wing"
+        Tactic.ALIGNED_TRIPLE -> L("Exclusion par trois")
+        Tactic.ALS_W_WING -> "ALS-W-Wing"
+        Tactic.FRANKEN_JELLYFISH -> L("Jellyfish Franken")
+        Tactic.MUTANT_JELLYFISH -> L("Jellyfish mutant")
+        Tactic.DIGIT_TEMPLATES -> L("Gabarits à un chiffre")
+        Tactic.THREE_DIGIT_PATTERN -> L("Motif impossible à trois chiffres")
+        Tactic.ALIGNED_EXOCET -> L("Exocet à cibles alignées")
+        Tactic.SINGLE_TARGET_EXOCET -> L("Exocet à une cible")
+        Tactic.SENIOR_EXOCET -> L("Exocet Senior")
+        Tactic.DOUBLE_EXOCET -> L("Double Exocet")
+        Tactic.SET_EQUIVALENCE -> L("Égalité d'ensembles")
+        Tactic.FOUR_DIGIT_PATTERN -> L("Motif impossible à quatre chiffres")
+        Tactic.BLOSSOM_LOOP -> L("Boucle à fleur")
+        Tactic.KRAKEN_JELLYFISH -> L("Jellyfish Kraken")
+        Tactic.DEADLY_PATTERN_CHAIN -> L("Chaîne par motif d'unicité")
+        Tactic.IMPOSSIBLE_PATTERN_CHAIN -> L("Chaîne par motif impossible")
+        Tactic.ALMOST_EXOCET -> L("Presque Exocet")
     }

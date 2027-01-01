@@ -3,6 +3,7 @@ package com.alexafer.sudokuno.kit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import com.alexafer.sudokuno.kit.coach.CoachSolver
+import com.alexafer.sudokuno.kit.coach.Tactic
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -45,7 +46,35 @@ class NoteHintTest {
         }
         var fnv = -0x340d631b7bdddcdbL
         for (b in out.toString().toByteArray()) fnv = (fnv xor (b.toLong() and 0xff)) * 0x100000001b3L
-        assertEquals("56-fa3445eb62b076cb", "$count-" + java.lang.Long.toUnsignedString(fnv, 16).padStart(16, '0'))
+        assertEquals("56-51a506e18357e3cc", "$count-" + java.lang.Long.toUnsignedString(fnv, 16).padStart(16, '0'))
+    }
+
+    /** Les techniques des indices successifs, selon que le moteur reçoit ou non les chiffres de départ. */
+    private fun hintTactics(grid: Grid, givens: Grid?): Set<Tactic> {
+        val solution = Solver.solutions(grid, 2)!!.single()
+        val values = grid.cells.copyOf()
+        val out = HashSet<Tactic>()
+        while (true) {
+            val h = HintEngine.hint(values, solution, givens = givens) ?: return out
+            assertEquals(solution[h.cell], h.digit)
+            out.addAll(listOfNotNull(h.technique, h.supportingTechnique))
+            values[h.cell] = h.digit
+        }
+    }
+
+    /** Une technique qui part des chiffres de départ ne sort que si l'indice les reçoit. */
+    @Test fun hintsUseTheGivens() {
+        val grid = Grid.parse("51.64......95.3.4..3.........1....3..2......43.71...56...7.1.9..8..2.3..1..3....5")!!
+        val startOnly = setOf(Tactic.CLUE_COVER, Tactic.GURTH_SYMMETRY, Tactic.ANTI_GURTH, Tactic.REVERSE_BUG, Tactic.REVERSE_BUG_LITE)
+        assertTrue(hintTactics(grid, grid).any { it in startOnly })
+        assertTrue(hintTactics(grid, null).none { it in startOnly })
+    }
+
+    /** Même règle avec le rectangle évitable. */
+    @Test fun avoidableRectangleNeedsTheGivens() {
+        val grid = Grid.parse("2..459.7..9.21.....6.......7.....8...5...4..6.2.....5.......9.1..832......59...2.")!!
+        assertTrue(Tactic.AVOIDABLE_RECTANGLE in hintTactics(grid, grid))
+        assertTrue(Tactic.AVOIDABLE_RECTANGLE !in hintTactics(grid, null))
     }
 
     @Test fun noteWithoutTheSolutionDigitIsANoteMistake() {
