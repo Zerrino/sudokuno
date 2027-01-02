@@ -211,14 +211,19 @@ public struct PracticeBank: Sendable {
         for k in 0..<list.count {
             let index = (first + k) % list.count, base = list[index]
             guard let solution = Solver.solutions(base.givens, limit: 2).flatMap({ $0.count == 1 ? $0[0] : nil }) else { continue }
-            for _ in 0..<Self.attempts {
-                let move = PracticeMove(for: base, rng: &rng)
-                let one = move.apply(base), full = Grid(cells: move.apply(solution.cells))
-                if let step = Self.check(one, full) { return Draw(exercise: one.with(step), solution: full, step: step, index: index, isVariant: true) }
-            }
-            if let step = Self.check(base, solution) { return Draw(exercise: base.with(step), solution: solution, step: step, index: index, isVariant: false) }
+            if let p = Self.present(base, solution, rng: &rng) { return Draw(exercise: p.exercise, solution: p.solution, step: p.step, index: index, isVariant: p.move != nil) }
         }
         return nil
+    }
+
+    /// Cet exercice sous une autre présentation, revérifié, ou tel quel si aucune ne convient (`move` : `nil`).
+    static func present(_ base: PracticeExercise, _ solution: Grid, rng: inout SeededRandom) -> (exercise: PracticeExercise, solution: Grid, step: CoachStep, move: PracticeMove?)? {
+        for _ in 0..<attempts {
+            let move = PracticeMove(for: base, rng: &rng)
+            let one = move.apply(base), full = Grid(cells: move.apply(solution.cells))
+            if let step = check(one, full) { return (one.with(step), full, step, move) }
+        }
+        return check(base, solution).map { (base.with($0), solution, $0, nil) }
     }
 
     /// Le coup de la technique dans cet état, s'il existe, s'il fait quelque chose et s'il est conforme à la solution.

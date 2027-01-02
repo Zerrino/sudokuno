@@ -1,0 +1,4060 @@
+# Campagne, commune à iOS et Android. Écrite par tools/coach/campagne : ne pas modifier à la main. Format exact : CampaignBank.swift.
+# Les exercices renvoient à practice-bank.txt par un identifiant calculé sur leur état. Grilles entières : tirées au hasard par l'outil.
+campaign 1
+@exercices fullHouse
+c444d608 =ip
+8e8627d0 =70
+ca69573b =fh
+f4e04d8e =lj
+d65258d6 =ma
+f3ec19ed =m3
+a20bdfad =d1
+65ce2cc0 =0a
+10b7aa31 =kc
+6f2aea6e =ae
+1be2de01 =2j =3p
+3e0f2f8c =9o =9v
+65eefb73 =h7 =m3
+e554b69f =1m =2h
+6374eee4 =5e =2b
+068320a2 =3s =ja
+50f8c748 =cv =jp
+d0a1ede1 =fi =ak
+5ac45784 =jv =6o
+17b57176 =26 =g2
+@etats hiddenSingleBox
+n;;h;gngkghglgogpgmgigjglgog2gmgjg7ghg4g9gmgpg3gkg1g2g5g8gngpg6g4giglghg3gng8gignglgogkgjgpghg6g1g3gog9gngmgkg5g2gogi10ghgpg4g714glgkg5a024g6g8gi84ghgjg1b020giglgo90gk;=843
+@exercices hiddenSingleBox
+78c84bd0 =ik
+bbcb0868 =d1
+dfc4637e =0e
+78bbe3ab =11
+57805409 =hj
+853ee99a =l2
+9850c551 =ch =h9
+d1fbba4a =9c =jt
+441729ab =01 =if
+dbf5a83a =ge =g6 =la =m0
+0c534fea =lf =ge =h7 =jd =m8
+1941066c =ln =in
+79d23866 =0g =hg =jp
+f06fdb39 =i7 =h6 =jg =kg =m4
+2e00c6ed =a3 =h1
+e52fd7ee =di =f6 =l2 =ls
+594f0b6b =3u =8l =bq =gr =hk =j8
+e600a562 =cp =b9 =ch =d5 =it =jq =kn =me =mh
+b6ff4855 =ep =km
+5040f810 =d2 =h5 =m6
+@etats hiddenSingleLine
+n;;h;583860gi48glgpgjghg208gpgj48ghg6g5g7g5g1g3gng9gmgigogk402g6gg6gig3g1g4g9gjg9gmghg5g4gog7g2ghg2gkg8gngpglgmg3181o0ggpghgng3g2gogng8g1g5g3gigkg9gmgpgjgig4g6gog7ghgl;=258
+n;;h;434103gkgmgngjg9g5g3glgmgig9g1gkg8gng7g4gpglgogjghgig60321gkg322g6gog5gpc2e002gh22glgmg4g3gmgjg5gpgkgognghgi8181g7gogjgiglgmgkglgigjg6g1gkg9gngog4gmgogng5g9g2g3g1;=131
+n;;h;ghgigngogkgpg5gmg380glg3g1g6g2gogn88d08858g7glg3ghg288g4g7g1gjgiglg6gpgoc48440g6ghgkgiglg7gigmglgpg8gng3gkg1g5gog9gignghgkgjgmg7ghgigkgjg6g9g8g5140c18glgpg8gnghgi;=294
+n;;h;gjglghgpgkg2g8gmg7g9g2gkgmgogn0h0hg3g7gogmgjghg5gigpg4ghg3gpgog6g42g2gg2gigng8glg9gj190911gmgkglgigng1g9g3gog8gmgngkg3gp0hgi0hg5gpgjg1g2go382810gkghg2gnglg6g3g8g9;=795
+@exercices hiddenSingleLine
+822ed170 =hi
+8baf3a25 =3s
+ca0897cb =0i
+0e3eb6ca =it
+aaf79991 =fd
+87f5c72e =jb
+9923eb32 =9m
+51f5d45d =9b
+1a4996bf =04
+54f97276 =he
+ff1fa91d =0s =lh
+184b09ba =98 =7b
+4cad59a0 =02 =3g
+a5d36552 =0k =5o =jh
+54577224 =67 =1j =6k
+5d54d260 =mi =4i
+8fa00160 =94 =gi =ia
+33f9159c =8c =bv =ko
+9442c66d =bh =4h
+c3b0e9e2 =0u =29 =3t
+@etats nakedSingle
+n;;h;03gngkgj03g5g8gmgpgj11gogk11gpgnglgi9i1i92g812gng4g1g31212gjgpglgoghgngkgkg9g1gmg7gig3gog5g7gog5g1g3g4gig9gm8h0h80gigog3g6g4gn12g412g7gpg1glgjgogogjg7g5g4gmgpg2gh;=739
+n;;h;2043g6g5gp60gkg3430k42gpghg444g70igm2k41gkg2gm64gp0h41g9gjglgmgig1g8gkgng1g7g2gkg8glgmgpgjgkgmg8g3g7gpg50303gog9ghgngjgkgig6glg2g5g7g9g1g6gjgog4g6gkgjgoglgig1g7gp;=117
+n;;h;gog7gkg3ghg29g8g90gmgpg2g7gkglghg3g8g3glg1gpgog6gigngkgh12gjg8g9g41g0ig7gn0ag5gmgjghgo8a82g918gog2glg7gj0911gkghg6g5g2gpg7gogjg2gjgpg1gng8g4g6glglg8gngkgmg3808383;=979
+n;;h;b89028g2g8g1a0gjgla4g124g6gkglg2goa0g8giglgngjg9g6g4ghgigng8g1g9gmgjg5gkg5gjg6gkgngoghg9gig1g4gpg3glgigogngma08gg2g8ghgkagg6gj1c1g0cg9gig70gg1g8a0goghglg6gjg4gia0;=875
+n;;h;glgo11g311gig9g7g42130gpg4g811glgjgig3g4g2g9g5gngmgog161g911g21551g4gl3441g3g5gng451gigp10g230gkgl14gpgog134g9gigjg6g7g5g1gkgog6g1gngogpgkgjgig5gkg5g8ghg2g3gngmg9;=596
+n;;h;gmgkg1gng8g9g2gjglg3goglghgigmg7gkg9gigpgngjg4glgog6g128gi44g62gg10kg94c88g550g280gjghgn58a0gh14goagg41kgi14g8gjg9g5gmgngkghg2glg7g4gpg1gi14g814ghg6gigkgjgogpg5gn;=559
+n;;h;gjghg2485018gpgnglgmg5g7ghgpg3g8gigkgogkgpgl2222g3g1g6gkgigmg3g5gpghg8gng9g7gj405111g4glgiglgog12a222agmgpgj21g3g42223g8glg6g9gigpg8g6gjg5g7gkgh21gmglgpg421gigjgo;=548
+n;;h;gmglg4gng9gig8ghgjgpgigjghg4goglg6g7g8g7g11k1k0gg9gigkgkg9gog2ghgmgngjg5gigjg68g2gagg1g4g8g5ghgng4gogjgigpgmgj50g95g1gg1gkgngigh48g2442428g6g5gpg718gl90gi88g3gogh;=365
+n;;h;24gog6gha80kg20k88g10s2gg6a8gigo0k88g90sg2g8080kgmghg7glgigpg3ghg7g4gog6gmg7gjgkg2goghgpg5g8ghgkgpglgmgjgngig2gpg1glgogkgng6gj240k2gg2gmghg9gkgog4g6g8gng3gpg5gig1;=354
+n;;h;ghglg6gpg8g2gjgng4gngkg2g1gmgjgog9glg3gogpglgkgng6ghg248g9gh4e0640gng5gmg5gn4848ghg6gpgigjg6gig3g7glg9gkgoghg9gm4g46064h03gkg748gj4o42g74h03g6gpgig1gngmgpgkg5g3go;=468
+n;;h;gngog9gmgig3ghg5gkg3gmg5g4g9ghgng8gigkgigh602g4ggmgjgpgiglgngpgog6gkghg3g6g10cg50cgigpg7g8g8gp0c252d08gigmg5glg7gogig6g9gjg4ghg1g4g2440kg74ggpgmgpgjgm410p4o4ggign;=664
+n;;h;ghgkg9gog2g5gngmgjgmgogigjgpgnghg4g5g3gnglg6ghgkg9g8gig9gigng4gmgog3glghgog5gmg1g7gjgig9gkgkg1gjgiglgpg6gng82g14g8g90cg20ogh30gi90gk2g40gh4gg3b02g84g12g4cg64ogia0;=858
+n;;h;gmg3g5g4gog1g2gng9g8gkg2gpgnglg1gjg6g9ghg7g3gmgi484o0gg3g5gmgigpgkgng1g8ghg8gpglgjg7gmg2gkgngig4g6g1goglgpg3g4gng341g2gmg94g0h0ig9gh600ogj48g62i0igmg8210og9gj0o2j;=395
+n;;h;gmg5gjgpg8ghg7gig4484a02gngmg3glg1gpg9ghgng2gkg5gjgmgogig7gpghg5g4gogjg6g1gjgkgogpgmgig5gnglgmg8gjg7gigkg9gh44420jgm07gng9gk0k0cgp0h0o05g8gmgng2g70ag60o06gpghg80k;=232
+n;;h;g4gpglg3g2gmgnghgogjgm606161gkg5gigp4121g261g5g9gmgkg380g528a8gmg3g2g8g1g6gi484941g5gjg9gnc121g3e161gigkg6glg7gkg9g2gjghg8glgmgigjgmglgpgoghg7g4glg8ghg6gkg7gpgjgi;=419
+n;;h;g7giglgkg8gpg1gmg3gog3g6glg7ghg9gkgigpgkghgjg2gmglg8gn0pgmg7g8gjgi08gp0h03gogjgpgkg512gn110qg90agmg1gn4agj4g18g148gng5g350gig912g742ghgpg4gjg550gjglg9gigmgog7ghgk;=474
+n;;h;g7gjgog1g5g4gmg2gpgmgpg5gig7gjgkghg8ghg2gkgogpgmg5gng30igk22g9132ggjg83142g1g3gk1260g9gl30cgg6a0g3016ggigk2182gl82g6gog1g7gjgkg4gogmgngjgighgpg5g3gng1g5gkgpg8gmg2;=651
+n;;h;gigmgnghglgogkgjgpg8glghg90c0cgig7gmg4g3gpgig7g6goglg1gjg71i1gg80ighgpgkg9go020c0eghg5g6gnghgk1ggn908gg3g8g2glgpgo181a0ag7ghg3gng1gk0k848kgmg2gog6g2gjg8ghg7gpg4gl;=532
+n;;h;gngmgjgogk81g281g5gig8g481glg6a4a105g1gpg5gigjgng6gogkgkgjg9gnghglgogig6glg7gmg3gig8g1g4gpg8g2ghgmg9gkglg3gng3gkg8g5g78380gm03gpgh22g4gm0624g5gog6gl2281g887g4a107;=779
+n;;h;glgkgmgpg3g8ghgng2gjgog1glgngi980890gigpgngmghg4g8gjg5g8gjg2gkgmg78g0h81gng1glgogigpg3gmg4gkg6gpg1g5gjgngigoghgi0cgng81g1og914g9g744g2gk1g1g4h15gmg548g3gpg1g248gn;=284
+@exercices nakedSingle
+3264326d =m6
+98b71f2e =06
+743dcd44 =j2
+747d4abd =9c
+11b3fc1e =dp
+3fb38ec0 =b6
+8e66cd83 =7e
+921cd736 =6j
+9139ec84 =e5
+9f8887fe =jh
+fac3bf0e =97
+e69e1d1d =7r
+7b4ad6c6 =4j
+55fb6b9d =h4
+f3f920b8 =84
+429bae14 =cr
+ab6843f6 =el
+c2e22490 =h0 =jv
+7adb391d =5b =gn
+6d8ef17f =0b =mh
+@exercices pointing
+4ef647c1 a8
+4ae3ec79 ahd2
+d6a8908d g1gagj
+93622d59 e3
+9397982b 04
+4d8d3de6 l8
+9bbfb13f f4
+afeccf58 ma
+6d94e010 9cgv
+38b0bc76 69
+2ea92239 03
+9b4ca0a9 95bm
+d736bb8d 797i 517i
+e7f61f47 3n 3r6c
+bce34fcb 4d4m 4d6u
+c98a36e1 6r7d je 1p6r 797i
+cf488551 2q 4f70
+01ad0bb0 j6ln crd4 gmj7lo
+cbb7e4e0 131l27 82 7v88 hcjtme 9qhdjumf
+b4629bdd 517i ln
+@exercices claiming
+edfc0b77 hu
+a4e2c9ef 2948
+32272dcf c9
+c43603c3 111j3i44
+8c530882 9d9meo
+06012e29 jlk7mo
+8d397e83 fc
+15d6279b 7r84d6
+3f35a1bf 7i
+2cca2739 g6
+ebcab8f1 95due7
+47503c09 7l87a6aocn
+74be67c3 1s4d
+b67e4d13 5o
+a2fe97a7 h4hdm6
+a91dca56 90dge2
+7989c70b agcod1
+90640d01 5e
+fc551a29 gnj8l7lp
+19c0bc28 h2hkjjk5m4mm h4hmjlk7
+@exercices nakedPair
+0e4ffb70 gvhm
+09ae22e9 ka
+a7d2789b brje
+65fa2b17 efei
+4c912c13 879h
+f95e3cb9 gfgh
+f1fb21b2 e3j5
+19293eb0 i3i8ilj7
+8e79759b d1
+789b9910 2a4qhg
+f7cb2179 fl
+1cc607a7 g6
+0921c2e4 5n
+aeaace8b c9md
+f52ff5e8 21
+1a188931 kk
+a7af3759 ehei
+a9052967 6v
+cfeb44d3 6i6n
+0fe10270 l5
+@exercices hiddenPair
+0785b396 7u8o8q
+3b5e2b1b 7n7r
+6808cadc 0ug6
+d8e51f34 lum5
+818f7be1 anaudf
+730200c3 mgml
+1994f750 emerh7hc
+e5dfa03e h8h9hg
+41a04d02 10
+7b362c18 1e
+99a08c5c 2t5e5i
+2ba18336 h7hbhcm9me
+736b7df6 g7li
+35ac14c8 br
+8aed49f1 1de4
+e05243f9 hh
+75086c33 6q6rgt
+c8980480 8r
+6d71b9e1 i2
+c4f92e23 kplk
+@exercices lockedPair
+a646f397 fdfmm5memn
+08b1ddae 1e1f6gldlelmln
+d7d45381 052mi5km
+9ad01df1 ci
+81f3093b 8fa5b0dh
+2a08a276 7879cjf4f5
+d0caf85f 0l36fi
+80d41a49 232c3g
+26f3a99e 7ra3esf5
+f106e84b 162s
+b4435946 3r6clr
+9db2045b 474a4g4jc3c6h8m7ma
+2e43b71e 59
+57ffe6e5 ei eijt
+8d19cf1f 59838catfd
+88c74690 ilkbkk
+a3bc3247 4dmd
+7409eb86 a1md
+6370107f la
+56471556 012i86an
+@exercices nakedTriple
+c9695ed0 l1l9la
+cf16b10e dne0
+5925dbc5 3q43
+2399cff8 1d1f1v25
+f8014c9e 45
+23d7e297 ku
+d052b3d5 bs
+9409476a 8qlf
+a284aede aoarbabd
+2ea4048f 2b4s
+a7e040da 2d6q
+8dc86225 jdjllum6
+63772ce1 l5l7
+f6b03e65 l7
+d1b7af21 050957585h
+47076d35 ijioipjjk5
+154607a6 7va9aaaj
+791aa4e3 c7eoeq
+fcc1abfd 17j2 goj2
+4f017b13 k8khkmkqkr fffnk8khkqkr
+@exercices hiddenTriple
+0f8c83b8 7t
+d22e6d99 1r4s
+9c000355 etmgmh
+32cfb3b4 434l4m
+589b081b kqm5
+d3c04f91 353a4o
+71532378 1mm3
+cefb7d75 bedrdv
+475a34a9 hqhti3i6jgjj
+c37252ad irj3j9
+cc04cde8 8h8k9c9f9o
+b85b65e7 3c3fg1g9
+fffb5a31 7s8b93
+a6ab986e 1g1i6g6i6k
+9594f733 j1
+37eee377 jpjrjsk4k5
+30eeb7d7 96blbn
+cbda4baf fbhrhs
+24cd9372 jgjjjkjsjtjumf
+7c93fc21 9h
+@exercices lockedTriple
+e6215c2f 6u9ah6hb
+b364ed40 9ak0mh
+b06dc3b5 222t
+501ccdc9 4lhj
+3d6f9581 2k2p555afifnkkkp
+74b572a6 142h33
+3aa34100 c6cigvh2jgjjm1m4
+a2854b83 6r709ua0a3cbepesh1jijl
+f8def7df 8u9pab
+c0157d4a 2022234k4t565l69
+1de56bde adalaudgdpe1ea
+c1489b2e 8g8j8o8sanaobrbsbvc5c8
+e0b20d08 7376h1hg
+91569179 104l
+e7d5f638 012i2k365nd1fgi1i3
+e644b3a8 0t123n3s5v649297gllnls
+038d6ab7 bpealb
+0b11814a 9hejju
+54cf8f19 03052m2n7ofrfti5i6icie
+2eadaac2 geghi4jhjkk6l7lalpls
+@exercices almostLockedPair
+d00bf1b1 5v
+32a3606b 2q
+ad3645a6 7j
+a86e50b3 ko
+1cc9d013 8b
+0809b908 2s
+10b0662f 4fme
+9f514b3a 7677
+9986cce8 0406
+c1e68866 bbe3
+cfaafb9c gpgqial9lilr
+8ca36b98 0t7b
+c922fcb9 f8fuk3k4
+be8ea477 0j2r64
+f8feab24 2n2o
+7d4e8cba 7ml0
+ba848b81 9296bn
+fbcc905e 0389d8
+8c2ad629 14j7
+ad398fe9 4m4n78999c
+@exercices almostLockedTriple
+ce87b9fb hbhkl3
+22a8be18 14161o38
+65400f46 8g8oc0c2
+d1fa9bc2 9d
+06f12757 686a8pg2
+9294bef4 0869
+b8e20f7d 8mde
+2f28d0b6 085t66
+2affc442 4c4lhgk1
+0c9627bf 42e6
+3360604e 0405l0
+2b07985f f9fafcfrfuirjt
+71e51b33 ccd5
+00944d63 15
+20b56605 a0cjm0
+e669278d f9fojejfjo
+42cf7707 003d575f
+16b80061 adaiamareif4
+0c64280e 7v82d1d4ibigks
+c0c7128a a3b2bbbcbkdgdj
+@exercices xWing
+ed38c060 a6
+3b07d2df 2e
+309d8f05 fji4im
+49ebf823 db
+aa78a385 3b4oau
+d25b334f cvdhdq
+f16544c7 5ph1
+102a0158 jq
+32ed81f3 5mao
+5f8e7350 4j
+17b7777c eekkm1
+19ed84f8 eb
+cbf8291f albp
+f89e8520 2qgs
+21c36186 cq
+4e6e71a9 gg
+b9bd51e8 gd
+3eab84c0 lp
+b9ce4b95 6a b3
+dd209e9b lo lp 6nea
+@exercices skyscraper
+02335918 3977
+73c858c2 ce
+75ce0d32 2645
+f67a8926 0u
+a38c504b 6o
+31d2a2c6 gt
+cc3e9e41 5r 7qb6
+83fb6eae ka 3n5m
+e7282f8c 38 62bd
+0b1e251f 5bd7 1v5b 1veb 7seb
+614e0f35 duin ai
+15446033 ddi6 ajeh ehmd i6md
+32f695c2 3jbo 263j 26cj 8lcj
+2ff8a79b 0j72 4pjm f7jnk0
+c5037ef7 5rkf 4n
+521d141e dd 4d5h
+00b3874e 3s e9
+a8d8151f evgu 7uev 7ufq gui2
+d741371e 0c69 f9
+5ff265ad 0i66 0ii0
+@exercices twoStringKite
+a3506eec 6p
+f3c7a6be d5
+5c037dc5 25
+4d32b139 c4
+823863f5 92
+769f3bcd li
+f829de15 ia
+9246756d gp
+99a83cb4 68
+b425ecd5 h3
+768afe21 4p
+3277a7eb 0j
+c658040c f5
+f9ed367c ia
+0d9a423b ab
+c822d4a0 7g
+dabd8e38 a4 85
+6e63ccd7 jt 6v
+fe3d7626 ae 54
+c1e8e757 8p e5
+@exercices crane
+1db5b5be hm
+aeca1a4c cn
+06ab7cca 74
+69d32fa9 59
+bec45048 fm
+717f8242 94
+b56527f0 3u
+5c20bc3c jp
+b9356655 4a
+cab04905 i8
+55bb7bd4 3u
+ff44755c 65
+0a851cf3 8l
+b5377016 hd
+016457c4 7m
+82329ebf lj
+e2d7e246 ao
+e240fd60 en
+022d7563 02
+30652676 1j 3i
+@exercices emptyRectangle
+5911131d ea
+150476f5 f5
+b30ab43e 27
+9c9babdb 3m
+7fab134d lo
+835ca027 ls
+d462df24 7m
+7f888cd8 e0
+08a74dcd lr
+d9e044e9 6h
+1203ff4d b8
+1a3f17a8 ho
+20387c63 k4
+4e923e75 74
+d98d7314 6e
+85eca71f jv
+0a2f1328 05 fk
+c4636668 8r 23
+1a678ce7 fi fm
+e3819178 dm gg
+@exercices xyWing
+b1245a59 2n63
+3da61b7e 39i6
+6892fc86 46
+89bf3478 b3
+a0f60487 c9
+1fb3dc47 16
+9d975f54 lb
+2283c11a 5c
+efa322e0 e2
+17ba58da e3
+19c62894 md
+6a58a13d 1b 118t
+61b1b1e4 cn d2
+b1722343 lq jbko
+cb78b47a a5 9j b0 el
+ea0f3b71 3olo 8tbeja
+e2d0c920 arkd aa
+e6e85c11 hkk5 6u
+5daa901b 4ejt 6om7
+e8084a7c 4lch 49 elje
+@exercices wWing
+3ab6016f hl
+dab7fb15 7p
+61f301fb 4sjg
+c82d6ffc 3s
+da2ec8d2 9feh
+fc53ad38 gl
+64e9f265 8g92em
+19ae180f 67
+e503aabc fj
+c90a6132 gq
+d299c284 616a
+d693b36a h7ln
+69692b26 86ec
+98ed68fc 50
+310ebac3 c2mo
+ce47b971 7p ai
+dc698918 0d0m 05 5g 05km
+46e18077 8s 93
+f22e17a9 k9 iik8
+6b38f198 7r cnib
+@exercices xyzWing
+6ee0ea60 50
+1ce9127a c6
+80cd4c38 5l
+0dc28ac0 2j
+9f32010d 98
+8526e15d fi
+18a79c12 e4
+f412ffa9 7p
+aeedc1a2 ki
+502313be 3q
+ad2aaeda 92
+37e46e9a 0s
+a97ad16b c8
+24e99663 gk
+c4de707a dj
+a06ca6fb 1u
+47ae8f62 j4
+3c813d9c 0n
+bb8ddaf0 75 4l
+51cb01b5 3s 17
+@exercices xyzRing
+ba423a20 k1
+a8834798 13
+2705e894 c0ha
+e8535541 g0ih
+e49257cf cned
+36009a07 37eo
+7803471c gagihnia
+df9de11f 1smm
+eca268fb 0u
+7a9d0342 l1ljls
+9a14121e fsiv
+e2fe762b 65j3lk
+db127a9b 1f408792
+be41f81d 10
+81c38777 7tbucd
+db9c1877 5356i6
+8b4fe6d0 2o5iaiakarb4f7k9 2oaiarb4f7k9
+951dc80b 7lcnd9da
+f1fae6b6 g4ln
+b2884e0e a4dgdp
+@exercices uniqueRectangle1
+1e97bcea jhjk
+0e262308 2b2g
+b7ecc93f 7u83
+1391cc89 d8db
+6b3acdfc fffj
+2f6a53ff g5g6
+37b31521 5m5r
+729e8ae2 2c2d
+f0daaae1 j5jb
+3034126b 9l9p
+7aad1f44 h8h9
+8a1b0f11 2s32
+51d39ec5 j7ja
+6b2454f9 8e8m
+eab3aab3 e2e5
+52cf8c85 dadb
+c06041ed d7dd
+03c8112f ebeh
+1b85668c gsh4
+a6268585 a4a9
+@exercices uniqueRectangle4
+957089d2 i5km
+a3b6c562 hkk5
+a18acea0 0r5t
+6c47a934 i0kh
+3e576267 7r9h
+0e896fde dog9
+6ec71148 45bo
+f2c1256d 030l
+efb02633 h9jq
+1744ce51 7ick
+4ef31961 2p32
+c3b451ec aaci
+a851d1dd 566s
+1885eb36 9scd
+e09955a7 hukf
+d934b452 0i5k
+9e63786b 1e20
+4b8576e1 4jh8
+0cd641f2 hgmi
+2079a817 3h43
+@exercices hiddenRectangle
+108c2dde ir
+04c72f51 7n
+57fd2582 4v
+b0fb4290 fn
+0d39c4e5 l1
+9e489690 5k
+c0fb61ed hf
+58649e8c 99
+889f6f74 at
+19774fd2 hl
+f800148a fa
+b11a51c4 g6
+bf08b0fb 8n
+f0452f04 8r
+d59ae70f j2
+a4faa7a5 2b
+f9734b11 38
+5e1b4934 a7
+88cd0a11 gv
+849cffeb cu
+@exercices bugPlusOne
+4b1f5d56 =k9
+e73b98ab =8l
+d3342a3a =gb
+04043719 =je
+27907f87 =0m
+d5f3b418 =m4
+996a1e11 =1o
+ae4260e7 =gk
+4588efd5 =km
+4ca075c2 =9b
+68a06dac =3t
+9bdd0603 =kr
+4c2015e3 =af
+a20f21ea =ff
+69eab4b4 =51
+3357be83 =bc
+7d1526cc =l4
+81f3e6f0 =h8
+db5bc590 =ao
+99349485 =bp
+@exercices swordfish
+398a10ed 41l6
+7b71c6bc 4m9f
+bd39c1b5 1m
+53f7cdf9 b2
+5a25d7e9 6u
+f03d6497 bjd0ib
+10202fae 64kf
+f73e23bd 8ccagq
+bf7117d9 djkt
+d92f4c47 8idbe6
+a7ce9c92 2aao
+eaa0e926 1cf5
+c76fd8a3 040m42
+d5a98fa2 939uj7lo
+a2d71e95 0e5g6b6t
+fed603c6 585qddkel0md
+f581960f cb
+17e89bc3 adjv
+9be8e1ce 0sk0kilmm8mh
+9c4ede5a 8hfi
+@exercices finnedXWing
+855804f1 3l
+f8e92baf a4
+60d18901 i0
+c6a940fa mcml
+a7cbe756 eh
+ada5618a iq
+e1213ed1 himk
+5a977d91 ho
+ce40c261 1t
+60ed996b 5i
+cec13d75 05
+ba046960 13
+1dd1a4ed 8e
+0d0891c0 69
+6e640bb7 6t7f
+4d809573 4i
+89ce75fc 45
+0b507d4e ln
+bc28e0ec 0n
+cfead236 5c
+@exercices finnedSwordfish
+7925cd4e 3g
+509308cd dr
+affbc8dc ee
+5921f7d7 79
+00853db5 dv
+418a8a3f hh
+3183fe17 lc lcll
+aa673198 ci
+84f8e7a2 b6
+0a91fea2 9j
+5fdb4392 ej
+75a14a6f i0
+259ffbec c4
+5dad0b25 agd1
+591aa56b 90
+039674bd bq
+1de06f06 7c 16
+76d8fa6a 5q js
+4cac698e a5 7v
+fdbacebe 32 5j
+@exercices simpleColoring
+4daa1758 0i3u7sc3dpgsi9k8l3
+fff19898 122oboeijkkome
+e12e9bbd ka
+c0d0166d 117g8kajbnh2if
+413ac90b 23425fb3dbfaimlgm2
+762fa493 1d3c47ame2heirkh
+4b412c16 fr
+9bb01dc8 h9
+42975628 23
+6252c373 l3
+e865c598 dckd
+1053b7af 336o7s8na4etfojm
+206e6592 hi
+685bce34 dh
+ee1c685b jj
+86262c25 6c
+f16fd867 9p 134o5a9qauckeafn
+4cc391d0 f8 2b697vc6e5f9gvl6
+2e8fe205 4l6b7oaibvdlgok4kd ml
+d16b9421 1d5285b8ffj4l3 lum7
+@exercices wxyzWing
+8c1ea60d 05
+b5ec5edd 1b
+a7d2c1b9 mn
+b210bf7c iq
+f52ac13a ej
+01457652 5m7uaf
+c51feb8a c5ek c5 ek
+87575785 ka
+f2d40db5 1h
+38d7a021 j5
+7bdca963 93ag
+e046d876 0o39m6 m6 0o39
+d9cfe8ee lp j5
+1db6520a 244l 1b 58 9r
+1e1d76d6 cc 1m bq la
+83d16e06 h2 hl
+092af105 5k7j 5j 6g
+85b7df02 dc kr
+008b652f 8n 8e ak aq 8e90 83akl1
+1abe8060 b8 k8
+@exercices alsXZ
+2c01dbac 77
+6015d9dd a5an an
+0eedbe27 gf
+00e88edc h5
+e8cbcc51 9m
+2201bd65 faiq fa iq
+46db68ff 3cj4 f9 j4
+2ce50f01 95a9 00 90 a9
+ab270d69 b3 cc 8ecc
+23131b72 3g 3l 5n 5p
+4b294c43 5t6f 3h 5p 5t 67 6f
+dc043fde 9h 7l a6 fq 7l9qf8
+4613e316 2a 3b 3h 9t 0cda
+10277a35 fjlg gb kr lg
+defc65ec 18dk 18 6j dk e8 63e8
+2f83bb3b co falg
+a05bf12b gr 4r af bc h3 lp ls afks
+c1fe44b4 lum3m7 c7 lu m3 ma hnm3
+a0baddab 09et 03eti3
+46deb835 5i 1a l7
+@exercices alsXYWing
+dd760d3b 4a
+236a8c25 bg
+36aa8f4f c0
+d90733e2 19
+b53b25b7 jf
+992371c6 da
+8850bd5a a9
+da705ddc 4fej 4f ej
+e7833bdb 3e 3k
+369364d7 1j 6c
+a24ca665 fj hk
+12ae7ac5 3ic1c7dse0e1 3i at ds e0 4294
+8a783485 cv d0 d6
+43222b10 8l cj dn g3 la
+6c01f4f4 21 219m 4b9m
+9234c411 e4 e7 el
+6e8e6c7f 456mbf 45 bf 80c7 fqks
+6a0dc31b i6 19 1i 5s =1h =ge dk gf jq lu m1 18gn 5a5s 1894blgn 18gnh0iml7
+0c8d3ff9 dml9 dm dlj0
+a5fa2fe0 ffkh ff fp kh
+@exercices fatRing
+48203455 0f
+c73e048c c8 9jb9c8
+91e77802 6ma4clcrdp
+fa759cd5 2kihj9
+46af1802 6j94
+5fb64a81 8ucej3
+49686ffe g4hoi1l0
+a3477b11 babb
+ab2309e1 30lp
+5e97cfaf 59jj 2t596ra7jj
+456b1a94 b0
+2a99a6c6 3q4c
+71f743a6 7qcsf4i7
+489d069c 7p828bajalascbe4hr
+460c75ea 94ec
+ee7509f7 4afhi8 4afffhjd 4af0fffhjd
+dd5ffb1e 9d9f 02cnfl
+65802273 7h7s84 7hjikc
+67222a4e 9ihh ando
+14448068 0b2s3b404i7l7o 3b7o8182ch 3b829pb6chhl
+@exercices xChain
+64d8910b h8
+9c8337c1 de
+aee0f558 71
+7cb5c463 6c
+197f42fe 75
+a4e5babc h7
+3b0681b5 ln
+b6e3e5fc 5lfg 5l fg
+9ec7bc5c ar
+f38e9a70 4b
+c4214f31 4h
+1ff4e99f da
+c4ee8295 3j45b6bo 3j45 b6bo
+ace9eebd 8gdredg3 ed g3 8gdr
+43b5422e 2q476o8e8nl3 2q l3 476o 8e8n
+d6265ef7 jslr js lr
+72c428a8 im =j8 bl
+f833279f 2b 9l =f0 =jp hq 2b9ldj 9lhqm1
+eeb93365 30 =3i 1130
+b6668f74 jg =jp en
+@exercices xyChain
+000dfe77 7b
+63ca17c8 b0
+dbbe0322 c6
+387f2fb4 5s
+6d4e6568 7d8df3ki 7d 8d f3 ki
+4b1d4a2d didjln dj ln
+e10bb34c 49k1 02 2b 3f 49 5e 5v 7m 82 =03 =2a =3e =5d =60 =7p =7v =cn =cu =fl =gi =ii =it =jk =js =k4 =k8 =l9 =lh =mf =mj cl d0 ff gc hb io j0 jd jt k1 ke l3 lk ma ml 4ejt hdlk
+5970f1bf ga 8f =8m 8fgb 8vlb
+358c9556 g3m5me 0d 0p 32 39 7h 7t 89 94 9g 9o =0g =0m =30 =3b =78 =7f =8b =97 =9e =9j =ae =b5 =bg =d3 =di =dq =e6 =eq =f4 =gc =h3 =ig =ju =kp =la aj b7 b9 d2 dm dr e9 el f2 g3 gi gu ih jt ko l5 m5 me 767h 81f2 ihmf 81f2m3 g8m5me
+8719ec22 dt 01 0g 28 3m 45 47 61 6b 6j 87 8l 9c =07 =0a =2d =3l =3v =4e =64 =6c =8c =8h =9b =a5 =bo =d9 =dk =e8 =ee =i0 =ia =j8 =ji =ko =ku =lh =mg ab bi d8 dj e6 ed i1 id j9 jd kh l1 lg ml 1447 19ml 456v 6ldv 1r6tml
+e01c7172 25 0m 0r 2n 4b 5r 61 6o 7q 8b =0o =0v =1v =2l =4d =59 =5p =5t =6s =7p =8c =b5 =bb =c1 =di =e0 =e6 =eq =fs =g4 =gl =lg =lq =me b2 bf c0 dm dt e4 er f9 ft g3 go lf lp m3 m7 0mfa 575r erm5 m3ml
+9aacd504 8g 1g 1t 34 3s 4b 61 6g 6r 84 85 =1k =1p =33 =3p =4e =6i =6s =7s =87 =8m =a8 =an =bf =ce =dc =dk =e4 =f4 =kd =ku =l5 =lm a5 ao bc cj db do e9 ev kc kv ln 05kv 5b85 6gl4 d3kv 0v61bc 3c5b85 4b5f61 bcd2db 04bcd2dbkc
+02ca6738 l3 05 06 1i 31 39 4f 4u 5a 63 66 6b 7g 8g 96 =1j =32 =38 =4e =4v =5t =79 =7f =8k =98 =9t =a9 =aj =b1 =bo =cc =dp =e7 =ej =fm =fu =gs =j4 =jt =k7 =kg =km =kq =la a3 ai b6 bh ce du ea eb fl fo h3 jb ju jv kf kp kv 4f78 aaai
+3526b4e9 kh 6d =k1 k6 mg 52kh 7hk6 9tjf
+36df1c20 7q 7h
+eba89d6e 12 0c 2e 6c 6l 74 9k =0h =11 =2b =5n =6j =77 =ag =au =b3 =be =ja b5 bc j8 mi 0c5s 0cal 0cap 5sal 5sap 6aj8 6lio alap bcim 0c74mj 1a6cb5 1c5sal 2e6c6l9o
+488723fb 0qhv 03 0q 2o 38 88 8c =08 =0l =2m =3a =a5 =ar a9 an ho
+a256f463 1d a0 e6 l7
+79058ff8 c9 0h 1n 34 4o =3b =4h =cb gc j8 1n9j 4ock 8ggc 0h4odf 4o9qb7ck
+49174d77 4e5j6v98fn 3g 4e 98 =4b lk m7 3g42 5jfn 2l3g426s
+@exercices medusa
+762ff5f3 3m
+7ab997f2 3g65
+07588d78 87
+828bdf69 276n
+3bda8d74 is
+2317b2dd iv
+d6e00d15 8lghgimf
+21e84893 h4he
+c00575e6 8a
+c74d2772 08
+868bde27 eles
+cfa68591 m0
+db6bd130 040t1j2f2o3c424i838k8n9n9tajbogohjhlljmc
+7846fbe0 5k
+fa08f307 9f9vbtc2c3cchmmlmn
+fcc9ec43 6v
+8ea25993 k8lv
+513da04e 3f 2t4a4icmdafpkcm0m8
+62322cc3 161c586k8c8s9c9rasc1cle5ehf2fliuj6kqlilt 1l6c6f
+778c6cc3 1l3b 0h4b4u797h8d9ncacgf5i5jcjql2lpm3
+@exercices aic
+f724ba5d 0n
+9b5764d2 l3
+c465c9b0 li
+ef849dfa 5d
+fdbf5ca1 at
+5317507b 51aggv 51 ag gv
+2b299c06 23 c7
+82a6e270 33 4k 4p 5f 5l 72 78 =75 ff
+bdf1e0aa 4d 1v 9a bv c8
+07a25355 44 0e 2c 4o 5f 77 =0d =4m =75 =cg c7 cf cj 232c5f
+81c04efd 8t 3c 3p 44 8d 8k =3g =3r =3u =8b =bn =g7 =kn =l2 =l3 aj bp gg i8 kp l7 mo 3cll 8dl0 8di8kplkmo
+3c0c4375 7i 46 5v 6n 8f 92 9l =65 =8g =93 =dh =ea =f0 =h8 =ic =k6 d8 do e5 fr h6 ig k2 me f4k2 9l9ue5 7hf4igme
+3ad0bf25 9e 03 04 0d 6e 7q 91 9k 9r =05 =h1 =i5 =jo =jv a6 a8 fb fk gu i2 jm k4 0efb 9kemgu
+6968de3d 54 42 5i 7u 8c =5d =87 =f8 =l1 =le =lp e6 fd gc ks lg lj ls 4294e6lg 8cdefdljls
+0a6cdf9c 5o 1q 3p 6o =1h =5q =6s =kn kh l0 3pgn 5hl0 1q5f5o
+d9c623a1 0n0qiqm5 =9u =h8 =jk eu ha hh ip iq ja je m5 0n0q 9lhh
+48d73e27 87 5e 7k 88 =5b =86 =8m =8n =i9 =j3 g9 ia ir kh 5kkh 8e8v g9jl 8vg9lb 8vg9hvjllb
+9cef4932 k5 3j 3s 4u =fd =j2 ca f8 g8 hu iv camb
+e10c99b0 3v407d7e7h 72 73 74 7d 7e =75 =mk bi dp eb 3v40 7emb
+f33ea02c 0a 23 3k 8s =20 ce jn 3kea 6pjn 8g8j
+@exercices groupedAIC
+b028310f aa
+307dd40b ke
+439d87d5 fg
+7313a493 3m
+175bed32 05
+9cc70d73 f6
+ca1bb7c4 3c 0r 1g 2t 3u 5c 6r 7e =41 =5e =cg =je a8 cc e2 eo ho jh 37a8 gtho
+c3bdc8f8 86 64 8t =5v =6d =8b =g4 =la as bi di f9 g7 l6 lj 6468 68b1di
+2bf96284 hp 40 5g =fq =g6 =j6 ft g3 j9 0khp b4dlj9
+2e457686 5h 5j 8d
+a041e11d 5b 1t 40 6g 71 73 8f =4i =6h =c1 br ca cv 7kbr
+5dcb5e06 cl 1d 1m 1q 3p 4o 5f 6o 7j 9h =1h =1u =4i =6s =99 =ev em et gn 134o 4rem
+7a9f73f4 bb 3i 42 ds
+85f74d24 br 3b =2p ct df brd8
+1a17daa2 9n d3
+382cebce 08 5e 5k 7k 87 88 8e =5b =86 =8m =8n =i9 =j3 ce g9 ia ir jl kh 8e8v 8vg9lb 8vg9hvjllb
+cc5242a2 20 70 =27 0q70 1u70mf
+7ced4f80 1a io
+0525f3c9 42768h9tb2ce 2k 42 76 ce eg 8hb2
+59f85912 fb dc
+@exercices nakedQuad
+488e7a2b 8o9l9s
+e251a79d l5m0
+679659e9 80d2d6
+03e42b47 88d7dadbiekt
+d533668c 10126364imip
+2b72136a 03060f
+111b1765 gaisj3lcld
+9869b331 fhfqiaibihl2
+4858c405 efgtjl
+d4a3278c btf4
+a4cbe126 2b2f
+b82129fe 9a
+3eb92530 i0idjv
+f080cd7e g0ihksl2
+47fa0a60 7m
+18dc8e49 0s0v10
+4b7c159d cp
+c16d216c 0b0t
+c3415478 m2
+8c32d2b7 fe
+8e5a5ace b1didjiil4l5l6
+ae17e13e gagcisj5ja
+5abede7a f9fgh6hahfhh
+b4536d06 55
+c523c44f mg
+0cb65b66 2m52
+d9782454 3m3n3v40666768
+419ac401 b3bc
+686a448f kcktkukv
+7472e6df 2b
+@exercices hiddenQuad
+9fef5502 iqj5lm
+8d039337 j5lblm
+dfc3e559 j5lblm
+34a6648e 456c6m
+17381d73 456c6m
+bb213ee4 iqj5lm
+06c5252f j5lblm
+067563d4 j5lblm
+27ed0e3b j5lblm
+0dd7fe81 j5lalm
+56d56981 iqj5lm
+3db49bd7 j5lblm
+1453851f j5lblm
+12e824fb iniqj5l8lm
+a115c458 3s6d6i6n
+90938040 j5lblm
+bd54e2f5 3s466d6i6n
+4c2a946a 3s466d6i6n
+8c049efd 3q3s43466b6d6i6n
+4f458dc0 3s45466d6i6n
+c50e4365 3s6d6i6n
+da2f4e0e 6d6i6m
+24192973 6d6i6m
+6d8b288f 3s45466d6i6n
+ec4556bf iij5l3lblm
+00568d44 3s4145466d6i6m6n
+27366514 20247172c4c6c7elenep
+f3b3e56f 3n3s4045686c6h
+9663cf18 lnm9ma
+8d2133e1 95bme7
+@exercices chuteRemotePair
+a6ba92ba cimd
+ecf58d18 cfdt
+848b503f 8lat
+427d1ef5 7i9h
+0452fd85 22
+18130c0f gik7
+151bf940 0n3q
+b8781ff8 0s
+6269a042 6ne1
+7facdd70 j3
+fe447971 749u
+6e4faa68 90
+97508f2b ks
+33f7b600 0ja5
+6b1097bf 4t7e
+b069c191 0j34
+d3d6bf41 87
+f60fd88b fpkr
+6dabe132 0vbl
+552baf5f bi
+2ad72ffc 3u414a66
+652dfcd9 jmjqjvk3kl
+3d9d8297 anfqks
+1c0bd4eb 80f1f5
+a3830c7f 3c
+e6c3665e 1r9n
+502897a3 7f
+53ea8763 374155565o6061
+2bf415ac ahd2dgdkdpdt
+70bcb81f 8de1 87bs
+@exercices erip
+e5fb6ab9 9f
+afe39b5d 7579dt
+a921394e 2h
+73104a0d d8
+c75bb757 c8
+29607554 1qkc
+f7c8d165 09
+a023525d eqgggi
+5e81fcdd 5o
+eba2ecdb 0b0g
+9726cf46 3h
+caa3cd03 1g
+5371b026 b3
+de310305 c7
+ce9bbccd 1m
+73d5003f g5
+f5bccc8c bm
+a20f7902 bs
+bbc20af7 07
+abdd40e7 85
+a5375268 21
+8367907e i5
+d8131d42 101h
+6ccedbc2 0p2gk6
+001a9f9c jqjr
+e4e028b5 kpm9
+5f519acd hq
+54b65ff8 6768
+feea4412 3n3t
+f4f674e2 859ojmjsm7md
+@exercices remotePair
+92e0fc4b h0id
+d0305797 2g
+2e8a4158 gth2
+0a16ffa7 lllr
+0937065e 044k 4k
+bf0be9ab af
+5cb360ca lhli fbfclhli
+2a64cf95 2p 2pau
+548549c7 ma
+4b395a54 5h
+a927c5d7 jh
+86c6b4d8 bibp bibpeuf5
+0dc55336 2d
+52df28b1 1g
+b24b349d brc2
+db831ad3 1d1h
+b214299f 10121k
+1c92d5ec 0c0g
+f4fc56ff bibp
+7045a70e k1 fqk1
+da3ab1d7 0104
+19391bd4 0d
+f9563087 ed
+ef3447c2 04
+306d07f3 f4
+215fb99f e9
+09f2a797 6i
+99b008bb 1g 60
+2d56bb08 a5ab 7t83
+3b109a56 md fu
+@exercices mWing
+99c9303c ih
+b6885201 1s
+8d05c52a g1
+13a4fa4f ia
+c0c044a7 kb
+de2e4538 0v61
+90589850 bi
+95fd796c au
+e07e54ae do
+4001e072 9r
+aa84c5b1 fu
+28bc988a 8o
+74b22d08 a1
+ca05ac46 5k
+c98f0346 mn
+52c673bf kk
+d66492d0 3g
+b2ffda01 5hke
+967af67e 2d3q 3q
+b31fb5cf 3tg9iq 3t
+ad8b430f kp
+e8ea85e6 gujf
+60ae77f7 46
+1ce526b8 jg
+3f9cbc03 gv
+cb98839e fj
+561ed3fb 89 89e6
+e184ec9e ca
+9565978a 8h ik
+fd8b2d75 01 ki
+@exercices sWing
+6896a30a 7l
+e20c6c20 0h
+7318c625 d5
+1f7a463b 12g4
+a6178e34 bf
+8c307377 as
+37392299 g9
+69f089e3 5h
+b8c9b490 bb
+cad6e244 ip
+5a3887ad 91
+61c6cbd4 0h
+f4d011a8 jf
+bc15a7bc 41
+7ed6296a c1
+38e6a7b8 ef
+35f19711 gn
+d43261f4 kh
+f068ea96 is
+4eecb107 3l
+cb592b98 i7
+153bff21 fj
+ebf4a90e ei
+0e8ddef4 06
+bad0763f 98
+73fb644e 1e
+a845b6e9 b8
+862d0f6f di
+7864e39d bo kd
+ad1b07e8 6k cf
+@exercices hWing
+1fc0f913 9v
+08f0494a ev
+b660e86e f0
+9ec891a1 ir
+9417dd2c kc
+f9a0220b 1m
+ab198353 1b
+89ea9979 3p
+ed22139a 0q
+7bbaa2c5 3f
+c9e629c8 8h
+48590b9f le
+aa5dbb23 ca
+abdfe53b mc
+1b76a373 jd
+8f9e1a53 0f
+3ae591c1 7u
+303e172f gj
+66e5e62b 1a
+06701ce8 9r
+1fd1bca7 64
+035b9831 1f
+5af74481 a9
+4494ab63 ft
+99d3c4a1 2l
+7a3dc166 00
+5e596719 ba
+e33046f0 6v
+d6b6f5d7 l0 l5
+62798618 ae cc
+@exercices lWing
+143c7056 ad
+997050b6 gn
+dab31175 1f
+7c57274a 3d
+af27f79b 45
+5aeeb968 f9
+f43d8533 kl
+76877a73 gd
+4d3fb5d6 mm
+4ff81c44 9c
+d567f1b4 g3
+93692906 l5
+2b08f59d jp
+063feb99 l0
+1a781cb1 lm
+ae746d63 d7
+4528948c 21
+9fd0d366 e8
+dc8288cd bp
+32ce64ef 25
+0b998645 8h
+4ed162c0 15
+dee97ad8 iv
+58b7316b 3v
+7c48b189 ku
+ef83de85 m0
+3e096cfe lb
+e7776f0d fm fv
+14fd9cd5 8p 9c kt
+19d442ed 0t 4i
+@exercices brokenWing
+d15e8244 dn
+b711ea35 fj
+aee988bb 25
+90363dcf 02d9
+ff0c09ac 7s
+7f109ef8 hi
+a860db1a ft
+70d6b4f4 es
+b5934aee 8h
+ce5ef2dd fk
+d11422f0 fh
+2f4a8b82 4f
+763bd187 4pm7
+207a6dbe 4r
+b7ce65f1 kl
+3b4bd268 6m
+59c68000 ka
+97c5ecac jg
+efc2b118 j6
+0cb3193e 48
+5ab4ed38 50
+9780c20d 33
+768524ef 31
+6a7303c5 bgct
+d55f1fe0 3a7h 2f3a
+5cc17793 dp av lb
+b618714a cm a5
+d8f83741 it i2
+3b386f02 5g 6k
+043900f6 0o as
+@exercices groupedXChain
+5914eadc 0m
+3aa872c4 89
+58108431 ca
+c377a076 fn
+b22d43f7 mn
+08082f42 c1ei
+f0aaf58b k8
+afa23cc8 ec
+007036bf 8h
+3896d2d9 2j
+2fc0bc02 09 092q5b
+02540794 bq
+093bba3f ft
+79982340 bc
+d278f0e5 3q6b
+fa5c39e7 l0 jal0
+15c9112c 63
+96d14982 1o
+3bbfd0b8 bl
+1ab7e5d7 6o
+ea3a897c it
+296414ce 2e2nj1 2e 2n j1
+3a0c3f22 b7
+8cccacac 31
+47bf884a kp
+e1d3bfa6 2b gv
+c8318e0c 1o 9t
+1e862f18 ff 66 ii
+8213a63e aecv 3m 5c 8f
+f21cf72e lv 2i 2r 4h 5u =k9 ld 2i53 l4ld 3d5uld i1ialv
+@exercices digitTemplates
+64006218 79
+da2466f1 hei0
+9d5ce4c2 4o
+1708cc0a kj
+bd6d8aad 29
+4106e9fa 81ft
+541efc89 hs
+4d076756 3s
+71120a48 2r
+582a6ed3 gv
+d1913d9b mi
+708c22ce 33i0
+0daffd4c 2f
+b38e9ffb 3e
+7b6fbf09 88
+90f58b72 b5
+9fa83de0 90
+ddea42b1 74
+c940729e im
+9502f8ac 3d
+e612b791 gilk
+88d3db58 1n
+044a2f2d 0nai
+c11c7884 0e
+6078b960 =k0
+acf05ed8 =6r
+5ad3ab93 =i2 =2j =5v =ao
+06dcd1cf =aq =hi =i4
+d4fe30b4 =0l =41 =6n =f0 =g4 =jg
+9c939f5f =79 =32
+@exercices sashimiXWing
+479db751 10
+2728758f h6
+8b149c9e d7
+9fa2c625 g7
+ab003faa 13
+e5897510 5v
+9977e6e6 79
+bc2937f6 1l
+e483fd30 9b
+5fba71eb 9p
+e43d07dc 4b
+a5b360cd gu
+a71ab730 8m
+aeae7da1 fk
+b36e2589 g4
+82a23d92 jn
+0db7a900 fo
+8c76edc9 8s
+dea045ff ek
+ff191a0c 1o
+4821a4ce co
+705889e7 hq
+436ea97c cgf1
+62824643 af
+275ca24e d2
+dfea83d0 ik
+c263f00f kg
+294be031 7l
+05ebd629 34
+fbd3139c hnk8
+@exercices sashimiSwordfish
+abcae227 dc
+ae731948 3o
+cb9ba6aa 07
+0a112e59 l7
+05ee365a 0b
+7acd10d8 8gb1
+57dfe058 3k
+cec4c04b 31
+46f4bc8b g4
+e980c6c5 a4
+de473b5b 2a
+1359c0f0 dn
+cc011c38 f6
+2a6d9019 3v
+4fcc03a1 m7
+a07395b8 i6
+b6d0cb72 2v
+c4308b82 ll
+e22d20c7 2i
+479774cf d1
+b9a9f91d fm
+d1ae1cb5 h9
+549d47fa 9i
+ce53602e ie
+4e8d74b8 i0
+eefaad7d 10 du
+20c500c8 d9 bs
+db84669f gf j0
+6362dcac 5i hu
+6320a41d 58 3r
+@exercices jellyfish
+40d4773e 71foi9
+b9ec4896 6ij7
+e54c2c99 dggj
+3bc654be aaja
+7c38b36c 1g8hcof9gmh8
+02616d95 8hj7l6lo
+e23cb361 7qabakbffdlj
+c81c4f53 abakfdfmlj
+467b9afe 0v185o6a
+29957dbb i0
+fd4c770c 364s5n7djpk2mj
+ebf6a08f 788u97cse9
+b026aa8f 3p
+ce3dea74 185o6a
+05a44245 569mmb
+41412ae6 ipjtlj
+b3aa2ca0 7qabakbfbofdlj
+4584535c 7b
+3a7aef77 7qakbofdghlj
+93457a73 0ke4
+711ed203 1c1l6nj3l2
+7f2ac741 6rgdm1
+0b3b97da 8pa6bjj6jo
+1f12905c 3sca
+b18fdce9 277ict
+a87fc9f6 3641888hjg
+3f5d238e 030l7m9ca7bt
+dd2fd9da am
+29309ec5 gr
+e1b7ecd3 0i1m337j8599am
+@exercices finnedJellyfish
+a15a5237 lf
+4d5f9d14 95
+71e22c55 7d
+29c59eb1 dn
+79eef181 6f
+5b7918b5 lq
+df510e2e 5t
+6b63de9a c2
+c0e9f1c1 2i
+073e309f d7
+9116478b 15
+d81ceee2 3s
+af9e823b 2i
+2445aa35 kc
+62452b99 3v
+5eba4626 aq
+f79028e0 0d
+450733b2 84
+e930ab93 3s
+c9073808 1f
+3aae367b ei
+27d8d378 6b
+a7d2b8c9 2t
+0bb7d32a 12
+1ecd389e kj
+f3447463 6s
+2393b33e lo
+32c8e522 1s
+bd1ae3fb 8a
+276e966f 3l 09
+@exercices sashimiJellyfish
+971eda6b jr
+5c6a58f3 gi
+726da9ef d6
+9660e00d jp
+6c2003f8 0a
+dbec1661 kd
+dfdafd74 lm
+6b67b60e 43
+28a150f4 fb
+1ac0a45c 2j
+0eabf668 gp
+1648b445 9p
+d088161d h9
+0a5ad5f4 ml
+29abdf55 fb
+9ad979b9 ic
+c6f70aea 4p
+74175760 i0
+6fdebd85 3m
+a90b1ed7 c3
+911cffb3 3i
+596b4324 bj
+9a6e364a fifrkkkt
+ee7b7197 2a
+c2b65912 i0
+14addeab i0
+6582003a l5
+0922ccc1 ap 8h
+bb2953ab lm
+9b69fc22 i7ig
+@exercices frankenSwordfish
+e3ab70a1 jd
+0a1d4d49 7h
+34388cde 2g
+e32fe237 l5
+76d96787 0h
+c9a86604 lv
+e71a14fe 2o
+e129d3e3 ae
+32dc3286 e8f3
+a36e722d lb
+82a13490 gt
+64e59769 km
+21fb0ad8 ad
+61897c19 jb
+9216825e 15
+63dc856d g4
+4837d454 lf
+4584e4cf en
+2cc23b7c ds
+8e01980b h9 ac
+6728c44d 02 aa
+4f0a0945 40 45
+04af198d ki 0j cn
+43a30992 jt 50
+bb55a9e0 huko hu ko
+a3007d85 hlmn hl mn
+cd6a7859 d6
+3825bf8b hfmh
+e940741f 7j bh
+a2f5cea4 ii hu j4
+@exercices mutantFish
+9c413a52 gi
+47321899 ac
+68a9232e 8d
+bce5eef4 5j
+e8f088ee h9
+1b12aaa4 8h
+eed65d97 1u
+bcac47ff kl
+80fa9d2b 41
+34af423d 1u
+0fee244a cm
+0beabb65 cm
+30cfc278 72 br f7
+19457041 4p 4i
+540a837b 1q6s75
+702bce5c 08
+abeffefc 69
+5add389f g2
+3d9ba030 8p
+21939179 9k
+4a2a7b75 ic 36 6r f9 hh
+693228bc c2 13 3t 51 8m
+4ddcbe4e 6f 6l 8g fu i6 j1
+4af9c2de babj 2n 6c aj ba bj bn g3 gl
+2dc0fb47 7bd8 53 d8 ea
+8b60d116 1n20h6jelvm8 1n 1o 20 21 g4 ho l6 1n2029 0j1n20iaje
+e21e8eca js 11 jj
+2a9b97fb m2 bu d2 f1 fs jq
+9b1784f7 1j446l 1j 31 3a 44 6l
+9dae4b2b c6 k2
+@exercices frankenJellyfish
+da000c27 d0
+32255f31 84
+7bd1c92a b6
+0c58878c 6f
+ffee2032 0b
+90595869 a1ci
+634b74aa f6g1
+bfabc9b5 23
+e7ce792a 10
+568e1b31 31
+09007e78 gd
+63a713d9 7v
+23586780 5t
+97a14457 kb
+78450f6e iiir
+50b0c2cb g2
+1a8588c1 6g
+4c4e709d ch
+817ab9ec bd
+ab2de333 8cde
+a11205e6 bi
+0a3c0706 ht
+41b50036 04
+9eaf9ded bb
+43353da1 29
+4575a659 1n
+7a963604 j8
+0d264ad0 1t
+b467d1ea 9l
+1bd0ff57 4n jk
+@exercices mutantJellyfish
+8b4e2ff0 b0
+2c18f51d gb
+7d157d0b d6
+b600bd1f kj
+0b533171 dt
+7ac9ad70 51
+d6359a64 29
+302e27ff 0h
+1faab568 51
+194d0f16 gv
+00b50a85 1p
+6cd4eb75 3d
+4576a738 0n
+0d8cccce 0n
+ef70e72c 58
+b54addcc 0n
+22721e0d 6j
+3a9c9d5a b8
+a5c5383b 8a
+2ebf5875 4i
+0be86101 1c
+9faecfa1 hm
+49e141d2 3e
+98bc2930 88
+827aeb11 g2
+1eeb3f64 74
+72835617 cpdb
+ddbe9896 ch
+fec72cb9 gc
+bf15ce50 gd iu bbgdiu
+@exercices krakenFish
+4671c1b2 6e
+a5abfce7 cu
+8a12a98a bg
+7a95cc80 cf
+f3d535fb h4
+c2fa26b0 f2
+daaf448d ak
+4faeb7c1 i5
+69f89a32 lr
+d96f7313 e5
+0de01858 ks
+4c37a13d 4p
+323bae08 b9
+bbf2f170 gh
+581dc9f1 il
+7537b62a 5g
+490cc1ba ch
+6075df00 0a
+356ca598 d7
+5442f5cd gf
+02147427 19
+7ac89c75 hs
+5e715f83 9i 87 8c c1 ko
+1e556fcc 2a 4u
+0d78ce33 dm 7p kn
+06295509 le e4
+79c316f9 ft j0
+1036fb36 j1 lj
+2a2f7c3d 33 f6 l3
+c307d8aa 2s 21 me
+@exercices krakenJellyfish
+0f2b0724 9k
+d0fc03ab 48
+83d2282c b5
+919a258b jh
+722db305 3e
+0ff304cb ji
+67bc364b 5g
+9c70de97 0n
+44aea1da je
+60414feb hp
+7218660d 5o
+a3d4a7b5 if
+d8c82f05 3l
+7c603272 3v
+37389a14 9a
+13a29c9e bb
+3d4a87fa g9
+e072a362 2i
+23871322 4p
+4dd49c4c 86
+134dab28 18
+4c7ff10c d1
+d6b6da76 ct
+33c944da 3r
+049fed31 ba
+b85e354b 5q
+ed819721 1r ha
+dadaa119 3j 3s
+b2d82a63 8k ht
+8c7bca52 8p a6
+@exercices uniqueRectangle2
+5b60b3cf gp
+fd8f1b78 9qctd6
+c84fb4e8 hnjv
+0dd95718 91
+3f0794e0 2g46
+9dc48bdc 3sbo
+219ec944 1f3e73
+77c270ec gdmj
+35558758 0b0k5v
+c049710d jq
+6d1054c2 g2i1
+db7a6fd4 fsl7lg
+c58942bb 275s
+deaf9919 0c74
+0bdb2f7b 13gr
+396a3264 0v8r
+05b21182 a1f3md
+075230f0 mf
+d2a9e551 4362bddu
+a4e2d0f0 j8
+a1ed944f gjmg
+55ca060e 4ejk
+6b0c3a1a 97g8ip
+e9777448 6ngij3lk
+b0376077 759vf1mb
+897e362e 83d5er
+6f5a7eaf br
+21be543c 5bd7
+c7c538f1 cg
+94e4bb9d 4f70mf b9ec
+@exercices uniqueRectangle3
+467100d7 hn
+e9cc2a19 gf
+80e01d1c 5e
+4ae2e465 ki
+02a71234 d1d2
+06dc53b7 04
+3c1eaeb7 56
+1be93d72 dg
+3ec5e71f 1m
+5d40c3ad mk
+a7a47d76 ep
+0c78278d lh
+cd33bac2 979g
+930449df 9jeo
+db3e1b1f bj
+70bb0afd mhmo
+8b214132 dp
+8299792a 0v
+86a89adf 7l
+5e7dca99 0l0p
+7194a292 ks
+8eef4d6a 0p
+d46d65a8 ia
+a7184f4c 7g
+7a52b0eb 74
+747f0da2 e5e8
+97a08e38 br
+8260f3af 2n
+c88a50fc ie
+d194c8ba hr fbh4 fmh4
+@exercices uniqueRectangle5
+7d52b646 bt
+d3814f9a kc
+0d4d2ecf aq
+a045b1f8 eb
+f875e92c bt
+74cc4b12 et
+5b69466d 28
+c645ce03 bt
+267dff99 et
+ca6dac43 bq
+605d8630 6f
+dce9d534 7l
+88a76437 bt
+3a8a6a2a bt
+fe18bb33 bt
+0330a22a m9
+9af095e5 m9
+253c4955 bt
+84783ec9 bt
+b2aac9bd m9
+d47ce54d cud7
+df34646a bt
+5d5a9cf0 m9
+148ea280 d0
+b62af658 bt
+7f2961c1 m9
+74386cc6 m9
+a526b10b bt
+fd25cd1a m9
+8e5fcb8b m9
+@exercices uniqueRectangle6
+b2ff0412 465s
+141b5e69 1gil
+18e3726e 9kaf
+1cb9f0f4 46j3
+5331922b 6tmc
+39366c8e 17l6
+6757f8e3 iikq
+76853ed2 gqko
+e96b8c5d 1e2i
+154bbdf5 6q9k
+9969cc81 f6jd
+9c64e1d7 9idp
+d7a5a9ac 7sdp
+9d09e10a f6mg
+84233f78 c0dm
+b33dc6a4 044t
+8165c96d 1idu
+0eee6e1e 92g3
+300d6ab7 014h
+f7f12d69 ade2
+36636137 7vc6
+3f21dcd5 1oev
+cb07f584 dqg2
+89bafeac j4mg
+3bf99d6a 2ofv
+0f5848e1 097j
+1e0c278a 4e6d
+9ae2cbba a5fg
+f097e3aa 1mh5 isk9
+9c4253f3 9jlv hjkm
+@exercices avoidableRectangle
+530186c8 31
+27eb760a hk
+8b89040c eh
+b2883293 8v
+189b014f bk
+47dd2eb0 cl
+df6466af 1n
+18b254f1 22
+0256c365 52
+a5787299 1p
+00ae4887 35
+ef9c84ab 42
+d47b3165 1d
+1373c281 mk
+4f4e60fe do
+c9420489 3l
+024ca066 k7
+39703a17 ed
+4bf17f32 8o
+499ab76e gt
+eaed6e3c 0l
+f4033adc 16
+56cd0320 lr
+dae87f0e 4q
+f1fdaf13 gc
+7cbf1be8 gk
+e9de4ade i5
+ae195274 0d
+c11eb030 ao
+09557de3 7o
+@exercices avoidableRectangle2
+948c3748 86ki
+a379a760 86ki
+ee725624 86ki
+7c068651 69
+8c7c5d30 60
+d3a75a9a 60
+010baf5e 8b
+28189d6d 8b
+32979ee7 8b
+d3fe4f11 8b
+0182c70a k4
+a91e1aa6 2a68
+968fd97e 2a68
+fe373d52 3ej6
+e077d587 2a68
+5ce69ce6 2a68
+ca731841 it
+f8ab7596 2168
+0a912ea5 2a68
+6baa77ed 2168
+dd0a5f4b 2a68
+c5a6bd93 2o
+97189cb9 2a68
+db2a3c71 3q4u
+16384613 ac
+7a384133 hh
+a735b9a2 8b
+c76a2832 7l
+3fac76d7 23 20
+fcaae6c7 23 20
+@exercices avoidableRectangle3
+47a62b74 0b0c
+e56032fe 60
+ee761652 mh
+f7d80b6c 03060b
+65f97dce 1v
+cf67581b 44
+7cf01a2c hcma
+6e5c0c51 0c
+ef40bf4c 0b0c
+d72074ec 1n
+0a671b4c 0l5n
+05819d42 1n
+a7e050c9 06
+a8215c77 h8hcma
+515fc051 ml
+04aa9f14 06
+45c8d586 g9
+8dd5559b 1n
+eaf7c64c 1n
+9bdf918c 0b0f
+8ba87240 b8bd
+e47f765c 1n
+1ef91f70 3tdqdu
+13e62b8a 8r
+9245de0a 0l5n
+e89cefa2 0l5n
+f1875eac 6j
+9c315066 mamf
+44b5422f k0
+4256062c lvm0
+@exercices extendedRectangle
+ed67f900 h0h1
+7136096f amau
+dc24fafa a6a8
+93df8c7b ldlh
+ed292858 lllt
+9dbc3ab0 c3c5
+cff6ed81 bode
+34fe3daf 7t81
+b9ac5011 fqg0
+f61a306a cvd0
+45b72a60 lqlt
+f2ac597a b1b4
+456ea6f8 lvm6
+e23d9636 mkml
+864fce49 1e1h
+efc49683 4q
+81f2af70 hv
+26715bb1 ieif
+1a87c570 39
+88dc5b95 lj
+f6b4c1d3 0r12
+0db426d1 11
+4fcd87c9 klkn
+65645852 9697
+185a286c 66676d
+ae4a24e2 666b
+ba4053bc 1e1l
+61412a74 5k
+9e4d7483 1d
+cb529c30 377e 2d2f
+@exercices extendedRectangle3
+0888e3bb 62
+103c0e08 m0
+71b918c1 b6
+b4a80e22 h7
+f8d4d5fb iu
+5bc63d6f 3438
+394fadd1 9h
+530f66f5 dk
+b4465a77 i3
+a3231951 j2
+76ba700f lt
+578cc2a4 iq
+3fb9553c 52
+4ff28641 hghj
+99edb74a er
+f489905a k9
+599286c6 jim3
+fe1480a4 g2
+55bdec64 mk
+3a581b39 0m3bidih
+855bfc30 82
+11c548db 7t808l9v
+16a6fa28 9kem
+d1120dc5 ccci
+768b5afe ahai
+2de6ea92 mdme
+11580128 da
+ed85dc2e f5
+864a35a5 7g
+1bee5ecc kj
+@exercices extendedRectangle4
+a26f9950 87ft
+ac705d7b a7ag
+c321c7fc b1in
+ec36274d 8a8m
+d130bf9b 097u
+74f9f6aa cud7
+0b119c7c 3g4d
+33c84aa1 am
+b48a6f6d 1p6r
+f17e5712 gcit
+307ad3d0 1elt
+9ede44b6 l9li
+63adec16 bm
+b409caf2 6mln
+95693821 163n
+f1a69a1d 1163
+e1068ce3 b5dm
+4199d6ec 7j94
+e519c633 foi9
+b26e2e72 hpii
+959a520b fki5
+2d812e28 ahbi
+c79ca19f 8n9e
+5aeb9f76 ed
+e0f95a4a 2s3g
+c8500e9a 9l9u
+d4ce7c62 9imb
+9c12a055 c5h8
+e74b8529 c1cj
+b219b7e7 je
+@exercices incompleteRectangle
+9e7998eb 2t
+207d8b8d isk9
+125d4c86 2d
+10962f5c 9o
+119d537b 4bjq
+33241cce 9r
+6b5e1c3d ft
+12251c91 j9
+19d0b33a 9c
+f6926ce4 6f
+c0c73eb6 bse4
+e2d5a914 0q
+15547282 fc
+02e1195c mf
+ac99e797 1j
+915311ca 86
+bde0a311 es
+9e0a7c2b 8t
+19162071 ac
+14636399 24
+f713a381 io
+72a638e1 03
+47ad546d 1s44
+a408dda5 mm
+650b7f41 9e
+53dddaf3 84f5
+630f2e59 i8
+b2e200a3 2m
+9ff991f7 91
+7d6a870d f8m9
+@exercices largeRectangle
+ccf4584b kfm8
+767feffb c4
+ce3522de fqg0
+d4395426 4g4n
+d12d1435 d8dd
+4c16b600 i1i5
+8598f8bf 8ngbgf
+2886b9d9 b8bc
+c9b37e69 5d
+36b8e679 d5
+ef08e72c bsbu
+2668a929 ftfu
+7e9b0ca3 kakfkg
+32e402b6 b6
+a3157cb5 ksl0
+8abcc681 i1
+52e48688 090f0h
+d44bc689 ll
+cbfee9fb 158o
+dda9aa82 6162
+104ba1a5 kbkd
+8ec3e47d 4p7a7h
+7fc317f6 4o
+11048cb3 527a
+4a766896 bsc2
+d4a6534f jojs
+74b434fd 69
+17bad63e 3s
+1f0d45dd es
+c2c83dbf lb
+@exercices uniqueLoop
+fb291af0 gsh3
+57ab9522 3336
+405dd244 9ta2
+4192e920 gbgf
+93941e59 k1k3
+1f9f6a17 4g99
+abd1f924 9scv
+16e81794 106t
+954991c0 hqic
+02e1148a 0o7g
+cbdff8a2 brbu
+1826666b k3k4
+158b56de afag
+0283efd5 3dij
+3dc927d0 kfkg
+f9b38bcd 4t4v
+6cddf0a2 hnhs
+0169becb fug0
+56343001 kkkl
+f10eade3 7h7i
+753534f8 1mbq
+ccadf2d2 h6
+40dfadd6 1n
+d6e03020 fhfj
+cfbf7eaa ai
+41c7691d 53
+b73f0dfc 1f3f
+a0d13de4 ijip
+1fe1c5b0 lp
+da66e06b 75
+@exercices bugPlusN
+4536141c fs
+0256430b 3t6c
+3ac81e85 9cds
+7bba8062 2nl0
+80b56ae0 9fc0jsmd
+cce7a159 0g0r
+71b1eefa 7u89
+673c75f9 ds
+5ea7ea93 bb
+37e9ce70 ahd2id
+3b9d10e0 54
+8020e2cb j6
+f76832df 1t
+215d01df 16
+d90261e8 f2
+e3c49c62 33
+e7cd3b08 k7
+4e3c146b ghko
+4fe1e961 d8e4
+c23a09a0 1n
+4fe7e3ab 2r
+b225c8d3 7r
+d425fcba c2
+f86c98c6 lu
+593e8a43 km
+4f804414 4p
+7f1e5ded 5p
+165e4665 01
+4b120b36 bi
+ab3b54f3 ed
+@exercices bugLite
+72f295ab 7u85
+c9698d9b emes
+fec44594 leli
+979bde89 cdhk
+cc165459 j9jc
+42ac1d6c k9kg
+c4702ae3 7m8u
+0afeb6f6 ic
+aaa3d4f3 ln
+08eec398 avb4
+e3c8fe6d 87
+ac03c5a0 jf
+268b605b j9
+733ff0cc 14
+88a332d7 3639
+debba950 38
+c718019a 6573
+ff0ffa3e 8r8s
+d43b3a0c 4b4d
+57d81807 k8l2
+18413ad2 gd
+477ffc67 c0f4
+6e1e336d 6p70
+5a0f965b jpjt
+022c456c kg
+bc03c039 agai
+2a2eb3d9 4r51
+b0b07eab 3q
+473cb048 aobj
+76b42957 6b
+@exercices reverseBug
+97312e66 km
+999fca82 8c
+effe7f13 7t
+28ef2f99 ie
+587e00b0 3i
+979564b7 64
+5237df79 00
+762d91d6 fk
+7cc46aa6 40
+4c73bdb0 cb
+e011740a lt
+2397e047 kk
+24cf19d5 g4
+56ce9d5b hr
+ad418a75 5b
+03e8ff07 3n
+6fe21296 ga
+c0e44787 6j
+882ad626 ao
+cf3ae61b kv
+13c3815d jamm
+3444f9d5 ch
+bdfeddd8 8o
+f8505d1b hk
+5920e8c6 g3
+a7fd7e36 fmk6
+623349e9 4o
+ea195483 2j
+2f49ff76 87kj
+74efd2b0 8gdj
+@exercices reverseBugLite
+bc1a4df5 1p2t
+bad95328 1966
+b0dcd9be me
+c358f4b4 364s
+767090be 0o25
+539a31b8 iijc
+a0630310 4e
+b94df3c1 45
+a20fe907 ia
+e44d2db7 beg7
+ba9a1ce9 j1
+6910bb6e gbgi
+dcacf62f el
+a207add6 82
+4f2e2be4 h6
+181ab185 89
+9af7a514 97
+b8491669 anf7
+d5d3c7d5 82fc
+e832bd94 j3
+8593207a ej
+6b706d43 2eeh
+0cb19298 8pao
+33324f4d 9k
+c015d474 9o
+f726a51f a8
+da0459b9 f7fafgfjfp
+3a599a9c 9mc7h0
+d9ee69dc h4
+59058e2a lg
+@exercices borescoper
+557c6608 gagd
+5e556dde 45lj
+44317aed dc
+45f0f783 digl
+64c70e81 bild
+f16466db fcfe
+9707c25c 4n64
+5dde90b4 b0
+0800640f k0k1k3
+af98a58a emen
+793223e0 99
+cd4ff9a8 4f
+e6ce614f 1bdn
+7c5e8683 et
+575b012c lf
+e6e2ef97 84
+a5a67632 2d
+1feccab7 a4hn
+3f390e71 jd
+9f8a0504 fi
+ae53d208 8r
+256cbe7f ig
+15e10252 8sgaj0lc
+8482ba58 c7
+35ee9da4 jp
+6fdf3018 at
+8a9bea20 a3
+a579e54e dt
+ae4e02d6 f3f4
+ef60e8ab ig
+@exercices uniqueMatrix
+b6b7a9e8 017b
+f014fb7a 5udqgb
+274c5bc4 ksl0l2
+d7814781 k1k4k5
+7d95750e 1l
+b5f007db 1l
+f7c02a3f l4
+fec454ee 4a
+2a781c9e fbfhfk
+a010066d 0j347tfp
+2e04c382 a8dt
+787c44d3 7q
+b34270e0 38
+a6f7c8bc 6v
+f7fc33f3 lt
+278c4b0a 0s2325
+e845f3de 2l2p51
+461e8c5a ktkv
+7379b93f gth3h4
+c0523d80 ls
+11b2f095 hk
+91cf782b 6ibbj7
+624867fd ch
+bce89cd0 2r32
+9c1fd1d5 go
+c32e061a 1h
+eb44c5fc kmknko
+c4953cc2 d2
+f0df1272 0k
+3fcef940 kt
+@exercices rotatingPattern
+01af7ab2 co
+84cb95eb f8jf
+68e62f3f 0pkf
+a987c9b1 gd
+5c120a90 g0
+f3e600e0 ge
+da4779ed 2i
+d45636f5 00
+1a803a2d 289i
+3e10e30c 4m
+dfd8edc7 l3l7lclg
+796fb47d c4
+ada2d642 lllq
+e565c6d9 fljs
+0cd06089 avb3b7
+0f17b205 7t9i
+28618de9 jg
+0eafd04f 3fj7
+1aeeb351 aa
+1b2bdcdf kl
+b69c9c01 coct
+1eb436cf mc
+6d78ceff 4k
+c42bc9d8 19
+af247319 jrk7
+7d0a6b61 2l
+5415ebf2 bv
+db584a4b id
+cb44f929 gngr gegi
+3118f674 69
+@exercices qiuPattern
+471fa322 9amh
+b1e1ce53 0e
+7666415d jdjg
+fbe06196 c1cj
+9c70fd98 fhfj
+2608ac1b 40
+282484db iriu
+460898ad 2hamk8
+83da4a06 bvch
+6b89c919 265r6m
+09316223 drdv
+3538a317 9d9v
+5a22c60e lg
+ff516a07 111a7g
+93b2f0f9 8o8t
+ee40041e 2h52
+45effc0e krkv
+c5d8f046 292d
+ed95a73a 555e
+f3cbef47 0i0j
+ed212c58 kikj
+117549b9 fpg0
+83a79487 aq
+f4afd556 kjklkm
+688aa69b inl8
+a9ea1637 0u13
+92744d73 5n5s
+72aca0ea 1t6v
+c442504f 9nep ghlj
+3f06f345 fu aman
+@exercices rectangleAIC
+9b920957 fk
+968a26b6 7pcr
+73d0aced ji
+716ba244 6n
+1335129c 33
+cf0e12b3 hc
+963d57e5 9ecq cq
+f232c76f gd
+60a84942 bqh5 h5
+8afda89d j2
+c5985c28 9d
+49cf66a4 9kdr 9k dr
+9abda3d1 i5
+09da047b 82
+10209022 7u
+935f6e14 ej =df db dd 8dej
+ddce0b11 63 ba bf
+763266f0 4k 42 45 4d =jj bd h9 jh l7 458l 4djs
+5d4591d0 =fb =gi =k5 =lh =m6 a9 f7 fd gf k0 k6 km lk m4 a9ep h4lk ifm4 ciifm4
+ee9c18b7 km =l8 go lb dlgo
+893740bd 38 2h
+93c21229 2b 4v io
+134c289c kr a5
+4fff3ef2 29 0b 1a 1m 2q 39 3e 7j 8d 8f 8p =16 =1n =2s =3i =7r =8g =bq =j4 =kt br cc g7 gi gu hn hp hv i9 ic iu j6 j8 kq lf lr hni9ll
+4eacaa0c em =ek bq bqdg bqeb bqdgebm7
+fc1213a8 jl 6p 7i 8h 9v =7b =9u =bu =k7 =ma bq en h0 hh k0 m7 mj hhlf 9vbch0
+696be5f8 is hri4
+6244570d 9q =bh =d7 am bp db ame2
+ddc2cbe8 jh m2 23jhm2
+92a20b15 fr 82 89 =80 =fs fj hi kl
+@exercices deadlyPatternChain
+0fac0988 57
+066e1617 gv
+939e027a h2
+a2fb590e la
+31d314fc 2h
+bb574e20 jl
+cde90e00 ht
+b1a7ea88 h4
+a815ae18 0q
+313d5812 ep
+b11c3c89 =ji
+a429582b 33
+29a8e36a ju
+2b950b34 55
+970d5cf6 4n
+3244f329 e1
+21a1c95a 87
+1444449f j0
+4eecd1d3 8f
+39316ae6 8l
+f2778669 4g
+4acf4f43 cj
+b9b4b6ca 63
+39c9628b 7m
+4091f271 6n
+e0588158 aj
+d5dc0857 gt
+8e21d0f6 eg
+5f70b320 1f 57
+7656a606 7l fh kj
+@exercices clueCover
+be7ec15a =i0
+f420962d =8h
+03d02b3e =9u
+8712cc10 =hj
+5baed3ad =jr
+1ade94eb =36
+59a48ada =le
+f55c77fa =8k
+2275adfb =7n
+c78304a2 =3j
+b7e48f4c =6s
+02598f6f =82
+79fd34c6 =31
+f1919141 =42
+beaf1ee1 =62=av
+96288925 =fo=go
+7edc4a00 =4p=9s
+fd0ad30d =3h=ik
+392cf617 =b2
+fa983337 =i3=je
+1de1f172 =a7=bs
+f70180b1 =le=m3
+f3777c0a =dm
+c11826fa =9f=jh
+513e349f =1o=m6
+d4d35e61 =3v=4m
+8db53176 =as=ia
+627a7124 =ea=f1
+5a910359 =0a=d3
+802c343f =ei=m4
+@exercices gurthSymmetry
+8585a091 e8ea
+97c297ec k9kd
+9ef0fedc 8f8k
+a0a00e91 bebf
+d9497b41 k9kf
+76d6af23 8k8l
+970fbe46 bbbc
+3838039c e3e5
+c88f8a75 i2i8kckf
+f956fcd3 i2i3
+58baec49 babbdhdo
+2e14171d 2q2v
+e116a300 =bg
+c94358fb 6p6vb9bf
+b08aafe9 fqg0
+33baa903 020305075m5p
+ba410beb 8k8l
+2c93f476 9294
+20c9ff14 0508
+2611d3c8 4k4mi1i5kcke
+1d428bff 8h8lguh1mgmk
+f736501f 5l5se2e3e5ea
+64ecab12 2b2gi2i5k8kbkckg
+86b144d6 05062v30jqjumgmj
+6fa22242 2q2s5n5pmgmi
+5460c493 bdbeftfui5i6
+95ba41e1 2r318f8le4ea
+5bcdf81e 282e
+6c14b2b1 gvh2jqju
+855330f1 =bd
+@exercices antiGurth
+305f5635 eg
+780c7866 m2
+808517dd 9n
+f87489eb k3
+a34669d6 lt
+5ef95bdb lm
+ab191f99 2o
+f31fb589 cu
+b66d1088 f1
+802bc84e et
+2f816d66 mm
+1eeee58d mk
+57df3d6f k4
+3a640b2e jm
+64eed449 cq
+2d8f17a1 mg
+35cf9355 k1
+18920093 cj
+1c43163e mi
+ceafa9d0 59
+fc5c0d9c lv
+4a67b5ca jv
+77ac4b69 9s
+4043da2e jv
+20a784fb cq
+ed52d7f3 2l
+8dabd9a7 mm
+ade4f8c8 el
+045bb7c9 hb hc
+ce4579fd ma mf
+@exercices sueDeCoq
+5bbee5f6 46
+f68b06be frl4l6
+33926a8c je
+bf10ca9b eogs
+f6631ee0 6g
+7b992d2e 3e3f3i
+cf99ae93 7vhv
+0c9302e5 au
+97a9b51c bkbp
+76d73dd9 8s8ubobp
+d429476f 5b
+67c39dbd 32
+bc55866d lv
+ac0ac061 2n30
+8e5f149d 2s
+390a8416 91c7eo
+bc069f62 amdq
+fab29dc2 6a
+432b03af fojnjo
+1dabca57 8mc6
+e7b12631 91959hah
+540f3624 2m4243
+487f0747 9u9va2
+f928634c h2jjjlll
+e4e2be4c 7u81k9
+cd6036b6 erm2m3m6
+be033937 2l88ktku
+161bf907 fa
+cca0f05f 7f
+5307bc58 3i8r8ubf
+@exercices disjointSubset
+de6728c6 5ed9m3
+f2d1e3c9 3541j8l0
+f18734ba 3vja
+8b5c879a 19
+96950fb8 id
+975437d4 ke
+18b4fe41 h1ll
+c04870eb 7h99
+42216044 0q4d5safah
+ffaf4b16 46ic
+b3949345 7l88euht
+b80d0a13 3a93
+d45f7682 1p22
+cedc1fc5 3l75i1
+ba472787 8893ca
+5ab96eb6 2v8hgjj4
+4a6cc965 bl
+c4661e7e 8cjmkl
+48fcdc56 2n
+4ecd8e1f 16eghhlb
+246b5f4d 91
+7250d1c8 ko
+63d149cb 627ql8
+18fc72c2 5vijik
+d758dcd1 3tiij9kl
+2e9087e5 4o545mh6hd
+c494e251 glgm
+8925cbfd fe
+0cc8e61d 1q2f6s9ic3
+299d5731 8dcecncoi5i6
+@exercices subsetCount
+7f19a370 81bv
+527b5e3d ib
+4bbdfdeb 0l
+b375d30e 33
+02d08807 h2
+997af9bd 0851
+e598e089 mb
+301d376d 2530
+2dd62c38 22
+cada08ed hl
+e6d1e202 0h
+fb956ec0 3g
+17cf3aca je
+1116e2eb b4
+2bae06a8 51
+7132339c 1c
+89686f0d 45
+d861edf0 3k
+dec9b132 i7
+c8301e69 ce
+d9e1306e 20
+dcbf9762 km
+b7646c63 hk
+ba63815b be
+09ff39ff mb 8tc9
+9759a300 4h 64 8e
+f225a217 85 2n
+47c02446 m0 d0hp
+61c1762f 37kc 02 h1 02kj
+64f31aeb 78 hqi3
+@exercices alignedPair
+4d3559e0 b5
+d49f5e03 mi
+f7917dfe 07
+5afb13d3 2s
+41847db5 ad
+28717cea 9h
+8df27adf fa
+48ec550f j4
+4de71a5d 4h
+5bf242eb b4
+5f67c28e 19
+8ef9aa6e 5v ln
+802294cf 5n 12
+4ca1a84c 59 5v il
+3e79d7a5 5f hb
+117e0ec6 1c 2f 4f 4o
+16bfe92d 8i dk gd
+1c50a02f ai co d3
+f6436313 8r e4 e6 k6
+26c2ccf7 eu jr
+6240ab6b 23 51 5s 6f
+477b6b63 8f 8r b0 bl
+e5bcd4f5 7j 98 a9 bi bm cl cq et ie
+096072cb 7a hd jm mm
+0e69f9cd 5s d4
+272df213 6n b7
+26d1659a 03 0g hc hv jf kf
+8cdadd35 6e b7 bb bk iv
+211b2b04 dd fc
+f3457819 7u 80 an d1
+@exercices alignedTriple
+18fd8c85 fs
+5070d485 jd
+8e6f89fc b6
+755d666a f0
+fa0de948 0r
+d7f6e120 kr
+22e55640 7l
+5be3511d 9t
+00dbfa3f cs
+331f6823 8n
+62d41ddf ca
+1222dec7 ic
+2dcfeadc 96
+27116b47 ib
+d576d9ab 6c
+692ffb31 6b
+9a1457d9 75
+ba4c3461 eq
+aaaaf583 9o
+7aab548b hb
+5494110c m5
+c49d0685 fp
+a3eab704 gm gt jp m8 md
+41c328a9 cu d5 ed
+95e252ef 44 8k bp l7
+af68d248 33 b9 bb
+71428412 3r bd
+0784dbd4 84 b7
+b025330d 9j eu kg
+a851e095 a9 ai bc eo
+@exercices alsWWing
+79e99d91 9v
+f16bcb72 b7
+796ac12e 4f
+6fbc67e8 01
+a49624f2 44
+2eb2b4a8 39
+6a75f87a 8u
+4d4752c4 fi
+f9233d87 2d
+db72c21e 3279 32
+5dd52663 c3
+a5fe42b8 hs
+2fb206c4 f0
+4a65fd47 ashk as
+93363103 ie
+731f4698 1a
+9879cd1c fm
+d27bd00a 95
+fb0d9558 aj
+b7e4a225 83
+9882de11 99
+64aa68f0 24
+ff7f3698 l6
+aca3dd1c 3s
+067fb36c ld
+2ff72604 8h
+56a8564d 6b
+265cb843 9u e6
+d3d9a058 ls lo
+99e15035 gu h3
+@exercices alsChain
+fb7afb8f 9m
+bac1e193 d4
+d524a4a9 jb
+39f35da2 1l
+db9892fd 61
+e90245d2 c5
+d34d0b28 4f
+8e40f053 li
+0a1a7b03 cv
+9ea3488b gi
+119a48f8 7m
+e75c9ba2 6q
+99640e5c 03 co
+b8158376 83 8d
+4dbc4baa 0h 0a 6d du e9
+dbb3dd9e 8u 9n
+b1164fad dv cr 8tdv
+c4262876 09 0d
+c747fe04 0v37 03 0k 0s 0v 37 3d =0m =35 =3g 0k4r
+1b9aa357 21 4i =4l 4umc
+fec7edc1 g0l2 =au =fv al ao g0 ka l2 gql1
+650e516d je 9jc4
+f3ccb306 8b 5k 85
+824935ec lb 45 ei
+aa46b60b fi fa
+487ed40c 7k 59 62 7q
+7c46a19a eq c9eq c9js
+e1bbf512 62 0t 1a 2b 78 8s 9n 9o =5v =9p =k2 =la eq h8 ip j7 k5 kf lb ma 0778 545m 78a2 ipkfl1
+2805eab5 cq 2e 3r 73 7h hg m9 mn
+b8033856 80bu 80 ci
+@exercices alsAIC
+b3aa9454 6e
+2212fdee 6e
+52386cf1 bm
+7d61639a io
+03e6685b dc
+56b19745 gh
+87f6321f ea
+e48a8f86 j0
+8be8156c c9
+01aaf20e 67
+7e283085 ip
+7572ccf5 63
+36a30e6d j1l9
+13f4b8d5 c5
+478728d5 ao =ar =dl dc dk b4dc
+a6a49032 00 ff
+7625cc6c ahfa 0b =fj ab ah fh
+9b746670 m8 mh
+4c29f3c9 96 an gj 96f3
+57e8f9e2 9qm6 9b =9h
+05e8a785 8a 98
+69092b67 lt 99 =au =c3 am bg ca ih m7 7rbg
+8a74a9a4 10 86 b2 b9
+a3e5ada9 l4 =c0 =dm =il bn br c2 dh eq ij io jp l6 eqh2 bneheq
+7e054a20 lb 9p =9n =fh =mi a0 fn gu hg mc mn 4rgu guhgkj
+f8891ef0 f3 6p
+62423788 71 24
+b3072231 bd g6
+4f073cfa 7j 7p 8e =aa =ii a7 be ij 8e8n 8eir
+c91d5f0f e4 ct d6 e6
+@exercices blossomLoop
+b0c89b96 033q
+f7a629e9 343amh
+8a53bb4a 0h3l3o5j6fgv
+6caba8eb 34a4a6
+a2aa4ac7 3j4ela
+d9ecc17c c5
+cd1a4ef7 125bb6dnlp
+d17278ce 1959
+3df9c979 0m5of0jsju
+dbd87c29 6ud6kul1m4
+c3aec7ab 5b5e5n7jhn
+fdf91a3e aoaqbfeoht
+c8dd3bb5 1g47eshhju
+56391ad6 1r1u7rka
+c8c25d2b 7n7rf0h5h7hfj9l7m5
+ab7729e8 3l3m3nd9dadimd
+a773c13c 5ei3lh
+0505f9c4 1a6c6obkbne8gghbli
+59300319 2s5d6u9ja9abkj 6u9jdekakj
+e35add6f 3v
+822d5d2b 4i7374h2h4
+9412b1a5 3l3t4f
+27ec1239 7s8nfp
+3f495302 57hi
+11d39e75 2b3ula
+edce2dbd akf3
+e782ed96 c6fu
+d107df7a 9nh7hgk1
+933af1f4 0u171o5u60cljh
+e0eeddd0 1e4k7j91hn 1e1o7j91hn
+@exercices deathBlossom
+c6fed5da j9
+5373a9b7 2n
+924bf9f8 54
+d8528208 37
+3c36ffff i9
+f5534a45 3e
+21e5cef5 d0
+01206843 ct
+f24cbc6f 7s
+a23ea295 7r
+1f78c456 aa
+da9107a1 ic
+11d49e6a 54
+08b0c800 fb
+8c1137aa kf
+2a1b0330 kn
+972439af bm
+c1f063bd ci
+6ca35008 eo
+83991486 f7 ij
+3863b598 k9
+c81b00fa kj
+c9c5215c 1k
+9d256899 ee
+97e586c1 cq
+3ab5e387 l3
+edba8958 lt
+7c5bf6f7 ch
+566fb921 5s 2j 2s 35 73 fi
+9b7a6024 do 18 83 d5 fp hr kg
+@exercices fireworkTriple
+d9d55d3d b7mf
+fe3d5bf1 9le4ej
+29354487 b4b7mf
+e4881eaf fjgdl2
+e50b4186 4q4s9bcvd6
+1b906f05 7j7r98dldu
+26faed5f e6eaj8jqjslc
+5bc55461 1d1l1v2148emeo
+5cbfbdcb bibjiv
+09269161 2s2v4h9j
+8e22b134 525759
+988d3fa0 3b3n55kq
+a6753fe9 2s324041ln
+182870b6 32and6eres
+9c9eb1e1 3339hbi4
+1f3504d6 2t8dc6
+f199e5da 4c4els
+b8538591 8dagc6df
+02a95977 2u324b4fi6i8
+d8ea6fc9 eogvhhjqm0
+950f914d 1f6hdgdkdn
+1129e9dd 4c4elpls
+90593eea 3339hbkb
+29b319af j8jbkt
+e6c86d86 dgdn
+4f03dd53 3j6hdgdkdn
+bf64231e 5ofth6h8kfkj
+b6ebb92a lqlslt
+6a67ab8f 8hgcivlbmo
+8f9b6ffe cag8hcjl
+@exercices fireworkQuad
+801ed192 mf
+8984755c 0bi8j3
+a276bbe1 6q9h
+304d5ed9 6q9h
+33d230a2 ahm1
+bcd91b3f bsic
+3e53bf02 6q9h
+fae87097 adb1b7
+9e7603e5 c4m8mamf
+244ff320 ah
+debce7e8 919798kbkc
+cd8c1119 ahbu
+edd131a2 aebu
+21a9597f 9798kc
+4a90eb47 919798bakbkckdlt
+c1dbf361 9097i1kc
+44b60300 97kc
+a51aea03 969798kclt
+7de427f3 919798fokckdlt
+3985ef99 9097kclt
+636da70a 9798kbkdlt
+ad3b8fa8 919798i1kakbkdlt
+e15e922a 90919798i1kakbkdlt
+ea47dc8b 919798bai1kakbkckdlt
+94d4d18f 919798badji1kakbkclt
+2ce9c6b4 7778
+72a41d3a dee0fvgh
+03859946 c4c9m8
+be93fc73 lbmjmk
+e896affc f8
+@exercices bivalueOddagon
+8ef2eb1a ge
+34b45c21 9j
+86dc6313 7tel
+956e4c0c h4
+3a18c030 f5
+6c245219 f5
+3b335364 fn
+92670bce c8 c8hj
+b7e590be kr
+1e92964f bc
+c6c06a34 ge
+09af5a1c ge
+3951e648 ge
+9ed62401 ec
+87557ecb 84
+7678fa22 ec
+df6bcf1f ec
+ea12d401 dq
+07393880 9j
+d82b8894 kr
+8fbe4fe6 kr
+c717d439 9j
+2fde48fb 7n89
+e26530eb kr
+1f344733 kr
+04e10acd blbp
+4049c8be gc
+0be44629 c7cb
+7dbf1f1a 4a4e 4j4n
+d49e1087 2a2b 4r4s 7c7d
+@exercices tridagon
+ca2f81c3 i2m0
+a171ae7c kikp
+92400f28 86898d
+8a59e16f iaih
+d7fd5e9c js
+016e7aac jejh
+a4cd9127 i0
+52e2fdce 86898d
+eab369de jejl
+5a2e100f 8689
+afce71a0 33
+ac8c9a72 a5a8ac
+c6257e4a kv
+cfa3703b 86898d
+30a034d2 9j9m
+ae811e47 898d
+8bdbd7b5 86898d
+f31b38c4 86898d
+707b3772 86898d
+80b8e975 33
+ae0945b2 33
+65241583 33
+cf125368 86898d
+e0f6281e jejhjl
+0ab6ac58 a1 a1as
+c52f64a8 kv
+3091e02b kiklkp
+4447193f iaih
+ec3a5386 33
+d1b3de87 7hei euf1f5
+@exercices tridagonChain
+8d9a3a82 2s
+9ee9ceba 33
+1d879947 2f
+6af41e19 7h
+3d5f01cb 33
+4bf1eb97 19
+b761f07f 6h
+a662cae8 3p
+5db0523e j1
+2b25aa88 2n
+4d665aa9 f7
+075648fe b8 ba ci dm ep j1
+2c7540e7 7h 89
+cb687113 86 8d
+ebaea5b5 29 2c 4t 51
+62fe5ad7 33 7j
+8afdd955 33 5c 5i 7s 86 89 8d
+4041a505 8e 8f 8g 8s 9l bk ci e2 e3 ep j1 j9 l6
+44ff2d27 b8 8h 8n 8p 9n ba bh bj cf ci dm e7 gg io j0 j1 j7
+56984bc4 86 89
+19891f69 b9 ci dm f2
+f364e8f1 ci dm j1
+bf61ef10 8h 9n be c6 du e7 eq f3 j0
+35106e71 2d 9n be cf e7 f3 j0
+934c5079 ci 9n dm e7 f2 gf j7 l9
+25afe9f4 93 9n e7 j7
+073e72da ci dm
+b928e95e 9n e7
+884d4f1d ir
+9eec681b 70
+@exercices threeDigitPattern
+c1e8fbd1 2t69
+abd83ac6 59
+e824a9e0 cvd2
+56482902 103h
+390741f3 7c 4u 4p4r
+b85132ae jk j9ml
+e39bb471 bg 4t 5c kv lh
+081a15f5 h6 aeaf
+a5a5e2dc 2l2p 3q b9bcbg
+88fcb87b 8lab b6
+62052615 19 3q
+ec27cfe8 gbgi 0108
+caa1dcec 4b4f 2c2g 4t51
+ef20dcf4 ab
+96c0530c dido
+1c4919fc 23 239d
+ad68103e 3llc lc
+32751f4c 27
+0cb36600 l9
+6beabdda ffi0
+29e73051 3i
+32a8d124 3n 04
+6ca219ce g2 8o id
+71ea9f0f 6b 04 8m
+4cfda557 ls 8h8l
+3e0b1a8e 13 07 50
+3d7ca3aa 4s c8 4lch
+4de7a848 6v 7h
+54c1d99b a0 cs a0dl
+f901c640 5rfd 45 5r
+@exercices fourDigitPattern
+1d63fa9e de
+1d683b84 7k
+265b3b30 54
+c4f55924 a2
+982b40ce jdkh
+370f3b90 g7
+3d745cfb m1
+81c04910 0u174a
+5cd60e03 7s
+9f8a8d4f 1t3j
+d26bea55 cb
+46db3de3 99cl
+f7af9287 hok9
+8bc76cd7 fa
+2248826a 91
+797358f5 l5
+f31dc7ac ip
+8cd762ae 6o
+cab5210d jd
+0c998690 5d
+2fb6dbbf 21
+b011d719 07
+e2ef74e1 fm a5
+d2b0359d be ir beio
+fa871c06 b9bcbg 103h gbgegi
+d1ebffdc 9od4
+dbd6b0b2 fc
+2441a4e1 68 l5l8lb
+8ac990c9 2021 h1 me
+5a348818 2o7h 1f
+@exercices impossiblePatternChain
+74496608 9n
+2f941283 l4
+7ad43ad2 bc
+dddf1447 er
+76408bb3 2p
+209ae09f b9
+0e3a7ea2 =go
+67238d47 gj
+a7e3cdf0 j0
+f284d7dc 7a
+9cee8d93 97
+761176ca 5t
+3778ac66 68
+b03b7d25 6n
+4a18b53a ar
+7235f7bf 8e
+a9432b55 i9
+65095010 1b
+435ce74d dq
+5f4935c9 33 h9
+ecf789e0 ec i1
+be887d22 =2s
+75badce9 =40
+6bf05e49 =m0
+637c8e5a bf
+c1e7ef9b 3g
+d39c2033 ed
+dbdc8de2 97
+6a0a6f4e 6q
+b9940271 =8r 86 =9j
+@exercices exocet
+d85eb101 8o999e9haldoeaecg2gkijjnl4lmm8mh
+c6ee6171 0i2q335k7afffog3ghgrhni1i4jvk8khkql3
+e32b9b00 999e9ua6al
+3b1324ea 5k7aamfffog3g8grgshni1i4jdjvk8khkql3
+5a159615 5k717aadamccfffog3g8g9ghgrgshni1i4jdjvk8kql3
+3d4f6ac1 999ua4a6aial
+a7079f56 hsibiem2mjmo
+e9ad0f92 7t81d4hnkf
+b2d75373 7t81d4kf
+804bf37f 3l5b666o719ha4b9cmcocpcqdgdph5khkqm7
+d9383630 143l5b666o719ha4b9bbcmcocpcqdgdph5khkqm7
+0b5dde3f 1f2a404r545d7s7t82879tajcnd0d4d9evfhfqhpkckfkjksln
+c254fd46 1f2a404r545d7s7t82879tajcnd0d4evfhfqhghpkckfkjksln
+b0595fda 5b5k8e9ra4amb7bgc3ccclcuebeleph5hehni0jm 828b9a9b9ca4a9amarbebneh
+08a2be6e 3g5ugolq 8javb4geiuiv
+138bb540 3g5ugolq 8javb4geiuiv
+079ee8b4 c8dn 9ha3cocpcq
+fef39e15 40438tbe dlgjgn
+954f34bd 0b6p 151e4b
+205b3b49 9g9pa2a3d4 8k8t8v96am
+4018003b 9g9p9sa2cr 8k8t8v96am
+07752dd5 8o
+59f21f67 3f40fig2gmlo
+5976376a 0r141d383u525b7t7v81858ea4adaib8d3d4hskfkh
+384fc68e 0014527v8185d4kfkh
+6140fb6d 10193g3q4c6b90l8lk
+23c91f24 090i1v5k717b9ra4amccfffog3g9ghgthpi4i7isjdjejvk0k8k9l3m9mgmi
+d01b27ac 7k8o999e9s9ua6acaealb0b9c4cdcmcvecelg2gkijjejnk9l4lvm8mh
+dd72f5ef 0i0k0m0s151e1f2a333n40494r5354dhe3evfpfqg2hghnhriaibkckrkslmln
+6e4cd486 5c7s828f9a9j9sa5b6b7bic4cmcve3eceeekh6hfl4m8mh 7s858h999a9f9j9q9s9ua5b8c3clcudve3e8ebeeekgmh5hehnjgm1mj
+@exercices alignedExocet
+4a9d1a67 0i0j18395o
+d2c6f45f 3j4e
+a4c684af f0
+539d98cf 7l7r
+92091134 7b
+bbf6b2fe f5
+1ee9fa4c l5l7m1m2m5
+45dbca2a f7f9
+972bd127 3h3j4f
+09d1d0d5 3h3j494f
+22f7076c 7df0f5
+f3f13742 l7m5
+6131af03 7df0f1f5
+6c60b8e3 l7m2m5
+544fb031 7ef5
+6fc329b0 f5
+d9151097 dafifug0
+e13cb337 e3f7g2hehujnk9l4lsm8
+c3b0b4d2 dtdu
+9933ce61 395o5q
+6bbb8096 g1
+60fead29 7n8c8e8g8ja8b3creo
+321c1176 272df5
+ac798e8b 4k4t757ebuc3jhjqk7mb
+ea6ad8f5 f7hojgk2kb
+a0aad617 272d9qf5
+262f3fa5 535af6f9
+413d4e23 7mf9
+bfd8217b 7j7n7of9fbfd
+61eb3722 0p0q5hadai
+@exercices singleTargetExocet
+9f71beb6 2hd6g0
+b75fb7f3 10192d383h5g5p8sdchsi5
+c7bf4497 2h2md6fig0hmih
+27a308af 2h2md6g0ih
+e81a6efa 2h2md6fifkg0h4ih
+299296e2 2hd6g0ih
+b1729277 2hd6g0ih
+6e786cbd 10192d383h5g5p8sdcduhsi5
+3f2755de 0r142q5b5k5t647j7shni0i9lc
+9378945f 2hd6g0ih
+bab9e4d7 2hd6g0ih
+b761c8ba 0k2s3548495v6h6q73dre4f8gch7jokaln
+65fe3c33 0t1f1o2s355d5m5v64a6bsc5cnd0f8fhfqln
+91a15777 atde
+b556bf88 2hd6g0ih
+c2ebc0ee 2hd6g0ih
+ddf268af 2r72cmk0ki
+878e7a96 dq
+4790869c hc
+7bc04630 8d9e9narbuc7
+6500601e 355e5vafdrfhfqitj6m0
+293ce6e6 1v2ch8helfm8
+d00c3165 0h282q2u4n6s75kcm7
+8a5df19a 1p5eh8hqma
+83f9ce90 2h7sa7ic
+9dcaafae 3338
+ba587d1d 0j0k16172r2s34353m49525b5d5e5v6p6q73dre4f8fgfhgcglh7hpjokaln
+67c92058 2h2q2r2s527sfs
+2eaf0ad4 ace1eaec acbrcmeceof2jnk3kr
+0aa2b8f5 869e9va6b0dkdlelgthjho 869ea6b0dkdle6elgogtho
+@exercices seniorExocet
+5c77a555 4h4i4o8o8t
+137a72d9 5tedei
+8c17d392 64
+52947296 ebei
+1d0c9b48 4t
+09e0aad5 64
+2d415a61 5v64
+42103232 5t
+89567b79 64ei
+ed44a9f7 5u64ecei
+756d425b 64edei
+004d8c34 5u64edei
+7354f165 5v
+93f80d0d 6064edei
+0a83236f 5v
+3fe6b2fc 60
+94ce6ec7 2q336f6o7a7s859a9fcchni0k8khlc 2q336f6o7a7s85cchni0k8khktkulc
+0a216ae9 8g9aavbibs
+ab2d20cc cg
+7e3f9be1 154h868uandddheclv
+c0713865 7pa3ac
+0f423fed a8
+ad0f112a 0t 020t
+925c1d85 0u1718
+8e79cd15 9gei
+eb2c03be 6q6ted
+952c382e 5u6364l9
+c4805f84 00151e5lecf7fsg0gbiaisj5mh 00151e5lecf7gbiaisj5jgmh
+c0afc6e2 00020s1e345l8j91euf7gthfk9krkul1 00020s1e345l91edeuf7gthfk9krkul1 00020s1e345l91euf7fqfsfvg0gthfk9krkul1
+667306f0 0u1p2t5e5na7aqauedhqi3icmj 0u1p2t5e5na7edhqi3icjhjkmj
+@exercices doubleExocet
+a6b5ac29 8o90919jdqf8hhkakjkk
+5eb1497c 7s8o91dqf8kakjlo
+b8965bc2 7s8o919jf8gdhhkjkklom9
+00a8b259 3g3l3m3o3s8javb4bhbibketf0f4fgfig2g4gegoiukkl3lq
+fc688fe7 0i0m142a2h2j2n2q2r2s303g5b5c5q6o6u7g7u80828485878b8ea4a6adaiajalavbabebjc9cicrdtfhflfqfuhbhtibidihj6k5k9kckhklkql1l2l7lg
+74167107 1n3c3d3j43485b5c5k67696k6p6v8e8tbebiboc1d7dedle9gkgnjkldlfljmh
+009b3ad8 3c3d3j40435b5c8tamatbebhbibobrdle2e3e9gni0jkl1ldlflj
+7dbabcce 1m1v4g5tgsjdl3lb
+f33796d2 2h3v484a4h5t628h9ib9e4elg2gthficijk0l4l5lblllmlo
+c326903e 0j0l2i2q2r2t34363g3m3o3s4e4n5u60646667696d7d7s7t858eavb2cjcmcscucvd7dgeefgg2g8gei3ivkkl6
+d480bfd1 0b0c171c3o545559696dd5e9eafqh5hsieigilimipiqj1jgjol5m2m4m9
+6ad13ba2 040h0m131i1k1r1t1u242m2n2o2v31323k3t4b4u51575p5q707h7i8d8u8v98auc2cqe1egejj0kmm5meml
+7f60a210 0i0j0k0l1n2c2l2u3336373k464g4h4s5t5u60797d7t90a4cle2e5ekf8fhfihohp
+1a4f0469 16171c2j545968696rd5dfe0e1fqfvg0gcglh4hdhei5ibieigimiqivj1j3jljojukgl5l6lalbm2mimo
+6550a792 1v2021222c33343u404748495167686o6p6q749g9h9r9s9th2h5h6h7i9iaisitj6jmjnjojqkrln
+65357219 0g0j2b33343q55575g5h808185888a95a9avbtc8cfchcocqcvd1d2e7epf6f7f9fsfthjhti3icidk2khkmku
+e12abc94 0g2b5355575e5h7t8086888aa9ahbtcfchcod2e7eceefshohti1i3icidk2kekmku
+349bc243 0i222b2k585b5d5g6q7c7vabamaoaparcfcsd1dje7f0f2fjfrg0hpjfk8kdml
+82caede0 212c33343u40474851676f6o6p749g9h9r9s9tbqbrc7d7diebekeoh2h5h6isjdjejhjmjnjqkr
+6b9978cf 0i0j0k0l1n1o1p1r2u373k4h4s6g6i6o6p7a7i7s8o99a4adc4clcmcudqebf8gcgmhhkakjkklom9
+1296ab1e 0i0j0k0l1d1g1o1r2a2u35373e3k3o40414g4h4r545d6o6p707c7t8ocle2ekguhpi2j6k9kakikjkkl5lflom0m8
+25a80671 0i0j0k0l2c2l3c3f3j3k4g4j4q4r5t5u5v606vbhclcmcncud0e2e3ekgmiuj7kakjkkldlelflmma
+815c0401 0b0g181e1h1m1v2028393v474d4p525356585b5c5d5f6u7s82848586898bajalb3c3cccid4d6e3e6ehf3fcfug0h5i0i6i9ieihjajmkakfkikll7
+a199745f 1e1h1m1v202s474d525356585d848586898bb3c3d6e3e6e8f6fsg0hpi0i6ihjakakikll2l7
+e650407b 1m1p283i3l3m3o3q4g4h4p5t626667696b888e8f8h8t9i9jbedhdje4eceeelgsgticjdjejmjnl5lblllmlo
+60a332b3 0i0j0k0l1n1r2u373j454g4h4r4s5t5u5v606o707t8n8oclekhgkikjkklflnlom8
+0b43aebc 0i0j0k0l1d1g1n1r2a2l2u333436373e3k40464g4h4r4s5t5u5v606q707d7h7i7t8n8o90a4cle2e5ekg4gdhoj6k1kk
+1be566f9 03040s1e1g1h1n20222t2u3k4142464f4j4o747m7n7r7t7v808k8r8t94969g9l9p9s9ua2a3a8ahamaqbibkbpcdcfcgckcocrctdadbdqdsdte1eleskilmltlvm6
+40ccc68e 5c677a7b8u97adagbbbfbocccfcjd1dadee3e9eleneuf0f4g8g9gsgtgvh3hnhohqhuicigipj0j9kmldlfljlllmlsm4md
+24dc385c 03040s0v1e1g1h1n1p1q20222t2u3g3k4a4b7m7n7r7t7v808k8t8v969g9pa2amcdcfcgckcrd4dqdsdte1kgkilklmltlv
+@exercices almostExocet
+85ab2f3f 00
+8e7fa13e 2h
+bc2eb866 5n
+f0dc1391 6e
+c5459d05 f9
+f1a17a95 fq
+13f9a677 6u
+c151756b hu
+947a5b99 7t
+bd8f1582 kf
+8a6358e3 fu
+0c13e09e l7
+d6652245 6k
+c7873576 0l
+7ab46dab c4
+3d99060d 5v
+bb8555ba gg
+a4529c75 ap
+089c86a9 jn k9
+26e843d8 34 37
+4a63a7d2 3m 9a
+f0cb3036 8h g4
+ba258494 7t 91
+fad9cd68 83
+57f2e382 9k
+6244a980 lf
+3ed3d9d6 ck
+064e3ba9 ba
+80b6cc11 fc ja
+0d305865 c7 dk
+@exercices skLoop
+17a7c856 3n45539qc5cbkd
+b824399e 3n539k9qc5cbiukd
+d8edc476 0m183p5oeqjuk9
+7042d28c 0o3n53agc5cbfoimiuiv
+0da12674 3s539qagc5cbfoimiuivkd
+d9c0b6fa 3n539qagakcbiuivkd
+0288ddc3 0m18195oepeqju
+beb3f872 0m0q185oepeqjuk9
+b8e724b7 0m0q185oepeqk9
+32392419 0o3n40agc5cbfoiuiv
+d21d7b53 0o3n9qagakcbd5iukd
+127ff436 3n539kagakc5cbfoimiuiv
+97db0989 3n3s45539qakcbfoimivkd
+93cdbac0 0m183q5ojuk9
+41c3fb99 0m183q5oeqjuk9
+e49a4aa5 0m185ojqjuk9
+822176e9 0m0q193q5oeqjuk9
+3c0795ce 0m183q5o8fjqjuk9
+3389f1f5 0o3n3s40459kagakc5cbd5iukd
+e4ddf70b 0o45539k9qagakc5cbd5iukd
+ae1fb928 3n3s4053agc5cbimivkd
+0b8159a8 3n3s53agakc5cbfoimiuivkd
+45ff9e94 0t47484p545v64b6ebehkulg
+0a91fb9c 0o3n3s45539qc5cbfokd
+fc69282a 12e2k1
+80db0257 127r84mg
+2db7a202 121r4f84e2k1
+fcd018e7 121t4c4e4f7r81e2ekk1
+25fa307d 1r1u4f657rk1
+276d7343 epeqjsjuk5
+@exercices multiSector
+4f31c863 acidjqk3kumbmk
+1993880f 8lc2gsipmg
+55789c1e 173sbqdlephmj6
+c3117149 0o1966a9ambqbrche6
+38012b00 0n0t282a2d6iaef2f8g3hphsiklg
+5b00801e 1966a9ambqbrdnfo
+22346b00 172b4sambqd8d9emj6kqkrl3
+ec147477 01026k868la5c6gjgsiplhmg
+8b18d241 5b5d5e666g6h7sbbcseieqerfhi0i3mk
+d1d1e6bf 172b3o3s4s5182bqd8d9dlemfdj6krl3
+4a65ed37 1p7n8bb4b8f2f9gv
+0f76ac44 1v5u6p9va0f2kq
+aa9adf4a 282a2d2h4n4p6i8o9hdcf8hpikk1lg
+cb54a797 000o3na5brd5dne9imkd
+caa25b56 0o19455367a5a9brchd5dkdne6e9gbimkd
+d70d59b9 090c6g6p6u7shhkk 090c206u7scmhhkk
+4902372a 0g5v64b6ehg4gqlg 505veheierg4jtk6lg
+17b9c19f 65
+cd0e33e7 7s
+7ff1e750 1n20b9br
+f7204dc4 efeiejm5m6
+a09f137e gql5
+e72d1c5c 2t4sbb
+62917a90 a4a5aecccd 2ia4a5cccd
+ded984db beck 1f
+1673511e 9uj6jl becik5
+68c0e83f 6g7b9sa3 6g7b9saj
+51be18df i2mn i2jb
+61642509 213fc1 0s ji
+38bf61f6 5o6o6s707a7e 1h426o707a
+@exercices braidAnalysis
+77e0dbe7 8g92
+c259af4c e6
+248dd87e ij
+7d0e14bb i1ki
+5454c274 a5
+71e32fac fl
+61a15c98 io
+482e73d5 7e
+5e181367 8p
+3d1efded 5p
+d9af0c3f 1v
+be27335b h1
+7680ea12 i0i9
+fd965f3a 5c
+e4004c9f g3
+7611e659 0u3f
+87510097 5u67
+4bd21eeb 2779
+d5dffaea m0m9
+d961cd75 9eeg
+1bc3e605 c1ei
+3da2e2aa 7sadcu
+9c088248 f9m1
+99e98ed2 16ln
+2333ba2a 83akd5
+e18ccb5c gljf
+5c59cc88 1t4eme
+69af8453 hejvmg
+ace586cb ftiekv
+56d7329a 7o 07
+@exercices setEquivalence
+ff0759c9 j8jhm2
+c7b03b68 8k
+59ffb6f5 me
+88410a59 5d
+fe406e4f kml8
+01b604e8 abcjhu
+43f2c3f5 jr
+2dee05b9 dg
+0fe67fb5 a9b4
+02affa4b 93
+5b39dd68 10g6go
+a0e25f37 irj4
+89efc0d6 i1je
+3789c7ff bp
+387ca230 36
+69bec478 3dc4g2
+d3059b74 c0
+212e5186 0j1534ia
+a9b77104 458ce9
+40800640 fh
+873e2316 082g
+a484a2f4 c2dom6
+a6dc43bd 7s
+6f775f39 0g
+c932f8a3 je
+b5c660ad k0lm
+b01b2642 5o6jg5geh0
+74f8c23a ejesl2m6 4fejl2m6
+465d3f29 303rjj 6ljj
+05fcbf62 0j1586 0j3486
+@exercices cellForcingChain
+23d4c7d3 4l
+6f45165e 4p
+3c8f57c5 a3
+8fe87fcd j2
+f1ad9e12 5g
+230bf596 3f
+df909659 =17
+ff545d0c in
+a3b2a74f ii
+2c1c553b km
+2a8249a4 cs
+543be5ac =d9
+6289e660 ff
+b0039a0b =ih
+348c92dd =e2
+49754bd8 =6k
+a031e76c =75
+27a0cb0f =07
+8077cc1e =i4
+b9a03012 =hb
+be10f35e =f8
+78cf7842 =kv
+3f4efac8 io
+66491f3b mc
+2e200d4a =7q =81 =bm
+da04e620 as b2
+4af2537a =6v =9p
+bbf544a2 82 h6
+d6503db3 =66 =6g
+b70b273f kg 8p
+@exercices unitForcingChain
+953b0fb8 a7
+c4c1c6c5 e8
+f4d94c24 7i
+fb487faf e4
+b00f4630 jb
+f0bc1459 i1
+d42672dd j3
+9fd58fbe 8k
+ff6a9464 =d3
+d7018825 =lk
+ca709341 fb
+860b7382 =jf
+e0a1cf78 f5
+3b8301f2 j9
+4ce75390 =kf
+945c5307 =7h
+7b4f26c0 =0a
+a185b4c3 =ld
+97259441 8u
+4ca7f1e4 g8
+34891ff6 =g8
+9e6c8ece d0
+f7e58c13 3g
+c52cd6d0 =ak =cv
+fe00cb6b mc 4u
+682121be 54 2s
+60a7862f =43 =gp
+8d78d915 do f2
+795d2ea1 =b5 =cc
+aa5a4014 =cc =4u
+@exercices contradictionChain
+f29704c1 1f
+0aba860c lj
+5d6df138 g0
+4d7e3379 gk
+1dea5031 i3
+bfc43ac4 9n aq bt c1 c7 ef h1 hc mj
+7e84db09 32 44 49 57 70 75 7c 8b 9e 9n 9v a9 ac ai g7 ht kv ln
+c29391d5 0v 2s 3o 5n g8 kl ko
+2121e3f4 7l aq d9
+6d34c4e9 70 8j eg
+85eb56e8 gn jm kl kq ld mb
+5747b35e 5u lj
+5f505ba6 88 8l de dj gb hj ho jm k9 kd ld
+c95c6dd7 0u 1m 1p 6f 6r fl i3 ii m4
+77ff6f6d 2f 45
+dcebb0dd 0p 14 1h 21 52 6m 70 7e 7q a3 bs eo fo h1 hs jj jr ke mg
+0d14e496 68 8m bj cm
+122911a0 8h 8l ak aq c6 gb
+1acc41b2 14 2c 4p 5v 68 6a 7a 7c
+a41fb6ae do gs
+5a2172f3 0o 2c 7s 7u 8k 9e 9p a0 a9 am ev f3 fc hj i5 i9 ie ih ip jo lt m2 m4
+7fed25d1 2h 2q 7s ek h6 ir kq ml
+84c39253 g7 gf mc
+d51207b8 7m gl
+cd5e4848 22 5v 60 6l 77 8a 8i bm dt eh ln
+6aea3214 eq fs jq
+70ba6443 51 ag hm ih
+123455a0 fa hr ku l6
+dcfb96cf a7 a9 ai bk eg
+1e387ba8 4p mh mn
+@exercices forcingChain
+3809d83f 8c
+1c510756 a1
+f49769c3 ju
+b6e3fc31 8g 8p b9 f2 il j7
+2589ec0e 51 08 hv m6
+545f28e6 7h 1f 1l 1m 1u g9 gc
+220f7220 ba 29 bi l6
+a062576b 8n 0t 4i 72 b9 bi bj is ka
+a2873f06 65 5q
+74341e14 fc 01 5d 5n 8h ds kk
+416129c2 a1 dd
+c74d4867 gt 9p ab b8 gs hu j4
+fc18ae3e kf 70 72 cb gt hu m3 ml
+9e317395 in 47 8l an e9 ee gs jd mj
+1a103889 k9 19 2n 59 5r fl gd ku lb
+80ab4428 2s 2d kb
+b17176e5 lj 19 1i 22 99 mg
+875b9a11 3j e9
+4bbc1f25 0o 2t 8f ia
+f5c4693e ke 2t bc en li
+eda3bdd2 3q 3h
+af90fc6e 24 22 b7 f7 fv gs in j9
+26c565af 9f 61 62
+e38b2cf8 2q 3k 56
+1f57dc0a 62 1r 2d 2r 2t 5m eg f7 fn gt ho iu mj
+7c845240 h3 73 9e ev hi l4 ml
+b64a1455 j1 1d 2u 33 3n 5d 6g 6h 8c 8u 9i a4 c5 fl kc kt kv l5
+22b14afd 2t 3d 3k ln
+9e8d280c 8c hr
+82e26932 eo hb
+@exercices cellForcingNet
+0fdda473 5k
+ea659499 js ju
+fffa14c5 6v
+aec7d9d8 6m
+4288fded 1l
+cfc8a800 el
+616248c1 5m
+764e422e 9d
+2a7cd345 5p
+ac07ffc8 7d
+1e95f742 en
+9d4cd5b1 5d
+4b7b47f8 6d
+727f8338 9b
+51952120 3a
+1f1b67a8 6d
+6bfe9c87 ji 4d
+126de150 f5 9u h8
+2c3070a9 29 bi bo
+50b23ea5 m7 hn
+558bce8a 7g 2g
+8869223c ck 6v
+215c0ad0 bt d4 dq
+b7bae0bd a9 bq d7 i0 ic
+8e47333a h6 a1
+3e466e40 cg bg bq cf h3 la
+bb201775 kf bf g8 jb ls
+a5aeed16 4r 3f dv
+47401f88 as 8e i1 ld
+d1da35a6 61 bi bl lo
+@exercices regionForcingNet
+95e5f5ff 0d
+858c1124 5h
+1d98e53d 9h
+8ce81fb6 6k
+52f73824 gd
+1041e671 mb
+c08173ab ig
+a1aed0f0 cf
+0e770d18 b5
+2a60ff87 kj
+5de04f68 kl
+aedfd12b hn
+8f6733eb 3u
+101357bb fm
+882748e1 4f
+8275428d 9q
+60370875 0h 07 0g 4o
+6f303bfb 7d j2
+17e76312 1u 16
+e90d25b0 1i ij im
+db4edaa9 dk je
+ebfa2172 es eo
+fb8935e9 f6 g1
+b3925288 36 eh ge
+4ce00106 16 g8
+87ccc0c8 cb 0m 5p 6p ip ji kq
+7edf4b2a bm 92
+efccd747 8b cp f6
+3d12170d 6v 4h 5l 78
+66c07ba7 6v k9
+@exercices forcingNet
+49901755 20 0c 1h 1v 2t 3l 3m 43 82 89 8d 8r 8t b7 cl dh gg hd im iq li
+2ca8acca 28 98 a8 b3 c2 d6 dl do fs ge iq j8 ja kn kp
+3add7c1a 28 80 98 a8 au b3 c2 d6 dl do fs ge iq j8 ja kn kp
+5acbb26c 2i 29 2s 8d 8r 98 aq b3 cl i8 iq kp lc li
+6555c869 2i 1v 20 2h 2s 8r 8t 94 98 9r a1 a8 bd dh g6 hb hr i8 iq ja jm jn kp kr l1 li
+49708169 40 2i 6j 8r 8t 98 9r a1 a8 aq b3 bd dh et g6 hr i8 iq ja kp li
+0a46a71f 3c 2i 3d 8d 8r 96 9r 9s au bc d6 e8 gg ht im iq j8 l1 li lt
+da6df86d 8d 1g 82 8r 8t 94 9h a8 aq bd iq ja kp lc
+751a0ae4 2v 29 2i 89 8c 8r 98 9r 9s au b7 cq d6 dl fa i8 j8 k9 l1 lc lt
+5597edf4 dh 1g 28 2s 80 8c 8r 9f 9s au b4 d3 d4 e8 gg hr ht i6 kn l1 li
+bb8bdea2 3m 1h 2s 3c 82 8r dl e8 im kp kr l1 li lt
+b1bd0ed4 2t 1g 28 8t 98 au b3 cr dl ge i8 j8 kn kp l1
+24d9607a 8r 1g 82 8t au ca g5 im iq j8 kp l1 li
+2e38f016 8r 82 b7 cq d6 dl fa fc ht im iq j8 l1 li
+575773e3 1g 28 7d 80 8t 98 au gf hh hr im iq j8 kr l1 lc
+c63cbf4a 4q 3p 56 6q 7c 7u 7v 9m md
+4a33df0c c7 6j 7v 80 cb ek eo f6 jc jk
+@melange firstSteps
+79110bbb fullHouse: =fc hiddenSingleBox: =j1 =kg hiddenSingleLine: =63 nakedSingle: =l4
+d6b97abd fullHouse: =bo hiddenSingleBox: =8r =dh =g4 =ji hiddenSingleLine: =e5 nakedSingle: =8m =gi =h2 =ii
+2134668c fullHouse: =1g hiddenSingleBox: =dn =ed =lg hiddenSingleLine: =6l nakedSingle: =c0 =dv
+d4b44b96 fullHouse: =9k hiddenSingleBox: =0v =97 =fm hiddenSingleLine: =16 nakedSingle: =8q =i2
+2b79dd6d fullHouse: =gp hiddenSingleBox: =k4 hiddenSingleLine: =ep =kn =m2 nakedSingle: =jk
+cb6640e8 fullHouse: =99 =9p
+f96fd646 fullHouse: =3m =75 =k3 hiddenSingleBox: =jp hiddenSingleLine: =2u =5c
+ee2451d5 fullHouse: =8i =g8 hiddenSingleBox: =9g =fs nakedSingle: =kv
+8a855f0b fullHouse: =8e =eb =he hiddenSingleBox: =do =h2 =hc hiddenSingleLine: =ht nakedSingle: =ir =mf
+cfcc992e fullHouse: =b4 =i6 hiddenSingleBox: =dh =ej =hd =l5 hiddenSingleLine: =9j =jf nakedSingle: =9e =gd
+ebe226a1 hiddenSingleBox: =ko nakedSingle: =i5
+bdaa807c hiddenSingleBox: =gt hiddenSingleLine: =i1 nakedSingle: =m6
+5934cd99 hiddenSingleBox: =26 =mk nakedSingle: =2d =mc
+f72358a4 hiddenSingleBox: =kg =j1 hiddenSingleLine: =63 nakedSingle: =ho =l4
+d215ca5d hiddenSingleBox: =lh =gp hiddenSingleLine: =8i nakedSingle: =g9 =lp
+b19a8b89 hiddenSingleBox: =kp =ge nakedSingle: =fh =lf
+4b419182 hiddenSingleBox: =92 =9m =dk =eb =fe =ij =ju =k8 =ls =lv =mi hiddenSingleLine: =15 =g3 nakedSingle: =a1 =gd =md
+ea86d9d8 hiddenSingleBox: =ec =9p =em =fi =fv =h5 =i8 =ik =k9 =l8 hiddenSingleLine: =cc =f1 =hn nakedSingle: =a1 =l0
+85503cd7 hiddenSingleBox: =0p =19 =1l =4t =9k =an =ba =d2 =dh =fl =gm =hf =io =kh =la =ma hiddenSingleLine: =3r =58 =8i =jm nakedSingle: =28 =5k =7o =90 =ep
+528f6e59 hiddenSingleBox: =7q =gd =ii hiddenSingleLine: =fo nakedSingle: =9a =l5
+e34ba4ba hiddenSingleLine: =4s nakedSingle: =2p =at
+869ebbd5 hiddenSingleLine: =7o nakedSingle: =85
+7da4a5aa hiddenSingleLine: =lu nakedSingle: =im =mn
+293ab85c hiddenSingleLine: =k9 nakedSingle: =7o
+e0f1b9b1 hiddenSingleLine: =76
+d93c19dc hiddenSingleLine: =b6 =k6 nakedSingle: =3f =7e
+f012a438 hiddenSingleLine: =fh =j2 =ku nakedSingle: =fr
+63317c9c hiddenSingleLine: =64 =4d nakedSingle: =c2 =dh
+f7d3482a hiddenSingleLine: =fl =9p =ce nakedSingle: =72
+92665db5 hiddenSingleLine: =5c =a6 nakedSingle: =l9
+02ea73f2 nakedSingle: =g0
+b8e18b0d nakedSingle: =34
+758e4124 nakedSingle: =69
+b7651772 nakedSingle: =bg
+5b0c2776 nakedSingle: =ch
+05ee9d4e nakedSingle: =an
+70173086 nakedSingle: =9j
+cf8549e3 nakedSingle: =33
+08804f95 nakedSingle: =1p =2u
+0186d177 nakedSingle: =ah =iu
+@melange firstNotes
+7fa0ed12 pointing: 66
+8700f9e1 pointing: ka
+367884cf pointing: 062n nakedPair: 2k36383h3o
+6ff7518f pointing: bb hiddenPair: i2
+41cc4667 pointing: 6d
+9d16011d pointing: h7 c7eo
+46a23868 pointing: lc j4 hiddenPair: emerh7hc
+10dfb2e9 pointing: 5g 2f507h
+2cb1d215 pointing: 7m 7h hchl claiming: 7q8c
+5f31efa0 pointing: mk 4i73 g4gm cqdldu csdedn claiming: b4bdbmdldu lockedPair: 8l8m98abakcsdedf nakedPair: 8l8m98 abakcsdedf hiddenPair: h6hajnjt
+4737fe16 claiming: cs
+3a733e22 claiming: 0g0p31
+872ebe71 claiming: 3d3v5u nakedPair: 3u419093
+e1413588 claiming: bueo
+346d4738 claiming: bldke6 hiddenPair: h8hj
+9dc9e94c claiming: gair lockedPair: 9edu nakedPair: 9e du
+32587842 claiming: 2q5b nakedPair: 4s7d hiddenPair: 9cgv
+7a369feb claiming: gvh8jpma hiddenPair: gtgvh1h3h8hahc
+50716bb8 claiming: 0u3f60 lockedPair: 94 nakedPair: idk1
+14cb4365 claiming: hemg hkmm
+c22774c7 nakedPair: idii
+f1dd727a nakedPair: 7k7pcmcr
+6805f39b nakedPair: 42456j94 hiddenPair: 4245466g6j6n
+4ede36f7 nakedPair: 8r
+f785ee55 nakedPair: 3l
+b2974e6b nakedPair: gu
+483a2da3 nakedPair: 4l
+6493da4b nakedPair: 8h8m9398
+bb89846b nakedPair: 7h hiddenPair: 36
+c6008952 nakedPair: 63646l787g 8j8k8t 1j3i3j3r3s4463646l hiddenPair: 1j6k6l
+4caaa5c3 hiddenPair: 8r9a9b
+2ef2d972 hiddenPair: 2g
+e93c417c hiddenPair: ccch
+a96892bc hiddenPair: 36
+9d67bbbe hiddenPair: b8bairj0
+b8fde3fb hiddenPair: 2u47
+12ffa4bf hiddenPair: 6s
+76984d42 hiddenPair: fr
+a9438e64 hiddenPair: 1e1q
+c8911e00 hiddenPair: 0001 fpfriaie
+2a385f46 lockedPair: 18bhbldgdklclg nakedPair: 18lclg bhbldgdk
+723ec405 lockedPair: 96b1bjedehevf3 nakedPair: 96b1bj 6h6l96bj edehevf3 hiddenPair: 9196bibj
+868aed68 lockedPair: 0c7m nakedPair: 0c 7m 545a
+d36a902b lockedPair: 0o3i44 nakedPair: 0o 3i44 hiddenPair: 3p44 hshtkdke
+d52a77aa lockedPair: 9edu nakedPair: 9e du
+7044f5a2 lockedPair: io
+2fbf6230 lockedPair: 06fli6 nakedPair: 06 090g fli6
+5b700339 lockedPair: h6hfi1ia nakedPair: h6hf i1ia
+a6ee6e99 lockedPair: 0t16bje4 nakedPair: 0t16 bje4 hiddenPair: e4gq
+baa8a0a5 lockedPair: 000r3c5t 0r3c5tbhdpe2 nakedPair: 000r 0r3c5t bhdpe2 hiddenPair: 001q 3c5t61
+@melange groups
+ab48d5b8 nakedTriple: daiekt
+4d23e192 nakedTriple: 45e5
+770df2b5 nakedTriple: 2m4f4l4m4o4u51 hiddenTriple: 2m474f4p4u51 almostLockedPair: 1j2m4f4l4o4u51
+d7930a34 nakedTriple: 4ghd
+0f31e982 nakedTriple: 0b0g2s31fm
+dec80022 nakedTriple: geghj2lglj
+6b62516e nakedTriple: 8f8ldn
+8fa8b7ac nakedTriple: 6u7g
+c4e0d690 nakedTriple: 7p7qfbhu
+7d508db6 nakedTriple: a9bs jf
+914d9ad2 hiddenTriple: 2c
+ece827f9 hiddenTriple: 494f70
+e8bf3e11 hiddenTriple: 3k465t
+4a26b726 hiddenTriple: f7hfhj
+7f8efd17 hiddenTriple: cqcrct
+bc2d5aca hiddenTriple: cvd3
+ac80f7e5 hiddenTriple: 5d5g
+eafde5c7 hiddenTriple: 3h3k4i
+569e842a hiddenTriple: f2
+8ac9d826 hiddenTriple: kf
+99b7f21f lockedTriple: 2i2j2s686g6h nakedTriple: 2i2j2s 686g6h
+be202081 lockedTriple: 8i9pcpcsdbde nakedTriple: 8i9p cpcsdbde hiddenTriple: 0b0d5d
+ee5b23b1 lockedTriple: a5cmcofifp nakedTriple: fifp a5cmco
+cc949d3e lockedTriple: 8o9a9saecvd8 nakedTriple: 8o9a9s aecvd8 84i4i7i8
+afee7fde lockedTriple: 224h4j9j9l9pgtgvh3k0k2 nakedTriple: iuivk0k2 gtgvh3k0k2 224h4j9j9l9p 4a4b9c9dgvh2
+7628a160 lockedTriple: 2sfqibks nakedTriple: 2s fqibks
+5cc3ff1d lockedTriple: 3u717a nakedTriple: 3u 717a
+c898bdf5 lockedTriple: 9j9qcbckcmctcvd6 nakedTriple: 9j9qcbck cmctcvd6
+9ba7d276 lockedTriple: 5f80d2faidku nakedTriple: 5f80d2 faidku
+3371d53b lockedTriple: 676d8f8h8l919397bibkboisiuj2ldlflj nakedTriple: 676disiuj2ldlflj 8f8h8l919397bibkbo
+43c1939b almostLockedPair: gdlr
+4a476b3f almostLockedPair: 0u118n
+462e884f almostLockedPair: 7m7sda
+de2db77c almostLockedPair: 1t1u
+3ef5e0d9 almostLockedPair: 3n3pbkbple
+14353cc9 almostLockedPair: 9j9o
+aeac22de almostLockedPair: 7q83bbbe
+af1e94df almostLockedPair: d4
+c1656376 almostLockedPair: b8evf2
+f3fcc649 almostLockedPair: h2ilm4 guh7jfk0lgli
+8618cceb almostLockedTriple: g0
+0759d14e almostLockedTriple: gqk9kbkrkt
+edb6bdbc almostLockedTriple: 83d5
+c3e70d2d almostLockedTriple: a5a9i8
+3cef7899 almostLockedTriple: 0t5v9091lmls
+5ea54d7f almostLockedTriple: 7274
+a5917f98 almostLockedTriple: 8pg7
+68444dae almostLockedTriple: 5q
+02d1b04d almostLockedTriple: 1sh7mbmc
+66c920e3 almostLockedTriple: m3mlmn
+@melange oneDigit
+1f807b80 xWing: 3j crane: 1j 3i
+5de5fced xWing: 1b6v skyscraper: 5bd7 twoStringKite: 5b d7 emptyRectangle: 1b
+c540fd7a xWing: 9cbt skyscraper: bt
+136bb053 xWing: m6 skyscraper: 2645 twoStringKite: 26
+4f196c7e xWing: 5d
+788f4e43 xWing: 5cdheu skyscraper: ij twoStringKite: dh crane: 9e fg
+33295d03 xWing: bic4lmm8 skyscraper: 6hit twoStringKite: 6h bi c4 it lm m8
+ff30c4bd xWing: 5i
+fe017f39 xWing: 14
+fbbd125d xWing: 1h9dj8jh 9divj8jh twoStringKite: 9d j8 jh
+53b01b31 skyscraper: 54i2 twoStringKite: 1o gu emptyRectangle: 54
+3054208a skyscraper: 67e3 twoStringKite: 29 67
+a768310c skyscraper: 242v 0mah 0n81 24f2 81f2 twoStringKite: 0m 0n 24 2v 81 ah f2
+7b3790a0 skyscraper: d4 hkht twoStringKite: eh crane: ht
+41ab2bff skyscraper: 52i0kh 2q twoStringKite: h5 i0
+dc5bcf40 skyscraper: e0ls bmep duj9 ephj hjj9 twoStringKite: bm du e0 ep hj j9 ls
+9125e215 skyscraper: dc aidl fblh twoStringKite: dl lh
+5de65e91 skyscraper: 0v 89dt twoStringKite: 0d 39 89 crane: 0f 5o
+25c715f3 skyscraper: 87di i2 twoStringKite: ir it crane: 87 emptyRectangle: dg di
+b0f028d9 skyscraper: e9g8la 8lf4 baed twoStringKite: jo jt crane: ba e9 emptyRectangle: 8l ed f4
+7f238a05 twoStringKite: md
+fb74ee2f twoStringKite: 82
+5eba05cc twoStringKite: d4 emptyRectangle: ht
+9a3c9707 twoStringKite: kl
+a6fdd48b twoStringKite: 9s
+e21309e2 twoStringKite: 9m
+107b5c25 twoStringKite: 6l
+2e30d480 twoStringKite: 39
+82f3d9f6 twoStringKite: 3b bg crane: 32
+84e95118 twoStringKite: f9 2t
+daaa90c6 crane: 88 emptyRectangle: gu
+9a076638 crane: 10
+66d16d20 crane: 8h
+4016a9c5 crane: dq
+e3773008 crane: 4h
+46e44255 crane: id
+900ae683 crane: 00
+7d617909 crane: j6
+b1a9d51f crane: jp
+b6d65fd5 crane: 9a 9e
+c24289e8 emptyRectangle: fh
+dc51422c emptyRectangle: 3h
+0c462880 emptyRectangle: 4l
+c990c77b emptyRectangle: an
+36051ea9 emptyRectangle: 7r
+874d55ac emptyRectangle: lk
+49e68754 emptyRectangle: 0m
+88e4ba12 emptyRectangle: cd 5l
+e93d41ef emptyRectangle: 0n 6t
+b33c0516 emptyRectangle: i1 l4
+@melange wings
+bbca6c70 xyWing: gf wWing: 7i
+9bf86483 xyWing: 2d
+bb565562 xyWing: 2i
+f3e57fb7 xyWing: 1u
+052e0514 xyWing: 0a wWing: 2k7d
+dd1b585c xyWing: jg mo ialv xyzWing: jn
+e7363b11 xyWing: l5 kk
+bda4e33a xyWing: jo 7t 9i wWing: cd gu
+1dc364ff xyWing: er 8c as e8 wWing: 8k bf c0 9ubb
+78198b15 xyWing: 99 94 ge wWing: 0v dpii
+1f8373c6 wWing: cd
+ac1ae3ca wWing: d0
+a17ad971 wWing: aq xyzWing: as
+fa63df1d wWing: cv
+1cfd6ca5 wWing: 6n
+a161b5b0 wWing: 8uat
+cbac8c74 wWing: 1p9l
+24ebfb67 wWing: hk io
+88b45ed8 wWing: cu ec d1hq
+540bb597 wWing: 5gft 18
+59f07544 xyzWing: kr
+1ede9aa2 xyzWing: go
+ea7f010b xyzWing: hn
+8ce45f1d xyzWing: hs
+b832204b xyzWing: 5j xyzRing: 32586c
+3a40238f xyzWing: bf
+a18d730e xyzWing: bo
+13ed918b xyzWing: 26
+2f997e17 xyzWing: 1d 12
+716597ca xyzWing: 7b 6o
+843a2d9f xyzRing: acfffmj2 acfffm
+3f8c03ce xyzRing: c1cn
+97254deb xyzRing: ld
+55411869 xyzRing: 0g7jmn
+7f71b51a xyzRing: al
+e07517b0 xyzRing: 1m5b
+7f6565bd xyzRing: 8lat
+8edd2144 xyzRing: 8l8uab
+b48e86b7 xyzRing: 5vdr
+df63cdcc xyzRing: 2kkk 2l44 2lbc
+@melange oneSolution
+bd82fbda uniqueRectangle1: dve0 hiddenRectangle: 8t dv eh
+68ff050d uniqueRectangle1: i7i8 hiddenRectangle: i7 jb ko
+ed2a9de9 uniqueRectangle1: 2u31 hiddenRectangle: 31 3a 83
+31824125 uniqueRectangle1: itj3 hiddenRectangle: j3 k7 lk
+c68f1500 uniqueRectangle1: 2h2k uniqueRectangle4: 1b1k hiddenRectangle: 00 1b 1k 2h 3c
+5f88994d uniqueRectangle1: 494d hiddenRectangle: 1o 3e 49
+9c9b7ea5 uniqueRectangle1: jfjh hiddenRectangle: 4b jh k3
+1a79f8f3 uniqueRectangle1: ekep
+88593023 uniqueRectangle1: 2e2g hiddenRectangle: 1s 2e mm
+2d383d88 uniqueRectangle1: 2h2m uniqueRectangle4: dge2 hiddenRectangle: 2h 33 dg e2 k8
+829e3ccd uniqueRectangle4: huig hiddenRectangle: 5l hu ig
+13d4aa44 uniqueRectangle4: aoba hiddenRectangle: 5t ao ba
+4674daed uniqueRectangle4: enf0 hiddenRectangle: en f0
+e012afd3 uniqueRectangle4: 5lkr hiddenRectangle: 5l kr
+728869df uniqueRectangle4: kdkm hiddenRectangle: kd km
+83280a99 uniqueRectangle4: b2bb hiddenRectangle: b2 bb
+ae310f9c uniqueRectangle4: a6cn hiddenRectangle: a6 cn
+39eff2d9 uniqueRectangle4: crd4 hiddenRectangle: cr d4
+601925ac uniqueRectangle4: 0n38 hiddenRectangle: 0n 38
+384043cc uniqueRectangle4: c2ej a5ae hiddenRectangle: a5 ae c2 ej
+7954a011 hiddenRectangle: 9n
+94ce3a80 hiddenRectangle: 4a
+842660a1 hiddenRectangle: 8p
+3c45aa33 hiddenRectangle: gm
+78c2019f hiddenRectangle: ae
+1473c0f8 hiddenRectangle: dg
+b3481cbe hiddenRectangle: bu
+8d090448 hiddenRectangle: 6q
+d38e50fb hiddenRectangle: dn
+53aaf834 hiddenRectangle: kh
+5f722af2 bugPlusOne: =59
+1decb806 bugPlusOne: =40
+17a6ffd9 bugPlusOne: =d3
+b9ab947e bugPlusOne: =58
+60b064c6 bugPlusOne: =ca
+0243471e bugPlusOne: =f4
+bd9e5732 bugPlusOne: =7g
+7ba633dd bugPlusOne: =6j
+c5e2a044 bugPlusOne: =b0
+d44f6134 bugPlusOne: =80
+@melange fishAndColors
+9aeff3c6 swordfish: kj
+d8d00960 swordfish: mm
+12041f73 swordfish: 1fgl uniqueRectangle1: k4k5 hiddenRectangle: 1f 4v gl jj k5
+84fba1ae swordfish: dt
+b6ffb2e0 swordfish: 60bt
+f381887d swordfish: lk hiddenRectangle: 9i ad
+46a0a2a0 swordfish: 99eb
+cd98fc7e swordfish: 656n7ibpdof5 hiddenRectangle: 8m finnedSwordfish: bp
+a769094d swordfish: 0d0mi4iv hiddenRectangle: 3n
+6d27412f swordfish: 90k8m7 8590 finnedSwordfish: f6
+5e9b0d70 finnedXWing: c2
+275d567e finnedXWing: f5
+c2b42c05 finnedXWing: m9
+5e3a8f02 finnedXWing: jq
+41b2817f finnedXWing: hp
+dec4e38f finnedXWing: g2
+5fe89eff finnedXWing: 6v
+3b5aba8f finnedXWing: a6
+874cdc6d finnedXWing: hc
+e8ea998e finnedXWing: id
+44f6f269 finnedSwordfish: en
+800acfea finnedSwordfish: 7h
+5aeb7a82 finnedSwordfish: 4s
+74beabc2 finnedSwordfish: 5d
+f5afb832 finnedSwordfish: ld
+8f2446b8 finnedSwordfish: 9g
+9bf2f985 finnedSwordfish: j1
+c12325c2 finnedSwordfish: de
+894d4a8c finnedSwordfish: 6i 222b
+76f53791 finnedSwordfish: 40 6h
+21f93baa simpleColoring: 0m4tc7d2h0i4kclp
+7bc79efb simpleColoring: 2g3t5s7rc2h4jukplt bugPlusOne: =m6
+b3f055ba simpleColoring: 6o finnedSwordfish: m7
+de3e4807 simpleColoring: dc uniqueRectangle4: atde hiddenRectangle: at de
+29663349 simpleColoring: 6g
+0729369f simpleColoring: 9r uniqueRectangle4: cnd9 hiddenRectangle: cn d9
+bc6fd580 simpleColoring: j7
+0e135057 simpleColoring: 6k
+4571c047 simpleColoring: 1m285b5k 1t2f 1k315i9pbfip
+75edaa8e simpleColoring: c3cli9jv cbk7 finnedSwordfish: 5b k7
+@melange lockedSets
+e4e6cfd1 wxyzWing: h1 alsXZ: fp gv hh hj jg fpjn alsXYWing: =hf 29 =hn =ia =j3 =jr hp ib ii j0 ji jl jn l6 m0 m1 f6ii gijl
+461f15e3 wxyzWing: 9cee alsXZ: 8c 9c c9 ec ee en 86ec alsXYWing: =c3 1n 25 7m 86 9r =d6 =eq =jp am d4 de do eg je jm jn ml 25c0 9tcn aldo jejnld
+13ec30dd wxyzWing: h2 alsXZ: fu j1 lv alsXYWing: 92 gj hk m7
+55235582 wxyzWing: a6 alsXYWing: =k8 an cn ej fp h4 kg fom7 a4fom7
+479bb65b wxyzWing: b6 alsXZ: 63 64 6b bo g8 i2 ir l8 lh bhir alsXYWing: =b0 31 60 8f 8k =dp =g4 =j0 bh br c4 dv j7 ki mf fij7
+958e6606 wxyzWing: bcg5g8h3hlimivj3l7 j3 g8h3hl bcg5imivl7 alsXZ: 03 g8 h3 hl alsXYWing: 54 59 5a b1 bc g5 im iv l7 me mf
+50316d7a wxyzWing: cpi4 7v fg alsXZ: fl ij f0gv alsXYWing: =ip 8f bu cp f0 gb gv h2 hu is l5 la ld m4 mm bal5
+9b984132 wxyzWing: kb lk alsXZ: 07 33 5b g3 j7 alsXYWing: =5h 0f 1a 3u 6c 6h =6f =aa =fh =kg =lf ac cu fc fn i2 asfc
+db64075d wxyzWing: 6r9l 99 alsXZ: g4 j7 1gg4 alsXYWing: =01 06 0j 1g 5o 63 6r 71 9l =0m =5r =fg =ft =i7 =j5 ae ar fk fr gk gp i6 ig k0 k9 235o 5ii6 i6m4
+d9d372be wxyzWing: 47 ik is alsXZ: 5t di j1 alsXYWing: =ij 3d 63 66 fl g3 hq io jf
+cb79be66 alsXZ: 2d
+be29306c alsXZ: fk fatRing: 7ji0i6 alsXYWing: 7t bp
+bd349677 alsXZ: fl alsXYWing: f8 fc mg
+603223a5 alsXZ: 375ohr 37 5o =f8 fb fp hl i7 is js 2jfh fblq alsXYWing: =0b 0a 18 2j 4m 4v 5q 5u 75 =39 =50 =5l =a4 =fs =hd =ho =i6 =jt =kd =la a5 g5 g8 gr h6 hr k8 ko l4 lq a5ad grmf
+9abdc0f2 alsXZ: e7 a9 av du e8 gv 1dav alsXYWing: =a5 0u =am =b4 =e2 an d1 ds fr gd iu j0 j1 jg kt anho
+f531d6dc alsXZ: lk do gl mi e4m9 alsXYWing: =gr 1e 28 6e 72 75 =le b1 b9 ba e4 ea m9 28bq bqdg
+34841e58 alsXZ: ao 84 fk fs hu i5 id j3 kr l2 lg 84ihl2 alsXYWing: =an 88 9f =fn =hi a5 fc hk hm hs ht i8 ih je k5 kf mb mm 88i3
+14a3f5fa alsXZ: 8m8vanhg 0i 26 9q fq hg mi 8m8v alsXYWing: =0p 0m 1d 2q 3a 3k 43 4p 86 8m 8v =1v =8d =9v =fp =h7 =k4 =kj =mo a2 an au do em f1 h5 j0 k7 ki lt 0m6a 39aj 6agn 8if1 gkki hjj0
+75dd593e alsXZ: bdcq a9 al bd cq fb ff hv ie clff a9cqiekv alsXYWing: =2e 1j 28 3t 4m 6b 6n 79 7m 8v 91 9t =6k =7r =a7 =ae =cu =fn =hj as bb bj br cl cv f3 fc hm j9 kv m4 91ij fcj1
+8f6a343a alsXZ: 445b5db5 2l 35 37 50 5b 5d 6h fq 505i fqib 44fqi9ib alsXYWing: =2m 0n 14 38 3k 43 44 52 7i =3a =40 =54 =7h b3 b5 d4 i9 ib 6jb3 0n3843kd
+c7bd4cbf alsXYWing: d6
+6eb958fd alsXYWing: mn
+f5e2ddb8 alsXYWing: ce
+57ef06ab alsXYWing: el
+1621ec16 alsXYWing: 4q53 00 0i 71 0icl
+5f63f44a alsXYWing: e6 iq
+f8a78f53 alsXYWing: 75 ba j3
+2a844afb alsXYWing: 8b 86
+ada1538d alsXYWing: li 29 63li
+43621437 alsXYWing: 12 6i lc mo
+c7c140d3 fatRing: 1v286f alsXYWing: =06 05 0f 0n 1v 28 33 46 5i 6n 7a 7p =7h k3 kc m7 2f5i 336f g3hp
+c2ec1267 fatRing: mo alsXZ: 2g 2v 71 is l7 mf mh 2vkn 42l7 58kn alsXYWing: =30 3k 3n 4m 58 5u 6b =3g =4o =67 =km =l2 =l4 =lp =m7 hp hv k0 k5 ke kn kv ln 5shv
+7cd8b5d6 fatRing: 2a2bh8k7 alsXZ: lu alsXYWing: 2d fj hi hj i5 k7 0f4d
+94d42a0a fatRing: ep alsXZ: ca 8ccacj alsXYWing: 8c 8q 93 95 9q at c8 cj gp 93e5
+5f4583da fatRing: 1g alsXYWing: 8n
+1a620502 fatRing: 70 alsXZ: 2j 7t alsXYWing: 0c 1j 2t 30 87 8k 90 dm f3 k5 0c4s 3c90
+2c7ba700 fatRing: jejg alsXYWing: bh bm ga ii iq ja kh ld lk m7 3qbm bniiiqja 8nb8bhbniiiqja
+ef623070 fatRing: e8 9id4 alsXYWing: 47 aj b7 jl jv
+fd7ed5f1 fatRing: 1pb2 b2mj alsXYWing: =0o 0m 1g 39 42 4s 56 6d =1e =41 =dq b2 da e1 e3 l3 lb 15e3 1a39
+6994760d fatRing: 2m43 7c alsXYWing: 1k 3h
+@melange chains
+70d7fc51 xChain: lq xyChain: i9 aic: =0n 19 1i 2v 3s 8a 90 =31 =85 =95 =ac =bh =d3 =i8 =jg =kk a4 d6 e7 fo i3 jd jh ko m1 0p2v a4bp d6hv 8adue7 groupedAIC: 0p bp du alsXYWing: ls fvls
+960c1953 xChain: 6o medusa: 7hcif3 aic: 4d 7h ci f3 groupedAIC: 4m 77 alsXYWing: 66
+bd20c7fc xChain: 5o aic: =40 1l 35 46 72 7i =5m =7b =jn am bg cd cv dt gt ju m6 356h 727e hoju groupedAIC: ej ho
+6bca09ee xChain: i6 xyChain: ak medusa: ajfu aic: =3o 3n 3q 3r 4v 6c 6q 75 7n 84 88 9g 9o =4r =68 =6s =77 =7r =83 =89 =9f =9l =as =bk =fn =h9 =hr =i3 =jf =kn =m1 aj ap ar bm ds ee fl fs fu hd hv jh jp m4 41ds 3n406q 6qhgk1 84hvkg eejpma 3n406qgc 6qhgj6k1 84grhdhvkg groupedAIC: 40 du hg kk 40gc hgj6
+1b7f79c1 xChain: 70 groupedAIC: =2b 2g 9u h5 229u alsXYWing: ka
+803e1604 xChain: 80 aic: =2c 18 50 6k 75 83 9v =45 =5g =6j =a2 =c7 =d2 =dq =ge =ku aq dt gr 0e6k 0v9v 0vbl 18gn 2f9v 9vca aqkl cvdt 9vb3bl 0v181h75 15bicvld 1b1k50gqjb 2f5083camn groupedAIC: =1t 0v 15 1b 1o 2f 3v 6q 73 b3 bi bl ca cv gc h3 m0 m5 mi camn 1bgqjb 0b356q73 gcjom0mi alsXYWing: lu
+4ede34e2 xChain: 3b9h 3b 9h aic: =0m 0q 1s 2c 37 =1u =2e =2p =36 =al =b8 =co =kn ad c2 ct dp kp mm 0q1q 0q4o 1sk5mm 2k88da 2k88daeeen fli6m4mdmm groupedAIC: 1q 3n 4o 4t 61 88 =5v =fq =it be en fl fo g3 h7 i6 i9 j1 k5 h7ks 88eeen jfjok1 3n6q737c alsXYWing: dl dm
+7c9f7148 xChain: dn alsXZ: 3c aic: 97
+630560d9 xChain: e2 85 =cl lc 85e2k8 xyChain: =64 39 60 6d =69 =8d =as =da =e8 =ej =j1 =ke ap cr df i6 iu m6 6d8l 8mdf apee bncr crk8 i6li c2cbdfm6 aic: =1h 1d 2c 2q 33 3p 5o 71 8l 8m 8n =28 =30 =37 =3l =5k =75 =8u =b7 =bd =il =ju =k3 =kp b3 b4 bc bl bn c2 cb ee i8 ii jm jq jv k8 kh lh groupedAIC: 8e
+99931acb xChain: 08h4kp 08 fb h4 kp aic: =a2 0f 3l 7q 9r ll 7qcj dpll groupedAIC: ad av bh cj dp gs jf a4ad alsXYWing: 11
+b0e43cdf xyChain: 05 aic: =57 23 56 6t mb
+9d8dca3f xyChain: 184b medusa: fh aic: =0h 0b 18 19 1q 1u 2d 3k 3q 4b 5j 5v 98 9n 9q =16 =2c =3h =3p =4f =65 =95 =bb =bj =ch =d4 =ed =es =f0 =fc =fg =gf =jr =ld =m9 ba bm cf cr d2 ds e1 ef em f1 fd fl gb i1 jf ji jn jo le lk ln m8 3k4c 193qg6 groupedAIC: 4c
+1bfae449 xyChain: 5h 07 1b 1h 25 2l 3r 47 51 52 64 6t =04 =0f =16 =24 =2h =3p =4f =4v =59 =5g =63 =6o =dk =dv =fb =gh =j0 =j6 =js =k7 =kg =m3 dm dt g5 gf it jc jr k5 kd m6 0e25 1bg8 1fit fekd aic: 1f =gn fe g8 gr
+213b874b xyChain: 2n 0h 0t 27 2p 45 4i 50 5l 64 7g 7r 7s 9e 9t =0a =21 =40 =4o =4v =5q =5u =7h =7l =84 =99 =a0 =b1 =bf =cu =d8 =ed =fc =gc =h3 =ib =jj =ls =m3 =mi b6 ba cv d9 eb f8 gh h2 if jf ln m5 ml 0s5l aic: 0s
+181d0123 xyChain: kb 5i 8i fk hq j7 j9 km aic: =go =is gm ho ht j1 hold groupedAIC: =0d 0g 18 56 58 5f 64 8h 94 =1b =59 =5h =61 =8l =8r =93 =a8 =ae =d5 =da =ig =j8 =jj =k2 =l6 =m2 =ml a5 ah de hu ic jh k4 l7 mj 188u 58fl a5ki d1de jhm4
+7d86e51f xyChain: 151ehc 15 4h hc medusa: 0j164m5d6c7287969dd2e4ehg3idijjokilamb aic: =do 1e 3k =dq dh dm dv e3 ea kl l9 lm lr
+d6971618 xyChain: l3 0v 1v 3l 50 6d 75 =0r =23 =3s =4p =6a =78 =a6 =cg =dp =e6 a8 cc dt e2 50me 9va8aq aof8hp dtgnj8 1v3l9rcc aic: 9j 9r 9v =9i =9s =am =hl =ll ao f8 g8 gn hf hp j8 lm me fvme groupedAIC: aq
+973bd418 xyChain: km =ah =kk ag agkt a8aqi4 medusa: 0pa8id aic: =0m 0p 0q 18 38 3j 3v 6k 8i 8o 97 =3g =43 =5g =6m =8l =8r =91 a7 a8 aq id 182l 5i6k groupedAIC: 36 5i
+ed62aa6e xyChain: 03 0c medusa: 11181d1o2d3n4d5b5n6k747k878i8s9ub2bec7cpe4ephqia aic: =0v 11 18 1d 2d 3n 5n 6k 74 7k 87 8i 8s 9u =19 =1f =2b =49 =6f =7n =86 =8h =8p =a0 =b5 =bc =c6 =e7 =eo =ho =ic b2 be c7 cp e4 ep ia 1d5b 1o3n 5nhq
+2e5a7e5e xyChain: 0tjb 0t jb l8 medusa: bpgilhll aic: 0i 0m 1h 6f bp gi i5 lh ll 6fgn groupedAIC: gn alsXYWing: di
+3aa38e68 medusa: c2 aic: =ek =he =ks bs c1 et fq h5 hm l1 m9 groupedAIC: =c5 ca
+52ebbaee medusa: 0p0r1p55636mfcg3g4gpkfktl9 aic: =08 02 0h 12 1e 1f 1p 2m 2r 3n 47 55 5b 5g 63 6o 6t 7o 81 8f 8g 8l 8o 8q 92 97 9j =0a =0l =1m =2j =2q =3m =4c =5t =6l =6r =84 =8h =8p =91 =9n =dc =dn =el =f9 =gl =ke =km =l4 =lf de dh ep fc g3 g4 gp ko kt kv l6 l9 ld 0h7r 0r6o groupedAIC: 0p 6m
+5bfdcc0b medusa: 41 aic: =6b 66 6j 6k 7d =6i =hh gv j0 groupedAIC: 47 he alsXYWing: 2l
+a23e2045 medusa: 686i6t aic: =1f 1g 1v 2a 3i 59 5j 68 6h 6i 6t 6u 72 74 7g 7t 9f 9i 9s =22 =28 =3h =4d =5a =5i =6l =6q =7b =84 =99 =9j =a1 =an =ba =bh =ch =cq =em =f5 =fd =fg =fo =hp =io =ir =je =ke a3 ar b8 bj cd ct ep ev f2 fb fm fp ft gs gt ht i9 ia in j0 jf lc ll lr m9 mg ml 3i4c 6bin htka groupedAIC: 4c 6b ka
+bb63eb42 medusa: 2i3g5i5q6gb0bgkfknkrlblj alsXZ: 2i bk aic: =3d 3g 5i 5q 6g =5h =5l =b7 =bi =k9 =lk b0 bg bn c6 id kf kn l7 lb lj lp groupedAIC: 2c
+9563ae71 medusa: hq aic: f8 je jk
+d90fb357 medusa: 798v aic: =in 79 7s 8j 8v 98 =m0 c2 c6 ea ib iq j9 ks m6 guks 98bpeaiq groupedAIC: =09 0b 11 14 46 5k 5v 65 6e 84 8f 8m =0t =1a =5m =66 =7u =8k =9q =b7 =c5 =d6 a6 b0 cb cu f5 gu 118t 849k
+a01e4529 medusa: 3b alsXZ: hs aic: =1j 04 06 0f 1h 3e 3i 3s 3t 4m 5g 5q 5s 75 7i 7v 8m =4g =5p =77 =7h =84 =8h =a9 =ap =b5 =bl =c1 =ce =e1 =e4 =eo =et =g2 =gh =gs =hr =i3 =ih =ik =j0 =je =k8 =m9 =mo aa ab ar at b2 bj bn bu cj ct df dt e6 e8 ek em f4 fb g8 gf gt hv i4 i5 i8 ic ij it jl kg m7 mg mi 47m7 4kek asb2 6vcjf4 f6m7mg 113ibne8 0h8mctdfi8 groupedAIC: 13 2u 4f 4k 5f as
+3c896f83 medusa: 051a3h50547f879scmemgfh7i2ialelrmi h6 aic: =19 05 1a 3h 41 54 7f 87 9s =4u =57 =86 =cn =el =ff =g6 =gc =ib =li =mh em fi g1 gf h7 kh le m8 mi 1alr 87cm 87i2 87ia groupedAIC: 0c i2 l7
+869b3559 medusa: 0b2f595a5u6f737k878m94a1asavbjcbd6e3eohbhgmemk 015j aic: =07 01 04 2f 2r 59 5a 5j 5u 73 87 8m 94 =2a =5d =5t =78 =7r =8b =8f =92 =9v =ao =b7 =bh =c9 =cv =e6 =es =h7 =hk =mb a1 as av bj cb d6 e3 eo hb hg me 0b73 6fav 7k8m eomk 2r7ke3fg alsXYWing: 7k
+537b66cb aic: a5
+72ff719e aic: 02083r8g8m 02 3r 8g 8m alsXYWing: 08
+bfeedbbb aic: 7v 0b 3f 44 8l =0a =83 =8h =b0 =bn =cm =dn ae b2 b5 bk cs dh hu i7 01ae 1jbk groupedAIC: 1j
+1e0fbd57 aic: g0 l2 g0k7 iql2 groupedAIC: iq k7 alsXYWing: 7i
+2bd94aef aic: d9 2j 34 82 =17 =2i =7u =96 =an =bk =f8 =fg =g4 =hq =j1 =j5 ae bb bh f9 fh g2 ho iu j7 ja 0uiu 2jf7 3rja 8292 dme8 e3g2ho 4482dme8ja fatRing: 35f7 groupedAIC: 3r 92 dm 44dm
+8c893695 aic: cj 0j 1a 2c 56 5u 6k 89 =0m =15 =2e =53 =62 =6l =86 =f0 =g2 =go =h8 =i1 =j6 =kl =lf =ls =mi ce en g6 gq h9 i4 is ja ko lg ln mj 0j7k 1a7g fgis gdmj joln 9tcejoln groupedAIC: jo
+5c1fb6fd aic: eo 2l 2n 32 9m =2p h9 hv groupedAIC: 80 cp j5 b9j5 alsXYWing: gb j3
+ffa08994 aic: if 0p 1h 2u =bo =ie =ik bc bf bl cp d2 eg ft g5 ig in io jf l5 m3 m4 bfjb groupedAIC: =0m 04 07 0o 24 3q 4d 59 =25 =4c =ah =bd =dk =f2 =kc =lj =m1 =mc =mi ad bv dl ev fs jb kf l7 lf m0 md ml 3q43 jglf j2jbkf 3qbvdlgf
+770affd5 aic: 35374ki6 37 4k hr i6 alsXYWing: 35 61 6m kj 0b5dkj
+0a0e47c9 aic: fb fa groupedAIC: =f6 =ma =mg et gs i1 m8 mj gsk8 4jc6enmj
+7be9cf5c groupedAIC: g1 alsXYWing: b2 bb bd ga
+533f3a58 groupedAIC: j2
+5a1fbcc5 groupedAIC: 9cda 81 9c =dc da f2 81f2kv
+1d2f718f groupedAIC: 9q d5 alsXYWing: ak b3 0rbh
+625e6442 groupedAIC: 6q 73 m0
+48150633 groupedAIC: 94 =kb f9 g5 kc f9mj
+f715faf2 groupedAIC: 5k 0c 74 88 =5n
+71624614 groupedAIC: h7 65 6i =60 =hi =iq =j8 =jv =l3 ea gi gr hg hh i8 ii jc k3 l6 mg gij3 gnk3 k1mg gigrhvi8 alsXZ: f8fq alsXYWing: hv i1
+48689df6 groupedAIC: 0912dd 09 12 2i 47 67 71 c0 c9 dd
+25a989e1 groupedAIC: 7g 7n 89 8m 9t =8g =9v =ce =ii =k4 cg ik jv ku l3 lk ml 7n80 8mal i5ml 9tbabj
+@grilles firstSteps
+000160907004009321170300086040910800300020009007083060450001098732600400908054000 fullHouse,hiddenSingleBox
+002030007094276308100800206005648070000000000010527800709002003801369720200050900 fullHouse,hiddenSingleBox,hiddenSingleLine
+060500001300807050905361008008006500790050063006900100600415702010603005400009010 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+000402098400030016200106704100800009048000560900004001304507002510040007870309000 fullHouse,hiddenSingleBox,hiddenSingleLine
+002687500008000071304250060297006000000905000000700926040062105620000300009173600 fullHouse,hiddenSingleBox,hiddenSingleLine
+060300008210000000783004096007600200198203657006009800970100584000000061600008070 fullHouse,hiddenSingleBox,hiddenSingleLine
+000006008040900030978100465086010070020000050090050810257001946010004020400700000 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+090000600356807209000000080100692000028301590000578006080000000904705362003000010 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+000009856002060003000000170004090705537020984806070300048000000300050200925700000 fullHouse,hiddenSingleBox,nakedSingle
+020001970005000000193000058540010607000247000901080032350000869000000500089500010 fullHouse,hiddenSingleBox,nakedSingle
+000080706006040300800600214403250100000000000008091603641007005005020400902010000 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+060090305000200706007610820002530080000000000010029400079052600503006000406070090 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+700006021048000709200009640000060090080907050090040000065100002804000170910200004 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+901400000630001400040090000870540010090608070050012086000070030004100059000005602 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+006024780800010500000003061007000600008497100002000900570800000003050007081370200 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+007400003140020000396000000004501020002869100030207600000000297000050061200008300 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+007900082201000700090300054014000070080010030060000540420008060008000907170005400 fullHouse,hiddenSingleBox,nakedSingle
+600470901000006034400050600010049008000060000900130070009020003780300000103085009 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+740010002000400006180700090010900083008030600460002010030007059600001000500080061 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+764100030000003190900600080000830020000957000080014000090008002058700000070001568 fullHouse,hiddenSingleBox,hiddenSingleLine,nakedSingle
+@grilles firstNotes
+015620930092300060007000820200700000108206509000004002024000100080001250061052390 pointing
+005000008728010450000805790070098305000050000503720080057902000094030871300000500 pointing
+020090040000083000007405190150700809206050407908004025042806900000540000090070080 pointing
+940281037300090100100030060000002078000768000780900000090020003007040001410879056 pointing
+002000190070100008003208764605020030020000040080040602564902300100006020038000900 lockedPair
+050082470001070008400000902500007009907103605100500004206000003800030200043250090 lockedPair
+060420001750100060004560000100240008006701300400093007000072400040006072600054080 nakedPair
+070000850020500006400083972200300091007000600510007004795430008600002040042000060 lockedPair
+080100000074530010000409200060304100907010605008607020006703000040065790000001030 lockedPair
+900000072020017000708002903030401009000625000200703080304100208000250030870000001 nakedPair
+050270800000038097000001500017060904080000060903010270004100000120980000008026010 hiddenPair
+000000070000800100502073040045100380100907006029008750050790604001005000090000000 claiming
+010902500706000083000730004000250008007000900900047000200091000650000402001405060 nakedPair
+300000800742800000609000030000270091020904070950013000070000908000007614001000003 nakedPair
+900800310030000000000009057004208001873000246100403500780900000000000070051006008 claiming
+980030701000100003007490000400000130690000082023000009000021600800004000206050014 claiming
+010000800600000030020005067060240005003608900400019020530800070070000001002000050 hiddenPair
+063008290000000007070906005190005002000000000300600084800204070700000000036700450 claiming
+470300002950401007000290400090000000037502810000000070005024000200109065700005048 pointing,hiddenPair
+000304950060000814050000000000087601005601300106920000000000090613000080097806000 claiming,hiddenPair
+@grilles groups
+050407621010302009207006053020000006005000100400000030560700304800509010971204060 nakedTriple
+090000035068030007050000086546802000002367400000104628420000060600040890830000070 nakedTriple
+014600007030075004700008020068041700000080000001960850020800005500720040100006270 almostLockedPair
+000200800068000500050009304000096041290501083310420000601900050009000730005004000 almostLockedTriple
+543008970602700004000000000029000060076409580080000240000000000900007302031600498 almostLockedPair
+005901000000030500680700020056009730000513000093400280020007016001090000000105300 almostLockedPair
+050900000100004380028000590080730200900040005003095010035000120019300008000001050 nakedTriple
+063090000072301000009500030040000213001040800835000060090006700000708350000030180 hiddenTriple
+080700000540083060003060005004009058000628000360400700800040500020830019000006080 almostLockedPair
+700009000005612004000000900021047830000020000073850690007000000800234100000700006 hiddenTriple
+000004810003008205080000060200403007005000300800501006070000050308200900091800000 nakedTriple
+002000000706020051500691000805006030000000000070900204000249008980050602000000700 nakedTriple
+020049800907005004800300000500008049000000000760100002000002001300600405001570090 hiddenTriple
+000060100001030095000005060060004530523090741048700020010300000370040600006070000 almostLockedTriple
+000500980060890402008003000089000000030205090000000320000400500805032010071006000 hiddenTriple
+089006010000000000250300009096040001000503000300020850700004068000000000010200430 almostLockedTriple
+050000041000900800700405069062507000000060000000803970490608003008004000530000080 almostLockedTriple
+000150008001090200800000007000900603090603020706005000200000004003080100500034000 lockedTriple
+700060510000004000002500074000001045020000030980300000210005700000200000068090003 lockedTriple
+090000000001040600000083105020000509040307080805000030706890000008070900000000020 lockedTriple
+@grilles oneDigit
+000500003800243105300100860084012006100000008500680410058001004609435007400006000 skyscraper
+008000000304570900195062043080090105700000004409080060810750439007038601000000200 skyscraper
+700500020290780003035010740350020070900000006010070052023090680500048091080005007 skyscraper
+007003001600000039030020760000710600020869040006045000058030090360000004400200300 twoStringKite
+006007309003208005050040006000006008001709500500300000700090040400805700308100900 twoStringKite
+000053470400900020000000901000048002008201300700590000204000000010009005053410000 xWing
+000600005008054090007000080350007800700000003009300056030000500020580100600002000 xWing
+007580039360102705085003020030009000000214000000800070050900140706301058120058300 xWing,skyscraper
+030605400200900700004870350000360501020040080305089000072093100003008004001706030 xWing,skyscraper
+208000501900000080530820600025481000004000700000267410007018042090000006403000807 twoStringKite
+007003200020450000560800009002000950009732100034000600300008094000045070005300800 twoStringKite,emptyRectangle
+400090100901640008020800000010007020247000813090100060000006080600084201004070006 crane,emptyRectangle
+470300000800920600002040010900000000125030476000000005010050700008093002000006091 skyscraper,emptyRectangle
+000076503700500100000400060001003254000000000945200700030008000008007001107690000 crane
+003042090050006000076000043060020000800409005000030070630000950000500060040670200 emptyRectangle
+050900001600001090000370805582000000006000500000000142905067000010400006800003010 twoStringKite,emptyRectangle
+000100900040760030006003001000910004061437590800025000400500100080041070002006000 xWing,twoStringKite,crane
+040900050608045000070010000450000309306000801107000065000030090000670502020001080 xWing,crane
+540001300003000000002376000900400003007923100300007009000839200000000600001600058 crane
+080000320730600040100400700040506000000000000000309050001007009090008064058000010 crane
+@grilles wings
+065748300491002005800005006000400002050607030600001000700200003500800627002176950 wWing
+374168520500000040800504000000700096003905800940006000000602007030000001097381452 xyWing
+600701504074000060100000003090807430068305920037406010900000008040000350803104009 xyWing
+000100856060540027758000300000250030001030500030019000006000248490081060875002000 wWing
+100982750000510004096300002000040809070000040409060000200007590900058000015429008 xyWing
+004290106900106004000000002050003020208519307040700010500000000700304001401082500 xyWing
+530070000090210583100380009050000090000831000060000030600043001214098070000050046 xyWing
+500070009908005106000089020030708910000104000017302040080910000106500708700040001 xyzWing
+010000072090004080306070000020000900000507000005000030000090307070100050650000020 xyzWing
+040502700020030000830700450005000109400000008209000300054001087000040060008607010 wWing,xyzWing
+005129680000040001010830000082000060509000702030000510000074090200010000073968100 xyWing,wWing,xyzRing
+800000000060500030041708000180607420706000308052301096000809570020006080000000002 xyzWing
+025600009000740250080000000050009160204080705093500020000000040048075000900004570 wWing,xyzRing
+401000020076038001000200007060400008020000060100003040600001000700340590050000204 xyWing,xyzWing,xyzRing
+040000608000800351000006009070090000063000720000070010600400000457002000102000030 wWing,xyzWing
+000258009009000705000009080004836007006010200300542600030600000407000800500724000 xyWing,xyzWing
+000207040290000010030009006805000300069000120003000408100900030050000084040802000 wWing,xyzRing
+006025080000090100000806050000340970300000008094081000060203000003070000070960200 xyzWing,xyzRing
+000940000064807020580621400000003005800070006900500000008352094030406810000018000 xyWing,wWing,xyzRing
+307069008104000006000300070040603705000000000703802090030007000400000609200940507 xyzRing
+@grilles oneSolution
+100000620826900703030026008301004060045000280070600104500410090403002571018000006 bugPlusOne
+030040270080610439004200600040060950020000060095070040008006700369024080017080020 bugPlusOne
+030200007000050032009340008208094071410000096960170204300086100170020000500003060 bugPlusOne
+830905070017060400090708100000000547000406000453000000002604050005080920040509068 uniqueRectangle1
+000039407390407000008001090004006902006090800109300700060700200000904063905620000 uniqueRectangle1
+390200107005100090806000200100080370008000400057020001001000706020003500603001042 uniqueRectangle4
+200000030704009005039000017090020076002090100680010040940000350300100708020000001 uniqueRectangle1
+006310090000809005000002001040200500520040019009008020800100000700904000030057200 uniqueRectangle4
+080000095560008000270900000001060000097321450000040900000004038000700069730000020 uniqueRectangle1
+500009082000760000020000004400000079695000438710000005200000040000098000840100006 uniqueRectangle1
+000050400010460000624007059000890504940070028806024000280700693000031080009080000 hiddenRectangle,bugPlusOne
+800400060690080231500100000409010000106905804000040103000004009751090082040001006 uniqueRectangle4
+000064500640900010020300904007600002200000009100005800802006090010009085006130000 hiddenRectangle,bugPlusOne
+801035060000060004000002030205400600007806400004007508010600000400090000050280901 uniqueRectangle1,hiddenRectangle
+200000000005890070160002904020010040000245000050080020504600097090074600000000001 uniqueRectangle4,bugPlusOne
+900000020100930067070006080000500846000000000465003000020400010350029004090000008 uniqueRectangle4
+100030950500000000700502030000300500003408700008009000040106005000000006026070009 uniqueRectangle4
+006000001020709506800050070000100900300000005007002000050010007709205080200000400 hiddenRectangle
+009078000000006020008501009940700010300000005080004067700605400060200000000180500 hiddenRectangle
+015090023000406000306000000107004000650000037000500201000000305000603000530010890 hiddenRectangle
+@grilles fishAndColors
+002000097980007000070089006056030009000000000800060140200450060000300074430000900 finnedSwordfish
+000407023340006700007003400000000587479000216865000000006900800004700039190304000 finnedXWing,finnedSwordfish
+270003600080760000016042500600050180001000400028010005003620740000094050002100096 finnedSwordfish
+600050143000104089000000207300006010700209004060500008903000000420301000876040001 simpleColoring
+740500106002800000000700059200071000401000703000490001130008000000003500508007034 simpleColoring
+000050007036700020900031000100090605020000040609080002000520001040006850300010000 simpleColoring
+000600010900730024030010000610000700290000053003000042000040060180095007050006000 finnedSwordfish
+008000400520010007070006005130080600080000040005090012800200070600040038007000900 finnedXWing,finnedSwordfish
+508000600160000050000005090050370002030804060900056070040500000090000015005000204 simpleColoring
+000000000002064085470900020620000304147030268803000019010007042790210800000000000 finnedXWing
+605000002012006000003010000089304025060108040230709180000090400000800590700000201 finnedXWing
+000261300025003009030090060500008900003070500008100003050010020400600830002537000 finnedSwordfish
+700069002060000070009038000687400301000000000504003267000340100020000040400250008 finnedXWing
+004200000028007603070046000200034000005000200000120009000580090501300480000002500 finnedXWing
+040137025070020000000800000280000901560941082907000034000004000000010070720583010 swordfish,simpleColoring
+500029730090106000806000001009200800100000004002007900900000107000703050071980002 swordfish
+200000004709034000004900700008009602600010008307800400006008500000620809400000006 swordfish
+050300100200058600000001020000002409970000056408500000090100000001980007003007090 swordfish
+792010650050709000400000000060001900500000004009300020000000007000108060048070192 swordfish
+000073590003090060008600047000300251000000000519007000380006900090030700026980000 swordfish
+@grilles lockedSets
+003004910209000648080009700007050006905000201300090800002400060476000109038900500 alsXZ
+306070000250904370700000902810600000900040003000001028607000005049806037000030601 wxyzWing
+000600710560000900041000206030507860000060000085903040306000570007000092024005000 wxyzWing
+600000807070000064400607095900030640002564700046010003160309002380000070207000006 wxyzWing,alsXZ,fatRing
+400005270000003060650040000060590010004030900030078040000010029040300000019400006 alsXYWing
+270000800000010000300008621000041300640000095003590000134700008000050000008000073 alsXZ,alsXYWing
+006090080310000000028503097630000000084206930000000026960105270000000019070020500 wxyzWing,alsXZ,fatRing
+001000000003659000000300080090023007500070006700190050010008000000417200000000900 wxyzWing,fatRing
+008009000002740800070080904100060047300207008280050006804030070003071400000400500 wxyzWing,alsXZ,alsXYWing
+200460309503000104400000000000009810900010005071500000000000003102000506605032001 wxyzWing,alsXZ,fatRing
+700005200050200010001089000900060700000108000006090005000820500040007030007300001 alsXZ,fatRing
+010000008900408610007020900700200040001906500050004009005010200072509001100000090 alsXZ,alsXYWing
+900607000060009080305084001009000860800000003043000700400170508030900070000503002 alsXZ,alsXYWing
+000720000108900006020000590043000050010209070060000210094000080500007302000084000 wxyzWing,alsXZ,fatRing
+000905000008000050960200000580600710300708004097002063000004037040000100000509000 alsXZ,alsXYWing
+008070006094006700007002093000045300000000000009720000850200900002100560100090400 alsXZ,alsXYWing,fatRing
+020600000000041300039070001006120004070000050900067800800010290003850000000004010 alsXZ,alsXYWing
+030010050000007006020058100100003500008102700003900004004390080600500000080020090 alsXYWing
+800307005000050100001400003427680000080000060000043978900001200003090000600504009 wxyzWing,alsXZ,fatRing
+506000070030086020400000008000007012100090003920500000200000006090710030070000401 wxyzWing,alsXZ,alsXYWing,fatRing
+@grilles chains
+004001059050400070910002000390000000008000900000000026000900035030007080760500100 medusa
+000600004850040000320000700001203040005090800090406100007000095000020071500001000 aic
+006002700790006020300700009250670008009040200800013056900007002060800097002300800 groupedAIC
+013009000600400900004010360000050007036000520400090000097020100001006003000900780 aic
+074001090102307000000284001710020604000000000203070015600849000000602109040700860 xChain
+005206189000950036000003050007365010000000000050719400030500000520037000984601300 xyChain
+050003040460970000008000009000020915000000000291050000600000400000095036040300070 xyChain
+000009600010004058040060702036000000002605400000000160301050070560900020007800000 medusa
+060400305000000010000160027900040200800050001004020008390076000070000000402009070 aic,groupedAIC
+800710050000000006000208300002900070004030800090002600009603000400000000010074002 medusa,aic
+005870013080100200000000070200510000160000037000067002040000000007005020650093700 xChain
+060090082000068700000000050050020008200509003400010090090000000007350000810070020 xChain,medusa,aic
+401003000030205000007100009190000040005000800060000032600001400000406090000900206 aic,groupedAIC
+000900030002410006005070800000007002003040700100600000009030500700095600050004000 xyChain,aic
+003000102100500000080210930050000800030478020008000060041097080000001006802000700 xyChain
+706103000000057060035040000328000000004080500000000821000090610050270000000801205 aic,groupedAIC
+000056903000300000005070001409001070508000106070500804800040200000005000304620000 aic,groupedAIC
+040362007000057001605000000096000002200000003700000590000000408400820000800745030 xChain,medusa
+300057090250490000009001000070009500800000006005800040000900300000024065040510007 xyChain,aic
+000006070007000800640001000025030040700504009010090650000800015002000400030100000 xChain

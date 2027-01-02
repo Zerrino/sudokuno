@@ -1,6 +1,6 @@
 # Campagne : apprendre les techniques une par une
 
-**Statut : plan validé par l'utilisateur (02/01/2027). Rien n'est encore codé.** Un parcours principal d'environ 40 techniques, le reste en chapitres « Maître » facultatifs.
+**Statut : plan validé par l'utilisateur (02/01/2027). Moteur iOS fait (`tools/coach/lots/Campagne.md`) ; écrans et Android à faire.** Un parcours principal d'environ 40 techniques, le reste en chapitres « Maître » facultatifs.
 
 ## Parcours principal : 9 chapitres, 40 techniques
 
@@ -52,6 +52,8 @@ Total du parcours principal : 200 exercices, 45 mélangés, 9 grilles. Maître :
 
 - Un chapitre s'ouvre quand le précédent est fini, ou en réussissant directement ses 5 exercices mélangés (« Je connais déjà »).
 - Maître et toutes les fiches : ouverts dès le départ.
+- « Je connais déjà » ouvre un chapitre à la fois. Les 5 mélangés suffisent à ouvrir la suite ; leçons et grille finale restent nécessaires pour finir le chapitre.
+- Une aide annule un exercice, pas la grille entière.
 - Dit clairement à l'écran et dans les notes de vérification (règle 5.6).
 
 ## Ce qui ne change pas
