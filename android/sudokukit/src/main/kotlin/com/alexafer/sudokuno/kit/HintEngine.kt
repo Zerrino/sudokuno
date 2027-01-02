@@ -129,6 +129,7 @@ data class PuzzleAnalysis(val clueCount: Int, val status: Status) {
         /** Le motif des chiffres est-il symétrique par demi-tour (la symétrie classique des grilles publiées) ? */
         fun isSymmetric(grid: Grid): Boolean = (0 until 81).all { (grid[it] == 0) == (grid[80 - it] == 0) }
 
-        fun isPlayable(code: PuzzleCode): Boolean = if (code is PuzzleCode.Custom) analyze(code.grid).isPlayable else true
+        /** La grille écrite dans ce code (`C` ou `B`) peut-elle être jouée (solution unique) ? */
+        fun isPlayable(code: PuzzleCode): Boolean = code.grid?.let { analyze(it).isPlayable } ?: true
     }
 }

@@ -464,6 +464,7 @@ fun EnterCodeScreen(model: AppModel, router: Router) {
                     }
                     is PuzzleCode.LevelSeed -> LabeledRow(L("Niveau"), c.level.displayName)
                     is PuzzleCode.DiaboliqueV1 -> LabeledRow(L("Niveau"), c.level.displayName)
+                    is PuzzleCode.Bank -> c.level?.let { LabeledRow(L("Niveau"), it.displayName) }
                     is PuzzleCode.Daily -> LabeledRow(L("Sudoku du jour"), c.day.date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(L10n.locale)))
                 }
                 link.challenge?.let { LabeledRow(L("Défi"), "${clock(it.seconds)} · ${ShareContent.hintsPlain(it.hints, true)}") }
