@@ -123,7 +123,7 @@ struct ExplainView: View {
                     .monospacedDigit()
                     .accessibilityIdentifier("explainProgress")
                 Spacer()
-                if let t = step?.tactic { LevelPill(level: t.level) }
+                if let t = step?.tactic { LevelPill(level: t.gridLevel) }
             }
             if let step {
                 if let coach = step.step {
@@ -247,7 +247,7 @@ struct ExplainView: View {
                     }
                 } label: {
                     HStack {
-                        Circle().fill(item.tactic.level.tint).frame(width: 8, height: 8)
+                        Circle().fill(item.tactic.gridLevel.tint).frame(width: 8, height: 8)
                         Text(item.tactic.name)
                         Spacer()
                         Text("× \(item.count)").foregroundStyle(Palette.secondaryText).monospacedDigit()

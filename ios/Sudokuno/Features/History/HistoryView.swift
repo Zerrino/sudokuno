@@ -51,7 +51,7 @@ struct HistoryView: View {
                         Button {
                             open(entry)
                         } label: {
-                            row(title: GameMode.title(entry.mode, code: entry.code, level: entry.level), level: entry.level,
+                            row(title: GameMode.title(entry.mode, code: entry.code, level: entry.level, rating: entry.rating), level: entry.level,
                                 detail: detail(entry), date: entry.completedAt,
                                 symbol: entry.isAbandoned ? "flag.fill" : (entry.isFailed ? "xmark.circle.fill" : "checkmark.circle.fill"),
                                 tint: entry.isAbandoned ? .gray : (entry.isFailed ? Palette.error : nil))
@@ -66,7 +66,7 @@ struct HistoryView: View {
                         } else {
                             sideButton("arrow.counterclockwise", L("Rejouer"), id: "replayGrid") { router.play { await model.replay(entry) } }
                         }
-                        ShareGridButton(code: entry.code, level: entry.level)
+                        ShareGridButton(code: entry.code, level: entry.level, rating: entry.rating)
                     }
                     .contextMenu {
                         if entry.review != nil {
@@ -85,7 +85,7 @@ struct HistoryView: View {
                                 Label(L("Rejouer"), systemImage: "arrow.counterclockwise")
                             }
                         }
-                        ShareLink(item: ShareContent.inviteMessage(code: entry.code, level: entry.level)) {
+                        ShareLink(item: ShareContent.inviteMessage(code: entry.code, level: entry.level, rating: entry.rating)) {
                             Label(L("Partager cette grille"), systemImage: "square.and.arrow.up")
                         }
                     }
@@ -201,9 +201,10 @@ struct HistoryView: View {
 struct ShareGridButton: View {
     let code: PuzzleCode
     let level: Level
+    let rating: Int?
 
     var body: some View {
-        ShareLink(item: ShareContent.inviteMessage(code: code, level: level)) {
+        ShareLink(item: ShareContent.inviteMessage(code: code, level: level, rating: rating)) {
             Image(systemName: "square.and.arrow.up").font(.title3).foregroundStyle(Palette.accent)
                 .frame(minWidth: 44, minHeight: 44)
                 .contentShape(.rect)

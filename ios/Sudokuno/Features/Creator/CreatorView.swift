@@ -6,11 +6,14 @@ import SudokuKit
 struct CreatorView: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.dynamicTypeSize) private var typeSize
     @AppStorage("creatorDraft") private var draft = String(repeating: ".", count: 81)
 
     @State private var grid = Grid()
     @State private var selected: Int? = 0
     @State private var analysis: PuzzleAnalysis?
+    /// Niveau et note de la grille, calculés juste après l'analyse.
+    @State private var rated: RatedLevel?
     @State private var analyzing = false
     @State private var confirmClear = false
     @State private var codeCopied = false
@@ -30,8 +33,8 @@ struct CreatorView: View {
                 board
                 pad
                 analysisCard
-                if let analysis, case .unique(let level, _, _) = analysis.status {
-                    shareCard(level: level)
+                if let analysis, case .unique = analysis.status {
+                    shareCard
                 }
             }
             .padding(16)
@@ -82,9 +85,13 @@ struct CreatorView: View {
             let result = await Task.detached(priority: .userInitiated) { PuzzleAnalysis.analyze(g) }.value
             guard !Task.isCancelled else { return }
             analysis = result
+            rated = nil
             analyzing = false
             redundant = []
             guard result.isPlayable else { showRedundant = false; return }
+            let level = await RatedLevel.of(g)
+            guard !Task.isCancelled else { return }
+            rated = level
             let extra = await Task.detached(priority: .utility) { PuzzleAnalysis.redundantClues(g) }.value
             guard !Task.isCancelled else { return }
             redundant = extra
@@ -112,6 +119,8 @@ struct CreatorView: View {
     static func grid(from text: String) async -> SudokuKit.Grid? {
         if let g = grid81(text) { return g }
         guard let code = PuzzleCode.find(in: text) else { return nil }
+        // Une grille écrite dans le code se montre telle quelle, jouable ou non : l'analyse dit ce qui ne va pas.
+        if let grid = code.grid { return grid }
         return await AppModel.generate(code).givens
     }
 
@@ -269,18 +278,19 @@ struct CreatorView: View {
                 .disabled(completing)
                 .accessibilityIdentifier("autoComplete")
             }
-        case .unique(let level, let hardest, _):
+        case .unique:
             VStack(alignment: .leading, spacing: 8) {
-                HStack {
+                CardRow(accessibility: typeSize.isAccessibilitySize, spacing: 8) {
                     statusLine(L("Grille valide : solution unique"), "checkmark.seal.fill", Palette.success)
                         .accessibilityIdentifier("validPuzzle")
-                    Spacer()
-                    LevelPill(level: level)
+                    Spacer(minLength: 0)
+                    if let rated { RatingPill(level: rated.level, rating: rated.tenths) }
                 }
-                Text(hardest.map { L("Technique la plus difficile : %@", $0.name) }
-                     ?? L("Demande des techniques au-delà des classiques."))
-                    .font(.subheadline)
-                    .foregroundStyle(Palette.secondaryText)
+                if let rated {
+                    Text(hardest(rated))
+                        .font(.subheadline)
+                        .foregroundStyle(Palette.secondaryText)
+                }
                 quality
                 Button {
                     router.path.append(.explain(grid))
@@ -291,6 +301,11 @@ struct CreatorView: View {
                 .accessibilityIdentifier("explainCustom")
             }
         }
+    }
+
+    private func hardest(_ r: RatedLevel) -> String {
+        if let t = r.hardest { return L("Technique la plus difficile : %@", t.name) }
+        return r.tenths != nil ? L("Se joue sans notes.") : L("Demande des techniques au-delà des classiques.")
     }
 
     /// Conseils de créateur : chiffres en trop et symétrie du motif.
@@ -328,7 +343,7 @@ struct CreatorView: View {
 
     // MARK: - Partage
 
-    private func shareCard(level: Level) -> some View {
+    private var shareCard: some View {
         let code = PuzzleCode.custom(grid)
         return VStack(alignment: .leading, spacing: 12) {
             Label(L("Code de ta grille"), systemImage: "number").font(.headline)
@@ -337,11 +352,12 @@ struct CreatorView: View {
                 .textSelection(.enabled)
                 .accessibilityIdentifier("customCode")
             HStack(spacing: 10) {
-                ShareLink(item: ShareContent.inviteMessage(code: code, level: level)) {
+                ShareLink(item: ShareContent.inviteMessage(code: code, level: rated?.level ?? .facile, rating: rated?.tenths)) {
                     Label(L("Partager"), systemImage: "square.and.arrow.up").frame(maxWidth: .infinity, minHeight: 40)
                 }
                 .buttonStyle(.glassProminent)
                 .tint(Palette.accentStrong)
+                .disabled(rated == nil) // le message annonce le niveau
                 .simultaneousGesture(TapGesture().onEnded { model.recordCreated(code) })
                 Button {
                     model.recordCreated(code)

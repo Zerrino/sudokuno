@@ -10,6 +10,8 @@ struct EnterCodeView: View {
     /// Touche Retour ou collage : la saisie est finie, un code incomplet peut être signalé.
     @State private var submitted = false
     @State private var pasted = false
+    /// Grille du code (`C` ou `B`) une fois vérifiée, avec le code dont elle vient.
+    @State private var checked: (code: PuzzleCode, grid: RatedPuzzle?)?
 
     var body: some View {
         Form {
@@ -44,15 +46,24 @@ struct EnterCodeView: View {
             if let link {
                 Section(L("Grille trouvée")) {
                     LabeledContent(L("Code"), value: link.code.string)
-                    if case .custom(let grid) = link.code {
-                        let analysis = PuzzleAnalysis.analyze(grid)
+                    if let grid = link.code.grid {
                         if let legend = Legends.find(grid) {
                             LabeledContent(L("Légende"), value: legend.name)
-                        } else if case .unique(let level, _, _) = analysis.status {
-                            LabeledContent(L("Grille créée par un joueur"), value: level.name)
+                        } else if let checked, checked.code == link.code {
+                            if let found = checked.grid {
+                                let level = found.puzzle.level.label(found.rating)
+                                // Une note `B` non confirmée : `RatedPuzzle` en a fait une grille créée.
+                                if case .bank = found.puzzle.code {
+                                    LabeledContent(L("Niveau"), value: level)
+                                } else {
+                                    LabeledContent(L("Grille créée par un joueur"), value: level)
+                                }
+                            } else {
+                                Label(L("Cette grille n'a pas de solution unique."), systemImage: "exclamationmark.triangle")
+                                    .foregroundStyle(Palette.error)
+                            }
                         } else {
-                            Label(L("Cette grille n'a pas de solution unique."), systemImage: "exclamationmark.triangle")
-                                .foregroundStyle(Palette.error)
+                            ProgressView()
                         }
                     } else if let level = link.code.level {
                         LabeledContent(L("Niveau"), value: level.name)
@@ -85,6 +96,11 @@ struct EnterCodeView: View {
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle(L("Grille partagée"))
         .onAppear { fieldFocused = true }
+        .task(id: link?.code) {
+            guard let code = link?.code, code.grid != nil, checked?.code != code else { return }
+            let grid = await AppModel.check(code)
+            if !Task.isCancelled { checked = (code, grid) }
+        }
     }
 
     /// Ce qui ne va pas dans le texte saisi. Pendant la frappe, on ne signale que ce qui est déjà sûrement faux
@@ -102,8 +118,8 @@ struct EnterCodeView: View {
             }
         }
 
-        /// Longueur (sans tirets) d'un code complet par lettre : graine (F, M, D, E, Z, X), jour (J). Les grilles
-        /// créées (C) n'ont pas de longueur fixe.
+        /// Longueur (sans tirets) d'un code complet par lettre : graine (F, M, D, E, Z, X), jour (J). Les codes
+        /// qui contiennent la grille (C, B) n'ont pas de longueur fixe.
         private static let lengths: [Character: Int] = ["F": 19, "M": 19, "D": 19, "E": 19, "Z": 19, "X": 19, "J": 13]
 
         static func problem(_ text: String, submitted: Bool) -> CodeCheck? {
@@ -118,7 +134,7 @@ struct EnterCodeView: View {
                 return "SKN1".hasPrefix(cleaned) && !submitted ? nil : .wrongStart
             }
             guard let kind = cleaned.dropFirst(4).first else { return submitted ? .incomplete : nil }
-            if kind == "C" { return submitted ? .mistyped : nil }
+            if kind == "C" || kind == "B" { return submitted ? .mistyped : nil }
             guard let length = lengths[kind] else { return .unknownKind }
             if cleaned.count < length { return submitted ? .incomplete : nil }
             return .mistyped
@@ -126,12 +142,13 @@ struct EnterCodeView: View {
     }
 
     private func canPlay(_ link: ShareContent.Link) -> Bool {
-        model.problem(opening: link) == nil
+        model.problem(opening: link) == nil && (link.code.grid == nil || (checked?.code == link.code && checked?.grid != nil))
     }
 
     private func play() {
-        guard let l = link, canPlay(l) else { fieldFocused = false; return }
         fieldFocused = false
-        router.play { await model.sharedGame(code: l.code, challenge: l.challenge) }
+        // Touche Retour avant la fin de la vérification : `Router.open` la refait et prévient si la grille n'est pas jouable.
+        guard let l = link, model.problem(opening: l) == nil else { return }
+        router.open(l, in: model)
     }
 }

@@ -123,7 +123,7 @@ final class ShareContentTests: XCTestCase {
         for lang in [AppLanguage.fr, .en, .nl, .pt, .zh] {
             L10n.apply(lang)
             let result = ShareContent.resultMessage(summary, streak: 0)
-            let invite = ShareContent.inviteMessage(code: code, level: .difficile)
+            let invite = ShareContent.inviteMessage(code: code, level: .difficile, rating: nil)
             for message in [result, invite] {
                 XCTAssertTrue(message.contains(codeLine[lang.rawValue]!), "\(lang): \(message)")
                 XCTAssertFalse(message.contains("sudokuno://"), "\(lang): \(message)")

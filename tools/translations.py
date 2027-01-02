@@ -979,6 +979,27 @@ T.update({
     "你的存档仍然存在，但目前无法读取。存档没有被清除，在此期间也不会保存任何内容。当你返回 App 时，Sudokuno 会重试；如果在那之前关闭 App，现在玩的内容将会丢失。"),
 })
 
+# --- Niveaux notés (docs/coach/niveaux.md) ---
+T.update({
+"La note": ("Difficulty rating", "Moeilijkheidsgraad", "Grau de dificuldade", "难度评分"),
+"La technique la plus dure dont tu as besoin donne le niveau. Plus il y a de passages difficiles, plus la note monte dans ce niveau. Elle monte aussi quand il y a peu de chiffres trouvables en même temps.": (
+    "The hardest technique you need sets the level. The more difficult passages there are, the higher the rating goes within that level. It also goes up when few numbers can be found at the same time.",
+    "De moeilijkste techniek die je nodig hebt, bepaalt het niveau. Hoe meer lastige passages, hoe hoger de graad binnen dat niveau. De graad stijgt ook als er weinig cijfers tegelijk te vinden zijn.",
+    "A técnica mais difícil de que precisas define o nível. Quantas mais passagens difíceis houver, mais sobe o grau dentro desse nível. Também sobe quando há poucos números que se possam encontrar ao mesmo tempo.",
+    "你需要用到的最难技巧决定难度等级。难关越多，在该等级内的评分越高。同时能找出的数字越少，评分也越高。"),
+"Copier le code": ("Copy code", "Code kopiëren", "Copiar código", "复制代码"),
+"Explique la note": ("Explains the rating", "Legt de moeilijkheidsgraad uit", "Explica o grau de dificuldade", "解释难度评分"),
+"Note de la grille : %@": ("Puzzle rating: %@", "Moeilijkheidsgraad van de puzzel: %@", "Grau de dificuldade da grelha: %@", "谜题评分：%@"),
+"Avec les nouveaux niveaux : %@": ("With the new levels: %@", "Met de nieuwe niveaus: %@", "Com os novos níveis: %@", "按新的难度等级：%@"),
+"Grille créée": ("Custom puzzle", "Eigen puzzel", "Grelha criada", "自制谜题"),
+"Se joue sans notes.": ("Can be solved without notes.", "Op te lossen zonder notities.", "Resolve-se sem notas.", "无需笔记即可完成。"),
+"Sans notes : chercher où va un chiffre": ("No notes: find where a number goes", "Zonder notities: zoek waar een cijfer hoort", "Sem notas: procurar onde vai um número", "无需笔记：找出数字的位置"),
+"Toujours sans notes, mais plus serré": ("Still no notes, but tighter", "Nog steeds zonder notities, maar krapper", "Ainda sem notas, mas mais apertado", "仍无需笔记，但线索更紧"),
+"Intersections, paires, triplets": ("Intersections, pairs, triples", "Intersecties, paren, drietallen", "Interseções, pares, trios", "区块、数对、三数组"),
+"X-Wing, gratte-ciel, ailes, coloriage": ("X-Wing, skyscraper, wings, colouring", "X-Wing, wolkenkrabber, vleugels, kleuren", "X-Wing, arranha-céus, asas, coloração", "X-Wing、摩天楼、翼、染色"),
+"Poissons à nageoire, ensembles, chaînes": ("Finned fish, sets, chains", "Vissen met vin, verzamelingen, ketens", "Peixes com barbatana, conjuntos, cadeias", "带鳍鱼、数组、链"),
+})
+
 # Textes du Coach (explications du moteur, fiches, noms de techniques) : d'abord translations_coach.py, puis
 # coach/traductions.json {clé française: {langue: texte}}. Termes choisis : coach/glossaire.md.
 from translations_coach import COACH

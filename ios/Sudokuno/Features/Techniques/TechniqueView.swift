@@ -78,7 +78,7 @@ struct TechniqueView: View {
                 .accessibilityIdentifier("techniqueName")
                 .onScrollVisibilityChange(threshold: 0.3) { nameVisible = $0 }
             HStack(spacing: 10) {
-                LevelPill(level: tactic.level)
+                LevelPill(level: tactic.gridLevel)
                 Text(tactic.family.name).font(.subheadline).foregroundStyle(Palette.secondaryText)
             }
             if let guide = tactic.guide {

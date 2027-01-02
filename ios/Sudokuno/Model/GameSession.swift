@@ -51,23 +51,26 @@ struct SavedGame: Codable, Hashable {
     /// Cases dont l'erreur est déjà comptée et qui n'ont pas encore reçu leur chiffre juste (`MistakeCounter`). Absent
     /// (sauvegardes d'avant la 1.1.0) : retrouvé à partir du journal, sinon des chiffres faux sur la grille.
     var mistakeCells: [Int]?
+    /// Note de la grille en dixièmes, connue au début de la partie (voir `HistoryEntry.rating`).
+    var rating: Int?
 }
 
 extension SavedGame {
-    var title: String { GameMode.title(mode, code: code, level: level) }
+    var title: String { GameMode.title(mode, code: code, level: level, rating: rating) }
 }
 
 extension GameMode {
-    static func title(_ mode: GameMode, code: PuzzleCode, level: Level) -> String {
+    static func title(_ mode: GameMode, code: PuzzleCode, level: Level, rating: Int?) -> String {
+        let name = level.label(rating)
         switch mode {
         case .level:
             if case .custom(let grid) = code, let legend = Legends.find(grid) { return legend.name }
-            return level.name
-        case .daily: return L("Du jour · %@", level.name)
+            return name
+        case .daily: return L("Du jour · %@", name)
         case .shared(let c):
             if case .custom(let grid) = code, let legend = Legends.find(grid) { return L("Légende · %@", legend.name) }
-            if case .custom = code { return L("Grille créée · %@", level.name) }
-            return c == nil ? L("Grille partagée · %@", level.name) : L("Défi · %@", level.name)
+            if case .custom = code { return L("Grille créée · %@", name) }
+            return c == nil ? L("Grille partagée · %@", name) : L("Défi · %@", name)
         }
     }
 }
@@ -77,6 +80,8 @@ extension GameMode {
 final class GameSession: Identifiable {
     let id = UUID()
     let puzzle: Puzzle
+    /// Note de la grille en dixièmes. `nil` : ancienne grille, Légende ou grille du jour.
+    let rating: Int?
     let mode: GameMode
     /// Défi à battre : celui d'une grille partagée, ou celui reçu par un lien vers une autre grille (grille du jour…).
     let challenge: Challenge?
@@ -154,8 +159,9 @@ final class GameSession: Identifiable {
     @ObservationIgnored private var scoreFeed: AsyncStream<ScoredMove>.Continuation?
 
     init(puzzle: Puzzle, mode: GameMode, hintsEnabled: Bool, strict: Bool, practice: Bool = false, saved: SavedGame? = nil,
-         challenge: Challenge? = nil, startPending: Bool = false) {
+         challenge: Challenge? = nil, startPending: Bool = false, rating: Int? = nil) {
         self.puzzle = puzzle
+        self.rating = rating
         self.mode = mode
         self.challenge = mode.challenge ?? saved?.challenge ?? challenge
         self.startPending = saved.map { $0.startPending ?? false } ?? startPending
@@ -200,9 +206,10 @@ final class GameSession: Identifiable {
         scoreFeed = feed
         let replayed = moves.compactMap(Move.init(packed:)).filter(\.isDigit)
         for m in replayed { feed.yield(m.scored) }
-        let (givens, solution, level) = (puzzle.givens, puzzle.solution, puzzle.level)
+        let (code, givens, solution, level) = (puzzle.code, puzzle.givens, puzzle.solution, puzzle.level)
         let replayedCount = replayed.count
         Task.detached(priority: .userInitiated) { [weak self] in
+            let level = Scoring.searchLevel(code: code, level: level, givens: givens)
             var tracker = ScoreTracker(givens: givens, solution: solution, level: level)
             var count = 0
             for await move in stream {
@@ -229,7 +236,7 @@ final class GameSession: Identifiable {
                   values: values, notes: notes, elapsed: elapsed, mistakes: mistakes, hintsUsed: hintsUsed,
                   hintsEnabled: hintsEnabled, updatedAt: .now, moves: moves, strict: strict,
                   practice: practice ? true : nil, challenge: mode.challenge == nil ? challenge : nil,
-                  startPending: startPending ? true : nil, mistakeCells: mistakeCounter.pendingCells)
+                  startPending: startPending ? true : nil, mistakeCells: mistakeCounter.pendingCells, rating: rating)
     }
 
     /// La partie telle qu'elle a été jouée, si son journal est complet.

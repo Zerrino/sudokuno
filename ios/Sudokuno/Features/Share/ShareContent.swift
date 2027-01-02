@@ -90,7 +90,8 @@ enum ShareContent {
 
     /// Message envoyé après une victoire (ne dévoile rien de la grille).
     static func resultMessage(_ s: CompletionSummary, streak: Int) -> String {
-        let label = s.code.isDaily ? L("Sudoku du jour · %@", s.level.name) : s.level.name
+        let level = s.level.label(s.rating)
+        let label = s.code.isDaily ? L("Sudoku du jour · %@", level) : level
         let flame = s.countsForDaily && streak > 0 ? " 🔥\(streak)" : ""
         let link = url(code: s.code, challenge: Challenge(seconds: s.seconds, hints: s.hints))
         return "Sudokuno · \(label)\(flame)\n"
@@ -100,8 +101,8 @@ enum ShareContent {
     }
 
     /// Invitation à jouer une grille (sans résultat).
-    static func inviteMessage(code: PuzzleCode, level: Level) -> String {
-        L("Essaie cette grille Sudokuno (%@) !", level.name) + "\n"
+    static func inviteMessage(code: PuzzleCode, level: Level, rating: Int?) -> String {
+        L("Essaie cette grille Sudokuno (%@) !", level.label(rating)) + "\n"
             + L("Code : %@", code.string) + "\n"
             + url(code: code, challenge: nil).absoluteString
     }
@@ -123,7 +124,7 @@ struct ShareCardView: View {
                         .foregroundStyle(Palette.flameStart)
                 }
             }
-            Text(summary.code.isDaily ? L("Sudoku du jour") : L("Défi %@", summary.level.name))
+            Text(summary.code.isDaily ? L("Sudoku du jour") : L("Défi %@", summary.level.label(summary.rating)))
                 .font(.headline)
                 .foregroundStyle(summary.level.tint)
                 .frame(maxWidth: .infinity, alignment: .leading)

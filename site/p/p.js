@@ -17,6 +17,7 @@ const TEXTS = {
     open: "Ouvrir dans Sudokuno",
     store: "Télécharger sur l'App Store",
     openNote: "Si rien ne se passe, Sudokuno n'est pas encore installée sur cet appareil.",
+    update: "Cette grille demande la dernière version de Sudokuno.",
     codeTitle: "Code de la grille",
     copy: "Copier", copied: "Code copié", copyFailed: "Sélectionne le code pour le copier.",
     pasteHint: "Dans l'app : Accueil › Grille partagée › coller",
@@ -37,6 +38,7 @@ const TEXTS = {
     open: "Open in Sudokuno",
     store: "Download on the App Store",
     openNote: "If nothing happens, Sudokuno is not installed on this device yet.",
+    update: "This puzzle needs the latest version of Sudokuno.",
     codeTitle: "Puzzle code",
     copy: "Copy", copied: "Code copied", copyFailed: "Select the code to copy it.",
     pasteHint: "In the app: Home › Shared puzzle › paste",
@@ -57,6 +59,7 @@ const TEXTS = {
     open: "Openen in Sudokuno",
     store: "Downloaden in de App Store",
     openNote: "Gebeurt er niets, dan is Sudokuno nog niet op dit apparaat geïnstalleerd.",
+    update: "Voor deze puzzel heb je de nieuwste versie van Sudokuno nodig.",
     codeTitle: "Puzzelcode",
     copy: "Kopiëren", copied: "Code gekopieerd", copyFailed: "Selecteer de code om hem te kopiëren.",
     pasteHint: "In de app: Start › Gedeelde puzzel › plakken",
@@ -77,6 +80,7 @@ const TEXTS = {
     open: "Abrir no Sudokuno",
     store: "Descarregar na App Store",
     openNote: "Se nada acontecer, o Sudokuno ainda não está instalado neste dispositivo.",
+    update: "Esta grelha precisa da versão mais recente do Sudokuno.",
     codeTitle: "Código da grelha",
     copy: "Copiar", copied: "Código copiado", copyFailed: "Seleciona o código para o copiar.",
     pasteHint: "Na app: Início › Grelha partilhada › colar",
@@ -97,6 +101,7 @@ const TEXTS = {
     open: "在 Sudokuno 中打开",
     store: "在 App Store 下载",
     openNote: "如果没有反应，说明这台设备尚未安装 Sudokuno。",
+    update: "此谜题需要最新版本的 Sudokuno。",
     codeTitle: "谜题代码",
     copy: "复制", copied: "代码已复制", copyFailed: "请选中代码进行复制。",
     pasteHint: "在 App 中：主页 › 分享的谜题 › 粘贴",
@@ -151,6 +156,12 @@ function clock(seconds) {
   return hh > 0 ? `${hh}:${two(mm)}:${two(ss)}` : `${mm}:${two(ss)}`;
 }
 
+// Code B : la grille, puis deux symboles pour la note en dixièmes et deux de contrôle (PuzzleCode.swift). L'app vérifie la note.
+function bankTenths(code) {
+  const [hi, lo] = [...code.slice(7).replace(/-/g, "").slice(-4, -2)].map((ch) => "0123456789ABCDEFGHJKMNPQRSTVWXYZ".indexOf(ch));
+  return hi * 32 + lo;
+}
+
 function levelText(code, tr, lang) {
   const letter = code.charAt(5);
   if (tr.levels[letter] && code.charAt(6) === "-") return fill(tr.level, tr.levels[letter]);
@@ -163,6 +174,11 @@ function levelText(code, tr, lang) {
     return fill(tr.daily, label);
   }
   if (letter === "C") return tr.custom;
+  if (letter === "B") {
+    const tenths = bankTenths(code);
+    const name = tr.levels["FMDEZ".charAt(Math.floor(tenths / 10) - 1)];
+    return name ? fill(tr.level, name + " " + (tenths / 10).toLocaleString(LOCALES[lang], { minimumFractionDigits: 1 })) : null;
+  }
   return null;
 }
 
@@ -192,6 +208,7 @@ function main() {
   const query = challenge ? `?t=${challenge.seconds}&h=${challenge.hints}` : "";
   document.getElementById("open").setAttribute("href", "sudokuno://p/" + encodeURIComponent(code) + query);
   setText("code", code);
+  if (code.startsWith("SKN1-B-")) setText("openNote", tr.openNote + " " + tr.update);
   document.getElementById("puzzle").hidden = false;
   document.getElementById("codeBox").hidden = false;
 

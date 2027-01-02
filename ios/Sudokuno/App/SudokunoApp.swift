@@ -76,6 +76,25 @@ final class Router {
             activeGame = session
         }
     }
+
+    /// Ouvre la grille d'un lien ou d'un code. Une grille écrite dans le code (`C` ou `B`) est d'abord vérifiée, hors du fil de
+    /// l'écran : sans solution unique, la partie en cours reste ouverte et le joueur est prévenu.
+    func open(_ link: ShareContent.Link, in model: AppModel) {
+        guard loadingMessage == nil else { return }
+        guard link.code.grid != nil else {
+            activeGame = nil
+            play { await model.sharedGame(code: link.code, challenge: link.challenge) }
+            return
+        }
+        loadingMessage = L("Préparation de la grille…")
+        Task {
+            let ready = await AppModel.check(link.code)
+            loadingMessage = nil
+            guard let ready else { linkProblem = .notPlayable; return }
+            activeGame = nil
+            play { await model.sharedGame(code: ready.puzzle.code, challenge: link.challenge, ready: ready) }
+        }
+    }
 }
 
 /// Pourquoi un lien reçu ne s'ouvre pas.
@@ -103,14 +122,15 @@ enum LinkProblem: Identifiable, Equatable {
 }
 
 extension AppModel {
-    /// Le lien peut-il être ouvert ? Sinon, pourquoi.
+    /// Le lien peut-il être ouvert ? Sinon, pourquoi. Ce qui se voit dans le code seulement : la solution unique d'une grille
+    /// `C` ou `B` demande un calcul (`check`).
     func problem(opening link: ShareContent.Link?) -> LinkProblem? {
         guard let link else { return .invalid }
         if case .daily(let day) = link.code {
             if day > today { return .futureDaily(day) }
             if day.dayNumber < 0 { return .invalid }
         }
-        return canOpen(link.code) ? nil : .notPlayable
+        return nil
     }
 }
 
@@ -203,8 +223,7 @@ extension RootView {
             return
         }
         guard let link else { return }
-        router.activeGame = nil
-        router.play { await model.sharedGame(code: link.code, challenge: link.challenge) }
+        router.open(link, in: model)
     }
 
     /// Une seule alerte à la fois : sur la partie si elle est ouverte, sinon sur l'accueil.

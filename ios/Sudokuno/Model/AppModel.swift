@@ -21,6 +21,8 @@ struct GridRecord: Codable, Hashable, Identifiable {
     var date: Date
     var id: String { code }
     var puzzleCode: PuzzleCode? { PuzzleCode(string: code) }
+    /// Même grille que ce code, même écrite avec l'autre genre de code (`C` ou `B`).
+    func isSameGrid(as other: PuzzleCode) -> Bool { code == other.string || puzzleCode?.isSameGrid(as: other) == true }
 }
 
 struct DailyResult: Codable, Hashable {
@@ -61,6 +63,9 @@ struct HistoryEntry: Codable, Hashable, Identifiable {
     var scorePending: Bool?
     /// Partie d'entraînement (grille déjà jouée, ou ratée puis continuée) : elle ne compte nulle part. Absent = non.
     var practice: Bool?
+    /// Note de la grille en dixièmes, connue au début de la partie. Absent = ancienne partie, Légende ou grille du jour :
+    /// elle garde son niveau, rien n'est calculé ni ajouté après coup.
+    var rating: Int?
 
     var isAbandoned: Bool { abandoned != nil }
     var isFailed: Bool { failed == true }
@@ -102,6 +107,9 @@ struct PersistedState: Codable {
     /// même si la partie a ensuite été supprimée. Absent des sauvegardes d'avant la 1.1.0. Jamais montré au joueur :
     /// en mode validation, ce serait lui dire que sa grille supprimée avait un chiffre faux.
     var unrankedCodes: Set<String> = []
+    /// Identifiants des grilles de `PuzzleBank` déjà données, pour ne pas tirer deux fois la même. Absent des sauvegardes
+    /// d'avant la banque.
+    var givenPuzzles: Set<Int> = []
     var scoreTotal: Int { scoredCodes.values.reduce(0, +) }
 
     init() {}
@@ -124,6 +132,7 @@ struct PersistedState: Codable {
         bestScores = try c.decodeIfPresent([String: Int].self, forKey: .bestScores) ?? [:]
         scoredCodes = try c.decodeIfPresent([String: Int].self, forKey: .scoredCodes) ?? [:]
         unrankedCodes = try c.decodeIfPresent(Set<String>.self, forKey: .unrankedCodes) ?? []
+        givenPuzzles = try c.decodeIfPresent(Set<Int>.self, forKey: .givenPuzzles) ?? []
     }
 }
 
@@ -134,6 +143,8 @@ struct CompletionSummary: Hashable {
     var hints: Int
     var hintsEnabled: Bool
     var level: Level
+    /// Note de la grille en dixièmes, si elle est connue.
+    var rating: Int?
     var code: PuzzleCode
     var mode: GameMode
     var isNewRecord = false
@@ -170,8 +181,9 @@ final class AppModel {
     var gameCenter = GameCenterService()
     let tipJar = TipJar()
 
-    /// Grilles générées à l'avance (une par niveau) pour un lancement instantané.
-    private var prepared: [Level: Puzzle] = [:]
+    /// Grilles tirées à l'avance (une par niveau) pour un lancement instantané. Leur identifiant n'est retenu que si la
+    /// partie commence (`newLevelGame`).
+    private var prepared: [Level: PuzzleBank.Draw] = [:]
     private var preparing: Set<Level> = []
 
     /// Dossier du fichier d'état : Application Support (un dossier temporaire dans les tests).
@@ -300,7 +312,7 @@ final class AppModel {
         refreshStreak()
         persist()
         syncGameCenter()
-        guard let open, !open.isOver, !open.isAbandoned, let saved = state.saved[open.puzzle.code.string] else { return open }
+        guard let open, !open.isOver, !open.isAbandoned, let saved = state.saved[open.puzzle.code.gridKey] else { return open }
         // L'ancienne session ne doit plus rien enregistrer : elle écraserait la partie de la sauvegarde.
         open.isAbandoned = true
         return resume(saved)
@@ -309,15 +321,16 @@ final class AppModel {
     /// Ajoute à l'état chargé ce qui a été joué pendant que la sauvegarde était illisible. La sauvegarde a priorité.
     private func merge(_ played: PersistedState) {
         state.unrankedCodes.formUnion(played.unrankedCodes)
+        state.givenPuzzles.formUnion(played.givenPuzzles)
         for (level, stats) in played.stats { state.stats[level, default: LevelStats()].started += stats.started }
         for var entry in played.history.reversed() {
-            let known = state.history.contains { $0.code == entry.code }
+            let known = state.history.contains { $0.code.isSameGrid(as: entry.code) }
             if entry.isWin && known { entry.practice = true; entry.boards = nil; entry.scorePending = nil }
             if entry.isWin {
                 // Aussi en cours dans la sauvegarde : ce n'était pas un premier essai, et la finir ne comptera pas deux fois.
-                if state.saved[entry.code.string] != nil {
-                    state.unrankedCodes.insert(entry.code.string)
-                    state.saved[entry.code.string]?.practice = true
+                if state.saved[entry.code.gridKey] != nil {
+                    state.unrankedCodes.insert(entry.code.gridKey)
+                    state.saved[entry.code.gridKey]?.practice = true
                 }
                 _ = recordWin(entry, challenge: nil)
             } else {
@@ -326,14 +339,14 @@ final class AppModel {
         }
         for (code, var game) in played.saved {
             if state.saved[code] == nil {
-                if state.history.contains(where: { $0.code == game.code }) { game.practice = true }
+                if state.history.contains(where: { $0.code.isSameGrid(as: game.code) }) { game.practice = true }
                 state.saved[code] = game
             } else if game.values != game.givens.cells || game.mistakes > 0 || game.hintsUsed > 0 {
                 // Déjà en cours dans la sauvegarde : celle-ci reste, l'autre va dans l'historique (reprise possible).
                 state.unrankedCodes.insert(code)
                 state.history.insert(HistoryEntry(code: game.code, mode: game.mode, level: game.level, seconds: game.elapsed,
                                                   hints: game.hintsUsed, mistakes: game.mistakes, hintsEnabled: game.hintsEnabled,
-                                                  completedAt: game.updatedAt, abandoned: game), at: 0)
+                                                  completedAt: game.updatedAt, abandoned: game, rating: game.rating), at: 0)
             }
         }
         if state.currentLevelGame == nil { state.currentLevelGame = played.currentLevelGame }
@@ -341,7 +354,8 @@ final class AppModel {
         state.achievements.formUnion(played.achievements)
         state.created.formUnion(played.created)
         func joined(_ new: [GridRecord], _ old: [GridRecord]) -> [GridRecord] {
-            Array((new + old.filter { o in !new.contains { $0.code == o.code } }).prefix(200))
+            let known = Set(new.compactMap { $0.puzzleCode?.gridKey })
+            return Array((new + old.filter { !known.contains($0.puzzleCode?.gridKey ?? $0.code) }).prefix(200))
         }
         state.createdGrids = joined(played.createdGrids, state.createdGrids)
         state.receivedGrids = joined(played.receivedGrids, state.receivedGrids)
@@ -377,27 +391,52 @@ final class AppModel {
         await Task.detached(priority: .userInitiated) { PuzzleFactory.make(code) }.value
     }
 
+    /// La grille d'un code, avec sa note : celle du code `B` une fois confirmée, calculée pour une grille créée.
+    static func load(_ code: PuzzleCode) async -> RatedPuzzle {
+        await Task.detached(priority: .userInitiated) { RatedPuzzle.make(code) }.value
+    }
+
+    /// La grille d'un code reçu, vérifiée hors du fil de l'écran. `nil` : pas de solution unique.
+    static func check(_ code: PuzzleCode) async -> RatedPuzzle? {
+        await Task.detached(priority: .userInitiated) { PuzzleAnalysis.isPlayable(code) ? RatedPuzzle.make(code) : nil }.value
+    }
+
+    /// Une grille de la banque qui n'a pas encore été donnée (jamais Légende, qui n'est pas dans la banque).
+    private func draw(_ level: Level) async -> PuzzleBank.Draw {
+        let given = state.givenPuzzles
+        return await Task.detached(priority: .userInitiated) {
+            PuzzleBank.shared.draw(level, given: given, seed: PuzzleFactory.randomSeed())!
+        }.value
+    }
+
     func prepare(_ level: Level) {
         guard level != .legende, prepared[level] == nil, !preparing.contains(level) else { return }
         preparing.insert(level)
         Task {
-            let puzzle = await Self.generate(.level(level, seed: PuzzleFactory.randomSeed()))
-            prepared[level] = puzzle
+            prepared[level] = await draw(level)
             preparing.remove(level)
         }
+    }
+
+    /// Retient la grille d'une partie qui commence. Niveau épuisé : ses anciens identifiants sont oubliés d'abord.
+    private func recordGiven(_ draw: PuzzleBank.Draw, level: Level) {
+        if draw.restarted, state.givenPuzzles.contains(draw.id) {
+            state.givenPuzzles = state.givenPuzzles.filter { PuzzleBank.level(of: $0) != level }
+        }
+        state.givenPuzzles.insert(draw.id)
     }
 
     /// Une grille créée avec l'éditeur est jouée, partagée ou copiée : elle compte pour les succès « créateur ».
     func recordCreated(_ code: PuzzleCode) {
         Self.remember(code, in: &state.createdGrids)
-        let isNew = state.created.insert(code.string).inserted
+        let isNew = state.created.insert(code.gridKey).inserted
         persist()
         if isNew { syncProgressAchievements() }
     }
 
     /// Ajoute (ou remonte) une grille en tête d'une liste de « Mes grilles ».
     private static func remember(_ code: PuzzleCode, in list: inout [GridRecord]) {
-        list.removeAll { $0.code == code.string }
+        list.removeAll { $0.isSameGrid(as: code) }
         list.insert(GridRecord(code: code.string, date: .now), at: 0)
         if list.count > 200 { list.removeLast(list.count - 200) }
     }
@@ -408,15 +447,15 @@ final class AppModel {
     }
 
     /// Meilleur temps sur une grille (nil = jamais résolue).
-    func bestTime(_ code: String) -> Int? {
-        state.history.filter { $0.code.string == code && $0.isWin }.map(\.seconds).min()
+    func bestTime(_ code: PuzzleCode) -> Int? {
+        state.history.filter { $0.isWin && $0.code.isSameGrid(as: code) }.map(\.seconds).min()
     }
 
-    func isInProgress(_ code: String) -> Bool { state.saved[code] != nil }
+    func isInProgress(_ code: PuzzleCode) -> Bool { state.saved[code.gridKey] != nil }
 
     /// Ouvre une grille de « Mes grilles » : reprend la partie en cours, sinon la lance.
     func openGrid(_ code: PuzzleCode) async -> GameSession {
-        if let saved = state.saved[code.string] { return resume(saved) }
+        if let saved = state.saved[code.gridKey] { return resume(saved) }
         return await sharedGame(code: code, challenge: nil, record: false)
     }
 
@@ -448,8 +487,8 @@ final class AppModel {
     /// Lance (ou reprend) une grille de la Légende. Elle compte comme une partie du niveau Légende.
     func newLegendGame(_ legend: LegendPuzzle) async -> GameSession {
         let code = PuzzleCode.custom(legend.givens)
-        if let saved = state.saved[code.string] { return resume(saved) }
-        let puzzle = await Self.generate(code)
+        if let saved = state.saved[code.gridKey] { return resume(saved) }
+        let puzzle = await Self.load(code)
         let session = makeSession(puzzle, mode: .level, saved: nil)
         // Un entraînement ne compte nulle part, pas même comme partie commencée.
         if !session.practice { state.stats[.legende, default: LevelStats()].started += 1 }
@@ -460,7 +499,7 @@ final class AppModel {
     /// Meilleur temps sur une grille de la Légende (nil = jamais résolue).
     func legendBest(_ legend: LegendPuzzle) -> Int? {
         let code = PuzzleCode.custom(legend.givens)
-        return state.history.filter { $0.code == code && $0.isWin }.map(\.seconds).min()
+        return state.history.filter { $0.isWin && $0.code.isSameGrid(as: code) }.map(\.seconds).min()
     }
 
     func legendInProgress(_ legend: LegendPuzzle) -> Bool {
@@ -470,16 +509,18 @@ final class AppModel {
     // MARK: - Démarrer une partie
 
     func newLevelGame(_ level: Level) async -> GameSession {
-        let puzzle: Puzzle
-        if let ready = prepared.removeValue(forKey: level) {
-            puzzle = ready
+        let next: PuzzleBank.Draw
+        // Une grille préparée peut avoir été donnée entre-temps (tirage en double, sauvegarde retrouvée) : on en tire une autre.
+        if let ready = prepared.removeValue(forKey: level), ready.restarted || !state.givenPuzzles.contains(ready.id) {
+            next = ready
         } else {
-            puzzle = await Self.generate(.level(level, seed: PuzzleFactory.randomSeed()))
+            next = await draw(level)
         }
+        recordGiven(next, level: level)
         prepare(level)
         state.stats[level, default: LevelStats()].started += 1
-        let session = makeSession(puzzle, mode: .level, saved: nil)
-        state.currentLevelGame = puzzle.code.string
+        let session = makeSession(RatedPuzzle(next.puzzle), mode: .level, saved: nil)
+        state.currentLevelGame = next.puzzle.code.gridKey
         save(session)
         return session
     }
@@ -498,17 +539,17 @@ final class AppModel {
     func abandon(_ session: GameSession) {
         let snapshot = session.snapshot
         session.isAbandoned = true
-        state.saved[session.puzzle.code.string] = nil
-        state.unrankedCodes.insert(session.puzzle.code.string)
-        if state.currentLevelGame == session.puzzle.code.string { state.currentLevelGame = nil }
+        state.saved[session.puzzle.code.gridKey] = nil
+        state.unrankedCodes.insert(session.puzzle.code.gridKey)
+        if state.currentLevelGame == session.puzzle.code.gridKey { state.currentLevelGame = nil }
         state.history.insert(HistoryEntry(code: session.puzzle.code, mode: session.mode, level: session.puzzle.level,
                                           seconds: session.elapsed, hints: session.hintsUsed, mistakes: session.mistakes,
-                                          hintsEnabled: session.hintsEnabled, completedAt: .now, abandoned: snapshot), at: 0)
+                                          hintsEnabled: session.hintsEnabled, completedAt: .now, abandoned: snapshot, rating: session.rating), at: 0)
         persist()
     }
 
     /// La même grille est déjà en cours : reprendre la partie abandonnée la remplacerait, le joueur doit choisir.
-    func gameInProgress(blocking entry: HistoryEntry) -> SavedGame? { state.saved[entry.code.string] }
+    func gameInProgress(blocking entry: HistoryEntry) -> SavedGame? { state.saved[entry.code.gridKey] }
 
     /// Reprendre une partie abandonnée : elle redevient une partie en cours. Si la même grille est déjà en cours, rien
     /// ne change (`nil`) sans l'accord du joueur (`replacing`).
@@ -516,7 +557,7 @@ final class AppModel {
         guard let saved = entry.abandoned, replacing || gameInProgress(blocking: entry) == nil else { return nil }
         state.history.removeAll { $0.id == entry.id }
         // Aussi pour les parties abandonnées avant l'existence de `unrankedCodes`.
-        state.unrankedCodes.insert(entry.code.string)
+        state.unrankedCodes.insert(entry.code.gridKey)
         let session = resume(saved)
         save(session)
         return session
@@ -526,21 +567,21 @@ final class AppModel {
     /// (en mode validation, un chiffre faux n'est pas encore compté : rien n'est dit au joueur).
     func deleteSaved(_ saved: SavedGame) {
         let wrong = saved.values.indices.contains { saved.values[$0] != 0 && saved.values[$0] != saved.solution[$0] }
-        if saved.mistakes > 0 || saved.hintsUsed > 0 || wrong { state.unrankedCodes.insert(saved.code.string) }
-        state.saved[saved.code.string] = nil
+        if saved.mistakes > 0 || saved.hintsUsed > 0 || wrong { state.unrankedCodes.insert(saved.code.gridKey) }
+        state.saved[saved.code.gridKey] = nil
         persist()
     }
 
     /// Rejouer une grille de l'historique (ne compte pas pour les niveaux ni la série).
     func replay(_ entry: HistoryEntry) async -> GameSession {
         if case .daily(let day) = entry.code { return await dailyGame(for: day) }
-        let puzzle = await Self.generate(entry.code)
+        let puzzle = await Self.load(entry.code)
         return makeSession(puzzle, mode: .shared(nil), saved: nil)
     }
 
     func resume(_ saved: SavedGame) -> GameSession {
         let puzzle = Puzzle(code: saved.code, level: saved.level, givens: saved.givens, solution: saved.solution)
-        return makeSession(puzzle, mode: saved.mode, saved: saved)
+        return makeSession(RatedPuzzle(puzzle, rating: saved.rating), mode: saved.mode, saved: saved)
     }
 
     /// Reprend une partie en cours telle quelle (cases, temps, erreurs, notes, indices). Un défi reçu remplace celui
@@ -558,30 +599,33 @@ final class AppModel {
     /// dans les défis gagnés), sans rien changer à la série, aux statistiques ni aux classements du jour.
     func dailyGame(for day: DayStamp, challenge: Challenge? = nil) async -> GameSession {
         let code = PuzzleCode.daily(day)
-        if let saved = state.saved[code.string] { return resume(saved, challenge: challenge) }
-        let puzzle = await Self.generate(code)
+        if let saved = state.saved[code.gridKey] { return resume(saved, challenge: challenge) }
+        let puzzle = await Self.load(code)
         return makeSession(puzzle, mode: .daily, saved: nil, challenge: challenge)
     }
 
-    /// Un code reçu peut-il être ouvert ? (solution unique, et pas une grille du jour à venir ni d'avant 1970)
-    func canOpen(_ code: PuzzleCode) -> Bool {
-        if case .daily(let day) = code, day > today || day.dayNumber < 0 { return false }
-        return PuzzleAnalysis.isPlayable(code)
+    /// Grille reçue (lien, code) : elle rejoint « Mes grilles », sauf si c'est une de mes créations.
+    private func recordReceived(_ code: PuzzleCode) {
+        guard !state.created.contains(code.gridKey) else { return }
+        Self.remember(code, in: &state.receivedGrids)
+        persist()
     }
 
-    func sharedGame(code: PuzzleCode, challenge: Challenge?, record: Bool = true) async -> GameSession {
-        // Grille reçue (lien, code) : elle rejoint « Mes grilles », sauf si c'est une de mes créations.
-        if record, !state.created.contains(code.string) {
-            Self.remember(code, in: &state.receivedGrids)
-            persist()
-        }
+    /// `ready` : la grille de ce code, si elle vient d'être vérifiée (`check`).
+    func sharedGame(code: PuzzleCode, challenge: Challenge?, record: Bool = true, ready: RatedPuzzle? = nil) async -> GameSession {
         if case .daily(let day) = code, day <= today {
+            if record { recordReceived(code) }
             // Un code du jour partagé ouvre la grille du jour correspondante (qui compte pour la série si c'est aujourd'hui),
             // avec le défi reçu.
             return await dailyGame(for: day, challenge: challenge)
         }
-        if let saved = state.saved[code.string] { return resume(saved, challenge: challenge) }
-        let puzzle = await Self.generate(code)
+        if let saved = state.saved[code.gridKey] {
+            if record { recordReceived(saved.code) }
+            return resume(saved, challenge: challenge)
+        }
+        let puzzle = if let ready { ready } else { await Self.load(code) }
+        // Le code de la grille chargée, pas celui reçu : une note `B` non confirmée n'entre nulle part.
+        if record { recordReceived(puzzle.puzzle.code) }
         // Une grille partagée compte dans les statistiques de son niveau, comme une partie normale, mais seulement
         // au premier chiffre posé (`countStart`) : ouvrir un lien sans jouer ne compte pas.
         return makeSession(puzzle, mode: .shared(challenge), saved: nil, countsStartLater: true)
@@ -611,14 +655,14 @@ final class AppModel {
     func fail(_ session: GameSession) {
         countStart(session)
         let code = session.puzzle.code
-        state.saved[code.string] = nil
-        state.unrankedCodes.insert(code.string)
-        if state.currentLevelGame == code.string { state.currentLevelGame = nil }
+        state.saved[code.gridKey] = nil
+        state.unrankedCodes.insert(code.gridKey)
+        if state.currentLevelGame == code.gridKey { state.currentLevelGame = nil }
         state.history.insert(HistoryEntry(code: code, mode: session.mode, level: session.puzzle.level, seconds: session.elapsed,
                                           hints: session.hintsUsed, mistakes: session.mistakes,
                                           hintsEnabled: session.hintsEnabled, completedAt: .now,
                                           playback: session.playback, failed: true,
-                                          practice: session.practice ? true : nil), at: 0)
+                                          practice: session.practice ? true : nil, rating: session.rating), at: 0)
         if state.history.count > 300 { state.history.removeLast(state.history.count - 300) }
         persist()
     }
@@ -629,13 +673,13 @@ final class AppModel {
     /// ni série, ni succès, ni total, ni classements.
     private func completePractice(_ session: GameSession) -> CompletionSummary {
         var summary = CompletionSummary(seconds: session.elapsed, mistakes: session.mistakes, hints: session.hintsUsed,
-                                        hintsEnabled: session.hintsEnabled, level: session.puzzle.level,
+                                        hintsEnabled: session.hintsEnabled, level: session.puzzle.level, rating: session.rating,
                                         code: session.puzzle.code, mode: session.mode)
         summary.practice = true
         summary.challenge = session.challenge
         let entry = HistoryEntry(code: session.puzzle.code, mode: session.mode, level: session.puzzle.level, seconds: session.elapsed,
                                  hints: session.hintsUsed, mistakes: session.mistakes, hintsEnabled: session.hintsEnabled,
-                                 completedAt: .now, playback: session.playback, practice: true)
+                                 completedAt: .now, playback: session.playback, practice: true, rating: session.rating)
         summary.entryID = entry.id
         state.history.insert(entry, at: 0)
         if state.history.count > 300 { state.history.removeLast(state.history.count - 300) }
@@ -646,11 +690,12 @@ final class AppModel {
 
     private func computeScore(for entry: HistoryEntry, priority: TaskPriority = .userInitiated) async -> GameScore? {
         guard let playback = entry.playback else { return nil }
-        let (level, mistakes) = (entry.level, entry.mistakes)
+        let (code, level, mistakes) = (entry.code, entry.level, entry.mistakes)
         let (givens, solution) = (playback.givens, playback.solution)
         let moves = playback.decoded.map(\.scored)
         return await Task.detached(priority: priority) {
-            Scoring.score(givens: givens, solution: solution, level: level, moves: moves, mistakes: mistakes)
+            let level = Scoring.searchLevel(code: code, level: level, givens: givens)
+            return Scoring.score(givens: givens, solution: solution, level: level, moves: moves, mistakes: mistakes)
         }.value
     }
 
@@ -673,7 +718,7 @@ final class AppModel {
         state.history[i].scorePending = nil
         defer { persist() }
         guard !entry.isPractice else { return }
-        let code = entry.code.string
+        let code = entry.code.gridKey
         if score.total > state.scoredCodes[code] ?? 0 { state.scoredCodes[code] = score.total }
         var boards: [String] = []
         for board in entry.boards ?? [] {
@@ -727,16 +772,17 @@ final class AppModel {
     func savedDaily(_ day: DayStamp) -> SavedGame? { state.saved[PuzzleCode.daily(day).string] }
     func dailyResult(_ day: DayStamp) -> DailyResult? { state.dailyResults[day.dayNumber] }
 
-    private func makeSession(_ puzzle: Puzzle, mode: GameMode, saved: SavedGame?, challenge: Challenge? = nil,
+    private func makeSession(_ rated: RatedPuzzle, mode: GameMode, saved: SavedGame?, challenge: Challenge? = nil,
                              countsStartLater: Bool = false) -> GameSession {
+        let puzzle = rated.puzzle
         // Mode validation : toujours à partir de Diabolique, ou partout avec le réglage « Mode difficile ».
         let strict = puzzle.level.mistakeLimit == nil || SettingKey.bool(SettingKey.hardMode)
         // Une grille déjà jouée (réussie, ratée ou abandonnée) ne compte plus : entraînement.
-        let practice = state.history.contains { $0.code == puzzle.code }
+        let practice = state.history.contains { $0.code.isSameGrid(as: puzzle.code) }
         // Un entraînement ne compte nulle part, pas même comme partie commencée.
         let session = GameSession(puzzle: puzzle, mode: mode, hintsEnabled: SettingKey.bool(SettingKey.hintsEnabled),
                                   strict: strict, practice: practice, saved: saved, challenge: challenge,
-                                  startPending: countsStartLater && !practice)
+                                  startPending: countsStartLater && !practice, rating: rated.rating)
         #if DEBUG
         let keep = UserDefaults.standard.integer(forKey: "debugPrefillAllBut")
         if saved == nil, keep > 0 { session.debugPrefill(keepEmpty: keep) }
@@ -755,8 +801,8 @@ final class AppModel {
     func save(_ session: GameSession) {
         guard !session.isOver, !session.isAbandoned else { return }
         countStart(session)
-        if session.mistakes > 0 || session.hintsUsed > 0 { state.unrankedCodes.insert(session.puzzle.code.string) }
-        state.saved[session.puzzle.code.string] = session.snapshot
+        if session.mistakes > 0 || session.hintsUsed > 0 { state.unrankedCodes.insert(session.puzzle.code.gridKey) }
+        state.saved[session.puzzle.code.gridKey] = session.snapshot
         persist()
     }
 
@@ -764,14 +810,14 @@ final class AppModel {
 
     func complete(_ session: GameSession) -> CompletionSummary {
         let code = session.puzzle.code
-        state.saved[code.string] = nil
-        if state.currentLevelGame == code.string { state.currentLevelGame = nil }
+        state.saved[code.gridKey] = nil
+        if state.currentLevelGame == code.gridKey { state.currentLevelGame = nil }
         if session.practice { return completePractice(session) }
         countStart(session)
 
         return recordWin(HistoryEntry(code: code, mode: session.mode, level: session.puzzle.level, seconds: session.elapsed,
                                       hints: session.hintsUsed, mistakes: session.mistakes,
-                                      hintsEnabled: session.hintsEnabled, completedAt: .now, playback: session.playback),
+                                      hintsEnabled: session.hintsEnabled, completedAt: .now, playback: session.playback, rating: session.rating),
                          challenge: session.challenge)
     }
 
@@ -780,13 +826,13 @@ final class AppModel {
         var entry = win
         let (code, level) = (entry.code, entry.level)
         var summary = CompletionSummary(seconds: entry.seconds, mistakes: entry.mistakes, hints: entry.hints,
-                                        hintsEnabled: entry.hintsEnabled, level: level, code: code, mode: entry.mode)
+                                        hintsEnabled: entry.hintsEnabled, level: level, rating: entry.rating, code: code, mode: entry.mode)
         summary.challenge = challenge
         var newAchievements: [String] = []
         // Classements : seules les grilles parfaites comptent. Sans indice, sans erreur, et du premier coup
         // (la grille n'a jamais été terminée, ratée ni abandonnée, ni entamée avec une erreur ou un indice puis supprimée).
         // Un temps impossible (grille remplie en quelques secondes) n'est jamais classé.
-        let ranked = summary.isPerfect && !state.history.contains { $0.code == code } && !state.unrankedCodes.contains(code.string)
+        let ranked = summary.isPerfect && !state.history.contains { $0.code.isSameGrid(as: code) } && !state.unrankedCodes.contains(code.gridKey)
             && entry.seconds >= level.minimumPlausibleSeconds
         /// Classements où ira le score, une fois calculé (`scoreWin`).
         var boards: [String] = []

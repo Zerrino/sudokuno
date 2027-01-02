@@ -48,7 +48,7 @@ struct TechniquesView: View {
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                LevelPill(level: t.level).fixedSize()
+                LevelPill(level: t.gridLevel).fixedSize()
             }
             .padding(.vertical, 2)
         }

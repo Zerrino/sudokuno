@@ -180,9 +180,10 @@ struct GameView: View {
                     UIPasteboard.general.string = session.puzzle.code.string
                     codeCopied = true
                 } label: {
-                    Label(L("Copier le code %@", session.puzzle.code.string), systemImage: "doc.on.doc")
+                    // Un code qui contient la grille (60 caractères) serait coupé dans le menu : il s'affiche en entier une fois copié.
+                    Label(session.puzzle.code.grid == nil ? L("Copier le code %@", session.puzzle.code.string) : L("Copier le code"), systemImage: "doc.on.doc")
                 }
-                ShareLink(item: ShareContent.inviteMessage(code: session.puzzle.code, level: session.puzzle.level)) {
+                ShareLink(item: ShareContent.inviteMessage(code: session.puzzle.code, level: session.puzzle.level, rating: session.rating)) {
                     Label(L("Partager cette grille"), systemImage: "square.and.arrow.up")
                 }
                 if !session.isOver {
@@ -219,7 +220,7 @@ struct GameView: View {
     }
 
     private var title: String {
-        GameMode.title(session.mode, code: session.puzzle.code, level: session.puzzle.level)
+        GameMode.title(session.mode, code: session.puzzle.code, level: session.puzzle.level, rating: session.rating)
     }
 
     private var infoRow: some View {

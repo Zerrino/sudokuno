@@ -5,6 +5,7 @@ struct HomeView: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
     @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var explainRating = false
 
     var body: some View {
         ScrollView {
@@ -77,15 +78,21 @@ struct HomeView: View {
 
     private var levels: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(L("Niveaux"))
-                .font(.title3.weight(.bold))
-                .padding(.horizontal, 4)
+            HStack {
+                Text(L("Niveaux"))
+                    .font(.title3.weight(.bold))
+                    .accessibilityAddTraits(.isHeader)
+                Spacer(minLength: 8)
+                RatingHelpButton(isPresented: $explainRating)
+            }
+            .padding(.horizontal, 4)
             ForEach(Level.allCases) { level in
                 LevelRow(level: level) { level == .legende ? router.path.append(.legends) : start(level) }
                 .accessibilityIdentifier("level-\(level.servicesLetter)")
             }
         }
         .padding(.top, 4)
+        .ratingHelp(isPresented: $explainRating)
     }
 
     private var shortcuts: some View {
@@ -318,14 +325,75 @@ struct LevelRow: View {
 
 struct LevelPill: View {
     let level: Level
+    var rating: Int?
 
     var body: some View {
-        Text(level.name)
+        Text(level.label(rating))
             .font(.caption.weight(.bold))
             .padding(.horizontal, 10)
             .padding(.vertical, 4)
             .background(level.tint.opacity(0.16), in: .capsule)
             .foregroundStyle(level.tint)
+    }
+}
+
+/// Le niveau et la note d'une grille : toucher explique la note. Sans note (ancienne grille, Légende), rien à expliquer.
+struct RatingPill: View {
+    let level: Level
+    let rating: Int?
+    @State private var explained = false
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        if rating != nil {
+            Button { explained = true } label: {
+                HStack(spacing: 6) {
+                    LevelPill(level: level, rating: rating)
+                    Image(systemName: "info.circle").font(.footnote.weight(.semibold)).foregroundStyle(Palette.accent)
+                }
+                .frame(minHeight: 44)
+                .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .padding(.vertical, typeSize.isAccessibilitySize ? 0 : -10) // zone de toucher de 44 pt sans écarter les lignes voisines
+            .accessibilityLabel(L("Note de la grille : %@", level.label(rating)))
+            .accessibilityHint(L("Explique la note"))
+            .accessibilityIdentifier("gridRating")
+            .ratingHelp(isPresented: $explained)
+        } else {
+            LevelPill(level: level)
+        }
+    }
+}
+
+/// « Comment lire la note », à côté du titre des niveaux.
+struct RatingHelpButton: View {
+    @Binding var isPresented: Bool
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        Button { isPresented = true } label: {
+            Label(L("La note"), systemImage: "info.circle")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Palette.accent)
+                .frame(minHeight: 44)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .padding(.vertical, typeSize.isAccessibilitySize ? 0 : -10)
+        .accessibilityHint(L("Explique la note"))
+        .accessibilityIdentifier("ratingHelp")
+    }
+}
+
+extension View {
+    /// L'explication de la note, en trois phrases.
+    func ratingHelp(isPresented: Binding<Bool>) -> some View {
+        alert(L("La note"), isPresented: isPresented) {
+            Button(L("OK"), role: .cancel) {}
+        } message: {
+            Text(RatingText.explanation)
+        }
     }
 }
 

@@ -5243,6 +5243,35 @@
         }
       }
     },
+    "Avec les nouveaux niveaux : %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the new levels: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met de nieuwe niveaus: %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com os novos níveis: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按新的难度等级：%@"
+          }
+        }
+      }
+    },
     "Avec quatre chiffres seulement, chaque rangée de quatre cases les aurait tous. On pourrait échanger les deux rangées, case contre case, sans changer les chiffres d'une ligne, d'une colonne ou d'un bloc : la grille aurait deux solutions.": {
       "extractionState": "manual",
       "localizations": {
@@ -8313,35 +8342,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "链"
-          }
-        }
-      }
-    },
-    "Chaînes : X-Chain, XY-Chain, AIC": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chains: X-Chain, XY-Chain, AIC"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ketens: X-Chain, XY-Chain, AIC"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cadeias: X-Chain, XY-Chain, AIC"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "链：X-Chain、XY-Chain、AIC"
           }
         }
       }
@@ -13359,6 +13359,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "复制"
+          }
+        }
+      }
+    },
+    "Copier le code": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy code"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code kopiëren"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar código"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复制代码"
           }
         }
       }
@@ -22266,6 +22295,35 @@
         }
       }
     },
+    "Explique la note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explains the rating"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legt de moeilijkheidsgraad uit"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Explica o grau de dificuldade"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解释难度评分"
+          }
+        }
+      }
+    },
     "Facile": {
       "extractionState": "manual",
       "localizations": {
@@ -23248,6 +23306,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@谜题已完成"
+          }
+        }
+      }
+    },
+    "Grille créée": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Custom puzzle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigen puzzel"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grelha criada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自制谜题"
           }
         }
       }
@@ -25344,6 +25431,35 @@
         }
       }
     },
+    "Intersections, paires, triplets": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intersections, pairs, triples"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intersecties, paren, drietallen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interseções, pares, trios"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "区块、数对、三数组"
+          }
+        }
+      }
+    },
     "Jalon atteint : %lld jours": {
       "extractionState": "manual",
       "localizations": {
@@ -27057,6 +27173,35 @@
         }
       }
     },
+    "La note": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Difficulty rating"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moeilijkheidsgraad"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grau de dificuldade"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "难度评分"
+          }
+        }
+      }
+    },
     "La place sur la ligne doit être la même pour les trois chiffres, et celle sur la colonne aussi. Trois chiffres avec chacun sa case ne donnent rien.": {
       "extractionState": "manual",
       "localizations": {
@@ -27227,6 +27372,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "所以假设不成立：%1$@ 不是 %2$@。"
+          }
+        }
+      }
+    },
+    "La technique la plus dure dont tu as besoin donne le niveau. Plus il y a de passages difficiles, plus la note monte dans ce niveau. Elle monte aussi quand il y a peu de chiffres trouvables en même temps.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The hardest technique you need sets the level. The more difficult passages there are, the higher the rating goes within that level. It also goes up when few numbers can be found at the same time."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De moeilijkste techniek die je nodig hebt, bepaalt het niveau. Hoe meer lastige passages, hoe hoger de graad binnen dat niveau. De graad stijgt ook als er weinig cijfers tegelijk te vinden zijn."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A técnica mais difícil de que precisas define o nível. Quantas mais passagens difíceis houver, mais sobe o grau dentro desse nível. Também sobe quando há poucos números que se possam encontrar ao mesmo tempo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你需要用到的最难技巧决定难度等级。难关越多，在该等级内的评分越高。同时能找出的数字越少，评分也越高。"
           }
         }
       }
@@ -34887,6 +35061,35 @@
         }
       }
     },
+    "Note de la grille : %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle rating: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moeilijkheidsgraad van de puzzel: %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grau de dificuldade da grelha: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谜题评分：%@"
+          }
+        }
+      }
+    },
     "Note la nageoire : les places non couvertes, et toute place commune à deux zones de départ.": {
       "extractionState": "manual",
       "localizations": {
@@ -36685,35 +36888,6 @@
         }
       }
     },
-    "Paires et interactions bloc-ligne": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pairs and box-line interactions"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paren en blok-lijninteracties"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pares e interações bloco-linha"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "数对与宫行列交互"
-          }
-        }
-      }
-    },
     "Paires à distance": {
       "extractionState": "manual",
       "localizations": {
@@ -38073,6 +38247,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "鱼"
+          }
+        }
+      }
+    },
+    "Poissons à nageoire, ensembles, chaînes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finned fish, sets, chains"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vissen met vin, verzamelingen, ketens"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peixes com barbatana, conjuntos, cadeias"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "带鳍鱼、数组、链"
           }
         }
       }
@@ -48285,6 +48488,35 @@
         }
       }
     },
+    "Sans notes : chercher où va un chiffre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No notes: find where a number goes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonder notities: zoek waar een cijfer hoort"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem notas: procurar onde vai um número"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无需笔记：找出数字的位置"
+          }
+        }
+      }
+    },
     "Sauvegarde illisible": {
       "extractionState": "manual",
       "localizations": {
@@ -48368,6 +48600,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "得分"
+          }
+        }
+      }
+    },
+    "Se joue sans notes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can be solved without notes."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op te lossen zonder notities."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resolve-se sem notas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无需笔记即可完成。"
           }
         }
       }
@@ -51997,35 +52258,6 @@
         }
       }
     },
-    "Singletons": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Singles"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Singles"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Únicos"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "唯一数"
-          }
-        }
-      }
-    },
     "Sinon, %1$@ contient elle-même le %2$@.": {
       "extractionState": "manual",
       "localizations": {
@@ -55626,6 +55858,35 @@
         }
       }
     },
+    "Toujours sans notes, mais plus serré": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Still no notes, but tighter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog steeds zonder notities, maar krapper"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda sem notas, mas mais apertado"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仍无需笔记，但线索更紧"
+          }
+        }
+      }
+    },
     "Tous les 3 et tous les 8 de départ doivent être dans le groupe. Un seul oublié ne pourrait pas être échangé, et la conclusion tomberait.": {
       "extractionState": "manual",
       "localizations": {
@@ -56202,35 +56463,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "锁定三数组"
-          }
-        }
-      }
-    },
-    "Triplets et X-Wing": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Triples and X-Wing"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drietallen en X-Wing"
-          }
-        },
-        "pt-PT": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trios e X-Wing"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "三数组与 X-Wing"
           }
         }
       }
@@ -62903,6 +63135,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "确认所有空格都恰好有两个候选数，只有一格有三个。"
+          }
+        }
+      }
+    },
+    "X-Wing, gratte-ciel, ailes, coloriage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X-Wing, skyscraper, wings, colouring"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X-Wing, wolkenkrabber, vleugels, kleuren"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X-Wing, arranha-céus, asas, coloração"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "X-Wing、摩天楼、翼、染色"
           }
         }
       }

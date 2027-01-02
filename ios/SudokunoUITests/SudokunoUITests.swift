@@ -150,11 +150,12 @@ final class SudokunoUITests: XCTestCase {
         element(app, "streakCard").tap()
         snap("13 Écran série")
         app.swipeUp()
-        XCTAssertTrue(app.buttons["1, non joué"].waitForExistence(timeout: 5), "Le 1er novembre doit être dans le calendrier")
         var utc = Calendar(identifier: .gregorian)
         utc.timeZone = TimeZone(identifier: "UTC")!
         let day = utc.component(.day, from: Date())
-        XCTAssertTrue(app.buttons["\(day), réussi"].exists, "Aujourd'hui doit être marqué réussi")
+        XCTAssertTrue(app.buttons["\(day), réussi"].waitForExistence(timeout: 5), "Aujourd'hui doit être marqué réussi")
+        // Le 1er du mois, aucun autre jour passé n'est affiché.
+        if day > 1 { XCTAssertTrue(app.buttons["1, non joué"].exists, "Le 1er du mois doit être dans le calendrier") }
         snap("14 Calendrier")
     }
 
@@ -281,7 +282,7 @@ final class SudokunoUITests: XCTestCase {
         app.buttons["Historique"].tap()
         XCTAssertTrue(app.staticTexts["En cours"].waitForExistence(timeout: 5) || app.staticTexts["EN COURS"].exists)
         snap("61 Historique")
-        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Facile, '")).firstMatch.tap()
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Facile 1,'")).firstMatch.tap()
         XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 10), "Reprise depuis l'historique")
     }
 
@@ -361,6 +362,9 @@ final class SudokunoUITests: XCTestCase {
         let app = launch(prefill: 30)
         element(app, "level-F").tap()
         XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 30))
+        // Au plus 30 cases vides : une grille Facile peut avoir jusqu'à 60 chiffres donnés.
+        let empty = emptyCells(app).count
+        XCTAssertTrue((1...30).contains(empty))
         // Une note, pour vérifier que tout l'état est conservé
         let target = emptyCells(app)[0]
         let targetID = target.identifier
@@ -391,10 +395,10 @@ final class SudokunoUITests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 5), "La partie abandonnée doit être dans l'historique")
         snap("81 Historique avec partie abandonnée")
 
-        // Reprise : même état (30 cases vides, la note est là)
+        // Reprise : même état (autant de cases vides, la note est là)
         row.tap()
         XCTAssertTrue(element(app, "cell-0").waitForExistence(timeout: 10))
-        XCTAssertEqual(emptyCells(app).count, 30)
+        XCTAssertEqual(emptyCells(app).count, empty)
         XCTAssertTrue(element(app, targetID).label.contains("notes"), "Les notes doivent être conservées")
         snap("82 Partie reprise")
         element(app, "closeGame").tap()

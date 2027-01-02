@@ -214,10 +214,10 @@ Les anciens records restent battables. Ceux d'Expert, et dans une moindre mesure
 | Sujet | Fichiers |
 |---|---|
 | Note | `Coach/PuzzleCanon`, `PuzzleProfile`, `PuzzleRating`, `PuzzleVariant` (Swift et Kotlin livrés, corpus commun `tools/niveaux-corpus.txt`) |
-| Banque | `PuzzleBank.swift` livré, Kotlin à écrire ; fichiers communs (section 12) |
-| Code partagé | `PuzzleCode.swift` livré, `PuzzleCode.kt` à écrire (section 13) |
+| Banque | `PuzzleBank` livré (Swift et Kotlin) ; fichiers communs (section 12) |
+| Code partagé | `PuzzleCode` livré (Swift et Kotlin) (section 13) |
 | Fabrication | `PuzzleFactory.swift` et son équivalent Android : nouvelle partie depuis la banque |
-| Grille du jour | `DailyList` livré, sans date (section 14), Kotlin à écrire |
+| Grille du jour | `DailyList` livré (Swift et Kotlin), sans date (section 14) |
 | Bac à sable | `CreatorView`, `MyGridsView` : note à la place de l'ancien niveau ; `PuzzleAnalysis` inchangé |
 | App | `AppModel` (tirage, statistiques), `HomeView`, `StatsView`, `HistoryView`, `PlaybackView`, `CompletionView`, `ShareContent`, `EnterCodeView`, équivalents Android |
 | Textes | `tools/translations.py`, fiches du magasin, notes de vérification (règle 5.6) |
@@ -243,7 +243,7 @@ Points à surveiller :
 - Facile : environ 4 % des grilles ont plus de 45 chiffres donnés (60 au plus), toutes notées 1,2 à 1,4. Une limite est possible, mais
   avant la sortie : ensuite, la liste du jour est figée.
 - Aucune grille n'a été jouée par une personne. Aucune comparaison directe avec la note de Sudoku Explainer ou de HoDoKu.
-- Kotlin (banque, code, liste) et app : non écrits.
+- App Android : pas encore branchée.
 - La banque Légende a été faite en trois passages, et 4 grilles à `krakenFish` ou `deathBlossom` ont été remplacées.
 
 ## 11. Rejouer

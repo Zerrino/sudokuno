@@ -113,14 +113,14 @@ extension Level {
         }
     }
 
-    /// Techniques demandées, en second (`nil` pour Légende).
+    /// Ce qu'il faut savoir faire, en second (`nil` pour Légende) : voir `PuzzleRating.tier`.
     var techniques: String? {
         switch self {
-        case .facile: L("Singletons")
-        case .moyen: L("Paires et interactions bloc-ligne")
-        case .difficile: L("Triplets et X-Wing")
-        case .expert: "Swordfish, XY-Wing, XYZ-Wing"
-        case .diabolique: L("Chaînes : X-Chain, XY-Chain, AIC")
+        case .facile: L("Sans notes : chercher où va un chiffre")
+        case .moyen: L("Toujours sans notes, mais plus serré")
+        case .difficile: L("Intersections, paires, triplets")
+        case .expert: L("X-Wing, gratte-ciel, ailes, coloriage")
+        case .diabolique: L("Poissons à nageoire, ensembles, chaînes")
         case .legende: nil
         }
     }

@@ -55,9 +55,8 @@ final class ReviewFixTests: XCTestCase {
         XCTAssertNil(ShareContent.parse(url: URL(string: "sudokuno://p/SKN1-J-19600101")!))
         let m = AppModel(directory: dir)
         let old = PuzzleCode.daily(DayStamp(year: 1960, month: 1, day: 1)!)
-        XCTAssertFalse(m.canOpen(old))
         XCTAssertEqual(m.problem(opening: ShareContent.Link(code: old, challenge: nil)), .invalid)
-        XCTAssertTrue(m.canOpen(.daily(DayStamp(year: 1970, month: 1, day: 1)!)))
+        XCTAssertNil(m.problem(opening: ShareContent.Link(code: .daily(DayStamp(year: 1970, month: 1, day: 1)!), challenge: nil)))
     }
 
     // MARK: - 2. Sauvegarde illisible

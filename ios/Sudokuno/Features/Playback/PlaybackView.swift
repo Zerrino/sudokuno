@@ -5,6 +5,7 @@ import SudokuKit
 struct PlaybackView: View {
     @Environment(AppModel.self) private var model
     @Environment(Router.self) private var router
+    @Environment(\.dynamicTypeSize) private var typeSize
     let entry: HistoryEntry
     private let playback: Playback
     private let moves: [Move]
@@ -18,6 +19,8 @@ struct PlaybackView: View {
     @State private var playing = false
     /// Le jugement de chaque coup (technique, chance…), calculé en arrière-plan à l'ouverture.
     @State private var verdicts: [MoveVerdict]?
+    /// Ancienne partie : où sa grille se placerait aujourd'hui. Calculé à l'ouverture, affiché ici, jamais enregistré.
+    @State private var today: RatedLevel?
 
     init(entry: HistoryEntry) {
         self.entry = entry
@@ -54,10 +57,16 @@ struct PlaybackView: View {
         .navigationBarTitleDisplayMode(.inline)
         .task {
             guard verdicts == nil, !moves.isEmpty else { return }
-            let (givens, solution, level, scored) = (playback.givens, playback.solution, entry.level, moves.map(\.scored))
+            let (code, givens, solution, entryLevel, scored) = (entry.code, playback.givens, playback.solution, entry.level, moves.map(\.scored))
             verdicts = await Task.detached(priority: .userInitiated) {
-                Scoring.analyze(givens: givens, solution: solution, level: level, moves: scored)
+                let level = Scoring.searchLevel(code: code, level: entryLevel, givens: givens)
+                return Scoring.analyze(givens: givens, solution: solution, level: level, moves: scored)
             }.value
+        }
+        .task {
+            // Légende : trop long, et elle garde son niveau.
+            guard today == nil, entry.rating == nil, entry.level != .legende, entry.review != nil else { return }
+            today = await RatedLevel.of(playback.givens)
         }
         .task(id: playing) {
             // Lecture automatique : un coup toutes les 0,6 s.
@@ -173,7 +182,9 @@ struct PlaybackView: View {
                     if index >= moves.count { index = 0 }
                     playing.toggle()
                 } label: {
-                    Label(playing ? L("Pause") : L("Lecture"), systemImage: playing ? "pause.fill" : "play.fill")
+                    let label = Label(playing ? L("Pause") : L("Lecture"), systemImage: playing ? "pause.fill" : "play.fill")
+                    // Grand texte : le mot s'écrivait lettre par lettre, le symbole suffit (VoiceOver lit toujours le mot).
+                    Group { if typeSize.isAccessibilitySize { label.labelStyle(.iconOnly) } else { label } }
                         .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.glassProminent)
@@ -213,6 +224,15 @@ struct PlaybackView: View {
                 .foregroundStyle(entry.isFailed ? Palette.error : Palette.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("playbackSummary")
+            if entry.rating != nil {
+                RatingPill(level: entry.level, rating: entry.rating)
+            } else if let today, let tenths = today.tenths {
+                Text(L("Avec les nouveaux niveaux : %@", today.level.label(tenths)))
+                    .font(.subheadline)
+                    .foregroundStyle(Palette.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("playbackNewLevel")
+            }
             if !entry.isAbandoned {
                 Button {
                     router.play { await model.replay(entry) }
@@ -237,7 +257,7 @@ struct PlaybackView: View {
 
     /// Titre, état, temps (symbole SF du chrono à la place de l'émoji ⏱), erreurs, indices et score.
     private var summaryLine: Text {
-        var head = [GameMode.title(entry.mode, code: entry.code, level: entry.level)]
+        var head = [GameMode.title(entry.mode, code: entry.code, level: entry.level, rating: nil)] // la note est juste dessous
         if entry.isAbandoned { head.append(L("Abandonnée")) }
         if entry.isPractice { head.append(L("Entraînement")) }
         if entry.isFailed { head.append(L("Ratée")) }

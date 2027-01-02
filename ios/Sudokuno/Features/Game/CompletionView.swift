@@ -25,6 +25,8 @@ struct CompletionView: View {
                         .font(.largeTitle.weight(.heavy))
                         .accessibilityIdentifier("completionTitle")
                     Text(subtitle).font(.headline).foregroundStyle(Palette.secondaryText)
+                        .multilineTextAlignment(.center)
+                    if summary.rating != nil { RatingPill(level: summary.level, rating: summary.rating) }
 
                     HStack(spacing: 12) {
                         stat(TimeFormat.clock(summary.seconds), L("Temps"), "timer")
