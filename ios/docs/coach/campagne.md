@@ -1,6 +1,6 @@
 # Campagne : apprendre les techniques une par une
 
-**Statut : plan validé par l'utilisateur (02/01/2027). Moteur iOS fait (`tools/coach/lots/Campagne.md`) ; écrans et Android à faire.** Un parcours principal d'environ 40 techniques, le reste en chapitres « Maître » facultatifs.
+**Statut : plan validé par l'utilisateur (02/01/2027). Moteur iOS et Android faits (`tools/coach/lots/Campagne.md`), écrans iPhone et iPad faits ; écrans Android à faire.** Un parcours principal d'environ 40 techniques, le reste en chapitres « Maître » facultatifs.
 
 ## Parcours principal : 9 chapitres, 40 techniques
 

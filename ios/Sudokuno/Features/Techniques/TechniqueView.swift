@@ -10,7 +10,13 @@ struct TechniqueView: View {
     @State private var walked: Int?
     @State private var nameVisible = true
 
-    init(tactic: Tactic) { _tactic = State(initialValue: tactic) }
+    /// Leçon de la campagne : le bouton fixe du bas mène aux exercices, et la fiche ne propose pas d'autre technique.
+    private let practice: (title: String, action: () -> Void)?
+
+    init(tactic: Tactic, practice: (title: String, action: () -> Void)? = nil) {
+        _tactic = State(initialValue: tactic)
+        self.practice = practice
+    }
 
     var body: some View {
         ScrollViewReader { scroll in
@@ -20,6 +26,9 @@ struct TechniqueView: View {
                     guard example != nil, now != [nil, nil] else { return }
                     withAnimation(Motion.animation(.snappy)) { scroll.scrollTo(Self.boardID, anchor: .top) }
                 }
+        }
+        .safeAreaBar(edge: .bottom) {
+            if let practice { BottomAction(practice.title, symbol: "chevron.right", id: "lessonPractice", action: practice.action) }
         }
         .background(Palette.background.ignoresSafeArea())
         .navigationTitle(tactic.name)
@@ -43,7 +52,7 @@ struct TechniqueView: View {
                     exampleSection(guide)
                     lessons(guide)
                 }
-                neighbors
+                if practice == nil { neighbors }
             }
             .padding(.horizontal, 16)
             .padding(.top, 8)
@@ -105,7 +114,7 @@ struct TechniqueView: View {
                 .padding(.horizontal, 4)
                 .accessibilityAddTraits(.isHeader)
             if let example, example.tactic == tactic, let step = example.step.step {
-                ExplainBoard(givens: example.givens, step: example.step, solution: example.solution, walked: walked, beat: beat, label: L("Grille d'exemple"))
+                ExplainBoard(givens: example.givens, step: BoardStep(example.step), solution: example.solution, walked: walked, beat: beat, label: L("Grille d'exemple"))
                     .cornerDigitForced() // les phrases parlent en chiffres
                     .plainNotesForced() // candidats colorés seulement par l'explication
                     .id(Self.boardID)

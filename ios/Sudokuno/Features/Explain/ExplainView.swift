@@ -28,7 +28,7 @@ struct ExplainView: View {
                 if let solution, !steps.isEmpty {
                     let step = index < steps.count ? steps[index] : nil
                     // La grille reste fixée en haut : on lit le raisonnement dessous sans la perdre de vue.
-                    ExplainBoard(givens: givens, step: step, solution: solution, walked: walked, beat: beat)
+                    ExplainBoard(givens: givens, step: step.map(BoardStep.init), solution: solution, walked: walked, beat: beat)
                         .cornerDigitForced() // les phrases parlent en chiffres : symbole toujours avec son chiffre
                         .plainNotesForced() // candidats en chiffres, colorés seulement par l'étape
                         .frame(maxHeight: geo.size.height * 0.48)

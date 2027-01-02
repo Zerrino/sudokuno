@@ -30,6 +30,35 @@
         }
       }
     },
+    "%1$@ : %2$@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@：%2$@"
+          }
+        }
+      }
+    },
     "%1$@ = %2$@ : c'est la seule place du %2$@ dans %3$@.": {
       "extractionState": "manual",
       "localizations": {
@@ -2082,6 +2111,35 @@
         }
       }
     },
+    "Acquise": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learned"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geleerd"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aprendida"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已掌握"
+          }
+        }
+      }
+    },
     "Activer ou couper le mode notes": {
       "extractionState": "manual",
       "localizations": {
@@ -2339,6 +2397,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示错误"
+          }
+        }
+      }
+    },
+    "Aide": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hulp"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帮助"
+          }
+        }
+      }
+    },
+    "Aide %1$@ sur %2$@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help %1$@ of %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hulp %1$@ van %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuda %1$@ de %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帮助 %1$@/%2$@"
           }
         }
       }
@@ -2952,6 +3068,35 @@
         }
       }
     },
+    "Aller au chapitre %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to chapter %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naar hoofdstuk %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ir para o capítulo %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "前往第 %@ 章"
+          }
+        }
+      }
+    },
     "Alterne ces deux pas et finis sur un candidat juste.": {
       "extractionState": "manual",
       "localizations": {
@@ -3213,6 +3358,41 @@
         }
       }
     },
+    "Annuler le geste": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herstel"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desfazer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销"
+          }
+        }
+      }
+    },
     "Aperçu": {
       "extractionState": "manual",
       "localizations": {
@@ -3383,6 +3563,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "然后应用唯一矩形的规则。例如，如果只有一个角有其他候选数，就把 4 和 7 从那里删除。"
+          }
+        }
+      }
+    },
+    "Apprends les techniques une par une": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Learn the techniques one by one"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer de technieken één voor één"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aprende as técnicas uma a uma"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "逐一学习技巧"
           }
         }
       }
@@ -4460,6 +4669,35 @@
         }
       }
     },
+    "Aucun exercice n'a pu être préparé. Reviens en arrière et réessaie.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No exercise could be prepared. Go back and try again."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er kon geen oefening worden klaargezet. Ga terug en probeer het opnieuw."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível preparar um exercício. Volta atrás e tenta de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法准备练习。请返回后重试。"
+          }
+        }
+      }
+    },
     "Aucun ne passe par %1$@. Voici comment le vérifier sans la liste.": {
       "extractionState": "manual",
       "localizations": {
@@ -4605,6 +4843,35 @@
         }
       }
     },
+    "Aucune grille n'a pu être préparée. Reviens en arrière et réessaie.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No puzzle could be prepared. Go back and try again."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er kon geen puzzel worden klaargezet. Ga terug en probeer het opnieuw."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível preparar uma grelha. Volta atrás e tenta de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法准备题目。请返回后重试。"
+          }
+        }
+      }
+    },
     "Aucune partie en cours.": {
       "extractionState": "manual",
       "localizations": {
@@ -4746,6 +5013,122 @@
           "stringUnit": {
             "state": "translated",
             "value": "未找到技巧"
+          }
+        }
+      }
+    },
+    "Autres ailes et groupes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More wings and groups"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer vleugels en groepen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais asas e grupos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多翼与数组"
+          }
+        }
+      }
+    },
+    "Autres ensembles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More sets"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer verzamelingen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais conjuntos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多待定数组"
+          }
+        }
+      }
+    },
+    "Autres motifs à un chiffre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More single-number patterns"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer patronen met één cijfer"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais padrões de um só número"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多单数字结构"
+          }
+        }
+      }
+    },
+    "Autres poissons": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More fish"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer vissen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais peixes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多鱼"
           }
         }
       }
@@ -5649,6 +6032,35 @@
         }
       }
     },
+    "Bon début, pas fini": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good start, not finished"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Goed begin, nog niet klaar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bom começo, mas não acabou"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开头不错，还没完成"
+          }
+        }
+      }
+    },
     "Boucle unique": {
       "extractionState": "manual",
       "localizations": {
@@ -5823,6 +6235,35 @@
         }
       }
     },
+    "C'est le coup demandé.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That is the move asked for."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dat is de gevraagde zet."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "É a jogada pedida."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这正是要找的一步。"
+          }
+        }
+      }
+    },
     "C'est pareil depuis les deux autres rangées ; après la dernière, on revient à la première. Dans ce premier bloc, compte les chiffres qui avancent depuis chaque rangée.": {
       "extractionState": "manual",
       "localizations": {
@@ -5964,6 +6405,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在计算得分…"
+          }
+        }
+      }
+    },
+    "Campagne": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Campaign"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Campagne"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Campanha"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "闯关"
           }
         }
       }
@@ -6780,6 +7250,35 @@
         }
       }
     },
+    "Cet exercice ne comptera plus : un autre te sera donné ensuite.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This exercise will no longer count: you will get another one afterwards."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze oefening telt dan niet meer: je krijgt daarna een andere."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este exercício deixará de contar: receberás outro a seguir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本题将不再计入，之后会换一道新题。"
+          }
+        }
+      }
+    },
     "Cette case est la plus contrainte de la grille.": {
       "extractionState": "manual",
       "localizations": {
@@ -7327,6 +7826,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "仅更改 Sudokuno 的语言，不影响 iPhone 的语言。"
+          }
+        }
+      }
+    },
+    "Chapitre %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapter %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoofdstuk %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capítulo %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %@ 章"
+          }
+        }
+      }
+    },
+    "Chapitre fini": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapter finished"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoofdstuk klaar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capítulo concluído"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本章已完成"
           }
         }
       }
@@ -8346,6 +8903,35 @@
         }
       }
     },
+    "Cherche : %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look for: %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek: %@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procura: %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请找：%@。"
+          }
+        }
+      }
+    },
     "Cherche autant de zones d'arrivée, des colonnes et des blocs, qui contiennent toutes ces places.": {
       "extractionState": "manual",
       "localizations": {
@@ -8839,6 +9425,35 @@
         }
       }
     },
+    "Cherche où va le %1$@ dans %2$@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find where %1$@ goes in %2$@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek waar de %1$@ hoort in %2$@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procura o lugar do %1$@ nesta zona: %2$@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找出 %1$@ 在%2$@中的位置。"
+          }
+        }
+      }
+    },
     "Cherche quatre cases vides aux coins d'un rectangle qui tient dans deux blocs exactement.": {
       "extractionState": "manual",
       "localizations": {
@@ -9096,6 +9711,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "找所有花瓣都有的另一个数字。"
+          }
+        }
+      }
+    },
+    "Cherche un autre coup.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look for another move."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoek een andere zet."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Procura outra jogada."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请找另一步。"
           }
         }
       }
@@ -19076,31 +19720,31 @@
         }
       }
     },
-    "Efface de cet appareil les statistiques, la série, les objectifs, les scores, l'historique, les parties en cours et Mes grilles. Les réglages et l'apparence sont gardés.": {
+    "Efface de cet appareil les statistiques, la série, les objectifs, les scores, l'historique, les parties en cours, Mes grilles et la campagne. Les réglages et l'apparence sont gardés.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Erases statistics, streak, goals, scores, history, games in progress and My puzzles from this device. Settings and appearance are kept."
+            "value": "Erases statistics, streak, goals, scores, history, games in progress, My puzzles and the campaign from this device. Settings and appearance are kept."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wist statistieken, reeks, doelen, scores, geschiedenis, lopende partijen en Mijn puzzels van dit apparaat. Instellingen en weergave blijven bewaard."
+            "value": "Wist statistieken, reeks, doelen, scores, geschiedenis, lopende partijen, Mijn puzzels en de campagne van dit apparaat. Instellingen en weergave blijven bewaard."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apaga deste dispositivo as estatísticas, a série, os objetivos, as pontuações, o histórico, os jogos em curso e Os meus puzzles. As definições e a aparência são mantidas."
+            "value": "Apaga deste dispositivo as estatísticas, a série, os objetivos, as pontuações, o histórico, os jogos em curso, Os meus puzzles e a campanha. As definições e a aparência são mantidas."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "从此设备清除统计、连胜、目标、分数、历史、进行中的游戏和“我的数独”。设置和外观会保留。"
+            "value": "从此设备清除统计、连胜、目标、分数、历史、进行中的游戏、“我的数独”和闯关进度。设置和外观会保留。"
           }
         }
       }
@@ -20816,6 +21460,35 @@
         }
       }
     },
+    "En cours : %@ cases sur 81": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In progress: %@ of 81 cells"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezig: %@ van 81 vakjes"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em curso: %@ de 81 casas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行中：%@/81 格"
+          }
+        }
+      }
+    },
     "En cours de résolution, avec des chiffres que tu as posés, jamais ceux du départ. Seulement si la grille a une seule solution.": {
       "extractionState": "manual",
       "localizations": {
@@ -20870,6 +21543,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "在解题过程中，看你自己填的数字，绝不是题目数字。仅限题目有唯一解时。"
+          }
+        }
+      }
+    },
+    "En cours. Il reste la grille entière.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In progress. The full puzzle is left."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezig. Alleen nog de hele puzzel."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em curso. Falta a grelha inteira."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行中，还剩整道题。"
+          }
+        }
+      }
+    },
+    "En cours. Il reste les exercices mélangés.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In progress. The mixed exercises are left."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bezig. Alleen nog de gemengde oefeningen."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em curso. Faltam os exercícios misturados."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行中，还剩混合练习。"
           }
         }
       }
@@ -20986,6 +21717,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "与带鳍 Swordfish 同时找。不要因为某一行看起来太空就排除它。"
+          }
+        }
+      }
+    },
+    "En plus": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "额外练习"
           }
         }
       }
@@ -22121,6 +22881,180 @@
         }
       }
     },
+    "Exercice suivant": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next exercise"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volgende oefening"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercício seguinte"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一道练习"
+          }
+        }
+      }
+    },
+    "Exercices : %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercises: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oefeningen: %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercícios: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "练习：%@"
+          }
+        }
+      }
+    },
+    "Exercices guidés : %1$@ sur %2$@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guided exercises: %1$@ of %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oefeningen met hulp: %1$@ van %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercícios guiados: %1$@ de %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引导练习：%1$@/%2$@"
+          }
+        }
+      }
+    },
+    "Exercices mélangés": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mixed exercises"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemengde oefeningen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercícios misturados"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "混合练习"
+          }
+        }
+      }
+    },
+    "Exercices mélangés réussis": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mixed exercises solved"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemengde oefeningen opgelost"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercícios misturados resolvidos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "混合练习已全部做对"
+          }
+        }
+      }
+    },
+    "Exercices seul : %1$@ sur %2$@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo exercises: %1$@ of %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zelfstandige oefeningen: %1$@ van %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercícios a solo: %1$@ de %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "独立练习：%1$@/%2$@"
+          }
+        }
+      }
+    },
     "Exocet Senior": {
       "extractionState": "manual",
       "localizations": {
@@ -22353,6 +23287,93 @@
         }
       }
     },
+    "Facultatif, et ouvert dès le début : les techniques rares ou très difficiles. Une leçon et trois exercices chacune.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional, and open from the start: the rare or very hard techniques. One lesson and three exercises each."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet verplicht, en vanaf het begin open: de zeldzame of heel moeilijke technieken. Elk met een les en drie oefeningen."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultativo, e aberto desde o início: as técnicas raras ou muito difíceis. Uma lição e três exercícios cada."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选内容，一开始就开放：少见或很难的技巧。每个技巧有一课和三道练习。"
+          }
+        }
+      }
+    },
+    "Facultatif. Pour chaque technique : la leçon, puis %@ exercices seul.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Optional. For each technique: the lesson, then %@ exercises on your own."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet verplicht. Voor elke techniek: de les en dan %@ zelfstandige oefeningen."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facultativo. Para cada técnica: a lição e depois %@ exercícios a solo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选。每个技巧：先学课程，再独立完成 %@ 道练习。"
+          }
+        }
+      }
+    },
+    "Faire ce coup": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make this move"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze zet doen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fazer esta jogada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "执行这一步"
+          }
+        }
+      }
+    },
     "Fais aussi l'essai avec deux colonnes, en échangeant partout lignes et colonnes.": {
       "extractionState": "manual",
       "localizations": {
@@ -22556,6 +23577,64 @@
         }
       }
     },
+    "Fermé. Pour l'ouvrir, finis le chapitre %1$@, ou réussis seulement ses %2$@ exercices mélangés.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked. To open it, finish chapter %1$@, or just solve its %2$@ mixed exercises."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesloten. Maak hoofdstuk %1$@ af om het te openen, of los alleen de %2$@ gemengde oefeningen ervan op."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fechado. Para o abrir, conclui o capítulo %1$@, ou resolve apenas os seus %2$@ exercícios misturados."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未开放。完成第 %1$@ 章，或只做对该章的 %2$@ 道混合练习，即可开放。"
+          }
+        }
+      }
+    },
+    "Fermé. S'ouvre après le chapitre %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked. Opens after chapter %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesloten. Gaat open na hoofdstuk %@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fechado. Abre depois do capítulo %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未开放。完成第 %@ 章后开放。"
+          }
+        }
+      }
+    },
     "Feu d'artifice quadruple": {
       "extractionState": "manual",
       "localizations": {
@@ -22697,6 +23776,151 @@
           "stringUnit": {
             "state": "translated",
             "value": "区域强制网"
+          }
+        }
+      }
+    },
+    "Fin du chapitre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End of the chapter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einde van het hoofdstuk"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fim do capítulo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本章结尾"
+          }
+        }
+      }
+    },
+    "Fini": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finished"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concluído"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成"
+          }
+        }
+      }
+    },
+    "Finie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finished"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concluída"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成"
+          }
+        }
+      }
+    },
+    "Finis cette grille avec les techniques de ce chapitre. L'aide est libre.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish this puzzle with the techniques of this chapter. Use help as you like."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak deze puzzel af met de technieken van dit hoofdstuk. Hulp mag altijd."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina esta grelha com as técnicas deste capítulo. A ajuda é livre."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用本章的技巧完成这道题。可随意使用帮助。"
+          }
+        }
+      }
+    },
+    "Finis cette grille avec les techniques vues jusqu'ici. Les candidats sont remplis en notes. L'aide est libre.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish this puzzle with the techniques seen so far. The candidates are filled in as notes. Use help as you like."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maak deze puzzel af met de technieken tot nu toe. De kandidaten staan al als notities. Hulp mag altijd."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina esta grelha com as técnicas vistas até aqui. Os candidatos já estão nas notas. A ajuda é livre."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用目前学过的技巧完成这道题。候选数已填入笔记。可随意使用帮助。"
           }
         }
       }
@@ -23074,6 +24298,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "冻结"
+          }
+        }
+      }
+    },
+    "Geste": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Action"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actie"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ação"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作"
           }
         }
       }
@@ -23484,6 +24737,35 @@
         }
       }
     },
+    "Grille entière": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full puzzle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hele puzzel"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grelha inteira"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "整道题"
+          }
+        }
+      }
+    },
     "Grille minimale : aucun chiffre en trop.": {
       "extractionState": "manual",
       "localizations": {
@@ -23654,6 +24936,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "已解完"
+          }
+        }
+      }
+    },
+    "Grille réussie": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzle solved"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzel opgelost"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grelha concluída"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "题目已完成"
           }
         }
       }
@@ -23915,6 +25226,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "多宝鱼"
+          }
+        }
+      }
+    },
+    "Guidé : %1$@ sur %2$@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guided: %1$@ of %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met hulp: %1$@ van %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guiado: %1$@ de %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "引导：%1$@/%2$@"
           }
         }
       }
@@ -24793,6 +26133,35 @@
         }
       }
     },
+    "Il ne manque qu'un chiffre dans %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only one number is missing in %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er ontbreekt maar één cijfer in %@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Só falta um número nesta zona: %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@只缺一个数字。"
+          }
+        }
+      }
+    },
     "Il ne peut pas y avoir deux %1$@ dans %2$@ : %3$@ est donc faux.": {
       "extractionState": "manual",
       "localizations": {
@@ -24876,6 +26245,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "它还占用了一个覆盖区域：%1$@。剩下三个：%2$@。"
+          }
+        }
+      }
+    },
+    "Il reste des candidats à retirer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are still candidates to remove."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er zijn nog kandidaten te verwijderen."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda há candidatos a apagar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还有候选数要删除。"
+          }
+        }
+      }
+    },
+    "Il reste des exercices dans ce chapitre.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are still exercises in this chapter."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er zijn nog oefeningen in dit hoofdstuk."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ainda há exercícios neste capítulo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本章还有练习未完成。"
           }
         }
       }
@@ -25578,6 +27005,35 @@
         }
       }
     },
+    "Je connais déjà": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I already know these"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ik ken ze al"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Já conheço"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我已经会了"
+          }
+        }
+      }
+    },
     "Jellyfish Franken": {
       "extractionState": "manual",
       "localizations": {
@@ -25868,6 +27324,35 @@
         }
       }
     },
+    "Juste, mais ce n'est pas le coup demandé": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right, but not the move asked for"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juist, maar niet de gevraagde zet"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certo, mas não é a jogada pedida"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正确，但不是要找的一步"
+          }
+        }
+      }
+    },
     "L%1$@C%2$@": {
       "extractionState": "manual",
       "localizations": {
@@ -25951,6 +27436,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "购买未能完成，未扣除任何费用。"
+          }
+        }
+      }
+    },
+    "L'aide peut te la montrer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help can show it to you."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De hulp kan hem aanwijzen."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A ajuda pode mostrar-to."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帮助可以指出它。"
           }
         }
       }
@@ -26096,6 +27610,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "另一格不能填模式中的其他数字，否则模式就完整了。因此这两格都不保留这些数字：%1$@。"
+          }
+        }
+      }
+    },
+    "L'explication": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The explanation"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De uitleg"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A explicação"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讲解"
           }
         }
       }
@@ -27028,6 +28571,35 @@
         }
       }
     },
+    "La grille est pleine, mais il y a une erreur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The grid is full, but there is a mistake"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het rooster is vol, maar er zit een fout in"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A grelha está cheia, mas há um erro"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "盘面已填满，但有错误"
+          }
+        }
+      }
+    },
     "La grille reste ratée. Continuer ou la recommencer ne compte plus : ni score, ni classement, ni statistiques.": {
       "extractionState": "manual",
       "localizations": {
@@ -27401,6 +28973,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "你需要用到的最难技巧决定难度等级。难关越多，在该等级内的评分越高。同时能找出的数字越少，评分也越高。"
+          }
+        }
+      }
+    },
+    "La technique était : %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The technique was: %@."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De techniek was: %@."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A técnica era: %@."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用到的技巧是：%@。"
           }
         }
       }
@@ -28793,6 +30394,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "放在一边的候选数要么为假，要么为真，没有其他情况。如果为假，飞鱼（Exocet）成立，删除记下的候选数。如果为真，链也会删除它。"
+          }
+        }
+      }
+    },
+    "Le chapitre %1$@ est fini. Le chapitre %2$@ est ouvert.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapter %1$@ is finished. Chapter %2$@ is open."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoofdstuk %1$@ is klaar. Hoofdstuk %2$@ is open."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O capítulo %1$@ está concluído. O capítulo %2$@ está aberto."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$@ 章已完成，第 %2$@ 章已开放。"
+          }
+        }
+      }
+    },
+    "Le chapitre %@ est fini.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapter %@ is finished."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoofdstuk %@ is klaar."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O capítulo %@ está concluído."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %@ 章已完成。"
+          }
+        }
+      }
+    },
+    "Le chapitre %@ est ouvert.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapter %@ is open."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoofdstuk %@ is open."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O capítulo %@ está aberto."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %@ 章已开放。"
           }
         }
       }
@@ -30624,6 +32312,35 @@
         }
       }
     },
+    "Les ailes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wings"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vleugels"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As asas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "翼"
+          }
+        }
+      }
+    },
     "Les ailes n'ont pas besoin de se voir, mais le pivot doit voir les deux. On efface le chiffre que le pivot n'a pas.": {
       "extractionState": "manual",
       "localizations": {
@@ -31055,6 +32772,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "已填的格子不能动。由于它们只构成一条有两端的链，最多妨碍两串对调中的一串：用另一串。"
+          }
+        }
+      }
+    },
+    "Les chaînes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chains"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kettingen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As cadeias"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "链"
           }
         }
       }
@@ -31900,6 +33646,35 @@
         }
       }
     },
+    "Les ensembles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sets"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verzamelingen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os conjuntos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待定数组"
+          }
+        }
+      }
+    },
     "Les grilles les plus dures du monde": {
       "extractionState": "manual",
       "localizations": {
@@ -31987,6 +33762,35 @@
         }
       }
     },
+    "Les groupes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groups"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groepen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os grupos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数组"
+          }
+        }
+      }
+    },
     "Les indices ne sont pas proposés au niveau Légende.": {
       "extractionState": "manual",
       "localizations": {
@@ -32041,6 +33845,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "“水果”和“动物”符号集使用了 Microsoft 的 Fluent Emoji 图片（Flat 风格），采用 MIT 许可。形状和猫是为 Sudokuno 绘制的。"
+          }
+        }
+      }
+    },
+    "Les premières notes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First notes"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De eerste notities"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As primeiras notas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初用笔记"
           }
         }
       }
@@ -32360,6 +34193,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "起始区域没有共同的位置，所以各需要一个不同的数字。覆盖区域数量相同，各只能容纳一个：不在鳍中时，它们就全都有了，其他格子失去这个数字。如果它在鳍中，能看到整个鳍的格子失去它。"
+          }
+        }
+      }
+    },
+    "Leçon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesson"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lição"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "课程"
+          }
+        }
+      }
+    },
+    "Leçon : %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesson: %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les: %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lição: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "课程：%@"
+          }
+        }
+      }
+    },
+    "Leçon à lire": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesson to read"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nog te lezen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lição por ler"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "课程待学"
           }
         }
       }
@@ -32969,6 +34889,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "唯一矩阵"
+          }
+        }
+      }
+    },
+    "Maître": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Master"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meester"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mestre"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大师"
           }
         }
       }
@@ -33988,6 +35937,35 @@
         }
       }
     },
+    "Mélangé : %1$@ sur %2$@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mixed: %1$@ of %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemengd: %1$@ van %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misturado: %1$@ de %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "混合：%1$@/%2$@"
+          }
+        }
+      }
+    },
     "Même chose pour %1$@ : avec le %2$@ dans cette case, ces places s'imposent l'une après l'autre : %3$@. Il n'en a alors plus aucune dans %4$@.": {
       "extractionState": "manual",
       "localizations": {
@@ -34854,6 +36832,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "位于三行三列的九格只有四个数字。必有多出的候选数是对的。"
+          }
+        }
+      }
+    },
+    "Neuf chapitres, dans l'ordre : une leçon, des exercices sur de vraies grilles, puis une grille entière.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nine chapters, in order: a lesson, exercises on real puzzles, then a full puzzle."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Negen hoofdstukken, op volgorde: een les, oefeningen op echte puzzels en dan een hele puzzel."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nove capítulos, por ordem: uma lição, exercícios em grelhas verdadeiras e depois uma grelha inteira."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共九章，按顺序进行：先学一课，再做真实题目中的练习，最后完成一整道题。"
           }
         }
       }
@@ -37062,6 +39069,35 @@
         }
       }
     },
+    "Parcours fini": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All chapters finished"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle hoofdstukken klaar"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Percurso concluído"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部章节已完成"
+          }
+        }
+      }
+    },
     "Parfait !": {
       "extractionState": "manual",
       "localizations": {
@@ -37526,6 +39562,64 @@
         }
       }
     },
+    "Pas d'exercice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No exercise"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen oefening"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem exercício"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有练习"
+          }
+        }
+      }
+    },
+    "Pas de grille": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No puzzle"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen puzzel"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem grelha"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有题目"
+          }
+        }
+      }
+    },
     "Pas encore assez de chiffres pour conclure. Continue à remplir.": {
       "extractionState": "manual",
       "localizations": {
@@ -37638,6 +39732,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "通过这些区域从一个位置走到另一个位置，同一区域不用两次，直到回到第一格。"
+          }
+        }
+      }
+    },
+    "Passer aux exercices": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go to the exercises"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naar de oefeningen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passar aos exercícios"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始练习"
           }
         }
       }
@@ -38251,6 +40374,35 @@
         }
       }
     },
+    "Poissons et couleurs": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fish and colours"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vissen en kleuren"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peixes e cores"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鱼与染色"
+          }
+        }
+      }
+    },
     "Poissons à nageoire, ensembles, chaînes": {
       "extractionState": "manual",
       "localizations": {
@@ -38396,6 +40548,35 @@
         }
       }
     },
+    "Pose un chiffre d'abord.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place a number first."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vul eerst een cijfer in."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloca primeiro um número."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先填入一个数字。"
+          }
+        }
+      }
+    },
     "Pose-le dans cette case.": {
       "extractionState": "manual",
       "localizations": {
@@ -38421,6 +40602,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "把它填在那一格。"
+          }
+        }
+      }
+    },
+    "Poser": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invullen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colocar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "填入"
+          }
+        }
+      }
+    },
+    "Poser le %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Place %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ invullen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colocar o %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "填入 %@"
           }
         }
       }
@@ -38682,6 +40921,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "对每种组合，找附近会同时失去两个候选数的双候选数格子，或会失去两个数字的待定数组。"
+          }
+        }
+      }
+    },
+    "Pour chaque technique : la leçon, %1$@ exercices guidés, puis %2$@ seul.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For each technique: the lesson, %1$@ guided exercises, then %2$@ on your own."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voor elke techniek: de les, %1$@ oefeningen met hulp en dan %2$@ zelfstandig."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para cada técnica: a lição, %1$@ exercícios guiados e depois %2$@ a solo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个技巧：先学课程，再做 %1$@ 道引导练习，最后独立完成 %2$@ 道。"
           }
         }
       }
@@ -39233,6 +41501,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "第一组：%1$@（%2$@）。第二组（蓝色）：%3$@（%4$@）。%5$@ 把它们连在一起：它不能同时在两组中。"
+          }
+        }
+      }
+    },
+    "Premiers pas": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First steps"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eerste stappen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Primeiros passos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第一步"
           }
         }
       }
@@ -43935,6 +46232,35 @@
         }
       }
     },
+    "Quelle technique ?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which technique?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welke techniek?"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Que técnica?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "是哪个技巧？"
+          }
+        }
+      }
+    },
     "Rappel de série": {
       "extractionState": "manual",
       "localizations": {
@@ -44917,6 +47243,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "看%1$@和%2$@构成的十字，它们相交于 %3$@。"
+          }
+        }
+      }
+    },
+    "Regarde la zone en couleur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look at the coloured area."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kijk naar de gekleurde zone."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olha para a zona colorida."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看看着色的区域。"
           }
         }
       }
@@ -45965,6 +48320,35 @@
         }
       }
     },
+    "Remettre le %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put %@ back"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ terugzetten"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repor o %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复 %@"
+          }
+        }
+      }
+    },
     "Remis à zéro chaque jour à minuit UTC, avec la grille du jour.": {
       "extractionState": "manual",
       "localizations": {
@@ -46922,6 +49306,122 @@
         }
       }
     },
+    "Retire un candidat ou pose un chiffre d'abord.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove a candidate or place a number first."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijder eerst een kandidaat of vul een cijfer in."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apaga primeiro um candidato ou coloca um número."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先删除一个候选数或填入一个数字。"
+          }
+        }
+      }
+    },
+    "Retirer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除"
+          }
+        }
+      }
+    },
+    "Retirer le %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ verwijderen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagar o %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除 %@"
+          }
+        }
+      }
+    },
+    "Retour au chapitre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to the chapter"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terug naar het hoofdstuk"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar ao capítulo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回本章"
+          }
+        }
+      }
+    },
     "Revenir au début": {
       "extractionState": "manual",
       "localizations": {
@@ -47154,6 +49654,35 @@
         }
       }
     },
+    "Rien ici ne change ton score, ta série ni tes statistiques.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing here changes your score, your streak or your statistics."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niets hier verandert je score, je reeks of je statistieken."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada aqui altera a tua pontuação, a tua série nem as tuas estatísticas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这里的一切都不会影响你的得分、连胜和统计数据。"
+          }
+        }
+      }
+    },
     "Rien à importer": {
       "extractionState": "manual",
       "localizations": {
@@ -47179,6 +49708,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有可导入的内容"
+          }
+        }
+      }
+    },
+    "Rien à vérifier": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to check"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niets te controleren"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada para verificar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有可检查的内容"
           }
         }
       }
@@ -47502,6 +50060,64 @@
         }
       }
     },
+    "Réussi": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solved"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelukt"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conseguido"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "做对了"
+          }
+        }
+      }
+    },
+    "Réussi autrement": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solved another way"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Op een andere manier gelukt"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conseguido de outra forma"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用另一种方法做对了"
+          }
+        }
+      }
+    },
     "Réussi en %@": {
       "extractionState": "manual",
       "localizations": {
@@ -47614,6 +50230,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "显示数字"
+          }
+        }
+      }
+    },
+    "S'entraîner encore": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practise more"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meer oefenen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Praticar mais"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续练习"
           }
         }
       }
@@ -48488,6 +51133,35 @@
         }
       }
     },
+    "Sans le nom de la technique : %1$@ sur %2$@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without the name of the technique: %1$@ of %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zonder de naam van de techniek: %1$@ van %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sem o nome da técnica: %1$@ de %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不显示技巧名称：%1$@/%2$@"
+          }
+        }
+      }
+    },
     "Sans notes : chercher où va un chiffre": {
       "extractionState": "manual",
       "localizations": {
@@ -48861,6 +51535,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "它其余的位置就是鳍，必须都在同一个宫里，即缺角所在的宫。"
+          }
+        }
+      }
+    },
+    "Seul : %1$@ sur %2$@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo: %1$@ of %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zelfstandig: %1$@ van %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A solo: %1$@ de %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "独立：%1$@/%2$@"
           }
         }
       }
@@ -52548,31 +55251,31 @@
         }
       }
     },
-    "Statistiques, série, objectifs, scores, historique, parties en cours et Mes grilles seront effacés. C'est définitif.": {
+    "Statistiques, série, objectifs, scores, historique, parties en cours, Mes grilles et campagne seront effacés. C'est définitif.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Statistics, streak, goals, scores, history, games in progress and My puzzles will be erased. This can't be undone."
+            "value": "Statistics, streak, goals, scores, history, games in progress, My puzzles and the campaign will be erased. This can't be undone."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Statistieken, reeks, doelen, scores, geschiedenis, lopende partijen en Mijn puzzels worden gewist. Dit kan niet ongedaan worden gemaakt."
+            "value": "Statistieken, reeks, doelen, scores, geschiedenis, lopende partijen, Mijn puzzels en de campagne worden gewist. Dit kan niet ongedaan worden gemaakt."
           }
         },
         "pt-PT": {
           "stringUnit": {
             "state": "translated",
-            "value": "As estatísticas, a série, os objetivos, as pontuações, o histórico, os jogos em curso e Os meus puzzles serão apagados. É definitivo."
+            "value": "As estatísticas, a série, os objetivos, as pontuações, o histórico, os jogos em curso, Os meus puzzles e a campanha serão apagados. É definitivo."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "统计、连胜、目标、分数、历史、进行中的游戏和“我的数独”都将被清除，且无法恢复。"
+            "value": "统计、连胜、目标、分数、历史、进行中的游戏、“我的数独”和闯关进度都将被清除，且无法恢复。"
           }
         }
       }
@@ -52983,6 +55686,35 @@
         }
       }
     },
+    "Suis le %@ dans la zone en couleur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow the %@ in the coloured area."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volg de %@ in de gekleurde zone."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segue o %@ na zona colorida."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在着色区域中追踪 %@。"
+          }
+        }
+      }
+    },
     "Suis le 4 vers une case qu'elle voit. Si cette case n'a que deux candidats, elle prend l'autre. Si elle est dans une zone où le 4 n'a que deux places, le 4 passe à la seconde.": {
       "extractionState": "manual",
       "localizations": {
@@ -53385,6 +56117,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "在盘面上跟随推理"
+          }
+        }
+      }
+    },
+    "Suivre un seul chiffre": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow a single number"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eén cijfer volgen"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir um só número"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追踪一个数字"
           }
         }
       }
@@ -54868,6 +57629,35 @@
         }
       }
     },
+    "Symétries et indices": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symmetries and given numbers"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Symmetrie en gegeven cijfers"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simetrias e números dados"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对称与题目数字"
+          }
+        }
+      }
+    },
     "Système": {
       "extractionState": "manual",
       "localizations": {
@@ -55336,6 +58126,35 @@
         }
       }
     },
+    "Technique acquise": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Technique learned"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Techniek geleerd"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Técnica aprendida"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已掌握技巧"
+          }
+        }
+      }
+    },
     "Technique la plus difficile : %@": {
       "extractionState": "manual",
       "localizations": {
@@ -55448,6 +58267,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "技巧"
+          }
+        }
+      }
+    },
+    "Techniques : %1$@ sur %2$@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Techniques: %1$@ of %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Technieken: %1$@ van %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Técnicas: %1$@ de %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "技巧：%1$@/%2$@"
+          }
+        }
+      }
+    },
+    "Techniques acquises : %1$@ sur %2$@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Techniques learned: %1$@ of %2$@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geleerde technieken: %1$@ van %2$@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Técnicas aprendidas: %1$@ de %2$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已掌握技巧：%1$@/%2$@"
           }
         }
       }
@@ -55655,6 +58532,35 @@
         }
       }
     },
+    "Ton coup est juste aussi. Technique utilisée : %@. L'explication montre le coup prévu.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your move is right too. Technique used: %@. The explanation shows the expected move."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouw zet klopt ook. Gebruikte techniek: %@. De uitleg toont de verwachte zet."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A tua jogada também está certa. Técnica usada: %@. A explicação mostra a jogada prevista."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你的这一步也对。所用技巧：%@。讲解展示的是原定的一步。"
+          }
+        }
+      }
+    },
     "Ton soutien compte beaucoup pour Sudokuno.": {
       "extractionState": "manual",
       "localizations": {
@@ -55767,6 +58673,93 @@
           "stringUnit": {
             "state": "translated",
             "value": "点击过去的日期可重玩当天谜题（不影响连胜）。"
+          }
+        }
+      }
+    },
+    "Touche une case, puis chaque candidat à retirer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a cell, then each candidate to remove."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op een vakje en dan op elke kandidaat die weg moet."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca numa casa e depois em cada candidato a apagar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点一个格子，再点每个要删除的候选数。"
+          }
+        }
+      }
+    },
+    "Touche une case, puis le chiffre à poser.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a cell, then the number to place."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op een vakje en dan op het cijfer dat erin hoort."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca numa casa e depois no número a colocar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点一个格子，再点要填入的数字。"
+          }
+        }
+      }
+    },
+    "Touche une case, puis son chiffre.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a cell, then its number."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op een vakje en dan op het cijfer."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca numa casa e depois no seu número."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点一个格子，再点它的数字。"
           }
         }
       }
@@ -57600,6 +60593,35 @@
         }
       }
     },
+    "Tu as pris une aide : cet exercice ne compte pas.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You used help: this exercise doesn't count."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt hulp gebruikt: deze oefening telt niet."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usaste uma ajuda: este exercício não conta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你使用了帮助，本题不计入。"
+          }
+        }
+      }
+    },
     "Tu as vu toute la résolution, en %@ étapes.": {
       "extractionState": "manual",
       "localizations": {
@@ -57654,6 +60676,64 @@
           "stringUnit": {
             "state": "translated",
             "value": "想找三个一模一样的格子却找不到？这很正常。最常见的三数组是 6 和 8、8 和 9、6 和 9：没有一格含有全部三个数字。"
+          }
+        }
+      }
+    },
+    "Tu connais ces techniques ? Essaie tout de suite les %@ exercices mélangés.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Know these techniques? Try the %@ mixed exercises right away."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ken je deze technieken? Probeer meteen de %@ gemengde oefeningen."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conheces estas técnicas? Experimenta já os %@ exercícios misturados."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已经会这些技巧？直接试试 %@ 道混合练习。"
+          }
+        }
+      }
+    },
+    "Tu connais ces techniques ? Réussis les %@ exercices mélangés : le chapitre suivant s'ouvre, sans passer par les leçons.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Know these techniques? Solve the %@ mixed exercises: the next chapter opens, without going through the lessons."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ken je deze technieken? Los de %@ gemengde oefeningen op: het volgende hoofdstuk gaat open, zonder de lessen te volgen."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conheces estas técnicas? Resolve os %@ exercícios misturados: o capítulo seguinte abre, sem passar pelas lições."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已经会这些技巧？做对 %@ 道混合练习，无需学习课程即可开放下一章。"
           }
         }
       }
@@ -58354,6 +61434,35 @@
         }
       }
     },
+    "Un candidat retiré est le bon chiffre de sa case.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A candidate you removed is the right number for its cell."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een verwijderde kandidaat is juist het goede cijfer van dat vakje."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um candidato apagado é o número certo da sua casa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除的候选数中有一个正是该格的正确数字。"
+          }
+        }
+      }
+    },
     "Un carré de cases dans un bloc, et deux bras qui le prolongent. Avec trois ou quatre chiffres seulement, la grille aurait deux solutions.": {
       "extractionState": "manual",
       "localizations": {
@@ -58640,6 +61749,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "没有数字会用两次。两边加上的格子没有共同的数字（一边是 %1$@，另一边是 %2$@），其余任意两格都互相看到。格子和数字一样多，所以每个数字恰好用一次。"
+          }
+        }
+      }
+    },
+    "Un chiffre posé ne va pas dans sa case.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A number you placed doesn't belong in its cell."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een ingevuld cijfer hoort niet in dat vakje."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um número colocado não pertence à sua casa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "填入的数字中有一个不属于它的格子。"
           }
         }
       }
@@ -59481,6 +62619,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "四个角中只要有一个是题目数字，规则就不成立：这个数字使对调无法进行。"
+          }
+        }
+      }
+    },
+    "Un seul chiffre est encore possible dans la case en couleur.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only one number is still possible in the coloured cell."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In het gekleurde vakje is nog maar één cijfer mogelijk."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na casa colorida, só um número ainda é possível."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "着色的格子里只剩一个可能的数字。"
           }
         }
       }
@@ -61341,6 +64508,35 @@
         }
       }
     },
+    "Une seule solution": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only one solution"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maar één oplossing"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma só solução"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "唯一解"
+          }
+        }
+      }
+    },
     "Une suite de cases à deux candidats, chacune reliée à la suivante par un chiffre commun : au moins un des deux bouts prend le même chiffre.": {
       "extractionState": "manual",
       "localizations": {
@@ -61457,6 +64653,64 @@
         }
       }
     },
+    "Une technique de ce chapitre sert ici. À toi de trouver laquelle.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A technique from this chapter works here. Find out which one."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een techniek uit dit hoofdstuk werkt hier. Zoek uit welke."
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma técnica deste capítulo serve aqui. Descobre qual."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这里可以用本章的一个技巧。找出是哪个。"
+          }
+        }
+      }
+    },
+    "Une vraie grille, avec les techniques vues jusqu'ici": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A real puzzle, with the techniques seen so far"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Een echte puzzel, met de technieken tot nu toe"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma grelha verdadeira, com as técnicas vistas até aqui"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一道真实题目，只需目前学过的技巧"
+          }
+        }
+      }
+    },
     "Une zone contient chaque chiffre une fois. Quatre zones ajoutées et quatre zones retirées : le total est de zéro pour chaque chiffre. Ce qui reste d'un côté équilibre donc ce qui reste de l'autre.": {
       "extractionState": "manual",
       "localizations": {
@@ -61540,6 +64794,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "唯一性"
+          }
+        }
+      }
+    },
+    "Unicité avancée": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advanced uniqueness"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uniciteit voor gevorderden"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unicidade avançada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进阶唯一性"
           }
         }
       }
@@ -62153,6 +65436,64 @@
         }
       }
     },
+    "Voir l'aide": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show help"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hulp bekijken"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver a ajuda"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看帮助"
+          }
+        }
+      }
+    },
+    "Voir l'explication": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the explanation"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitleg bekijken"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver a explicação"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看讲解"
+          }
+        }
+      }
+    },
     "Voir la fiche et un exemple": {
       "extractionState": "manual",
       "localizations": {
@@ -62294,6 +65635,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "查看我的成就"
+          }
+        }
+      }
+    },
+    "Voir une aide ?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show some help?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hulp bekijken?"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver uma ajuda?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要看帮助吗？"
           }
         }
       }
@@ -63139,6 +66509,35 @@
         }
       }
     },
+    "Vérifier": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controleren"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查"
+          }
+        }
+      }
+    },
     "X-Wing, gratte-ciel, ailes, coloriage": {
       "extractionState": "manual",
       "localizations": {
@@ -63371,6 +66770,35 @@
         }
       }
     },
+    "candidats %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "candidates %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kandidaten %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "candidatos %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "候选数 %@"
+          }
+        }
+      }
+    },
     "cette zone": {
       "extractionState": "manual",
       "localizations": {
@@ -63454,6 +66882,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "浅色和深色模式下"
+          }
+        }
+      }
+    },
+    "en couleur": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "coloured"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gekleurd"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "em destaque"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已着色"
           }
         }
       }
@@ -64067,6 +67524,35 @@
         }
       }
     },
+    "les blocs %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "boxes %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "blokken %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "os blocos %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %@ 宫"
+          }
+        }
+      }
+    },
     "les colonnes %@": {
       "extractionState": "manual",
       "localizations": {
@@ -64237,6 +67723,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "纪录"
+          }
+        }
+      }
+    },
+    "retirés %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "removed %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verwijderd %@"
+          }
+        },
+        "pt-PT": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "apagados %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已删除 %@"
           }
         }
       }

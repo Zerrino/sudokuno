@@ -110,6 +110,10 @@ struct PersistedState: Codable {
     /// Identifiants des grilles de `PuzzleBank` déjà données, pour ne pas tirer deux fois la même. Absent des sauvegardes
     /// d'avant la banque.
     var givenPuzzles: Set<Int> = []
+    /// Progression dans la campagne. Absente tant que le joueur n'y est pas entré, et des sauvegardes d'avant.
+    var campaign: CampaignProgress?
+    /// Grille de fin de chapitre commencée, par chapitre (`Campaign.Chapter.rawValue`).
+    var campaignGrids: [String: CampaignGridGame]?
     var scoreTotal: Int { scoredCodes.values.reduce(0, +) }
 
     init() {}
@@ -133,6 +137,9 @@ struct PersistedState: Codable {
         scoredCodes = try c.decodeIfPresent([String: Int].self, forKey: .scoredCodes) ?? [:]
         unrankedCodes = try c.decodeIfPresent(Set<String>.self, forKey: .unrankedCodes) ?? []
         givenPuzzles = try c.decodeIfPresent(Set<Int>.self, forKey: .givenPuzzles) ?? []
+        // Illisibles, ces deux champs n'empêchent jamais de lire le reste.
+        campaign = (try? c.decodeIfPresent(CampaignProgress.self, forKey: .campaign)) ?? nil
+        campaignGrids = ((try? c.decodeIfPresent([String: CampaignGridGame].self, forKey: .campaignGrids)) ?? nil)?.filter(\.value.isValid)
     }
 }
 
@@ -202,6 +209,9 @@ final class AppModel {
         #if DEBUG
         if UserDefaults.standard.bool(forKey: "debugReset") { state = PersistedState() }
         if UserDefaults.standard.bool(forKey: "debugDemo") { state = Self.demoState() }
+        // Tests d'interface : progression de départ dans la campagne (JSON de `CampaignProgress`, en base 64).
+        if let json = UserDefaults.standard.string(forKey: "debugCampaign").flatMap({ Data(base64Encoded: $0) }),
+           let p = try? JSONDecoder().decode(CampaignProgress.self, from: json) { state.campaign = p }
         #endif
         refreshStreak()
         gameCenter.onAuthenticated = { [weak self] in self?.syncGameCenter() }
@@ -352,6 +362,12 @@ final class AppModel {
         if state.currentLevelGame == nil { state.currentLevelGame = played.currentLevelGame }
         state.challengesWon += played.challengesWon
         state.achievements.formUnion(played.achievements)
+        if let mine = played.campaign { state.campaign = state.campaign?.merged(with: mine) ?? mine }
+        for (chapter, game) in played.campaignGrids ?? [:] {
+            // La même grille finale des deux côtés, ou deux différentes : on garde la plus avancée.
+            if let kept = state.campaignGrids?[chapter], kept.placed >= game.placed { continue }
+            state.campaignGrids = (state.campaignGrids ?? [:]).merging([chapter: game]) { $1 }
+        }
         state.created.formUnion(played.created)
         func joined(_ new: [GridRecord], _ old: [GridRecord]) -> [GridRecord] {
             let known = Set(new.compactMap { $0.puzzleCode?.gridKey })
@@ -374,6 +390,33 @@ final class AppModel {
 
     func resetStatistics() {
         state = PersistedState()
+        persist()
+    }
+
+    // MARK: - Campagne
+
+    /// La campagne n'écrit que dans `campaign` et `campaignGrids` : ni score, ni statistiques, ni série, ni historique, ni succès.
+    var campaign: CampaignProgress { state.campaign ?? CampaignProgress() }
+
+    func updateCampaign(_ change: (inout CampaignProgress) -> Void) {
+        var p = campaign
+        change(&p)
+        guard p != state.campaign else { return }
+        state.campaign = p
+        persist()
+    }
+
+    func campaignGrid(_ chapter: Campaign.Chapter) -> CampaignGridGame? { state.campaignGrids?[chapter.rawValue] }
+
+    func saveCampaignGrid(_ game: CampaignGridGame) {
+        state.campaignGrids = (state.campaignGrids ?? [:]).merging([game.chapter: game]) { $1 }
+        persist()
+    }
+
+    /// Grille de fin de chapitre terminée : elle compte, et quitte les grilles commencées.
+    func finishCampaignGrid(_ game: CampaignGridGame) {
+        state.campaignGrids?[game.chapter] = nil
+        state.campaign = campaign.crediting(game)
         persist()
     }
 

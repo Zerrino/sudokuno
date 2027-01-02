@@ -74,6 +74,7 @@ struct HomeView: View {
         if let saved = model.lastInProgress {
             ContinueCard(saved: saved, others: model.inProgress.count - 1)
         }
+        CampaignCard()
     }
 
     private var levels: some View {

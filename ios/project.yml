@@ -85,6 +85,8 @@ targets:
       - path: SudokunoUITests
     dependencies:
       - target: Sudokuno
+      # Retrouver l'exercice affiché (même graine, même progression) et son coup.
+      - package: SudokuKit
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.alexafer.sudokuno.uitests

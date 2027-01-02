@@ -1,11 +1,30 @@
 import SwiftUI
 import SudokuKit
 
+/// Un coup à montrer sur une grille : l'état avant le coup, et le coup. Vient d'une explication (`CoachedStep`) ou de la campagne.
+nonisolated struct BoardStep: Sendable {
+    let values: [UInt8]
+    let candidates: [UInt16]
+    /// `nil` : aucune technique, on pose un chiffre de la solution.
+    let step: CoachStep?
+    let placements: [Placement]
+    let eliminations: [CandidateRef]
+
+    init(_ s: CoachedStep) {
+        (values, candidates, step, placements, eliminations) = (s.values, s.candidates, s.step, s.placements, s.eliminations)
+    }
+
+    init(values: [UInt8], candidates: [UInt16], step: CoachStep) {
+        (self.values, self.candidates, self.step) = (values, candidates, step)
+        (placements, eliminations) = (step.placements, step.eliminations)
+    }
+}
+
 /// La grille d'une étape : chiffres posés, candidats restants, motif et effets du coup mis en couleur.
 struct ExplainBoard: View {
     let givens: SudokuKit.Grid
     /// `nil` : grille résolue.
-    let step: CoachedStep?
+    let step: BoardStep?
     let solution: SudokuKit.Grid
     /// Preuve par l'absurde déroulée : nombre de conséquences appliquées (`nil` = vue d'ensemble).
     var walked: Int?
@@ -44,7 +63,7 @@ struct ExplainBoard: View {
 
     /// La grille pendant l'hypothèse : les chiffres posés « pour voir » en bleu, le dernier en surbrillance,
     /// et à la fin l'endroit où tout casse en rouge.
-    private func hypothesis(_ step: CoachedStep, _ proof: ForcingProof, _ walked: Int) -> some View {
+    private func hypothesis(_ step: BoardStep, _ proof: ForcingProof, _ walked: Int) -> some View {
         let state = proof.state(after: walked, values: step.values, candidates: step.candidates)
         let done = walked >= proof.links.count
         var broken = Set<Int>()
@@ -102,9 +121,14 @@ struct ExplainBoard: View {
         /// Clé = case * 9 + chiffre - 1.
         private var colors: [Int: Color] = [:]
 
-        init(_ s: CoachedStep, beat: Int?) {
+        init(_ s: BoardStep, beat: Int?) {
             var paint = Paint.empty
             if let step = s.step { paint = beat.flatMap { step.beats.indices.contains($0) ? step.beats[$0].paint : nil } ?? step.overview }
+            self.init(s, paint: paint)
+        }
+
+        /// Une image précise de ce coup (aide de la campagne).
+        init(_ s: BoardStep, paint: Paint) {
             links = paint.links
             path = paint.path
             for u in paint.units { region.formUnion(Sudoku.units[u]) }
@@ -116,7 +140,7 @@ struct ExplainBoard: View {
             for r in paint.on { colors[Self.key(r)] = Palette.success }
             for r in paint.excluded { colors[Self.key(r)] = Palette.error }
             struck = paint.excluded
-            if s.tactic?.family == .coloring { circles = paint.on; squares = paint.off }
+            if s.step?.tactic.family == .coloring { circles = paint.on; squares = paint.off }
             guard paint.showsResult || s.step == nil else { return }
             for e in s.eliminations {
                 removedCells.insert(e.cell)
@@ -162,7 +186,7 @@ struct ExplainBoard: View {
 
 /// Ce qui se trace par-dessus la grille : les liens d'une chaîne de candidat à candidat (trait plein = lien fort,
 /// pointillé = lien faible), le contour d'un motif, les candidats barrés et les formes du coloriage.
-private struct DrawingLayer: View {
+struct DrawingLayer: View {
     let marks: ExplainBoard.Marks
 
     var body: some View {

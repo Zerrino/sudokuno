@@ -31,17 +31,22 @@ enum CoachText {
         case .cell(let c): return StepText.cell(c)
         case .cells(let c): return list(c.map(StepText.cell))
         case .unit(let u): return StepText.unit(u)
-        case .units(let u):
-            guard let first = u.first else { return "" }
-            if u.count > 1, first < 18, u.allSatisfy({ $0 / 9 == first / 9 }) {
-                let numbers = list(u.map { "\($0 % 9 + 1)" })
-                return first < 9 ? L("les lignes %@", numbers) : L("les colonnes %@", numbers)
-            }
-            return list(u.map(StepText.unit))
+        case .units(let u): return units(u)
         case .number(let n): return "\(n)"
         case .node(let n): return L("le %1$@ en %2$@", "\(n.digit)", either(n.cells.cells.map(StepText.cell)))
         case .color(let k): return k == 0 ? L("verte") : L("bleue")
         }
+    }
+
+    /// « les lignes 2 et 5 », « les blocs 2 et 3 », « la ligne 2 et le bloc 4 ».
+    static func units(_ u: [Int]) -> String {
+        guard let first = u.first else { return "" }
+        // VoiceOver nomme chaque bloc par sa place (`StepText.boxName`), pas par son numéro.
+        if u.count > 1, u.allSatisfy({ $0 / 9 == first / 9 }), first < 18 || !StepText.speaking {
+            let numbers = list(u.map { "\($0 % 9 + 1)" })
+            return first < 9 ? L("les lignes %@", numbers) : first < 18 ? L("les colonnes %@", numbers) : L("les blocs %@", numbers)
+        }
+        return list(u.map(StepText.unit))
     }
 
     /// « 1, 3 et 4 ».

@@ -175,7 +175,7 @@ struct SettingsView: View {
                 Button(L("Effacer statistiques, série et parties"), role: .destructive) { confirmReset = true }
                     .accessibilityIdentifier("resetAll")
             } footer: {
-                Text(L("Efface de cet appareil les statistiques, la série, les objectifs, les scores, l'historique, les parties en cours et Mes grilles. Les réglages et l'apparence sont gardés."))
+                Text(L("Efface de cet appareil les statistiques, la série, les objectifs, les scores, l'historique, les parties en cours, Mes grilles et la campagne. Les réglages et l'apparence sont gardés."))
             }
         }
         .navigationTitle(L("Réglages"))
@@ -183,7 +183,7 @@ struct SettingsView: View {
             Button(L("Tout effacer"), role: .destructive) { model.resetStatistics() }
             Button(L("Annuler"), role: .cancel) {}
         } message: {
-            Text(L("Statistiques, série, objectifs, scores, historique, parties en cours et Mes grilles seront effacés. C'est définitif."))
+            Text(L("Statistiques, série, objectifs, scores, historique, parties en cours, Mes grilles et campagne seront effacés. C'est définitif."))
         }
         .onChange(of: reminderMinutes) { _, _ in reschedule() }
     }

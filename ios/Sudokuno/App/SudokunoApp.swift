@@ -56,6 +56,8 @@ enum Route: Hashable {
     case playback(HistoryEntry)
     /// Les techniques du Coach, et la fiche de l'une d'elles.
     case techniques, technique(Tactic)
+    /// La campagne : le parcours, un chapitre, la leçon d'une technique, un exercice, la grille de fin de chapitre.
+    case campaign, campaignChapter(Campaign.Chapter), campaignLesson(Tactic), campaignExercise(CampaignSlot), campaignGrid(Campaign.Chapter)
 }
 
 /// Navigation et lancement des parties.
@@ -75,6 +77,12 @@ final class Router {
             loadingMessage = nil
             activeGame = session
         }
+    }
+
+    /// Campagne : l'écran suivant prend la place de celui qui vient de finir. « Retour » ramène toujours au chapitre.
+    func replaceTop(_ route: Route) {
+        if !path.isEmpty { path.removeLast() }
+        if path.last != route { path.append(route) }
     }
 
     /// Ouvre la grille d'un lien ou d'un code. Une grille écrite dans le code (`C` ou `B`) est d'abord vérifiée, hors du fil de
@@ -158,6 +166,11 @@ struct RootView: View {
                     case .playback(let entry): PlaybackView(entry: entry)
                     case .techniques: TechniquesView()
                     case .technique(let tactic): TechniqueView(tactic: tactic)
+                    case .campaign: CampaignView()
+                    case .campaignChapter(let chapter): ChapterView(chapter: chapter)
+                    case .campaignLesson(let tactic): LessonView(tactic: tactic)
+                    case .campaignExercise(let slot): ExerciseView(slot: slot).id(slot)
+                    case .campaignGrid(let chapter): CampaignGridView(chapter: chapter)
                     }
                 }
         }
