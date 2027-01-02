@@ -255,16 +255,13 @@ class PracticeBank(text: String) {
             val index = (first + k) % list.size
             val base = list[index]
             val solution = Solver.solutions(base.givens, limit = 2)?.singleOrNull() ?: continue
-            repeat(ATTEMPTS) {
-                val move = PracticeMove(base, rng)
-                val one = move.apply(base)
-                val full = Grid(move.apply(solution.cells))
-                check(one, full)?.let { return Draw(one.with(it), full, it, index, isVariant = true) }
-            }
-            check(base, solution)?.let { return Draw(base.with(it), solution, it, index, isVariant = false) }
+            present(base, solution, rng)?.let { return Draw(it.exercise, it.solution, it.step, index, isVariant = it.move != null) }
         }
         return null
     }
+
+    /** Un exercice sous une présentation vérifiée. `move` : la transformation, `null` si c'est l'exercice tel quel. */
+    internal class Presented(val exercise: PracticeExercise, val solution: Grid, val step: CoachStep, val move: PracticeMove?)
 
     companion object {
         /** La banque livrée, lue au premier usage. À appeler hors du fil de l'écran. */
@@ -274,7 +271,18 @@ class PracticeBank(text: String) {
         internal const val ATTEMPTS = 6
 
         /** Les fins de ligne reconnues par Swift (`Character.isNewline`). */
-        private val LINE_ENDS = charArrayOf('\n', '\r', '\u000B', '\u000C', '\u0085', '\u2028', '\u2029')
+        internal val LINE_ENDS = charArrayOf('\n', '\r', '\u000B', '\u000C', '\u0085', '\u2028', '\u2029')
+
+        /** Cet exercice sous une autre présentation, revérifié, ou tel quel si aucune ne convient (`move` : `null`). */
+        internal fun present(base: PracticeExercise, solution: Grid, rng: SeededRandom): Presented? {
+            repeat(ATTEMPTS) {
+                val move = PracticeMove(base, rng)
+                val one = move.apply(base)
+                val full = Grid(move.apply(solution.cells))
+                check(one, full)?.let { return Presented(one.with(it), full, it, move) }
+            }
+            return check(base, solution)?.let { Presented(base.with(it), solution, it, null) }
+        }
 
         /** Le coup de la technique dans cet état, s'il existe, s'il fait quelque chose et s'il est conforme à la solution. */
         internal fun check(e: PracticeExercise, solution: Grid): CoachStep? = e.step(solution)?.takeIf { s ->
