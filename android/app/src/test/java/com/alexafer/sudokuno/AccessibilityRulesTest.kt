@@ -129,11 +129,11 @@ class AccessibilityRulesTest {
         TestSupport.loadTranslations(AppLanguage.FR)
         assertEquals(listOf("Pour débuter", "Pour prendre de l'assurance", "Pour joueurs confirmés", "Pour joueurs aguerris",
             "Très difficile : tu valides à la fin", "Les grilles les plus dures du monde"), Level.entries.map { it.summary })
-        assertEquals("Singletons", Level.FACILE.techniques)
-        assertNull(Level.LEGENDE.techniques)
+        assertEquals(listOf("Sans notes : chercher où va un chiffre", "Toujours sans notes, mais plus serré", "Intersections, paires, triplets",
+            "X-Wing, gratte-ciel, ailes, coloriage", "Poissons à nageoire, ensembles, chaînes", null), Level.entries.map { it.techniques })
         TestSupport.loadTranslations(AppLanguage.EN)
         assertEquals("For beginners", Level.FACILE.summary)
-        assertEquals("Singles", Level.FACILE.techniques)
+        assertEquals("No notes: find where a number goes", Level.FACILE.techniques)
     }
 
     // --- C9 : pas d'émoji dans les textes de l'app, ils restent dans les messages partagés ---

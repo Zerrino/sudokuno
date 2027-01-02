@@ -116,14 +116,14 @@ val Level.summary: String
         Level.LEGENDE -> L("Les grilles les plus dures du monde")
     }
 
-/** Techniques demandées, en second et plus petit (`null` pour Légende). */
+/** Ce qu'il faut savoir faire, en second et plus petit (`null` pour Légende) : voir `PuzzleRating.tier`. */
 val Level.techniques: String?
     get() = when (this) {
-        Level.FACILE -> L("Singletons")
-        Level.MOYEN -> L("Paires et interactions bloc-ligne")
-        Level.DIFFICILE -> L("Triplets et X-Wing")
-        Level.EXPERT -> "Swordfish, XY-Wing, XYZ-Wing"
-        Level.DIABOLIQUE -> L("Chaînes : X-Chain, XY-Chain, AIC")
+        Level.FACILE -> L("Sans notes : chercher où va un chiffre")
+        Level.MOYEN -> L("Toujours sans notes, mais plus serré")
+        Level.DIFFICILE -> L("Intersections, paires, triplets")
+        Level.EXPERT -> L("X-Wing, gratte-ciel, ailes, coloriage")
+        Level.DIABOLIQUE -> L("Poissons à nageoire, ensembles, chaînes")
         Level.LEGENDE -> null
     }
 

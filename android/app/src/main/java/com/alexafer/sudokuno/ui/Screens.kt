@@ -49,6 +49,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilledTonalButton
@@ -63,6 +64,7 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -95,7 +97,6 @@ import com.alexafer.sudokuno.i18n.L10n
 import com.alexafer.sudokuno.kit.DayStamp
 import com.alexafer.sudokuno.kit.Legends
 import com.alexafer.sudokuno.kit.Level
-import com.alexafer.sudokuno.kit.PuzzleAnalysis
 import com.alexafer.sudokuno.kit.PuzzleCode
 import com.alexafer.sudokuno.kit.StreakState
 import com.alexafer.sudokuno.kit.Sudoku
@@ -104,6 +105,8 @@ import com.alexafer.sudokuno.model.AppTheme
 import com.alexafer.sudokuno.model.GameMode
 import com.alexafer.sudokuno.model.HistoryEntry
 import com.alexafer.sudokuno.model.LevelStats
+import com.alexafer.sudokuno.model.RatedPuzzle
+import com.alexafer.sudokuno.model.label
 import com.alexafer.sudokuno.model.SavedGame
 import com.alexafer.sudokuno.services.Reminder
 import com.alexafer.sudokuno.services.TipJar
@@ -425,14 +428,20 @@ fun EnterCodeScreen(model: AppModel, router: Router) {
     // Touche Entrée ou collage : la saisie est finie, un code incomplet peut être signalé (pas pendant la frappe).
     var submitted by remember { mutableStateOf(false) }
     val link = remember(text) { ShareContent.parse(text) }
-    val playable = remember(link) { link?.let { PuzzleAnalysis.isPlayable(it.code) } ?: false }
+    // Grille écrite dans le code (`C` ou `B`) : solution unique et note vérifiées hors du fil de l'écran. Rien n'est annoncé avant.
+    var checked by remember(link?.code) { mutableStateOf<CheckedGrid?>(null) }
+    LaunchedEffect(link?.code) { link?.code?.takeIf { it.grid != null }?.let { checked = CheckedGrid(model.check(it)) } }
+    val playable = link != null && (link.code.grid == null || checked?.puzzle != null)
     val future = (link?.code as? PuzzleCode.Daily)?.let { it.day > model.today } ?: false
     fun play() {
         submitted = true
         // Le clavier se ferme dans tous les cas ; la partie ne s'ouvre que si la grille est jouable.
         focusManager.clearFocus()
         val l = link ?: return
-        if (playable && !future) router.play { model.sharedGame(l.code, l.challenge) }
+        if (future) return
+        if (playable) router.play { model.sharedGame(l.code, l.challenge, ready = checked?.puzzle) }
+        // Touche Entrée avant la fin de la vérification : `Router` la refait et prévient si la grille n'est pas jouable.
+        else if (checked == null) router.openLink(l, model)
     }
     SubScreen(L("Entrer un code"), router) {
         // Une seule ligne : la touche Entrée valide (« Jouer » ou « Relever le défi ») au lieu d'ajouter une ligne.
@@ -452,19 +461,27 @@ fun EnterCodeScreen(model: AppModel, router: Router) {
             color = p.secondaryText, style = MaterialTheme.typography.bodySmall)
         if (link != null) {
             SectionCard(L("Grille trouvée")) {
-                LabeledRow(L("Code"), link.code.string)
+                // Un code qui contient la grille est trop long pour tenir à côté de son nom.
+                if (link.code.grid == null) LabeledRow(L("Code"), link.code.string)
+                else Column(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Text(L("Code"))
+                    Text(link.code.string, color = p.secondaryText, fontWeight = FontWeight.Medium)
+                }
                 when (val c = link.code) {
-                    is PuzzleCode.Custom -> {
-                        val a = remember(c) { PuzzleAnalysis.analyze(c.grid) }
-                        val st = a.status
-                        val legend = Legends.find(c.grid)
+                    is PuzzleCode.Custom, is PuzzleCode.Bank -> {
+                        val legend = c.grid?.let { Legends.find(it) }
+                        val result = checked
+                        val found = result?.puzzle
                         if (legend != null) LabeledRow(L("Légende"), legend.name)
-                        else if (st is PuzzleAnalysis.Status.Unique) LabeledRow(L("Grille créée par un joueur"), st.level.displayName)
+                        else if (result == null) CircularProgressIndicator(Modifier.padding(vertical = 10.dp).size(20.dp).testTag("codeChecking"),
+                            color = p.accent, strokeWidth = 2.dp)
+                        // Une note `B` non confirmée : `RatedPuzzle` en a fait une grille créée.
+                        else if (found != null) LabeledRow(if (found.puzzle.code is PuzzleCode.Bank) L("Niveau") else L("Grille créée par un joueur"),
+                            found.puzzle.level.label(found.rating))
                         else Text(L("Cette grille n'a pas de solution unique."), color = p.error, modifier = Modifier.padding(vertical = 10.dp))
                     }
                     is PuzzleCode.LevelSeed -> LabeledRow(L("Niveau"), c.level.displayName)
                     is PuzzleCode.DiaboliqueV1 -> LabeledRow(L("Niveau"), c.level.displayName)
-                    is PuzzleCode.Bank -> c.level?.let { LabeledRow(L("Niveau"), it.displayName) }
                     is PuzzleCode.Daily -> LabeledRow(L("Sudoku du jour"), c.day.date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(L10n.locale)))
                 }
                 link.challenge?.let { LabeledRow(L("Défi"), "${clock(it.seconds)} · ${ShareContent.hintsPlain(it.hints, true)}") }
@@ -487,6 +504,9 @@ fun EnterCodeScreen(model: AppModel, router: Router) {
     }
 }
 
+/** Résultat de la vérification d'un code : `puzzle` est `null` si la grille n'a pas de solution unique. */
+private class CheckedGrid(val puzzle: RatedPuzzle?)
+
 /**
  * Ce qui ne va pas dans le texte saisi (`EnterCodeView.CodeCheck` en Swift). Pendant la frappe, on ne signale que ce qui
  * est déjà sûrement faux (début différent de SKN1, type de grille inconnu, code complet mais mal recopié) ; un code
@@ -504,7 +524,7 @@ enum class CodeCheck {
         }
 
     companion object {
-        /** Longueur (sans tirets) d'un code complet par lettre : graine (F, M, D, E, Z, X), jour (J). Les grilles créées (C) n'ont pas de longueur fixe. */
+        /** Longueur (sans tirets) d'un code complet par lettre : graine (F, M, D, E, Z, X), jour (J). Les codes qui contiennent la grille (C, B) n'ont pas de longueur fixe. */
         private val lengths = mapOf('F' to 19, 'M' to 19, 'D' to 19, 'E' to 19, 'Z' to 19, 'X' to 19, 'J' to 13)
 
         fun problem(text: String, submitted: Boolean): CodeCheck? {
@@ -518,7 +538,7 @@ enum class CodeCheck {
                 return if ("SKN1".startsWith(cleaned) && !submitted) null else WRONG_START
             }
             val kind = cleaned.getOrNull(4) ?: return if (submitted) INCOMPLETE else null
-            if (kind == 'C') return if (submitted) MISTYPED else null
+            if (kind == 'C' || kind == 'B') return if (submitted) MISTYPED else null
             val length = lengths[kind] ?: return UNKNOWN_KIND
             if (cleaned.length < length) return if (submitted) INCOMPLETE else null
             return MISTYPED
@@ -559,7 +579,7 @@ fun HistoryScreen(model: AppModel, router: Router) {
             if (history.isEmpty()) Text(L("Les grilles que tu termines apparaîtront ici."), color = p.secondaryText, modifier = Modifier.padding(vertical = 10.dp))
             history.forEachIndexed { k, entry ->
                 if (k > 0) HorizontalDivider()
-                val title = GameMode.title(entry.mode, entry.puzzleCode, entry.levelValue)
+                val title = GameMode.title(entry.mode, entry.puzzleCode, entry.levelValue, entry.rating)
                 val saved = entry.abandoned
                 if (saved != null) {
                     HistoryRow(title, entry.levelValue, L("Abandonnée") + " · " + L("%lld/81 cases · %@", saved.filledCount, clock(saved.elapsed)),
@@ -588,7 +608,7 @@ fun HistoryScreen(model: AppModel, router: Router) {
                             IconButton(onClick = { router.play { model.replay(entry) } }, modifier = Modifier.testTag("replayGrid")) {
                                 Icon(Icons.Rounded.Refresh, L("Rejouer"), tint = p.accent)
                             }
-                            ShareGridButton { ShareContent.share(context, ShareContent.inviteMessage(entry.puzzleCode, entry.levelValue.displayName)) }
+                            ShareGridButton { ShareContent.share(context, ShareContent.inviteMessage(entry.puzzleCode, entry.levelValue.label(entry.rating))) }
                         })
                 }
             }

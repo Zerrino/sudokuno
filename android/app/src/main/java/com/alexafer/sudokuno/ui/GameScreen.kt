@@ -120,6 +120,7 @@ import com.alexafer.sudokuno.model.CompletionSummary
 import com.alexafer.sudokuno.model.GameMode
 import com.alexafer.sudokuno.model.GameSession
 import com.alexafer.sudokuno.model.ScoreRecord
+import com.alexafer.sudokuno.model.label
 import kotlinx.coroutines.delay
 
 @Composable
@@ -281,7 +282,8 @@ private fun Header(model: AppModel, router: Router, session: GameSession) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         RoundIcon(Icons.Rounded.Close, L("Fermer"), "closeGame") { model.save(session); router.activeGame = null }
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(GameMode.title(session.mode, session.puzzle.code, session.puzzle.level), fontWeight = FontWeight.SemiBold)
+            Text(GameMode.title(session.mode, session.puzzle.code, session.puzzle.level, session.rating), fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (model.settings.showTimer) Text(clock(session.elapsed), color = p.secondaryText, style = MaterialTheme.typography.bodyMedium)
                 val live = session.liveScore
@@ -291,12 +293,13 @@ private fun Header(model: AppModel, router: Router, session: GameSession) {
         Box {
             RoundIcon(Icons.Rounded.MoreHoriz, L("Plus d'options"), "gameMenu") { menu = true }
             DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                DropdownMenuItem(text = { Text(L("Copier le code %@", session.puzzle.code.string)) },
+                // Un code qui contient la grille (60 caractères) remplirait le menu : il s'affiche en entier une fois copié.
+                DropdownMenuItem(text = { Text(if (session.puzzle.code.grid == null) L("Copier le code %@", session.puzzle.code.string) else L("Copier le code")) },
                     leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) },
                     onClick = { clipboard.setText(AnnotatedString(session.puzzle.code.string)); copied = true; menu = false })
                 DropdownMenuItem(text = { Text(L("Partager cette grille")) },
                     leadingIcon = { Icon(Icons.Rounded.Share, null) },
-                    onClick = { menu = false; ShareContent.share(context, ShareContent.inviteMessage(session.puzzle.code, session.puzzle.level.displayName)) })
+                    onClick = { menu = false; ShareContent.share(context, ShareContent.inviteMessage(session.puzzle.code, session.puzzle.level.label(session.rating))) })
                 if (!session.isOver) {
                     HorizontalDivider()
                     DropdownMenuItem(text = { Text(L("Abandonner la partie"), color = p.error) },
@@ -722,7 +725,8 @@ private fun CompletionOverlay(model: AppModel, router: Router, summary: Completi
                 GameMode.Daily -> if (summary.countsForDaily) L("Sudoku du jour réussi") else L("Grille d'un jour passé réussie")
                 GameMode.LevelGame -> L("Grille %@ terminée", summary.level.displayName)
                 is GameMode.Shared -> L("Grille partagée terminée")
-            }, color = p.secondaryText, fontWeight = FontWeight.SemiBold)
+            }, color = p.secondaryText, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+            if (summary.rating != null) RatingPill(summary.level, summary.rating)
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Stat(clock(summary.seconds), L("Temps"), Icons.Rounded.Timer, Modifier.weight(1f))
                 Stat("${summary.mistakes}", L("Erreurs"), Icons.Rounded.HighlightOff, Modifier.weight(1f))

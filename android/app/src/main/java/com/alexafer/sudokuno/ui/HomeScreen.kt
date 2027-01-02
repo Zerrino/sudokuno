@@ -6,11 +6,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -22,6 +24,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.rounded.AcUnit
 import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.CalendarMonth
@@ -37,6 +40,7 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Tag
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -46,12 +50,14 @@ import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -61,9 +67,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -72,12 +80,16 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import com.alexafer.sudokuno.i18n.L
 import com.alexafer.sudokuno.i18n.L10n
 import com.alexafer.sudokuno.kit.DailySchedule
 import com.alexafer.sudokuno.kit.Level
 import com.alexafer.sudokuno.model.AppModel
+import com.alexafer.sudokuno.model.RatingText
 import com.alexafer.sudokuno.model.SavedGame
+import com.alexafer.sudokuno.model.label
 import kotlinx.coroutines.delay
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
@@ -103,12 +115,62 @@ fun FlameBadge(count: Int, dimmed: Boolean, size: Int = 56) {
 }
 
 @Composable
-fun LevelPill(level: Level) {
+fun LevelPill(level: Level, rating: Int? = null) {
     val p = LocalPalette.current
     val tint = level.tint(p.isDark)
-    Text(level.displayName, Modifier.background(tint.copy(alpha = 0.16f), RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 3.dp),
+    Text(level.label(rating), Modifier.background(tint.copy(alpha = 0.16f), RoundedCornerShape(50)).padding(horizontal = 10.dp, vertical = 3.dp),
         color = tint, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
 }
+
+/** Zone de toucher de 48 dp qui déborde de `overlap` en haut et en bas, pour ne pas écarter les lignes voisines. */
+private fun Modifier.slimTouchTarget(overlap: Dp): Modifier = layout { measurable, constraints ->
+    val content = measurable.measure(constraints)
+    val extra = overlap.roundToPx()
+    layout(content.width, content.height - 2 * extra) { content.place(0, -extra) }
+}.heightIn(min = 48.dp)
+
+/** Très grande police (≥ 1,5) : la ligne prend toute sa hauteur, rien ne déborde. */
+@Composable
+private fun ratingOverlap(): Dp = if (LocalDensity.current.fontScale < 1.5f) 10.dp else 0.dp
+
+/** Le niveau et la note d'une grille : toucher explique la note. Sans note (ancienne grille, Légende), rien à expliquer. */
+@Composable
+internal fun RatingPill(level: Level, rating: Int?) {
+    if (rating == null) { LevelPill(level); return }
+    var explained by remember { mutableStateOf(false) }
+    val spoken = L("Note de la grille : %@", level.label(rating))
+    Row(Modifier.slimTouchTarget(ratingOverlap()).clickable(role = Role.Button, onClickLabel = L("Explique la note")) { explained = true }
+        .semantics { contentDescription = spoken }.testTag("gridRating"),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // Lu une seule fois par TalkBack, avec le bouton.
+        Box(Modifier.clearAndSetSemantics {}) { LevelPill(level, rating) }
+        Icon(Icons.Outlined.Info, null, Modifier.size(20.dp), tint = LocalPalette.current.accent)
+    }
+    if (explained) RatingHelpDialog { explained = false }
+}
+
+/** « La note », à côté du titre des niveaux. */
+@Composable
+private fun RatingHelpButton() {
+    val p = LocalPalette.current
+    var explained by remember { mutableStateOf(false) }
+    Row(Modifier.slimTouchTarget(ratingOverlap()).clip(RoundedCornerShape(50))
+        .clickable(role = Role.Button, onClickLabel = L("Explique la note")) { explained = true }.padding(horizontal = 8.dp).testTag("ratingHelp"),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Icon(Icons.Outlined.Info, null, Modifier.size(20.dp), tint = p.accent)
+        Text(L("La note"), color = p.accent, fontWeight = FontWeight.SemiBold, style = MaterialTheme.typography.bodyMedium)
+    }
+    if (explained) RatingHelpDialog { explained = false }
+}
+
+/** L'explication de la note, en trois phrases. */
+@Composable
+private fun RatingHelpDialog(onClose: () -> Unit) = AlertDialog(
+    onDismissRequest = onClose,
+    title = { Text(L("La note")) },
+    text = { Text(RatingText.explanation, Modifier.verticalScroll(rememberScrollState()).testTag("ratingExplanation")) },
+    confirmButton = { TextButton(onClick = onClose, Modifier.testTag("ratingHelpOk")) { Text(L("OK")) } },
+)
 
 /** Cadre d'un écran secondaire : la barre du haut, le corps dessous. `closes` : croix « Fermer » au lieu de la flèche retour. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -167,7 +229,12 @@ fun HomeScreen(model: AppModel, router: Router) {
         },
     ) { pad ->
         val levels = @Composable {
-            Text(L("Niveaux"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 4.dp, top = 4.dp))
+            // Le bouton passe dessous quand il ne tient pas à côté (néerlandais en très grande police).
+            FlowRow(Modifier.fillMaxWidth().padding(start = 4.dp, top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween,
+                itemVerticalAlignment = Alignment.CenterVertically) {
+                Text(L("Niveaux"), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                RatingHelpButton()
+            }
             for (level in Level.entries) LevelRow(model, level) {
                 if (level == Level.LEGENDE) router.push(Route.LEGENDS) else router.play { model.newLevelGame(level) }
             }

@@ -255,6 +255,9 @@ class SudokunoUiTest {
     @Test fun t6_abandonEtReprise() {
         launch(prefill = 30)
         rule.waitTag("level-F"); tap("level-F"); rule.waitTag("cell-0")
+        // Au plus 30 cases vides : une grille Facile peut avoir jusqu'à 60 chiffres donnés.
+        val empty = emptyCells().size
+        assertTrue("$empty cases vides", empty in 1..30)
         val target = emptyCells().first()
         rule.onNodeWithTag(target).performClick()
         rule.onNodeWithTag("notesButton").performClick()
@@ -273,7 +276,7 @@ class SudokunoUiTest {
         snap("17-historique-abandon")
         rule.onAllNodesWithTag("historyRow")[0].performClick()
         rule.waitTag("cell-0", 10_000)
-        assertEquals(30, emptyCells().size)
+        assertEquals(empty, emptyCells().size)
         val notes = description(target)
         assertTrue("notes conservées : $notes", notes.contains("notes") || !notes.contains("vide"))
         snap("18-partie-reprise")

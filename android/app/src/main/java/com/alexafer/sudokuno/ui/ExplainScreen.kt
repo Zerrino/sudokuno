@@ -51,6 +51,7 @@ import com.alexafer.sudokuno.kit.coach.Coach
 import com.alexafer.sudokuno.kit.coach.CoachedSolution
 import com.alexafer.sudokuno.kit.coach.CoachedStep
 import com.alexafer.sudokuno.kit.coach.Tactic
+import com.alexafer.sudokuno.model.gridLevel
 import com.alexafer.sudokuno.kit.coach.TacticGuide
 import com.alexafer.sudokuno.kit.coach.guide
 import com.alexafer.sudokuno.model.Settings
@@ -141,7 +142,7 @@ internal fun ExplainScreen(state: ExplainState, router: Router) {
                 Text(if (step == null) L("Grille résolue") else L("Étape %1\$@ sur %2\$@", "${index + 1}", if (complete) "${steps.size}" else "…"),
                     Modifier.weight(1f).testTag("explainProgress"), color = p.secondaryText, fontWeight = FontWeight.SemiBold,
                     style = MaterialTheme.typography.bodyMedium)
-                step?.tactic?.let { LevelPill(it.level) }
+                step?.tactic?.let { LevelPill(it.gridLevel) }
             }
             val coach = step?.step
             if (step == null) {
@@ -182,7 +183,7 @@ internal fun ExplainScreen(state: ExplainState, router: Router) {
         // Techniques utilisées : toucher une ligne mène à sa première utilisation.
         if (e != null) Column(Modifier.fillMaxWidth().card(p).padding(16.dp)) {
             Text(L("Techniques utilisées"), fontWeight = FontWeight.SemiBold, modifier = Modifier.padding(bottom = 4.dp))
-            for ((tactic, count) in e.tactics) TechniqueRow(tactic.displayName, tactic.level, count) {
+            for ((tactic, count) in e.tactics) TechniqueRow(tactic.displayName, tactic.gridLevel, count) {
                 state.go(steps.indexOfFirst { it.tactic == tactic })
             }
             if (e.reveals > 0) TechniqueRow(L("Au-delà des techniques classiques"), Level.LEGENDE, e.reveals, null)

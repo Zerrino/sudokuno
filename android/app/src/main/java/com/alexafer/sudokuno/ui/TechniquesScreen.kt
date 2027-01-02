@@ -49,6 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.alexafer.sudokuno.i18n.L
 import com.alexafer.sudokuno.kit.coach.Tactic
+import com.alexafer.sudokuno.model.gridLevel
 import com.alexafer.sudokuno.kit.coach.guide
 import java.text.Normalizer
 import java.util.Locale
@@ -132,10 +133,10 @@ private fun TechniqueItem(t: Tactic, first: Boolean, last: Boolean, onClick: () 
     }
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(top, top, bottom, bottom)).background(p.card)
         .clickable(role = Role.Button, onClick = onClick).testTag("technique-${t.id}")) {
-        if (large) Column(Modifier.padding(16.dp, 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { texts(); LevelPill(t.level) }
+        if (large) Column(Modifier.padding(16.dp, 10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) { texts(); LevelPill(t.gridLevel) }
         else Row(Modifier.heightIn(min = 56.dp).padding(16.dp, 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) { texts() }
-            LevelPill(t.level)
+            LevelPill(t.gridLevel)
         }
         if (!last) HorizontalDivider(Modifier.padding(start = 16.dp), color = p.gridLine)
     }

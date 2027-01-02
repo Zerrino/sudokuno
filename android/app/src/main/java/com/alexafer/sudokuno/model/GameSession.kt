@@ -6,7 +6,6 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.alexafer.sudokuno.i18n.L
-import com.alexafer.sudokuno.ui.displayName
 import com.alexafer.sudokuno.kit.Grid
 import com.alexafer.sudokuno.kit.Hint
 import com.alexafer.sudokuno.kit.HintEngine
@@ -41,14 +40,18 @@ sealed interface GameMode {
     val challenge: Challenge? get() = null
 
     companion object {
-        fun title(mode: GameMode, code: PuzzleCode, level: Level): String = when (mode) {
-            LevelGame -> (code as? PuzzleCode.Custom)?.let { Legends.find(it.grid) }?.name ?: level.displayName
-            Daily -> L("Du jour · %@", level.displayName)
-            is Shared -> when {
-                code is PuzzleCode.Custom && Legends.find(code.grid) != null -> L("Légende · %@", Legends.find(code.grid)!!.name)
-                code is PuzzleCode.Custom -> L("Grille créée · %@", level.displayName)
-                mode.challenge == null -> L("Grille partagée · %@", level.displayName)
-                else -> L("Défi · %@", level.displayName)
+        /** `rating` : note en dixièmes, `null` sans note. */
+        fun title(mode: GameMode, code: PuzzleCode, level: Level, rating: Int?): String {
+            val name = level.label(rating)
+            return when (mode) {
+                LevelGame -> (code as? PuzzleCode.Custom)?.let { Legends.find(it.grid) }?.name ?: name
+                Daily -> L("Du jour · %@", name)
+                is Shared -> when {
+                    code is PuzzleCode.Custom && Legends.find(code.grid) != null -> L("Légende · %@", Legends.find(code.grid)!!.name)
+                    code is PuzzleCode.Custom -> L("Grille créée · %@", name)
+                    mode.challenge == null -> L("Grille partagée · %@", name)
+                    else -> L("Défi · %@", name)
+                }
             }
         }
     }
@@ -90,11 +93,15 @@ data class SavedGame(
      * (sauvegardes d'avant la 1.1.0) : retrouvé à partir du journal, sinon des chiffres faux sur la grille.
      */
     val mistakeCells: List<Int>? = null,
+    /** Note de la grille en dixièmes, connue au début de la partie (voir `HistoryEntry.rating`). */
+    val rating: Int? = null,
 ) {
     val puzzleCode: PuzzleCode get() = PuzzleCode.parse(code)!!
+    /** Clé de la grille dans `PersistedState.saved` (voir `PuzzleCode.gridKey`). */
+    val gridKey: String by lazy(LazyThreadSafetyMode.PUBLICATION) { gridKey(code) }
     val levelValue: Level get() = Level.entries[level]
     val filledCount: Int get() = values.count { it != 0 }
-    val title: String get() = GameMode.title(mode, puzzleCode, levelValue)
+    val title: String get() = GameMode.title(mode, puzzleCode, levelValue, rating)
 }
 
 /**
@@ -181,6 +188,8 @@ class GameSession(
     practice: Boolean = false,
     challenge: Challenge? = null,
     startPending: Boolean = false,
+    /** Note de la grille en dixièmes. `null` : ancienne grille, Légende ou grille du jour. */
+    val rating: Int? = null,
 ) {
     val id: Long = System.nanoTime()
     /** Défi à battre : celui d'une grille partagée, ou celui reçu par un lien vers une autre grille (grille du jour…). */
@@ -265,7 +274,7 @@ class GameSession(
     private fun log(cell: Int, digit: Int, kind: Move.Kind) {
         val move = Move(cell, digit, kind, elapsed)
         moves?.add(move.packed)
-        if (tracker != null && move.isDigit) feedScore(move.scored, announce = true)
+        if (tracksScore && move.isDigit) feedScore(move.scored, announce = true)
     }
 
     /** Change les notes d'une case et inscrit chaque note ajoutée ou retirée au journal (pour le replay). */
@@ -287,12 +296,17 @@ class GameSession(
     var liveEarned by mutableStateOf<Int?>(null); private set
     var lastGain by mutableStateOf<Gain?>(null); private set
     val liveScore: Int? get() = liveEarned?.let { maxOf(0, it - mistakes * Scoring.MISTAKE_PENALTY) }
-    private val tracker: ScoreTracker? = if (strict || moves == null) null else ScoreTracker(puzzle.givens, puzzle.solution, puzzle.level)
+    private val tracksScore = !strict && moves != null
+    /** Créé au premier coup, sur le fil de `scoreScope` : `searchLevel` peut dérouler toute la grille. */
+    private val tracker by lazy {
+        ScoreTracker(puzzle.givens, puzzle.solution, Scoring.searchLevel(puzzle.code, puzzle.level, puzzle.givens))
+    }
 
     /** Juger un coup peut prendre un instant : un seul fil, dans l'ordre des coups (les états Compose s'écrivent de n'importe quel fil). */
     private fun feedScore(move: ScoredMove, announce: Boolean) {
-        val t = tracker ?: return
+        if (!tracksScore) return
         scoreScope.launch {
+            val t = tracker
             val verdict = t.record(move)
             liveEarned = t.earned
             if (announce && verdict.points > 0) {
@@ -324,7 +338,7 @@ class GameSession(
                 }
             }
         }
-        if (tracker != null) {
+        if (tracksScore) {
             if (moves.isNullOrEmpty()) liveEarned = 0
             moves?.mapNotNull { Move.unpack(it) }?.filter { it.isDigit }?.forEach { feedScore(it.scored, announce = false) }
         }
@@ -337,7 +351,7 @@ class GameSession(
         hintsUsed = hintsUsed, hintsEnabled = hintsEnabled, updatedAt = System.currentTimeMillis(),
         moves = moves?.toList(), strict = strict, practice = if (practice) true else null,
         challenge = if (mode.challenge == null) challenge else null, startPending = if (startPending) true else null,
-        mistakeCells = mistakeCounter.pendingCells,
+        mistakeCells = mistakeCounter.pendingCells, rating = rating,
     )
 
     fun isGiven(i: Int) = puzzle.givens[i] != 0
@@ -556,7 +570,7 @@ class GameSession(
 
         fun fromSaved(saved: SavedGame, settings: Settings): GameSession {
             val puzzle = Puzzle(saved.puzzleCode, saved.levelValue, Grid.parse(saved.givens)!!, Grid.parse(saved.solution)!!)
-            return GameSession(puzzle, saved.mode, settings, strict = false, saved = saved)
+            return GameSession(puzzle, saved.mode, settings, strict = false, saved = saved, rating = saved.rating)
         }
     }
 }

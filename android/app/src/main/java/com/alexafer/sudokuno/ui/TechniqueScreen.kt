@@ -60,6 +60,7 @@ import com.alexafer.sudokuno.i18n.L
 import com.alexafer.sudokuno.kit.Grid
 import com.alexafer.sudokuno.kit.coach.CoachedStep
 import com.alexafer.sudokuno.kit.coach.Tactic
+import com.alexafer.sudokuno.model.gridLevel
 import com.alexafer.sudokuno.kit.coach.TacticGuide
 import com.alexafer.sudokuno.kit.coach.guide
 import kotlinx.coroutines.Dispatchers
@@ -151,7 +152,7 @@ private fun Header(tactic: Tactic, guide: TacticGuide?, name: Modifier) {
     Column(Modifier.padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(tactic.displayName, name.semantics { heading() }.testTag("techniqueName"), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            LevelPill(tactic.level)
+            LevelPill(tactic.gridLevel)
             Text(tactic.family.displayName, color = p.secondaryText, style = MaterialTheme.typography.bodyMedium)
         }
         if (guide != null) Text(CoachText.text(guide.idea))

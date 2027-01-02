@@ -243,7 +243,7 @@ Points à surveiller :
 - Facile : environ 4 % des grilles ont plus de 45 chiffres donnés (60 au plus), toutes notées 1,2 à 1,4. Une limite est possible, mais
   avant la sortie : ensuite, la liste du jour est figée.
 - Aucune grille n'a été jouée par une personne. Aucune comparaison directe avec la note de Sudoku Explainer ou de HoDoKu.
-- App Android : pas encore branchée.
+- Apps iOS et Android branchées ; aucun essai sur un vrai téléphone.
 - La banque Légende a été faite en trois passages, et 4 grilles à `krakenFish` ou `deathBlossom` ont été remplacées.
 
 ## 11. Rejouer

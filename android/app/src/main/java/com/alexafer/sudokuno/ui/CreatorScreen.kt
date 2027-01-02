@@ -46,6 +46,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
@@ -56,10 +57,13 @@ import com.alexafer.sudokuno.i18n.L
 import com.alexafer.sudokuno.kit.Grid
 import com.alexafer.sudokuno.kit.PuzzleAnalysis
 import com.alexafer.sudokuno.kit.PuzzleCode
+import com.alexafer.sudokuno.kit.PuzzleFactory
 import com.alexafer.sudokuno.kit.Sudoku
 import com.alexafer.sudokuno.kit.DayStamp
 import com.alexafer.sudokuno.model.AppModel
 import com.alexafer.sudokuno.model.LinkProblem
+import com.alexafer.sudokuno.model.RatedLevel
+import com.alexafer.sudokuno.model.label
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
@@ -76,6 +80,12 @@ object SandboxImport {
 
     /** Le code Sudokuno du texte, s'il ne s'agit pas d'une grille de 81 chiffres. */
     fun code(text: String): PuzzleCode? = if (grid81(text) == null) PuzzleCode.find(text) else null
+
+    /** La grille du texte, 81 chiffres ou code. Long pour une graine : hors du fil de l'écran. */
+    fun grid(text: String): Grid? = grid81(text) ?: PuzzleCode.find(text)?.let { code ->
+        // Une grille écrite dans le code se montre telle quelle, jouable ou non : l'analyse dit ce qui ne va pas.
+        code.grid ?: PuzzleFactory.make(code).givens
+    }
 
     /** Un code de grille du jour à venir est refusé (on ne voit pas la grille de demain). */
     fun problem(text: String, today: DayStamp): LinkProblem? =
@@ -100,6 +110,12 @@ fun CreatorScreen(model: AppModel, router: Router) {
     var showRedundant by remember { mutableStateOf(false) }
     var completing by remember { mutableStateOf(false) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    // La grille à solution unique à l'écran, puis son niveau et sa note, calculés à part : sur une grille très dure, ce calcul
+    // est long et ne doit pas retarder l'analyse de la suivante.
+    var unique by remember { mutableStateOf<String?>(null) }
+    var rated by remember(unique) { mutableStateOf<RatedLevel?>(null) }
+    val level = rated?.takeIf { unique == Grid(cells.toIntArray()).string }
+    LaunchedEffect(unique) { rated = unique?.let { Grid.parse(it) }?.let { RatedLevel.of(it) } }
 
     // Analyse relancée à chaque modification de la grille (la plus récente gagne).
     LaunchedEffect(Unit) {
@@ -108,6 +124,7 @@ fun CreatorScreen(model: AppModel, router: Router) {
             prefs.edit().putString("draft", grid.string).apply()
             val result = withContext(Dispatchers.Default) { PuzzleAnalysis.analyze(grid) }
             analysis = result
+            unique = if (result.isPlayable) grid.string else null
             redundant = emptyList()
             if (!result.isPlayable) { showRedundant = false; return@collectLatest }
             redundant = withContext(Dispatchers.Default) { PuzzleAnalysis.redundantClues(grid) }
@@ -124,8 +141,7 @@ fun CreatorScreen(model: AppModel, router: Router) {
         val text = clipboard.getText()?.text ?: ""
         SandboxImport.problem(text, model.today)?.let { importProblem = it; return }
         scope.launch {
-            val imported = SandboxImport.grid81(text)
-                ?: PuzzleCode.find(text)?.let { code -> withContext(Dispatchers.Default) { com.alexafer.sudokuno.kit.PuzzleFactory.make(code).givens } }
+            val imported = withContext(Dispatchers.Default) { SandboxImport.grid(text) }
             if (imported == null) importFailed = true
             else { for (i in 0 until 81) cells[i] = imported[i]; selected = 0 }
         }
@@ -181,11 +197,17 @@ fun CreatorScreen(model: AppModel, router: Router) {
                     }) { Text(L("Compléter automatiquement")) }
                 }
                 is PuzzleAnalysis.Status.Unique -> {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.weight(1f).testTag("validPuzzle")) { StatusLine(L("Grille valide : solution unique"), Icons.Rounded.CheckCircle, p.success) }
-                        LevelPill(st.level)
+                    val valid = @Composable { StatusLine(L("Grille valide : solution unique"), Icons.Rounded.CheckCircle, p.success) }
+                    // Très grande police : la note passe sous le texte.
+                    if (LocalDensity.current.fontScale >= 1.5f) {
+                        Box(Modifier.testTag("validPuzzle")) { valid() }
+                        level?.let { RatingPill(it.level, it.tenths) }
+                    } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(Modifier.weight(1f).testTag("validPuzzle")) { valid() }
+                        level?.let { RatingPill(it.level, it.tenths) }
                     }
-                    Text(st.hardest?.let { L("Technique la plus difficile : %@", it.displayName) } ?: L("Demande des techniques au-delà des classiques."),
+                    if (level != null) Text(level.hardest?.let { L("Technique la plus difficile : %@", it.displayName) }
+                        ?: if (level.tenths != null) L("Se joue sans notes.") else L("Demande des techniques au-delà des classiques."),
                         color = p.secondaryText, style = MaterialTheme.typography.bodyMedium)
                     // Conseils de créateur : chiffres en trop et symétrie du motif.
                     if (redundant.isEmpty()) {
@@ -211,14 +233,15 @@ fun CreatorScreen(model: AppModel, router: Router) {
             if (cells.count { it != 0 } < 17) Text(L("Il faut au moins 17 chiffres pour qu'une grille ait une solution unique."),
                 color = p.secondaryText, style = MaterialTheme.typography.labelMedium)
         }
-        val unique = analysis?.status as? PuzzleAnalysis.Status.Unique
-        if (unique != null) {
+        if (analysis?.isPlayable == true) {
             val code = PuzzleCode.Custom(Grid(cells.toIntArray()))
             Column(Modifier.fillMaxWidth().card(p).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(L("Code de ta grille"), fontWeight = FontWeight.SemiBold)
                 Text(code.string, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall, modifier = Modifier.testTag("customCode"))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(onClick = { model.recordCreated(code); ShareContent.share(context, ShareContent.inviteMessage(code, unique.level.displayName)) },
+                    // Le message annonce le niveau : il attend d'être calculé.
+                    Button(onClick = { model.recordCreated(code); level?.let { ShareContent.share(context, ShareContent.inviteMessage(code, it.level.label(it.tenths))) } },
+                        enabled = level != null,
                         colors = ButtonDefaults.buttonColors(containerColor = p.accentStrong), modifier = Modifier.weight(1f)) {
                         Icon(Icons.Rounded.Share, null); Spacer(Modifier.width(6.dp)); Text(L("Partager"))
                     }

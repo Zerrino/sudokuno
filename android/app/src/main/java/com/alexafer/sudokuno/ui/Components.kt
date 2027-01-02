@@ -105,9 +105,9 @@ internal fun DeleteButton(onClick: () -> Unit) {
 
 /** Bouton visible « Partager cette grille » d'une ligne (`ShareGridButton` en Swift). */
 @Composable
-internal fun ShareGridButton(onClick: () -> Unit) {
-    IconButton(onClick = onClick, modifier = Modifier.size(48.dp).testTag("shareGrid")) {
-        Icon(Icons.Rounded.Share, L("Partager cette grille"), tint = LocalPalette.current.accent)
+internal fun ShareGridButton(enabled: Boolean = true, onClick: () -> Unit) {
+    IconButton(onClick = onClick, enabled = enabled, modifier = Modifier.size(48.dp).testTag("shareGrid")) {
+        Icon(Icons.Rounded.Share, L("Partager cette grille"), tint = LocalPalette.current.accent.copy(alpha = if (enabled) 1f else 0.38f))
     }
 }
 

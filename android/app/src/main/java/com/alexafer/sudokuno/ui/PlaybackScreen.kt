@@ -43,6 +43,10 @@ import com.alexafer.sudokuno.model.GameMode
 import com.alexafer.sudokuno.model.HistoryEntry
 import com.alexafer.sudokuno.model.Move
 import com.alexafer.sudokuno.model.Playback
+import com.alexafer.sudokuno.model.RatedLevel
+import com.alexafer.sudokuno.model.label
+import com.alexafer.sudokuno.model.searchLevel
+import com.alexafer.sudokuno.kit.Level
 import com.alexafer.sudokuno.kit.MoveJudgement
 import com.alexafer.sudokuno.kit.MoveVerdict
 import com.alexafer.sudokuno.kit.Scoring
@@ -81,7 +85,16 @@ fun PlaybackScreen(model: AppModel, entry: HistoryEntry, router: Router) {
     var verdicts by remember(playback) { mutableStateOf<List<MoveVerdict>?>(null) }
     LaunchedEffect(playback) {
         if (moves.isEmpty()) return@LaunchedEffect
-        verdicts = withContext(Dispatchers.Default) { Scoring.analyze(givens, solution, entry.levelValue, moves.map { it.scored }) }
+        verdicts = withContext(Dispatchers.Default) {
+            Scoring.analyze(givens, solution, Scoring.searchLevel(entry.puzzleCode, entry.levelValue, givens), moves.map { it.scored })
+        }
+    }
+
+    // Ancienne partie : où sa grille se placerait aujourd'hui. Calculé à l'ouverture, affiché ici, jamais enregistré.
+    var today by remember(playback) { mutableStateOf<RatedLevel?>(null) }
+    LaunchedEffect(playback) {
+        // Légende : trop long, et elle garde son niveau.
+        if (entry.rating == null && entry.levelValue != Level.LEGENDE && entry.review != null) today = RatedLevel.of(givens)
     }
 
     /** Le commentaire du coup : la technique qu'il fallait, ou un coup de chance (comment() en Swift). */
@@ -211,8 +224,8 @@ fun PlaybackScreen(model: AppModel, entry: HistoryEntry, router: Router) {
 
         // Résultat de la partie, puis ce qu'on peut faire de cette grille.
         Column(Modifier.fillMaxWidth().card(p).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // Sans émoji dans l'app (ils restent dans les messages partagés).
-            val parts = arrayListOf(GameMode.title(entry.mode, entry.puzzleCode, entry.levelValue), clock(entry.seconds),
+            // La note est juste dessous. Sans émoji dans l'app (ils restent dans les messages partagés).
+            val parts = arrayListOf(GameMode.title(entry.mode, entry.puzzleCode, entry.levelValue, rating = null), clock(entry.seconds),
                 L("%lld erreurs", mistakes), ShareContent.hintsPlain(entry.hints, entry.hintsEnabled))
             if (entry.failed) parts.add(1, L("Ratée"))
             if (entry.practice) parts.add(1, L("Entraînement"))
@@ -220,6 +233,11 @@ fun PlaybackScreen(model: AppModel, entry: HistoryEntry, router: Router) {
             entry.score?.let { parts.add(L("%@ pts", ScoreText.points(it.total))) }
             Text(parts.joinToString(" · "), color = if (entry.failed) p.error else p.secondaryText, fontWeight = FontWeight.SemiBold,
                 style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("playbackSummary"))
+            val now = today
+            val tenths = now?.tenths
+            if (entry.rating != null) RatingPill(entry.levelValue, entry.rating)
+            else if (now != null && tenths != null) Text(L("Avec les nouveaux niveaux : %@", now.level.label(tenths)),
+                color = p.secondaryText, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("playbackNewLevel"))
             if (!entry.isAbandoned) FilledTonalButton(onClick = { router.play { model.replay(entry) } }, modifier = Modifier.fillMaxWidth()) {
                 Text(L("Rejouer cette grille"))
             }

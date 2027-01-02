@@ -39,6 +39,7 @@ import com.alexafer.sudokuno.model.CompletionSummary
 import com.alexafer.sudokuno.model.GameSession
 import com.alexafer.sudokuno.model.LinkProblem
 import com.alexafer.sudokuno.model.StorageNotice
+import com.alexafer.sudokuno.model.label
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -96,8 +97,12 @@ class Router(private val scope: CoroutineScope) {
      * Ouvre un lien reçu. Un lien arrivé pendant la préparation d'une autre grille attend qu'elle soit prête, au lieu
      * d'être perdu ; cette autre partie est enregistrée, puis la grille du lien s'ouvre.
      */
-    suspend fun open(url: String, model: AppModel) {
-        val link = ShareContent.parseUrl(url)
+    suspend fun open(url: String, model: AppModel) = open(ShareContent.parseUrl(url), model)
+
+    /** Code tapé et validé avant la fin de sa vérification : elle est refaite ici, et le joueur est prévenu si besoin. */
+    fun openLink(link: ShareContent.Link, model: AppModel) { scope.launch { open(link, model) } }
+
+    private suspend fun open(link: ShareContent.Link?, model: AppModel) {
         // Lien illisible, grille du jour à venir, grille sans solution unique : on le dit (la partie en cours reste ouverte).
         val problem = withContext(Dispatchers.Default) { model.problem(link) }
         awaitLoading()
@@ -286,12 +291,14 @@ object ShareContent {
     }
 
     fun resultMessage(s: CompletionSummary, streak: Int): String {
-        val label = if (s.code.isDaily) L("Sudoku du jour · %@", s.level.displayName) else s.level.displayName
+        val level = s.level.label(s.rating)
+        val label = if (s.code.isDaily) L("Sudoku du jour · %@", level) else level
         val flame = if (s.countsForDaily && streak > 0) " 🔥$streak" else ""
         return "Sudokuno · $label$flame\n⏱ ${clock(s.seconds)} · ${hintsText(s.hints, s.hintsEnabled)}\n" +
             L("À toi de battre mon temps ! Code : %@", s.code.string) + "\n" + url(s.code, Challenge(s.seconds, s.hints))
     }
 
+    /** Invitation à jouer une grille. `levelName` : niveau et note (`Level.label`). */
     fun inviteMessage(code: PuzzleCode, levelName: String): String =
         L("Essaie cette grille Sudokuno (%@) !", levelName) + "\n" + L("Code : %@", code.string) + "\n" + url(code, null)
 

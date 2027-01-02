@@ -61,11 +61,11 @@ class PersistenceTest {
         model.sharedGame(PuzzleCode.Daily(model.today.adding(-model.today.weekday)), Challenge(402, 1)).also { model.save(it) }
         val written = Json.parseToJsonElement(main.readText()).jsonObject
         val old = Json.parseToJsonElement(real).jsonObject
-        assertEquals(old.keys + "unrankedCodes", written.keys)
+        assertEquals(old.keys + "unrankedCodes" + "givenPuzzles", written.keys)
         val oldGame = old["saved"]!!.jsonObject[savedCode]!!.jsonObject.keys
         for ((_, game) in written["saved"]!!.jsonObject) {
             val extra = game.jsonObject.keys - oldGame
-            assertTrue("$extra", extra.all { it == "challenge" || it == "startPending" || it == "mistakeCells" })
+            assertTrue("$extra", extra.all { it == "challenge" || it == "startPending" || it == "mistakeCells" || it == "rating" })
         }
         // La 1.0.16 lit avec ignoreUnknownKeys = true (AppModel.kt de la 1.0.16) : la lecture d'un état complet passe.
         assertEquals(model.state.saved.keys, json.decodeFromString(PersistedState.serializer(), main.readText()).saved.keys)

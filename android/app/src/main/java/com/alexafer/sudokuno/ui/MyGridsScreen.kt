@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.SegmentedButton
 import com.alexafer.sudokuno.kit.DailySchedule
-import com.alexafer.sudokuno.kit.Grader
 import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.Inbox
 import androidx.compose.material.icons.rounded.Delete
@@ -33,8 +32,8 @@ import com.alexafer.sudokuno.kit.Level
 import com.alexafer.sudokuno.kit.PuzzleCode
 import com.alexafer.sudokuno.model.AppModel
 import com.alexafer.sudokuno.model.GameMode
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import com.alexafer.sudokuno.model.RatedLevel
+import com.alexafer.sudokuno.model.label
 
 /** « Mes grilles » : grilles créées avec l'éditeur et grilles reçues par lien ou par code (MyGridsView.swift). */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
@@ -44,18 +43,20 @@ fun MyGridsScreen(model: AppModel, router: Router) {
     val context = LocalContext.current
     var received by remember { mutableStateOf(false) }
     val records = if (received) model.state.receivedGrids else model.state.createdGrids
-    // Niveau des grilles créées, calculé en arrière-plan.
-    val levels = remember { androidx.compose.runtime.mutableStateMapOf<String, Level>() }
+    // Niveau et note des grilles créées, calculés en arrière-plan (long pour une grille très dure).
+    val levels = remember { androidx.compose.runtime.mutableStateMapOf<String, RatedLevel>() }
     LaunchedEffect(received, records.size) {
         for (r in records.toList()) {
             val c = r.puzzleCode as? PuzzleCode.Custom ?: continue
-            if (r.code !in levels) levels[r.code] = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { Grader.grade(c.grid) }
+            if (r.code !in levels) RatedLevel.of(c.grid)?.let { levels[r.code] = it }
         }
     }
-    fun levelOf(code: PuzzleCode, key: String): Level? = when (code) {
-        is PuzzleCode.Custom -> levels[key]
-        is PuzzleCode.Daily -> DailySchedule.level(code.day)
-        else -> code.level
+    fun levelOf(code: PuzzleCode, key: String): Pair<Level?, Int?> = when (code) {
+        is PuzzleCode.Custom -> levels[key]?.level to levels[key]?.tenths
+        is PuzzleCode.Daily -> DailySchedule.level(code.day) to null
+        // Une grille reçue n'entre dans la liste avec un code `B` qu'une fois sa note confirmée (`AppModel.sharedGame`).
+        is PuzzleCode.Bank -> code.level to code.tenths
+        else -> code.level to null
     }
     // Mode « Modifier » : bouton visible pour retirer une grille de la liste (le glissé n'est qu'un raccourci, règle 5.6).
     var editRequested by remember { mutableStateOf(false) }
@@ -77,20 +78,24 @@ fun MyGridsScreen(model: AppModel, router: Router) {
             records.toList().forEachIndexed { k, record ->
                 val code = record.puzzleCode ?: return@forEachIndexed
                 if (k > 0) HorizontalDivider()
-                val level = levelOf(code, record.code)
+                val (level, rating) = levelOf(code, record.code)
+                val best = model.bestTime(code)
+                // Le niveau d'une grille créée arrive un instant après la ligne : « Grille créée » seul en attendant.
+                val title = if (level == null) L("Grille créée") else GameMode.title(GameMode.Shared(null), code, level, rating)
                 val status = when {
-                    model.isInProgress(record.code) -> L("En cours")
-                    model.bestTime(record.code) != null -> L("Résolue · %@", clock(model.bestTime(record.code)!!))
+                    model.isInProgress(code) -> L("En cours")
+                    best != null -> L("Résolue · %@", clock(best))
                     else -> L("Pas encore jouée")
                 }
                 androidx.compose.runtime.key(received, record.code) {
                     SwipeToDelete(enabled = !editing, onDelete = { model.forget(record, received) }) {
-                        HistoryRow(GameMode.title(GameMode.Shared(null), code, level ?: Level.FACILE), level ?: Level.FACILE, status, record.date,
+                        HistoryRow(title, level ?: Level.FACILE, status, record.date,
                             if (received) Icons.Rounded.Inbox else Icons.Rounded.EditNote, if (level == null) Color.Gray else null,
                             onClick = { router.play { model.openGrid(code) } },
                             leading = { if (editing) DeleteButton { model.forget(record, received) } },
                             trailing = {
-                                ShareGridButton { ShareContent.share(context, ShareContent.inviteMessage(code, (level ?: Level.FACILE).displayName)) }
+                                // Le message annonce le niveau : il attend d'être calculé.
+                                ShareGridButton(enabled = level != null) { level?.let { ShareContent.share(context, ShareContent.inviteMessage(code, it.label(rating))) } }
                             })
                     }
                 }
